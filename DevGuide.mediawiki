@@ -1,0 +1,19 @@
+This page describes how to view, modify, and contribute to the source code behind SolarNetwork.
+
+== SolarNode Development ==
+
+SolarNode is the distributed component of the SolarNetwork platform, and typically runs on small, low-power computers.
+
+* [[SolarNodeDevGuideOsgi|SolarNode Development Guide]] describes how to set up a development environment for the SolarNode software.
+* [[SolarNodeDevGuideOsgiLocalEnvironment|SolarNode Development Configuration Guide]] describes how to work with and configure the SolarNode development environment.
+* [[SolarNodeDevGuideOsgiDevProcess|SolarNode Development Process Guide]] describes how to execute and debug the SolarNode application for development.
+* [[SolarNodeDevGuideOsgiBundleGuidelines|SolarNode OSGi Bundle Guidelines]] describes creating new SolarNode bundle projects.
+* [[SolarNodeBuildGuide|SolarNode Build Guide]] describes how to build the SolarNode code (*note* this is obsolete and needs updating).
+* [[SolarNodeSetup|SolarNode Setup Guide]] describes how to setup the SolarNode hardware (*note* this needs updating).
+
+== SolarNet Development ==
+
+SolarNet is the centralized service component of the !SolarNetwork platform.
+
+* [[SolarNetDevGuideOsgi|SolarNet Development Guide]] describes how to set up a development environment for the SolarNet software.
+* [[SolarNetDevGuideOsgiLocalEnvironment|SolarNet Development Configuration Guide]] describes how to work with and configure the SolarNet development environment.
