@@ -1,4 +1,4 @@
-# Debian 6 Node Setup Guide on eBox 3300
+# Node OS Setup Guide Debian 6
 
 This guide describes the steps I took to create a "minimal" Debian 6 based system with base SolarNode deployment configured on an eBox 3300 computer. The overall goals were these:
 
