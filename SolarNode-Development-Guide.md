@@ -1,62 +1,54 @@
 # SolarNode Development Guide
 
-This guide explains how to setup a development environment for contributing or modifying the <SolarNode> application code.
+This guide explains how to setup a development environment for contributing or modifying the SolarNode application code.
 
-The <SolarNode> project consists of a set of OSGi bundle projects that, when combined and run in an OSGi container, form a complete <SolarNode> application. Each OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as PDE). Although Eclipse is not actually required, the remainder of this guide will describe setting up Eclipse for viewing and running the code for development purposes.
+The SolarNode project consists of a set of OSGi bundle projects that, when combined and run in an OSGi container, form a complete SolarNode application. Each OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as PDE). Although Eclipse is not actually required, the remainder of this guide will describe setting up Eclipse for viewing and running the code for development purposes.
 
 ## Eclipse Setup
 
-Download a recent version of the Eclipse IDE from <http://www.eclipse.org/downloads/>. At a minimum you'll want the _Eclipse for RCP/Plug-in Developers_ package, but if you plan to also work on the <SolarNet> code you should get the _Eclipse IDE for Java EE Developers_.
+Download a recent version of the Eclipse IDE from <http://www.eclipse.org/downloads/>. At a minimum you'll want the _Eclipse for RCP/Plug-in Developers_ package, but if you plan to also work on the SolarNet code you should get the _Eclipse IDE for Java EE Developers_.
 
-Most likely you will want to start with a new workspace for <SolarNode> development. When you launch Eclipse it might ask you for a workspace location, at which time you can point it at a new directory, or once Eclipse is running you can choose _File > Switch Workspace > Other..._ to create a new one.
+Most likely you will want to start with a new workspace for SolarNode development. When you launch Eclipse it might ask you for a workspace location, at which time you can point it at a new directory, or once Eclipse is running you can choose _File > Switch Workspace > Other..._ to create a new one.
 
-### Eclipse Subversion support
+### Eclipse Git support
 
-Once you have Eclipse installed and running, you'll need to install support for Subversion. There are two popular Subversion plug-ins for Eclipse, Subversive and Subclipse. This guide will describe using Subversive. To install Subversive, follow [this guide][2].
+Once you have Eclipse installed and running, you'll need to install support for Git, via the EGit plug-in. Navigate to _Help > Eclipse Marketplace_ and search for "egit", and then install the **EGit - Git Team Provider** plug-in.
 
-If you'd rather use Subclipse, there is a guide to installing that [here][3].
+![](images/eclipse-egit-install.png)
 
 ### Eclipse Spring support
 
-Another useful plug-in for Eclipse is the [Spring IDE][4]. The Eclipse Update Site for this is !<http://dist.springframework.org/release/IDE>.
+Another useful plug-in for Eclipse is the [Spring IDE][4]. The Eclipse Update Site for this is !<http://dist.springframework.org/release/IDE>, or navigate to _Help > Eclipse Marketplace_ and search for "spring", and then install the **Spring IDE** plug-in.
 
-## Checkout SolarNode code from Subversion
+![](images/eclipse-springide-install.png)
 
-In Eclipse, add a new Subversion repository by going to _Window > Open Perspective > SVN Repository Exploring_ (you may need to choose "Other..." under _Open Perspective_ if SVN does not appear there).
+## SSH setup
 
-In the SVN Repositories view, right-click and choose _New > Repository Location..._ For the URL enter
+This guide will describe using SSH to access the Git repositories (it is possible to use HTTPS, however this guide will not discuss that). You'll need to make sure you have your SSH keys set up properly. On Github, make sure your public SSH key (`~/.ssh/id_rsa.pub` usually) has been uploaded in your Github account.
 
-https://solarnetwork.svn.sourceforge.net/svnroot/solarnetwork/modules
+If `~/.ssh/id_rsa.pub` SSH key doesn't yet exist you can generate via Eclipse in _Preferences > General > Network Connections > SSH2 > Key management_. Click on **Generate RSA Key** and enter/confirm a passphrase. Do not forget
+ your passphrase as you'll need it later.
 
-If you are an approved developer on the project, enter your SourceForge username and password. Otherwise leave these empty.
+![](images/eclipse-ssh-keygen.png)
 
-![][5]
+## Clone Git repositories
 
-On the **Advanced** tab, make sure the **Enable Structure Detection** checkbox is enabled, and that trunk, branches, and tags are used for the _Trunk_, _Branches_, and _Tags_ fields. These are the defaults so you probably don't need to change anything here.
+The SolarNetwork project is broken up into multiple Git repositories. You will need to clone a few of them to work on the SolarNode platform. You can clone a Git repository by going to _Window > Open Perspective > Git Repository Exploring_ (you may need to choose "Other..." under _Open Perspective_ if Git does not appear there).
 
-![][6]
+You can only clone one repository at a time. These instructions will detail cloning just the first one, then you must repeat the steps for the others. The list of repositories you must clone is:
 
-Click the _Finish_ button and after a moment the SVN repository will appear in the SVN Repositories view. Open up the repository by clicking on the arrow to the left of its name.
+1. git@github.com:msqr/solarnetwork-build.git
+2. git@github.com:msqr/solarnetwork-common.git
+3. git@github.com:msqr/solarnetwork-external.git
+4. git@github.com:msqr/solarnetwork-node.git
 
-![][7]
+In the Git Repositories view, click on the _Clone a Git repository_ icon, then fill in the desired repository URI and choose **ssh** from the protocol.
 
-The top level of the SVN tree contains several high-level modules. Under each module will be individual projects for each component within that module. For SolarNode development, you need to check out the projects within these modules:
+![](images/eclipse-clone-repo-info.png)
 
-1. common
-2. external
-3. node
+Click the _Next_ button and after a moment the _Branch Selection_ screen will appear. The **master** branch should already be selected for you. Click the _Next_ button to show the _Local Destination_ screen. Choose a directory to clone the repository into. Although you may not need to check out every project in the repository to work on SolarNode development, at this point it will be easiest to just check out everything listed by selecting the **Import all existing projects after clone finishes** checkbox.
 
-For each module, expand the directory to reveal the **trunk** branch, then right-click on **trunk** and _Find/Check Out As..._.
-
-![][8]
-
-This will open a dialog where Eclipse can search for sub-projects for you to check out from SVN. Choose the **Find projects in the children of the selected resource** and then select **Recursively** for the _Depth_ option.
-
-![][9]
-
-It will take several minutes for the project scan to complete. Once this has finished, a dialog will appear to check out the projects it found. Although you may not need to check out every project listed to work on <SolarNode> development, at this point it will be easiest to just check out everything listed.
-
-![][10]
+![](images/eclipse-clone-repo-dest.png)
 
 Click the _Finish_ button to check out the projects. It will take several more minutes for the projects to check out. After the check out completes, you can return to the Java, JEE, or Plug-In perspective in Eclipse and you will see the bundle projects, which should look similar to the following (**Note** that Eclipse will report errors in most projects, which we will fix in the next step):
 
@@ -117,15 +109,7 @@ If you will be developing code to contribute to the SolarNetwork project, you sh
 To get started working in the <SolarNode> development environment, go to the [SolarNode Development Configuration Guide][21] page.
 
   [1]: http://www.eclipse.org/
-  [2]: http://benjchristensen.com/2009/06/24/eclipse-galileo-3-5-and-subversion/
-  [3]: http://www.ibm.com/developerworks/opensource/library/os-ecl-subversion/
   [4]: http://springide.org/
-  [5]: images/edit-repo-loc-general.png
-  [6]: images/edit-repo-loc-advanced.png
-  [7]: images/svn-browse-osgi.png
-  [8]: images/svn-find-checkout.png
-  [9]: images/svn-find-checkout-dialog.png
-  [10]: images/svn-check-out-projects.png
   [11]: images/projects-checked-out.png
   [12]: images/solarnetwork-target-definition.png
   [13]: images/set-as-target-platform.png
