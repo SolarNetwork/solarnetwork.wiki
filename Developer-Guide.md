@@ -19,7 +19,7 @@ SolarNet is the centralized service component of the SolarNetwork platform.
 * [SolarNet Development Guide][6] describes how to set up a development environment for the <SolarNet> software.
 * [SolarNet Development Configuration Guide][7] describes how to work with and configure the <SolarNet> development environment.
 
-  [1]: SolarNode Development Guide
+  [1]: SolarNode-Development-Guide
   [2]: SolarNodeDevGuideOsgiLocalEnvironment
   [3]: SolarNodeDevGuideOsgiDevProcess
   [4]: SolarNodeDevGuideOsgiBundleGuidelines
