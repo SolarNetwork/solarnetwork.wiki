@@ -4,7 +4,7 @@ This page describes how to view, modify, and contribute to the source code behin
 
 ## Getting Started
 
-* [Eclipse-Setup-Guide][9] is the place to start for configuring an Eclipse IDE development environment for working with the SolarNetwork code.
+* [Eclipse Setup Guide][9] is the place to start for configuring an Eclipse IDE development environment for working with the SolarNetwork code.
 
 ## SolarNode Development
 
