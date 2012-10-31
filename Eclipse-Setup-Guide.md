@@ -103,6 +103,14 @@ If you will be developing code to contribute to the SolarNetwork project, you sh
 
 ![][20]
 
+## Configure logging
+
+The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **org.springframework.osgi.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and copy the **example/log4j.properties** file to the root of the project.
+
+![](images/logging-project.png)
+
+You can then modify the root-level file, which is ignored by Git. Consult the [log4j][24] documentation for help on configuring logging. The example file will log everything to the Eclipse console.
+
 ## Phew, you made it!
 
 Now that you've got Eclipse set up, you'll want to consult the setup guides for specific SolartNetwork applications to get started working on what you're interested in:
@@ -126,3 +134,5 @@ Now that you've got Eclipse set up, you'll want to consult the setup guides for 
   [21]: SolarNode-Development-Guide
   [22]: SolarNet-Development-Guide
   [23]: SolarDRAS-Development-Guide
+  [24]: http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/PropertyConfigurator.html#doConfigure%28java.lang.String,%20org.apache.log4j.spi.LoggerRepository%29
+  
