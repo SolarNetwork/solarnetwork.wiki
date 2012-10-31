@@ -69,7 +69,7 @@ For example, to build the **net.solarnetwork.common** bundle, you'd do the follo
 
 From the build output, you can see the **target/net.solarnetwork.common-1.10.0.jar** bundle JAR was built.
 
-## Building SolarNetwork applications
+## Building specific applications
 
 See the [SolarNode Build Guide](SolarNode-Build-Guide) for more information on building the SolarNode application.
 
