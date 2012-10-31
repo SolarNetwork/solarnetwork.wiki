@@ -5,15 +5,15 @@ This page describes how to view, modify, and contribute to the source code behin
 ## Getting Started
 
 * [Eclipse Setup Guide][9] is the place to start for configuring an Eclipse IDE development environment for working with the SolarNetwork code.
+* [Debugging SolarNetwork with Eclipse][10] shows how to run and debug SolarNetwork applications inside Eclipse
+* [Building SolarNetwork applications][11] describes how to build applications (without using Eclipse)
 
 ## SolarNode Development
 
 SolarNode is the distributed component of the SolarNetwork platform, and typically runs on small, low-power computers.
 
 * [SolarNode Development Guide][1] describes how to set up a development environment for the SolarNode application.
-* [SolarNode Development Process Guide][3] describes how to execute and debug the SolarNode application for development.
-* [SolarNode OSGi Bundle Guidelines][4] describes creating new SolarNode bundle projects.
-* [SolarNode Setup Guide][5] describes how to setup the SolarNode hardware (**note** this needs updating).
+* [Building the SolarNode application][12] shows how to build the SolarNode application 
 
 ## SolarNet Development
 
@@ -28,9 +28,9 @@ SolarDRAS is a centralized demand-response application where SolarNodes can part
 * [SolarDRAS Development Guide][8] describes how to set up a development environment for the SolarDRAS application.
 
   [1]: SolarNode-Development-Guide
-  [3]: SolarNodeDevGuideOsgiDevProcess
-  [4]: SolarNodeDevGuideOsgiBundleGuidelines
-  [5]: SolarNodeSetup
   [6]: SolarNet-Development-Guide
   [8]: SolarDRAS-Development-Guide
   [9]: Eclipse-Setup-Guide
+  [10]: Debugging-In-Eclipse
+  [11]: Build-Guide
+  [12]: SolarNode-Build-Guide
