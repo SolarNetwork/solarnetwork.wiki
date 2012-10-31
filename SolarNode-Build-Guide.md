@@ -1,6 +1,6 @@
 # Building the SolarNode application
 
-If you haven't read the [Building SolarNetwork applications] page, please read that and then return here.
+If you haven't read the [Building SolarNetwork applications](Build-Guide) page, please read that and then return here.
 
 Some specialized build scripts exist to help build all the bundles necessary for a SolarNode application. These are located in the **solarnetwork-build/solarnode-deploy** directory.
 
