@@ -81,15 +81,29 @@ Next, go to **Run > Run Configurations...** and right-click on the _OSGi Framewo
 
 ![][16]
 
-Specify **<SolarNetwork>** as the runtime name.
+Specify **SolarNetwork** as the runtime name.
 
 ![][17]
 
-Next, you must change some of the start levels for a handful of bundles, to ensure the platform can start up correctly. Modify the start levels of the bundles shown in the following screen shot:
+Next, you must change some of the start levels for a handful of bundles, to ensure the platform can start up correctly. Modify the start levels of the bundles to the following:
+
+1. Change `derby` to **1**.
+2. Change `org.apache.felix.eventadmin` to **1**.
+3. Change `org.apache.felix.eventadmin` to **1**.
+4. Change `org.eclipse.equinox.cm` to **1**.
+5. Change `org.eclipse.gemini.web.extender` to **5**.
+6. Change `org.springframework.osgi.extender` to **2**.
 
 ![][18]
 
-Next, click on the **Arguments** tab and change the _Working directory_ to _Other_ and specify **$\{workspace\_loc:solarnetwork-osgi-target\}** as the path. In the _VM arguments_ section, paste in the arguments you copied from the target platform configuration in the previous section.
+Next, click on the **Arguments** tab and change the _Working directory_ to _Other_ and specify `${workspace_loc:solarnetwork-osgi-target}` as the path. In the _VM arguments_ section, paste in the arguments you copied from the target platform configuration in the previous section, which should look something like
+
+	-Dderby.system.home=${workspace_loc:solarnetwork-osgi-target}/var/db 
+	-Dosgi.java.profile=file:config/java6-server.profile 
+	-Dorg.apache.felix.eventadmin.Timeout=120000 
+	-Dfelix.fileinstall.dir=configurations/services 
+	-Dfelix.fileinstall.filter=.*\.cfg 
+	-Dfelix.fileinstall.noInitialDelay=true
 
 Next, click on the **Settings** tag and change the JRE to use the _Execution environment_ value of **JavaSE-1.6**.
 

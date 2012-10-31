@@ -41,8 +41,13 @@ For example, the _net.solarnetwork.node.dao.jdbc_ project exposes some configura
 
 ![][5]
 
+## Running or debugging the SolarNode application
+
+See the [Debugging SolarNetwork with Eclipse][6] page for information on running SolarNetwork applications within Eclipse. You don't need to run the SolarNet application if you run the `.mock` versions of bundles like `net.solarnetwork.node.upload.mock`.
+
   [1]: http://www.eclipse.org/
   [2]: Eclipse-Setup-Guide
   [3]: SolarNodeDevGuideOsgiLocalEnvironment
   [4]: images/node-features-and-mock-implementations.png
   [5]: images/example-configuration-properties.png
+  [6]: Debugging-In-Eclipse
