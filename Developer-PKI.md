@@ -176,13 +176,11 @@ At this point, you'll have assigned the node an ID and generated a CSR for the n
 
 ## Sign the node's CSR
 
-	openssl ca -in 1013.csr -out CA/certs/1013.crt \
-		-config policy.cfg -policy policy_solardevnode
+	openssl ca -in 1013.csr -out CA/certs/1013.crt -config policy.cfg -policy policy_solardevnode
 
 Then create a PKCS#7 chain file to import into the SolarNode app:
 
-	openssl crl2pkcs7 -nocrl -certfile CA/certs/ca.crt -certfile CA/certs/1013.crt \
-		-out 1013-chain.p7p
+	openssl crl2pkcs7 -nocrl -certfile CA/certs/ca.crt -certfile CA/certs/1013.crt -out 1013-chain.p7p
 
 Now use the **Certificates** section on the SolarNode app to import the certificate chain you created. When all is finally complete, you should end up with a screen similar to the following:
 
