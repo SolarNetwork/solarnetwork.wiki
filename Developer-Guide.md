@@ -20,6 +20,7 @@ SolarNode is the distributed component of the SolarNetwork platform, and typical
 SolarNet is the centralized service component of the SolarNetwork platform.
 
 * [SolarNet Development Guide][6] describes how to set up a development environment for the SolarNet application.
+* [Developer PKI Guide][7] describes how to set up the necessary public key infrastructure to enable SolarNode to SolarNet secure communication in a development environment.
 
 ## SolarDRAS Development
 
@@ -29,6 +30,7 @@ SolarDRAS is a centralized demand-response application where SolarNodes can part
 
   [1]: SolarNode-Development-Guide
   [6]: SolarNet-Development-Guide
+  [7]: Developer-PKI
   [8]: SolarDRAS-Development-Guide
   [9]: Eclipse-Setup-Guide
   [10]: Debugging-In-Eclipse
