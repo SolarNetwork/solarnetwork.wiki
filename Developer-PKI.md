@@ -199,6 +199,24 @@ Now use the **Certificates** section on the SolarNode app to import the certific
 
 ![](images/solarnode-devcert-complete.png)
 
+## Holy Moly, does it even work?
+
+To test if everything is working as expected, enable some mock data to be collected on the node and then have it uploaded to SolarIn to see that everything works smoothly. For example, deploy these node projects in Eclipse to collect and post some fake PowerDatum data:
+
+  - `net.solarnetwork.node.power`
+  - `net.solarnetwork.node.power.mock`
+  - `net.solarnetwork.node.upload.bulkxmlwebpost`
+  
+Watch the console for messages like 
+
+	INFO  Got Datum to persist: PowerDatum{pvAmps=5.0,pvVolts=18.0,batVolts=12.0,ampHoursToday=12.0,kwHoursToday=0.144}
+
+followed later on by
+
+	INFO  Bulk uploaded 1 objects to [BulkXmlWebPostUploadService:solarnetworkdev.net]
+
+If you see messages like that, you're good to go!
+
   [eclipse-setup]: Eclipse-Setup-Guide
   [node-setup]: SolarNode-Development-Guide
   [central-setup]: SolarNet-Development-Guide
