@@ -88,7 +88,18 @@ Use OpenSSL to export the certificates as a PKCS#12 file, with the webserver cer
 	openssl pkcs12 -export -in CA/certs/solarnetworkdev.crt -inkey solarnetworkdev.key \
 		-out solarnetworkdev.net.p12 -name central -CAfile CA/certs/ca.crt -caname ca -chain
 		
-It will ask you to assign a password. Use the same password you configured in the `PKIService.manualKeyStorePassword` setting, for example _dev123_. Now move the generated file to **/solarnetwork-osgi-target/conf/tls/solarnetworkdev.net.p12**.
+It will ask you to assign a password. Use the same password you configured in the `PKIService.manualKeyStorePassword` setting, for example _dev123_. 
+
+Now, Java client certificates [won't work correctly][java-client-cert-issues] unless the key store format is _JKS_. We'll create a JKS store from the PKCS#12 file you just created, but we must do so in two steps (you'll need to assign a password to the new _central.jks_ key store, so continue using the same password as you used in the PKCS#12 store, for example _dev123_):
+
+	# First import the CA certificate
+	keytool -import -keystore central.jks -file CA/certs/ca.crt -alias ca
+	
+	# Now import the web server certificate + private key
+	keytool -importkeystore -srckeystore solarnetworkdev.net.p12 -srcstoretype PKCS12 \
+		-destkeystore central.jks
+
+Now move the **central.jks** file to **/solarnetwork-osgi-target/conf/tls/central.jks**.
 
 ## Configure Tomcat with TLS support
 
@@ -96,9 +107,9 @@ If you haven't already created the **/solarnetwork-osgi-target/config/tomcat-ser
 
 		<Connector port="8683" protocol="HTTP/1.1" SSLEnabled="true"
 			maxThreads="25" scheme="https" secure="true" sslProtocol="TLS"
-			keyAlias="central" keystoreType="pkcs12"
-			keystoreFile="conf/tls/solarnetworkdev.net.p12" keystorePass="dev123"
-			truststoreFile="conf/tls/solarnetworkdev.net.p12" truststorePass="dev123"
+			keyAlias="central" keystoreType="jks"
+			keystoreFile="conf/tls/central.jks" keystorePass="dev123"
+			truststoreFile="conf/tls/central.jks" truststorePass="dev123"
 			clientAuth="want"/>
 
 Note the **port** setting, which you'll need to also configure the same value for later on. Also note the **keystorePass** and **truststorePass** values. We're using the same file as the key store and trust store, so the passwords will be the same value you used when you created the PKCS#12 file with OpenSSL.
@@ -115,9 +126,11 @@ Notice the **Engine/@defaultHost** attribute and the **Host/@name** attribute bo
 
 ## Create initial node key store
 
-Since our Tomcat certificate is from our own CA, our node won't be able to communicate with Tomcat unless we add the CA's certificate to the node's trust store. That just means we need to create the node's key store with the CA certificate already in it. The node expects a key store in the Java _jks_ format. We can use the  open source tool [Portecle][portecle] to copy our Tomcat PKCS#12 trust store into a new JKS store.
+Since our Tomcat certificate is from our own CA, our node won't be able to communicate with Tomcat unless we add the CA's certificate to the node's trust store. That just means we need to create the node's key store with the CA certificate already in it. The node expects a key store in the Java _JKS_ format.
 
-Open Portecle and then open the **solarnetworkdev.net.p12** file. It should contain two entries: _ca_ and _central_. We don't need the _central_ key pair, so you can delete that. Then, use the **Tools > Change Keystore Type > JKS** menu to convert the format. Finally, use the **Tools > Save Keystore As...** menu to save the store to a new file named **/solarnetwork-osgi-target/conf/tls/node.jks.**
+	keytool -import -keystore node.jks -file CA/certs/ca.crt -alias ca
+
+Now move the **node.jks** file to **/solarnetwork-osgi-target/conf/tls/node.jks**.
 
 ## Configure development settings
 
@@ -193,6 +206,4 @@ Now use the **Certificates** section on the SolarNode app to import the certific
   [openssl-pki-1]: http://www.octaldream.com/~scottm/talks/ssl/opensslca.html
   [openssl-pki-2]: http://www.area536.com/projects/be-your-own-certificate-authority-with-openssl/
   [portecle]: http://portecle.sourceforge.net/
-  
-
-
+  [java-client-cert-issues]: http://blog.palominolabs.com/2011/10/18/java-2-way-tlsssl-client-certificates-and-pkcs12-vs-jks-keystores/
