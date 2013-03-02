@@ -100,7 +100,7 @@ iface wlan0 inet dhcp
   # hexadecimal psk, use wpa\_passphrase to generate
   wpa-psk c0c5618c9d2efc45d02db5b460...
 
-**Wheezy note:** Use the /lib/firmware/rtlwifi/rtl8712u.bin firmware, available at <http://git.kernel.org/?p=linux/kernel/git/dwmw2/linux-firmware.git;a=tree;f=rtlwifi;h=4cda277368a2e1237ca86c5692480405c631e2e2;hb=HEAD>
+**Wheezy note:** Use the /lib/firmware/rtlwifi/rtl8712u.bin firmware, available at <https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD>
 
 ## Use filesystem labels instead of device UUIDs in boot configuration
 
