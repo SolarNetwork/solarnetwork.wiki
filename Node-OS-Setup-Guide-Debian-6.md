@@ -30,7 +30,7 @@ Make sure the BIOS boots from the USB stick first, under the **Boot** menu. The 
 
 Next go to the **Advanced > IDE Configuration** screen and make sure the **Standard IDE Compatible** setting is set to **Enabled**.
 
-Now you can exit the BIOS configuration (**F10** to save and exit), and the unetbootin boot menu should appear. Choose the **Expert** install mode, and let the Debian installer load.
+Now you can exit the BIOS configuration - **F10** to save and exit - and the unetbootin boot menu should appear. Choose the **Expert** install mode, and let the Debian installer load.
 
 ## Debian install options
 
