@@ -91,6 +91,9 @@ If you plan to use WiFi, you'll need to install some firmware for the radio and 
 
 1. apt-get install wpasupplicant
 2. Copy the **rtl8192sfw.bin** file to /lib/firmware/RTL8192SU/rtl8192sfw.bin. You can Google for this file, e.g. <https://bugs.launchpad.net/ubuntu/+source/linux/+bug/492034/comments/35>. Note you probably need to create the **RTL8192SU** directory in that path.
+
+  **Wheezy note:** Use the /lib/firmware/rtlwifi/rtl8712u.bin firmware, available at <https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD>
+
 3. Configure a **wlan0** device in **/etc/network/interfaces** to match your <WiFi> network settings, e.g.
 
 		# WiFi
@@ -99,8 +102,6 @@ If you plan to use WiFi, you'll need to install some firmware for the radio and 
 		  wpa-ssid mywifi
 		  # hexadecimal psk, use wpa\_passphrase to generate
 		  wpa-psk c0c5618c9d2efc45d02db5b460...
-
-**Wheezy note:** Use the /lib/firmware/rtlwifi/rtl8712u.bin firmware, available at <https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD>
 
 ## Use filesystem labels instead of device UUIDs in boot configuration
 
