@@ -10,7 +10,7 @@ A SolarNode _base system_ is a package of bundles and configuration files organi
 
 ### Base system build properties
 
-You can modify some of the settings in the generated base system by creating a **equinox/build.properties** file, using the following:
+You can modify some of the settings in the generated base system by creating a **equinox/build.properties** file, using the following (an example file exists in **equinox/example**):
 
 <table>
 	<thead>
@@ -29,7 +29,7 @@ You can modify some of the settings in the generated base system by creating a *
 	</tbody>
 </table>
 
-### Running the base system build
+### Building the base system
 
 To build the base system, run the `archive` task on the **equinox/build.xml** Ant script. For example:
 
@@ -64,20 +64,30 @@ That will result in a base system directory structure like this:
 	|
 	+-- app/
 	| |
+	| +-- base/
 	| +-- boot/
 	| +-- core/
 	| +-- main/
 	|
+	+-- bin/
 	+-- conf/
 	|  |
 	|  +-- services/
+	|  +-- tls/
 	|
 	+-- var/
 
-The base system bundle JARs are found in the `app/boot` and `app/core` directories. These bundles are started first,
-and then any bundle JARs added to `app/main` will be automatically deployed.
-
 ### Running the base system
+
+The system starts up bundles in stages. The stages, which are divided into directories, and the order they are loaded, are:
+
+ 1. `app/boot` - low level supporting bundles started directly by Equinox via `conf/config.ini`
+ 2. `app/core` - application supporting bundles started directly by Equinox via `conf/config.ini`
+ 3. `conf/services` - configuration properties files started dynamically by Felix FileInstall
+ 4. `app/base` - application core bundles, started dynamically by Felix FileInstall
+ 5. `app/main` - application bundles, started dynamically by Felix FileInstall
+ 
+The `app/base` and `app/main` directories are populated with bundles created by the application setup script, discussed later on.
 
 You can start up the base system to verify it runs correctly. From the base system directory, execute:
 
@@ -103,6 +113,88 @@ You can start up the base system to verify it runs correctly. From the base syst
 	INFO: Starting Coyote HTTP/1.1 on http-8080
 
 Here you can see the base system started up. You can also inspect the system log file, which is located at the path specified by the `log.file` build property when you built the base system.
+
+## SolarNode application setup
+
+Once you've set up a base Equinox system, you'll run the `archive` task of the **generic/build.xml** Ant build script. This task will assemble the necessary SolarNode bundles tailored specifically for the components you need to deploy to your node.
+
+### Application build properties
+
+You'll need to create a **generic/build.properties** file that specifies what SolarNode bundles you want to include in your application. An example file exists in **generic/example**:
+
+<table>
+	<thead>
+		<tr>
+			<th>Property</th>
+			<th>Value</th>
+			<th>Example</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th><code>bundles</code></th>
+			<td>Comma-delimited list of bundle project names.</td>
+			<td><pre># EnaSolar power
+bundles = \
+	net.solarnetwork.common.pki.bc,\
+	net.solarnetwork.node.dao.jdbc.derby,\
+	net.solarnetwork.node.power.dao.jdbc,\
+	net.solarnetwork.node.power.enasolar.ws,\
+	net.solarnetwork.node.price.location.ws,\
+	net.solarnetwork.node.settings.ca,\
+	net.solarnetwork.node.setup,\
+	net.solarnetwork.node.setup.web,\
+	net.solarnetwork.node.upload.bulkxmlwebpost
+</pre></td>
+		</tr>
+	</tbody>
+</table>
+
+You must specify all the components required by the main components you're interested in. In the above example, the main component is __EnaSolar power__ so the `net.solarnetwork.node.power.enasolar.ws` bundle is required; that bundle requires the `net.solarnetwork.node.power.dao.jdbc` bundle. The `net.solarnetwork.node.setup.web` bundle provides the node's web-based setup GUI, which requires the `net.solarnetwork.node.setup`, `net.solarnetwork.node.settings.ca`, and `net.solarnetwork.common.pki.bc` bundles. To upload the data to SolarNet, the `net.solarnetwork.node.upload.bulkxmlwebpost` bundle is required.
+
+Next, you'll need to create the **generic/ivy.xml** Ivy configuration file. This configures the external dependencies required by your selected SolarNode bundles. The **generic/example** directory contains an example to start with.
+
+### Building the application
+
+To build the base system, run the `archive` task on the **generic/build.xml** Ant script. For example:
+
+	$ cd solarnetwork-build/solarnode-deploy/generic
+	$ ant archive
+	
+	Buildfile: build.xml
+
+	prepare:
+		[mkdir] Created dir: build/assemble
+
+	jar:
+	   [subant] Including bundle net.solarnetwork.common.pki.bc
+	   [subant] Including bundle net.solarnetwork.yasdi4j
+	   [subant] Including bundle net.solarnetwork.node.dao.jdbc.derby
+	   [subant] Including bundle net.solarnetwork.node.hw.sma
+	   [subant] Including bundle net.solarnetwork.node.io.yasdi4j
+		...
+	
+	archive:
+		  [tar] Building tar: build/node-bundles.tgz
+
+	BUILD SUCCESSFUL
+	Total time: 20 seconds
+
+
+That produces the **generic/build/node-bundles.tgz** archive, which you can then expand into the directory you want to run the SolarNode application from. For example:
+
+	$ cd ~solar
+	$ tar xzf /tmp/node-bundles.tgz
+
+**Note:** the build can take a while to run, and you might see memory errors like the following:
+
+	java.lang.OutOfMemoryError: PermGen space
+		at org.apache.tools.ant.Main.runBuild(Main.java:834)
+		at org.apache.tools.ant.Main.startAnt(Main.java:217)
+		at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
+		at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
+
+This is a problem with some JVMs and Apache Ivy. Just run the build again, and it will continue from where it left off. Eventually the build will complete; you might have to do this a few times.
 
   [1]: https://github.com/SolarNetwork/solarnetwork-build
   [2]: https://github.com/SolarNetwork/solarnetwork-common
