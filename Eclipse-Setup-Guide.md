@@ -49,9 +49,11 @@ Click the _Next_ button and after a moment the _Branch Selection_ screen will ap
 
 ![](images/eclipse-clone-repo-dest.png)
 
-Click the _Finish_ button to check out the projects. It will take several more minutes for the projects to check out. After the check out completes, you can return to the Java, JEE, or Plug-In perspective in Eclipse and you will see the bundle projects, which should look similar to the following (**Note** that Eclipse will report errors in most projects, which we will fix in the next step):
+Click the _Finish_ button to check out the projects. It will take several more minutes for the projects to check out. After the check out completes, you can return to the Java, JEE, or Plug-In perspective in Eclipse and you will see the bundle projects, which should look similar to the following:
 
 ![][11]
+
+**Note** that Eclipse will report errors in most projects, which we will fix in the next step.
 
 ## Set up Eclipse Target Platform
 
@@ -112,9 +114,9 @@ Next, click on the **Settings** tag and change the JRE to use the _Execution env
 
 You can now click the **Close** button to dismiss the runtime configuration dialog.
 
-## Eclipse code templates
+## Eclipse code templates and formatter
 
-If you will be developing code to contribute to the SolarNetwork project, you should also import the SolarNetwork Eclipse code templates. The templates are located in the **/solarnetwork-osgi-target/defs/solarnetwork-codetemplates.xml** file. To import them, open the Eclipse preferences, go to **Java > Code Style > Code Templates** and click the **Import...** button, and select the _solarnetwork-codetemplates.xml_ file.
+If you will be developing code to contribute to the SolarNetwork project, you should also import the SolarNetwork Eclipse code templates and formatter configuration. The templates are located in the **/solarnetwork-osgi-target/defs/solarnetwork-codetemplates.xml** file. To import them, open the Eclipse preferences, go to **Java > Code Style > Code Templates** and click the **Import...** button, and select the _solarnetwork-codetemplates.xml_ file. To import the formatter configuration, open the Eclipse preferences, go to **Java > Code Style > Formatter** and click the **Import...** button, and select the _solarnetwork-codeformat.xml_ file.
 
 ![][20]
 
