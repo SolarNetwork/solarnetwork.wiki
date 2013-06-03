@@ -9,6 +9,7 @@ This guide describes the steps I took to create a "minimal" Debian 7 based syste
 5. NTP daemon for time synchronization.
 6. Monit daemon for SolarNode monitoring.
 7. Boot from SD card.
+8. Java 7 JRE.
 
 With these goals in mind, let's dive in. You'll need a Linux-based system to work with, I used a Fedora system but any modern distribution should do.
 
@@ -52,48 +53,53 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 Now I manually removed and added the software I deemed appropriate for the node.
 
-1. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
+1. Commented out all **-src** sources in `/etc/apt/sources.list`, as well as the **cdrom** source (which is really the USB stick). From then on, the system will install by downloading over the network.
+
+2. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
 
 		apt-get remove --purge rsyslog
 		apt-get install busybox-syslogd
 
-2. Install localepurge to remove excess locale data:\#!sh
+3. Install localepurge to remove excess locale data:\#!sh
 
 		apt-get install localepurge
 
-3. Install sshd
+4. Install sshd
 
 		apt-get install ssh
 
-4. Install OpenNTPD
-  1. Edit `/etc/apt/sources.list` to add the **backports** source, e.g. deb http://backports.debian.org/debian-backports squeeze-backports main. **Wheezy note:** OpenNTPD is available in the main repository, so no need to add the backports source.
-  2. I also commented out all '_-src_' sources, and the **cdrom** source (which is really the USB stick). From then on, the system will install by downloading over the network.
-  3. apt-get install openntpd
-  4. Edit `/etc/default/openntpd` and add '_-s_' to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
-5. Remove nano and docs
+5. Install OpenNTPD
+
+  1. `apt-get install openntpd`
+  2. Edit `/etc/default/openntpd` and add **-s** to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
+
+6. Remove nano and docs
 
 		apt-get remove --purge nano info manpages
 
-6. Install Java (this pulls in a whopping 100MB+ of stuff)apt-get install openjdk-6-jre-headless
-7. Install monit
-  1. apt-get install monit
-  2. Configure /etc/default/monit to enable, e.g. **startup=1**
-  3. Configure /etc/monit/monitrc e.g. **set daemon 120 with start delay 240**
-8. Install rsync (required for node database backups)
+7. Install Java (this pulls in a whopping 100MB+ of stuff)apt-get install openjdk-7-jre-headless
+
+8. Install monit
+  1. `apt-get install monit`
+  2. Configure `/etc/default/monit` to enable, e.g. **startup=1**
+  3. Configure `/etc/monit/monitrc` e.g. **set daemon 120 with start delay 240**
+
+9. Install rsync (required for node database backups)
 
 		apt-get install rsync
 
-Further savings can be found by installing the **deborphan** and _debfoster_' packages. Use those to identify non-essential packages and remove them.
+Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
 ## WiFi configuration
 
 If you plan to use WiFi, you'll need to install some firmware for the radio and install the **wpasupplicant** package.
 
 1. apt-get install wpasupplicant
-2. Copy the **rtl8192sfw.bin** file to /lib/firmware/RTL8192SU/rtl8192sfw.bin. You can Google for this file, e.g. <https://bugs.launchpad.net/ubuntu/+source/linux/+bug/492034/comments/35>. Note you probably need to create the **RTL8192SU** directory in that path.
+2. You need the **rtl8712u.bin** firmware file, which is [available in git](https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD). You can clone this repository via
 
-  **Wheezy note:** Use the /lib/firmware/rtlwifi/rtl8712u.bin firmware, available at <https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD>
+		git clone https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git
 
+   Then copy the **linux-firmware/rtlwifi/rtl8712u.bin** file to **/lib/firmware/rtlwifi/rtl8712u.bin**.
 3. Configure a **wlan0** device in **/etc/network/interfaces** to match your <WiFi> network settings, e.g.
 
 		# WiFi
