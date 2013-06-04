@@ -49,44 +49,85 @@ Here are some important options I chose during the Debian install:
 
 At this point, the installer should complete. You can reboot the node, but un-plug the USB stick before the BIOS RAM check completes, so the node boots from the newly minted SD card.
 
+## Post install tasks
+
+1. Edit `/etc/fstab` to:
+  1. Change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**
+
+
+2. Edit `/etc/apt/sources.list` to:
+  1. Remove the **cdrom** entry (which is really the USB stick).
+  2. Remove all **-src** sources.
+  3. Run `apt-get update`.
+
 ## Software setup
 
 Now I manually removed and added the software I deemed appropriate for the node.
 
-1. Commented out all **-src** sources in `/etc/apt/sources.list`, as well as the **cdrom** source (which is really the USB stick). From then on, the system will install by downloading over the network.
-
-2. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
+1. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
 
 		apt-get remove --purge rsyslog
 		apt-get install busybox-syslogd
 
-3. Install localepurge to remove excess locale data:\#!sh
+2. Install localepurge to remove excess locale data:\#!sh
 
 		apt-get install localepurge
 
-4. Install sshd
+3. Install sshd
 
 		apt-get install ssh
 
-5. Install OpenNTPD
+4. Install OpenNTPD
 
   1. `apt-get install openntpd`
   2. Edit `/etc/default/openntpd` and add **-s** to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
 
-6. Remove nano and docs
+5. Remove nano and docs
 
 		apt-get remove --purge nano info manpages
 
-7. Install Java (this pulls in a whopping 100MB+ of stuff)apt-get install openjdk-7-jre-headless
+6. Install Java (this pulls in a whopping 160MB+ of stuff) with `apt-get install openjdk-7-jre-headless`
 
-8. Install monit
+7. Install monit
   1. `apt-get install monit`
-  2. Configure `/etc/default/monit` to enable, e.g. **startup=1**
-  3. Configure `/etc/monit/monitrc` e.g. **set daemon 120 with start delay 240**
+  2. Configure `/etc/default/monit` to enable, e.g. **START=yes**
+  3. Configure `/etc/monit/monitrc` with startup delay (**set daemon 120 with start delay 240**); change state path to **/var/run** from **/var/lib**.
+  4. Add `/etc/init.d/monit-prep.sh` script that makes sure **/var/run/monit** exists at startup, as `/var/run` is a **tmpfs** filesystem.
 
-9. Install rsync (required for node database backups)
+		#!/bin/sh
+		
+		### BEGIN INIT INFO
+		# Provides:          monit-prep
+		# Required-Start:    $remote_fs
+		# Required-Stop:     $remote_fs
+		# X-Start-Before:    monit
+		# Default-Start:     2 3 4 5
+		# Default-Stop:      0 1 6
+		# Short-Description: prepare for monit
+		### END INIT INFO
+		
+		DIR=/var/run/monit
+		EDIR=$DIR/events
+		NAME=monit-prep
+		
+		if [ ! -d $DIR ]; then
+			mkdir -p $DIR
+			chmod 755 $DIR
+		fi 
+		
+		if [ ! -d $EDIR ]; then
+			mkdir -p $EDIR
+			chmod 700 $EDIR
+		fi 
+		
+		exit 0
+
+  5. `update-rc.d monit-prep.sh defaults`
+
+8. Install rsync (required for node database backups)
 
 		apt-get install rsync
+
 
 Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
@@ -94,34 +135,36 @@ Further savings can be found by installing the **deborphan** and **debfoster** p
 
 If you plan to use WiFi, you'll need to install some firmware for the radio and install the **wpasupplicant** package.
 
-1. apt-get install wpasupplicant
+1. `apt-get install wpasupplicant`
 2. You need the **rtl8712u.bin** firmware file, which is [available in git](https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD). You can clone this repository via
 
 		git clone https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git
 
-   Then copy the **linux-firmware/rtlwifi/rtl8712u.bin** file to **/lib/firmware/rtlwifi/rtl8712u.bin**.
-3. Configure a **wlan0** device in **/etc/network/interfaces** to match your <WiFi> network settings, e.g.
+   Then copy the **linux-firmware/rtlwifi/rtl8712u.bin** file to `/lib/firmware/rtlwifi/rtl8712u.bin`.
+3. Configure a **wlan0** device in `/etc/network/interfaces` to match your <WiFi> network settings, e.g.
 
 		# WiFi
 		auto wlan0
 		iface wlan0 inet dhcp
 		  wpa-ssid mywifi
-		  # hexadecimal psk, use wpa\_passphrase to generate
+		  # hexadecimal psk, use wpa_passphrase to generate
 		  wpa-psk c0c5618c9d2efc45d02db5b460...
+		  # can enable debugging with:
+		  # wpa-debug-level 3
 
 ## Use filesystem labels instead of device UUIDs in boot configuration
 
 The Debian installer will have configured both fstab and Grub to use device UUIDs to specify which device to use for the root filesystem. In order to make this system easier to clone onto other SD cards, I tweaked some of the settings so that the **SOLARNODE** filesystem label I set up during installation is referenced instead.
 
-1. Update **/etc/fstab** to use labels instead of UUID:
-  1. For the root filesystem, change `UUID=XXX` to `LABEL=SOLARNODE`, e.g.
+1. Update `/etc/fstab` to use labels instead of UUID:
+  1. For the root filesystem, change **UUID=XXX** to **LABEL=SOLARNODE**, e.g.
   
   			LABEL=SOLARNODE / ext2 noatime,errors=remount-ro 0 1
   
-  2. Remove the `/media/cdrom0` entry (this is just a little bit of tidying).
+
 2. Update Grub to use labels instead of UUIDs. See <http://ubuntuforums.org/showpost.php?p=9585951&postcount=13> for reference.
-  1. Change **/etc/default/grub** so that `GRUB_DISABLE_LINUX_UUID="true"`
-  2. Change **/etc/grub.d/10\_linux** to insert this line
+  1. Change `/etc/default/grub` so that **GRUB_DISABLE_LINUX_UUID="true"**
+  2. Change `/etc/grub.d/10\_linux` to insert this line
 
 			linux_root_device_thisversion="LABEL=`e2label ${GRUB_DEVICE_BOOT} 2>/dev/null`"
 	
@@ -132,7 +175,7 @@ The Debian installer will have configured both fstab and Grub to use device UUID
 				linux	${rel_dirname}/${basename} root=${linux_root_device_thisversion} ro ${args}
 			EOF
 	
-3. Change **/usr/lib/grub/grub\_mkconfig\_lib** to replace these lines (around line 127):
+3. Change `/usr/lib/grub/grub\_mkconfig\_lib` to replace these lines (around line 127):
   
 		# If there's a filesystem UUID that GRUB is capable of identifying, use it;
 		# otherwise set root as per value in device.map.
@@ -152,11 +195,11 @@ The Debian installer will have configured both fstab and Grub to use device UUID
 		  echo "search --no-floppy --fs-uuid --set ${fs_uuid}"
 		fi
 
-4. Change **/boot/grub/device.map** to the following:
+4. Change `/boot/grub/device.map` to the following:
 		
 		(hd0)	/dev/disk/by-label/SOLARNODE
 		
-5. Run **update-grub** to regenerate `/boot/grub/grub.cfg`. Verify you ended up with a menu entry in `/boot/grub/grub.cfg` with lines similar to the following (note the **--label SOLARNODE** and **LABEL=SOLARNODE** parts):
+5. Run `update-grub` to regenerate `/boot/grub/grub.cfg`. Verify you ended up with a menu entry in `/boot/grub/grub.cfg` with lines similar to the following (note the **--label SOLARNODE** and **LABEL=SOLARNODE** parts):
 
 		search --no-floppy --label SOLARNODE --set root
 		echo	'Loading Linux 2.6.32-5-486 ...'
@@ -164,15 +207,15 @@ The Debian installer will have configured both fstab and Grub to use device UUID
 
 ## Add udev rule file to remove MAC address associations
 
-The Debian installer will have set up a udev rule that associates the ethernet and <WiFi> devices with persistent device names, eth0 and wlan0, based on those devices' hardware MAC addresses. In order to make this system easier to clone onto other SD cards, I added a custom udev rules file **/etc/udev/rules.d/a10-solarnode.rules** with the following content:
+The Debian installer will have set up a udev rule that associates the ethernet and <WiFi> devices with persistent device names, eth0 and wlan0, based on those devices' hardware MAC addresses. In order to make this system easier to clone onto other SD cards, I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` with the following content:
 
 	# Rename network interfaces NOT using MAC addresses, so this image can be copied to other devices
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", NAME="lan%n"
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="wlan*", NAME="wlan%n"
 
-This will map ethernet devices to `lanX` and WiFi to `wlanX` where X starts at 0. This thus provides the **lan0** and **wlan0** network device names.
+This will map ethernet devices to **lanX** and WiFi to **wlanX** where X starts at 0. This thus provides the **lan0** and **wlan0** network device names.
 
-Finally, edit **/etc/network/interfaces** to rename all references to `eth0` to `lan0`. There should be only two, e.g.
+Finally, edit `/etc/network/interfaces` to rename all references to **eth0** to **lan0**. There should be only two, e.g.
 
 	# The primary network interface
 	allow-hotplug lan0
@@ -180,7 +223,7 @@ Finally, edit **/etc/network/interfaces** to rename all references to `eth0` to 
 
 ## Remove extra console ttys
 
-Free up RAM by disabling some extra console TTYs. Edit **/etc/inittab** and comment out the TTYs you don't need, e.g.
+Free up RAM by disabling some extra console TTYs. Edit `/etc/inittab` and comment out the TTYs you don't need, e.g.
 
 	1:2345:respawn:/sbin/getty 38400 tty1
 	2:23:respawn:/sbin/getty 38400 tty2
@@ -194,8 +237,8 @@ Free up RAM by disabling some extra console TTYs. Edit **/etc/inittab** and comm
 Sometimes the networking on a node can be unreliable. Using ifplugd can help ensure the interface is running.
 
 1. `apt-get install ifplugd`
-2. Edit **/etc/default/ifplugd**, and update the INTERFACES setting, e.g. INTERFACES="lan0 wlan0"
-3. Check **/etc/network/interfaces** to ensure the ones managed by ifplugd don't have auto set, e.g. comment out (or remove) lines like `#auto wlan0`.
+2. Edit `/etc/default/ifplugd`, and update the INTERFACES setting, e.g. **INTERFACES="lan0 wlan0"**
+3. Check `/etc/network/interfaces` to ensure the ones managed by ifplugd don't have auto set, e.g. comment out (or remove) lines like **#auto wlan0**.
 
 ## Install base SolarNode platform
 
