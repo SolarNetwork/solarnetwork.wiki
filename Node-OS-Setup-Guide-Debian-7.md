@@ -35,12 +35,18 @@ Now you can exit the BIOS configuration - **F10** to save and exit - and the une
 
 ## Debian install options
 
-Here are some important options I chose during the Debian install:
+First I manually partitioned and formatted an **ext4** filesystem, using [a guide](http://blogofterje.wordpress.com/2012/01/14/optimizing-fs-on-sd-card/). I found the estimated block size of my SD card to be **4MB**, so I halved all the settings from the guide:
+
+* First sector: 8192
+* Size: 952M (divisible by 4M)
+* File system: `mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=512 -b 2048 -L SOLARNODE  /dev/mmcblk0p1`
+
+Then here are some important options I chose during the Debian install:
 
 1. DHCP for network configuration, with **solarnode.localdomain** as the host name.
 2. **No** root user, with a single **solar** user.
 3. **No** NTP time synchronization. The installer will install **ntpd** but we want to install **openntpd** manually later, which is smaller and easier to manage.
-4. Partition the SD card with a single **ext2** filesystem, with a label **SOLARNODE** and the **noatime** option enabled. Also mark this partition **bootable**. If your card is larger than 512MB, you can create a partition sized smaller than the full SD card, so the partition can be cloned more easily. I created a **700MB** partition (the SD card was 8GB).
+4. Partition the SD card with a single **ext4** filesystem, with a label **SOLARNODE** and the **noatime** option enabled. Also mark this partition **bootable**. If your card is larger than 512MB, you can create a partition sized smaller than the full SD card, so the partition can be cloned more easily. I created a **1GB** partition (the SD card was 2GB).
 5. **No** swap partition. This is to minimize wear on the SD card.
 6. Select the most recent available i386 kernel.
 7. Configure a local apt mirror, **without the non-free** and **without the contrib** repositories used (they are not needed).
@@ -128,6 +134,9 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install rsync
 
+9. Install RXTX and JNA Java libraries, to support serial ports in Java:
+
+		apt-get install librxtx-java libjna-java
 
 Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
@@ -159,23 +168,23 @@ The Debian installer will have configured both fstab and Grub to use device UUID
 1. Update `/etc/fstab` to use labels instead of UUID:
   1. For the root filesystem, change **UUID=XXX** to **LABEL=SOLARNODE**, e.g.
   
-  			LABEL=SOLARNODE / ext2 noatime,errors=remount-ro 0 1
+  			LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
   
 
 2. Update Grub to use labels instead of UUIDs. See <http://ubuntuforums.org/showpost.php?p=9585951&postcount=13> for reference.
   1. Change `/etc/default/grub` so that **GRUB_DISABLE_LINUX_UUID="true"**
-  2. Change `/etc/grub.d/10\_linux` to insert this line
+  2. Change `/etc/grub.d/10_linux` to insert this line
 
 			linux_root_device_thisversion="LABEL=`e2label ${GRUB_DEVICE_BOOT} 2>/dev/null`"
 	
-     directly before these lines (around line 81):
+     directly before these lines (around line 117):
 
 			  cat << EOF
 				echo	'$message'
 				linux	${rel_dirname}/${basename} root=${linux_root_device_thisversion} ro ${args}
 			EOF
 	
-3. Change `/usr/lib/grub/grub\_mkconfig\_lib` to replace these lines (around line 127):
+3. Change `/usr/lib/grub/grub_mkconfig_lib` to replace these lines (around line 153):
   
 		# If there's a filesystem UUID that GRUB is capable of identifying, use it;
 		# otherwise set root as per value in device.map.
@@ -242,8 +251,5 @@ Sometimes the networking on a node can be unreliable. Using ifplugd can help ens
 
 ## Install base SolarNode platform
 
-Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. A minimal SolarNode platform based on Apache Felix is available in Subversion as a tar archive named **base-node.tgz** at <http://solarnetwork.svn.sourceforge.net/viewvc/solarnetwork/osgi/solarnode-deploy/trunk/felix/>.
+Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. A minimal SolarNode platform based on Eclipse Equinox, and instructions on how to install it, is available on [SourceFourge](http://sourceforge.net/projects/solarnetwork/files/node-framework/).
 
-1. Copy **base-node.tgz** SolarNode archive to node (use scp) and untar as the **solar** user from within the **~solar** directory.
-2. Copy init script **conf/sample/solarnode-felix-ramdisk.sh** (extracted from **base-node.tgz**) to /etc/init.d/solarnode.
-3. Copy monit script **conf/sample/solarnode.monit** extracted from **base-node.tgz**) to /etc/monit/conf.d/solarnode.
