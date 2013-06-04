@@ -97,7 +97,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
 7. Install monit
   1. `apt-get install monit`
   2. Configure `/etc/default/monit` to enable, e.g. **START=yes**
-  3. Configure `/etc/monit/monitrc` with startup delay (**set daemon 120 with start delay 240**); change state path to **/var/run** from **/var/lib**.
+  3. Configure `/etc/monit/monitrc` with startup delay, e.g. **set daemon 120 with start delay 240**; change state path to **/var/run** from **/var/lib**.
   4. Add `/etc/init.d/monit-prep.sh` script that makes sure **/var/run/monit** exists at startup, as `/var/run` is a **tmpfs** filesystem.
 
 			#!/bin/sh
