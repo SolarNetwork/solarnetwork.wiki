@@ -66,6 +66,10 @@ At this point, the installer should complete. You can reboot the node, but un-pl
   2. Remove all **-src** sources.
   3. Run `apt-get update`.
 
+3. Add **solar** user to **dialout** group, to allow use of serial ports.
+
+		usermod -a -G dialout solar
+
 ## Software setup
 
 Now I manually removed and added the software I deemed appropriate for the node.
