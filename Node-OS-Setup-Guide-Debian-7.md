@@ -94,33 +94,33 @@ Now I manually removed and added the software I deemed appropriate for the node.
   3. Configure `/etc/monit/monitrc` with startup delay (**set daemon 120 with start delay 240**); change state path to **/var/run** from **/var/lib**.
   4. Add `/etc/init.d/monit-prep.sh` script that makes sure **/var/run/monit** exists at startup, as `/var/run` is a **tmpfs** filesystem.
 
-		#!/bin/sh
-		
-		### BEGIN INIT INFO
-		# Provides:          monit-prep
-		# Required-Start:    $remote_fs
-		# Required-Stop:     $remote_fs
-		# X-Start-Before:    monit
-		# Default-Start:     2 3 4 5
-		# Default-Stop:      0 1 6
-		# Short-Description: prepare for monit
-		### END INIT INFO
-		
-		DIR=/var/run/monit
-		EDIR=$DIR/events
-		NAME=monit-prep
-		
-		if [ ! -d $DIR ]; then
-			mkdir -p $DIR
-			chmod 755 $DIR
-		fi 
-		
-		if [ ! -d $EDIR ]; then
-			mkdir -p $EDIR
-			chmod 700 $EDIR
-		fi 
-		
-		exit 0
+			#!/bin/sh
+			
+			### BEGIN INIT INFO
+			# Provides:          monit-prep
+			# Required-Start:    $remote_fs
+			# Required-Stop:     $remote_fs
+			# X-Start-Before:    monit
+			# Default-Start:     2 3 4 5
+			# Default-Stop:      0 1 6
+			# Short-Description: prepare for monit
+			### END INIT INFO
+			
+			DIR=/var/run/monit
+			EDIR=$DIR/events
+			NAME=monit-prep
+			
+			if [ ! -d $DIR ]; then
+				mkdir -p $DIR
+				chmod 755 $DIR
+			fi 
+			
+			if [ ! -d $EDIR ]; then
+				mkdir -p $EDIR
+				chmod 700 $EDIR
+			fi 
+			
+			exit 0
 
   5. `update-rc.d monit-prep.sh defaults`
 
