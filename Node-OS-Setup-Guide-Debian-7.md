@@ -37,8 +37,8 @@ Now you can exit the BIOS configuration - **F10** to save and exit - and the une
 
 First I manually partitioned and formatted an **ext4** filesystem, using [a guide](http://blogofterje.wordpress.com/2012/01/14/optimizing-fs-on-sd-card/). I found the estimated block size of my SD card to be **4MB**, so I halved all the settings from the guide:
 
-* First sector: 8192
-* Size: 952M (divisible by 4M)
+* First sector: 16384 (8M)
+* Size: 952M (divisible by 8M and 4M)
 * File system: `mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=512 -b 2048 -L SOLARNODE  /dev/mmcblk0p1`
 
 Then here are some important options I chose during the Debian install:
