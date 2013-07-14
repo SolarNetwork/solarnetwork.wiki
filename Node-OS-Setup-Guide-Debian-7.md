@@ -192,7 +192,7 @@ The Debian installer will have configured both fstab and Grub to use device UUID
 				linux	${rel_dirname}/${basename} root=${linux_root_device_thisversion} ro ${args}
 			EOF
 	
-3. Change `/usr/lib/grub/grub_mkconfig_lib` to replace these lines (around line 153):
+3. Change `/usr/lib/grub/grub-mkconfig_lib` to replace these lines (around line 153):
   
 		# If there's a filesystem UUID that GRUB is capable of identifying, use it;
 		# otherwise set root as per value in device.map.
@@ -256,6 +256,10 @@ Sometimes the networking on a node can be unreliable. Using ifplugd can help ens
 1. `apt-get install ifplugd`
 2. Edit `/etc/default/ifplugd`, and update the INTERFACES setting, e.g. **INTERFACES="lan0 wlan0"**
 3. Check `/etc/network/interfaces` to ensure the ones managed by ifplugd don't have auto set, e.g. comment out (or remove) lines like **#auto wlan0**.
+
+## Clean Up
+
+As a final clean up, run `apt-get clean`.
 
 ## Install base SolarNode platform
 
