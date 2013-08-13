@@ -37,8 +37,8 @@ Now you can exit the BIOS configuration - **F10** to save and exit - and the une
 
 First I manually partitioned and formatted an **ext4** filesystem, using [a guide](http://blogofterje.wordpress.com/2012/01/14/optimizing-fs-on-sd-card/). I found the estimated block size of my SD card to be **4MB**, so I halved all the settings from the guide:
 
-* First sector: 8192
-* Size: 952M (divisible by 4M)
+* First sector: 16384 (8M)
+* Size: 952M (divisible by 8M and 4M)
 * File system: `mkfs.ext4 -O ^has_journal -E stride=2,stripe-width=512 -b 2048 -L SOLARNODE  /dev/mmcblk0p1`
 
 Then here are some important options I chose during the Debian install:
@@ -192,7 +192,7 @@ The Debian installer will have configured both fstab and Grub to use device UUID
 				linux	${rel_dirname}/${basename} root=${linux_root_device_thisversion} ro ${args}
 			EOF
 	
-3. Change `/usr/lib/grub/grub_mkconfig_lib` to replace these lines (around line 153):
+3. Change `/usr/lib/grub/grub-mkconfig_lib` to replace these lines (around line 153):
   
 		# If there's a filesystem UUID that GRUB is capable of identifying, use it;
 		# otherwise set root as per value in device.map.
@@ -256,6 +256,10 @@ Sometimes the networking on a node can be unreliable. Using ifplugd can help ens
 1. `apt-get install ifplugd`
 2. Edit `/etc/default/ifplugd`, and update the INTERFACES setting, e.g. **INTERFACES="lan0 wlan0"**
 3. Check `/etc/network/interfaces` to ensure the ones managed by ifplugd don't have auto set, e.g. comment out (or remove) lines like **#auto wlan0**.
+
+## Clean Up
+
+As a final clean up, run `apt-get clean`.
 
 ## Install base SolarNode platform
 
