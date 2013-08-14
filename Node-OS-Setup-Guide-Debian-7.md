@@ -61,7 +61,7 @@ At this point, the installer should complete. You can reboot the node, but un-pl
   1. Change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**
   2. Add a manual entry for `/run/shm`. Debian provides this by default, but adds the **noexec** flag, which causes bundles with native libraries in them to fail to load. Add an entry like this:
      
-     		tmpfs /run/shm tmpfs rw,nosuid,nodev,relatime,size=102860k 0 0
+     		tmpfs /run/shm tmpfs rw,nosuid,nodev,exec,relatime,size=102860k 0 0
 
 2. Edit `/etc/apt/sources.list` to:
   1. Remove the **cdrom** entry (which is really the USB stick).
