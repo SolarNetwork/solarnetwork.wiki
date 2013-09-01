@@ -266,5 +266,4 @@ As a final clean up, run `apt-get clean`.
 
 ## Install base SolarNode platform
 
-Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. A minimal SolarNode platform based on Eclipse Equinox, and instructions on how to install it, is available on [SourceFourge](http://sourceforge.net/projects/solarnetwork/files/node-framework/).
-
+Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
