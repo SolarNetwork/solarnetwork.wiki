@@ -94,18 +94,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install ssh
 
-4. Install OpenNTPD
-
-  1. `apt-get install openntpd`
-  2. Edit `/etc/default/openntpd` and add **-s** to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
-
-5. Remove nano and docs
-
-		apt-get remove --purge nano info manpages
-
-6. Install Java (this pulls in a whopping 160MB+ of stuff) with `apt-get install openjdk-7-jre-headless`
-
-7. Install monit
+4. Install monit
   1. `apt-get install monit`
   2. Configure `/etc/default/monit` to enable, e.g. **START=yes**
   3. Configure `/etc/monit/monitrc` with startup delay, e.g. **set daemon 120 with start delay 240**; change state path to **/var/run** from **/var/lib**.
@@ -140,6 +129,23 @@ Now I manually removed and added the software I deemed appropriate for the node.
 			exit 0
 
   5. `update-rc.d monit-prep.sh defaults`
+
+5. Install OpenNTPD
+
+  1. `apt-get install openntpd`
+  2. Edit `/etc/default/openntpd` and add `-s` to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
+  3. With the **-s** flag, if NTP can't connect to the network it can prevent the node from booting for a long time. Instead of letting the OS start OpenNTP, we can let Monit do this later on. Run `update-rc.d openntpd remove` to remove it from system startup, then add create a Monit script `/etc/monit/conf.d/openntpd` with the following:
+  
+  			check host localhost with address 127.0.0.1
+				start program = "/etc/init.d/openntpd start"
+				stop  program = "/etc/init.d/openntpd stop"
+				if failed host 127.0.0.1 port 123 type udp protocol ntp3 then restart
+
+6. Remove nano and docs
+
+		apt-get remove --purge nano info manpages
+
+7. Install Java (this pulls in a whopping 160MB+ of stuff) with `apt-get install openjdk-7-jre-headless`
 
 8. Install rsync (required for node database backups)
 
