@@ -134,7 +134,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
   1. `apt-get install openntpd`
   2. Edit `/etc/default/openntpd` and add `-s` to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
-  3. With the **-s** flag, if NTP can't connect to the network it can prevent the node from booting for a long time. Instead of letting the OS start OpenNTP, we can let Monit do this later on. Run `update-rc.d openntpd remove` to remove it from system startup, then add create a Monit script `/etc/monit/conf.d/openntpd` with the following:
+  3. With the **-s** flag, if NTP can't connect to the network it can prevent the node from booting for a long time. Instead of letting the OS start OpenNTP, we can let Monit do this later on. Run `update-rc.d openntpd remove` to remove it from system startup, then create a Monit script `/etc/monit/conf.d/openntpd` with the following:
   
   			check host localhost with address 127.0.0.1
 				start program = "/etc/init.d/openntpd start"
