@@ -31,7 +31,7 @@ This method returns information about the span of time data is available for a p
     "data": {
         "interval": {
             "end": "2013-09-22 04:39:06.781Z",
-            "start": "2009-07-27 04:25:09.972Z"
+            "start": "2009-07-27 04:25:09.972Z",
             "endMillis": 1379824746781,
             "startMillis": 1248668709972
         },
@@ -55,39 +55,39 @@ This method returns information about the span of time data is available for a p
 	</tr>
 	<tr>
 		<th>timeZone</th>
-		<th>string</th>
+		<td>string</td>
 		<td>The time zone the node is in.</td>
 	</tr>
 	<tr>
 		<th>timeZone</th>
-		<th>string</th>
+		<td>string</td>
 		<td>The time zone the node is in.</td>
 	</tr>
 	<tr>
 		<th>endDate</th>
-		<th>string</th>
+		<td>string</td>
 		<td>The ending date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
 		in the node's time zone.</td>
 	</tr>
 	<tr>
 		<th>startDate</th>
-		<th>string</th>
+		<td>string</td>
 		<td>The starting date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
 		in the node's time zone.</td>
 	</tr>
 	<tr>
 		<th>yearCount</th>
-		<th>number</th>
+		<td>number</td>
 		<td>The number of years represented by the time span.</td>
 	</tr>
 	<tr>
 		<th>monthCount</th>
-		<th>number</th>
+		<td>number</td>
 		<td>The number of months represented by the time span.</td>
 	</tr>
 	<tr>
 		<th>dayCount</th>
-		<th>number</th>
+		<td>number</td>
 		<td>The number of days represented by the time span.</td>
 	</tr>
 </table>
@@ -102,17 +102,17 @@ This method returns information about the span of time data is available for a p
 	</tr>
 	<tr>
 		<th>start</th>
-		<th>string</th>
+		<td>string</td>
 		<td>The start date of the time span, in <code>YYYY-MM-DD HH:mm:ss.SSSZ</code> format (GMT).</td>
 	</tr>
 	<tr>
 		<th>endMillis</th>
-		<th>number</th>
+		<td>number</td>
 		<td>The start date of the time span, in the number of milliseconds since the epoch, in GMT.</td>
 	</tr>
 	<tr>
 		<th>startMillis</th>
-		<th>number</th>
+		<td>number</td>
 		<td>The end date of the time span, in the number of milliseconds since the epoch, in GMT.</td>
 	</tr>
 </table>
