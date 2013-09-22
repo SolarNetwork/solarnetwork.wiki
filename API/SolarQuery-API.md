@@ -1,6 +1,6 @@
 # SolarQuery API
 
-The SolarQuery API provides methods to query the data collected by SolarNodes.
+The SolarQuery API provides methods to query the data collected by SolarNodes. All dates and times are represented in the Gregorian calendar system.
 
 ## Reportable interval
 
@@ -23,8 +23,6 @@ This method returns information about the span of time data is available for a p
 	</tr>
 </table>
 
-If more 
-
 ### Example response
 
 ```json
@@ -34,11 +32,8 @@ If more
         "interval": {
             "end": "2013-09-22 04:39:06.781Z",
             "start": "2009-07-27 04:25:09.972Z"
-            },
             "endMillis": 1379824746781,
-            "startMillis": 1248668709972,
-            "afterNow": false,
-            "beforeNow": true
+            "startMillis": 1248668709972
         },
         "timeZone": "Pacific/Auckland",
         "endDate": "2013-09-22 16:39",
@@ -49,3 +44,75 @@ If more
     }
 }
 ```
+
+### Response object
+
+<table>
+	<tr>
+		<th>interval</th>
+		<td>object</td>
+		<td>Details on the interval, see below.</td>
+	</tr>
+	<tr>
+		<th>timeZone</th>
+		<th>string</th>
+		<td>The time zone the node is in.</td>
+	</tr>
+	<tr>
+		<th>timeZone</th>
+		<th>string</th>
+		<td>The time zone the node is in.</td>
+	</tr>
+	<tr>
+		<th>endDate</th>
+		<th>string</th>
+		<td>The ending date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
+		in the node's time zone.</td>
+	</tr>
+	<tr>
+		<th>startDate</th>
+		<th>string</th>
+		<td>The starting date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
+		in the node's time zone.</td>
+	</tr>
+	<tr>
+		<th>yearCount</th>
+		<th>number</th>
+		<td>The number of years represented by the time span.</td>
+	</tr>
+	<tr>
+		<th>monthCount</th>
+		<th>number</th>
+		<td>The number of months represented by the time span.</td>
+	</tr>
+	<tr>
+		<th>dayCount</th>
+		<th>number</th>
+		<td>The number of days represented by the time span.</td>
+	</tr>
+</table>
+
+### Interval object
+
+<table>
+	<tr>
+		<th>end</th>
+		<td>string</td>
+		<td>The end date of the time span, in <code>YYYY-MM-DD HH:mm:ss.SSSZ</code> format (GMT).</td>
+	</tr>
+	<tr>
+		<th>start</th>
+		<th>string</th>
+		<td>The start date of the time span, in <code>YYYY-MM-DD HH:mm:ss.SSSZ</code> format (GMT).</td>
+	</tr>
+	<tr>
+		<th>endMillis</th>
+		<th>number</th>
+		<td>The start date of the time span, in the number of milliseconds since the epoch, in GMT.</td>
+	</tr>
+	<tr>
+		<th>startMillis</th>
+		<th>number</th>
+		<td>The end date of the time span, in the number of milliseconds since the epoch, in GMT.</td>
+	</tr>
+</table>
