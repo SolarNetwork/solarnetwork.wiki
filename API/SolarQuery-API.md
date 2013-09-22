@@ -1,6 +1,6 @@
 # SolarQuery API
 
-The SolarQuery API provides methods to query the data collected by SolarNodes. All dates and times are represented in the Gregorian calendar system.
+The SolarQuery API provides methods to query the data collected by SolarNodes. All dates and times are represented in the Gregorian calendar system. API methods are usually offered under both <code>/pub</code> and <code>/sec</code> paths, the former is for SolarNodes which publicly share their data, and the later is for SolarNodes that require a secure authentication token to access their data. When you see a path like <code>/api/v1/{pub,sec}</code> that should use **either** <code>/pub</code> or <code>/sec</code> for the URL.
 
 ## Reportable interval
 
