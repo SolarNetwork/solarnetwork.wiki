@@ -59,11 +59,6 @@ This method returns information about the span of time data is available for a p
 		<td>The time zone the node is in.</td>
 	</tr>
 	<tr>
-		<th>timeZone</th>
-		<td>string</td>
-		<td>The time zone the node is in.</td>
-	</tr>
-	<tr>
 		<th>endDate</th>
 		<td>string</td>
 		<td>The ending date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
