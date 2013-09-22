@@ -4,6 +4,13 @@ The SolarQuery API provides methods to query the data collected by SolarNodes.
 
 ## Reportable interval
 
+<table>
+	<tr>
+		<th>URL</th>
+		<td>`/solarquery/reportableInterval.json`</td>
+	</tr>
+</table>
+
 | **URL** | /solarquery/reportableInterval.json
 | **Method** | `GET`
 | **nodeId** | The ID of the node
