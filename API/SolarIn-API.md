@@ -17,9 +17,11 @@ This method accepts a simple XML payload using a root `<bulkDatumUpload>` elemen
 
 An example XML document is:
 
-```XML
+```xml
 <bulkDatumUpload>
 	<PowerDatum watts="862" wattHourReading="109298309"/>
+	<ConsumptionDatum created="2013-01-01 13:01:22.233Z" watts="862" wattHourReading="109298309"/>
+	<InstructionStatus created="2013-01-01 13:01:22.233Z" instructionId="34982379" status="Completed"/>
 </bulkDatumUpload>
 ```
 
