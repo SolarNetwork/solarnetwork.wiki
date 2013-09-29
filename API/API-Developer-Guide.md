@@ -6,6 +6,10 @@ SolarNetwork exposes some web service methods for use by developers wishing to c
 
 Some web services require authentication. All SolarNetwork applications use the same authentication scheme, detailed on the [SolarNet API authentication](SolarNet-API-authentication-scheme) page.
 
+## SolarIn API
+
+The **SolarIn** application exposes methods for posting the data collected by SolarNodes. See the [SolarIn API](SolarIn-API) page for more details.
+
 ## SolarQuery API
 
 The **SolarQuery** application exposes methods for querying the data collected by SolarNodes. See the [SolarQuery API](SolarQuery-API) page for more details.

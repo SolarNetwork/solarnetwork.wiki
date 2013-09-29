@@ -296,3 +296,132 @@ A `<WeatherDatum>` element represents weather conditions. The `locationId` attri
 <WeatherDatum infoDate="2013-01-01 13:01:22.233Z" skyConditions="partly cloudy" temperatureCelsius="19.2"/>
 ```
 
+
+## Identity
+
+This method is used in the SolarNode setup process to associate the node with SolarNetwork via an invitation from SolarNetwork. A client X.509 certificate is **not** required for this method, and it does not **need** to be called using TLS when the <strong>username</strong> and <strong>key</strong> parameters are omitted. Calling in that form will respond only with basic public details on the SolarNetwork service at the requested host. When the <strong>username</strong> and <strong>key</strong> parameters are included, TLS **should** be used as in this case the user's email and security phrase are included in the response.
+
+### Request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/identity.do</td>
+	</tr>
+	<tr>
+		<th>username</th>
+		<td>When responding to an invitation, the <em>email</em> of the user inviting the node.</td>
+	</tr>
+	<tr>
+		<th>key</th>
+		<td>The invitation key, as generated on SolarNetwork.</td>
+	</tr>
+</table>
+
+An example XML response when no username/key are provided:
+
+```xml
+<BasicNetworkIdentity 
+	forceTLS="true" 
+	host="in.solarnetwork.net" 
+	port="11444" 
+	identityKey="..." 
+	termsOfService="..."/>
+```
+
+An example XML response is when a valid username/key are provided:
+
+```xml
+<BasicNetworkIdentity 
+	forceTLS="true" 
+	host="in.solarnetwork.net" 
+	port="11444" 
+	identityKey="..." 
+	termsOfService="..."
+	confirmationKey="11908udhjlsi3093y7039u3"
+	securityPhrase="It's hard to see the forest when the trees block the view."
+	username="foo@localhost"/>
+```
+
+
+## Price location lookup
+
+This method is used to look up a price location ID based on a search criteria. The price location ID can then be used to associate that location with `PriceDatum` posted to SolarIn. A client X.509 certificate is **not** required for this method, and it does not **need** to be called using TLS. All query parameters are joined together using a logical **and** operand.
+
+### Request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/priceLocationLookup.do</td>
+	</tr>
+	<tr>
+		<th>sourceName</th>
+		<td>A weather source to filter the results by.</td>
+	</tr>
+	<tr>
+		<th>locationName</th>
+		<td>The location name to filter the results by.</td>
+	</tr>
+</table>
+
+An example XML response is:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<PriceLocation created="2011-02-21T08:44:15Z" currency="NZD" id="2502287" locationId="2502287" 
+		locationName="HAY2201" name="HAY2201" sourceName="electricityinfo.co.nz" 
+		timeZoneId="Pacific/Auckland" unit="MWh">
+	<PriceSource created="2011-02-21T08:44:15Z" id="2502285" name="electricityinfo.co.nz"/>
+</PriceLocation>
+```
+
+
+## Weather location lookup
+
+This method is used to look up a weather location ID based on a search criteria. The weather location ID can then be used to associate that location with `WeatherDatum` posted to SolarIn. A client X.509 certificate is **not** required for this method, and it does not **need** to be called using TLS. All query parameters are joined together using a logical **and** operand.
+
+### Request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/weatherLocationLookup.do</td>
+	</tr>
+	<tr>
+		<th>sourceName</th>
+		<td>A weather source to filter the results by.</td>
+	</tr>
+	<tr>
+		<th>locationName</th>
+		<td>The location name to filter the results by.</td>
+	</tr>
+	<tr>
+		<th>location.country</th>
+		<td>An optional 2-character ISO 3166 country code to filter the results by.</td>
+	</tr>
+	<tr>
+		<th>location.region</th>
+		<td>An optional region name to filter the results by.</td>
+	</tr>
+	<tr>
+		<th>location.stateOrProvince</th>
+		<td>An optional state/province name to filter the results by.</td>
+	</tr>
+	<tr>
+		<th>location.postalCode</th>
+		<td>An optional postal code to filter the results by.</td>
+	</tr>
+</table>
+
+An example XML response is:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<result>
+	<WeatherLocation created="2009-09-14T00:48:03Z" id="301026" sourceData="NZXX0049">
+		<SolarLocation country="NZ" created="2009-09-14T00:48:03Z" id="301026" latitude="-41.2952" longitude="174.7895" name="Wellington" postalCode="6011" region="Wellington" timeZoneId="Pacific/Auckland"/>
+		<WeatherSource created="2009-09-14T00:48:03Z" id="301023" name="weather.com"/>
+	</WeatherLocation>
+</result>
+```
