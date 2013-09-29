@@ -290,12 +290,12 @@ The response object contains the node's time zone and `day` and `weather` nested
 	<tr>
 		<th>skyConditions</th>
 		<td>string</td>
-		<td>The most-reported sky condition for the day, using the conditions as reported by the SolarNode. See the <em>condition</em> property for a normalized version of this value.</td>
+		<td>The most-reported sky condition for the time span, using the conditions as reported by the SolarNode. See the <em>condition</em> property for a normalized version of this value.</td>
 	</tr>
 	<tr>
 		<th>condition</th>
 		<td>string</td>
-		<td>The most-reported sky condition for the day, using normalized weather condition values.</td>
+		<td>The most-reported sky condition for the time span, using normalized weather condition values.</td>
 	</tr>
 	<tr>
 		<th>localDate</th>
