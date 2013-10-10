@@ -13,7 +13,7 @@ This guide describes the steps I took to create a "minimal" Debian 7 based syste
 
 With these goals in mind, let's dive in. You'll need a Linux-based system to work with, I used a Fedora system but any modern distribution should do.
 
-_Note: Binary images for the **Node OS** are also available here: <http://sourceforge.net/projects/solarnetwork/files/solarnode> These are great if you are after a quick OS setup, but if you want the latest and greatest you should continue reading below._
+_Note: Binary images for the **Node OS** are also available here: <http://sourceforge.net/projects/solarnetwork/files/solarnode> These are great if you are after a quick OS setup (but they do not always contain the latest updates), if you want the latest and greatest you should continue reading below._
 
 ## Download Debian 7 and copy to USB stick
 
