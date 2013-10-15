@@ -89,7 +89,7 @@ The system starts up bundles in stages. The stages, which are divided into direc
  
 The `app/base` and `app/main` directories are populated with bundles created by the application setup script, discussed later on.
 
-You can start up the base system to verify it runs correctly. From the base system directory, execute:
+You can start up the base system to verify it runs correctly (note that the version number of the latest **org.eclispse.osgi** jar file is likely to have changed since these instructions were written, check what version number you have and update appropriately during execution). From the base system directory, execute:
 
 	$ java -Xmx48m -Dsn.home=${PWD} -Dderby.system.home=${PWD} \
 		-Dsolarnetwork.pidfile=/tmp/solarnode.pid -jar \
