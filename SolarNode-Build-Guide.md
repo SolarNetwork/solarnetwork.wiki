@@ -196,6 +196,14 @@ That produces the **generic/build/node-bundles.tgz** archive, which you can then
 
 This is a problem with some JVMs and Apache Ivy. Just run the build again, and it will continue from where it left off. Eventually the build will complete; you might have to do this a few times.
 
+### Other tasks
+
+Over time, as bundle versions evolve, the build task may break because of versioned conflicts (for example, if two versions of the same dependency exist, the build may use the wrong version). To remedy this, run the `clean-jar` task.
+
+The `clean` task will delete the assembled build files from the **generic/build** directory.
+
+The `assemble` task assembles the deployable bundles into the **generic/build/assemble** directory, without the last step of archiving them into a tarball that the `archive` task does.
+
   [1]: https://github.com/SolarNetwork/solarnetwork-build
   [2]: https://github.com/SolarNetwork/solarnetwork-common
   [3]: https://github.com/SolarNetwork/solarnetwork-external
