@@ -13,7 +13,8 @@ Many API methods can return large sets of data, but SolarQuery will break up the
     "startingOffset": 0,
     "returnedResultCount": 250
   }
-}```
+}
+```
 
 In the preceding example, **2384790** results are available, but only the first **250** results have been returned in the `data` array. To get the next set, or _page_, of results you'd call the same method again but provide a 0-based starting offset for the desired first result. In this case, an offset of **250** would return the next page, which would result in a response like:
 
@@ -26,7 +27,8 @@ In the preceding example, **2384790** results are available, but only the first 
     "startingOffset": 250,
     "returnedResultCount": 250
   }
-}```
+}
+```
 
 # Paged query parameters
 

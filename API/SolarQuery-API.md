@@ -661,27 +661,27 @@ The response contains a [paged results object](SolarQuery-API-global-objects#Pag
 
 <table>
 	<tr>
-		<th>id</th>
+		<th><code>id</code></th>
 		<td>number</td>
 		<td>The unique ID of the price location.</td>
 	</tr>
 	<tr>
-		<th>sourceName</th>
+		<th><code>sourceName</code></th>
 		<td>string</td>
 		<td>The name of the price source.</td>
 	</tr>
 	<tr>
-		<th>locationName</th>
+		<th><code>locationName</code></th>
 		<td>string</td>
 		<td>The name of the price location.</td>
 	</tr>
 	<tr>
-		<th>currency</th>
+		<th><code>currency</code></th>
 		<td>string</td>
 		<td>The currency code for this price location.</td>
 	</tr>
 	<tr>
-		<th>unit</th>
+		<th><code>unit</code></th>
 		<td>string</td>
 		<td>The currency unit that price data is collected with for this location.</td>
 	</tr>
