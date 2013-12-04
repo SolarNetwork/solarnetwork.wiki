@@ -1,18 +1,16 @@
-# SolarNet API authentication scheme
-
 SolarNet uses a custom HTTP authentication scheme roughly similar to the Amazon S3 web API scheme. Clients of the API must use a security token pair to authenticate each request using a [HMAC+SHA1](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code) digest of specific request headers.
 
-## Request date
+# Request date
 
 The request *must* include a HTTP date header, either using the standard HTTP `Date` header or the custom `X-SN-Date` header. If `X-SN-Date` is provided, it will be used in preference to the `Date` header. The exact date included in HTTP header is included in the [message digest](#Digest-message-content) so its value must be known by the client. As many browser AJAX fameworks set the `Date` header automatically, the `X-SN-Date` can be easier to use.
 
 The value of the request date must match the current date on SolarNetwork at the time the request is made, within a small tolerance value. If the difference between the HTTP header date and the SolarNetwork system date is too large, a HTTP **401** error will be returned with a message along the lines of *date skew too large*.
 
-## Authorization
+# Authorization
 
 The request *must* include a standard HTTP `Authorization` header using `SolarNetworkWS` as the authorization scheme. The authorization value is in the form `token:hash` where `token` is a SolarUser generated authorization token and `hash` is the HMAC+SHA1 hash generated from the token secret and message content.
 
-## Digest message content
+# Digest message content
 
 Each request must generate a message out of details included with the request; that message is then used as the input to the HMAC+SHA1 digest algorithm used to authenticate the request. The message consists of the following items, each separated by a newline character (`\n` in most programming languages):
 
@@ -26,7 +24,7 @@ The date of the request may be provided via either the `X-SN-Date` HTTP header o
 
 The request parameters must be included regardless of the HTTP method. For example, if a POST request includes parameters via `application/x-www-form-urlencoded` encoded body content, those parameters must be included in the request URI.
 
-## Putting it all together
+# Putting it all together
 
 Here is an example of a GET request using the SolarNetworkWS authentication scheme:
 
@@ -43,6 +41,6 @@ The raw value of the message content is below (note how lines #2 and #3 are empt
 	Mon, 23 Sep 2013 03:39:39 GMT
 	/solaruser/api/v1/sec/instr/viewActive?nodeId=11
 
-## API Sampler
+# API Sampler
 
 See http://data.solarnetwork.net/dev/api/sample.html for a jQuery client implementation of the SolarNetworkWS authentication scheme designed to showcase how the API can be used.

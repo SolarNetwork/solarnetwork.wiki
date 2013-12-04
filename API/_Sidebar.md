@@ -3,3 +3,5 @@
  * [SolarQuery API](SolarQuery-API)
    * [SolarQuery enumerated types](SolarQuery-API-enumerated-types)
    * [SolarQuery global objects](SolarQuery-API-global-objects)
+ * [SolarUser API](SolarUser-API)
+   * [SolarUser enumerated types](SolarUser-API-enumerated-types)

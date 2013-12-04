@@ -1,14 +1,12 @@
-# SolarUser API
-
 The SolarUser API provides methods to manipulate nodes. All paths are relative to a <code>/solaruser</code> prefix.All dates and times are represented in the Gregorian calendar system. All requests must provide a valid authentication token. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for information on how to use authentication tokens.
 
-## Queue instruction
+# Queue instruction
 
 This method queues an instruction for a SolarNode to execute at some point in the future.
 
 See [Node instruction state type](SolarUser-API-enumerated-types#Node-instruction-state-type) for possible state types.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -33,7 +31,7 @@ See [Node instruction state type](SolarUser-API-enumerated-types#Node-instructio
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -55,7 +53,7 @@ See [Node instruction state type](SolarUser-API-enumerated-types#Node-instructio
 }
 ```
 
-#### Parameter object
+### Parameter object
 
 <table>
 	<tr>
@@ -70,7 +68,7 @@ See [Node instruction state type](SolarUser-API-enumerated-types#Node-instructio
 	</tr>
 </table>
 
-### Response object
+## Response object
 
 <table>
 	<tr>
@@ -110,11 +108,11 @@ See [Node instruction state type](SolarUser-API-enumerated-types#Node-instructio
 	</tr>
 </table>
 
-### Supported instruction topics
+## Supported instruction topics
 
 The SolarNet supported instructions follow. Not all nodes support all instructions.
 
-#### SetControlParameter
+### SetControlParameter
 
 This instruction sets the value of a hardware control on the SolarNode to a specific value. You must provide a single parameter where the *name* is the control name to manipulate and the *value* is the value to set the control to. For example, to set the `/power/switch/1` control to `1` you would include these parameters:
 
@@ -130,11 +128,11 @@ This instruction sets the value of a hardware control on the SolarNode to a spec
 </table>
 
 
-## View active instructions
+# View active instructions
 
 Obtain a list of *active* instructions, that is instructions that have not reached the `Completed` or `Declined` state.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -147,7 +145,7 @@ Obtain a list of *active* instructions, that is instructions that have not reach
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -185,16 +183,16 @@ Obtain a list of *active* instructions, that is instructions that have not reach
 }
 ```
 
-### Response object
+## Response object
 
 The response contains an array of instruction objects, as detailed in the [Queue instruction response object](#Response-object).
 
 
-## View instruction
+# View instruction
 
 Obtain details on a single instruction.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -207,7 +205,7 @@ Obtain details on a single instruction.
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -231,16 +229,16 @@ Obtain details on a single instruction.
 }
 ```
 
-### Response object
+## Response object
 
 The response contains an instruction object, as detailed in the [Queue instruction response object](#Response-object).
 
 
-## Update instruction state
+# Update instruction state
 
 Change the state of an instruction. See [Node instruction state type](SolarUser-API-enumerated-types#Node-instruction-state-type) for possible state types.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -257,7 +255,7 @@ Change the state of an instruction. See [Node instruction state type](SolarUser-
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -265,6 +263,6 @@ Change the state of an instruction. See [Node instruction state type](SolarUser-
 }
 ```
 
-### Response object
+## Response object
 
 The response contains no data. 

@@ -1,12 +1,10 @@
-# SolarIn API
-
 The SolarIn API provides methods for nodes to post data they've collected into SolarNetwork. All paths are relative to a <code>/solarin</code> prefix. All dates and times are represented in the Gregorian calendar system. Unless noted, all requests must provide a valid X.509 client certificate (and thus, use TLS) -- typically issued as part of the SolarNode+SolarNetwork association process when nodes are first deployed.
 
-## Bulk upload datum data
+# Bulk upload datum data
 
 This method accepts a simple XML payload using a root `<bulkDatumUpload>` element. Within that element can be any number of elements, each one representing a single supported datum type. Each data type element supports specific attributes representative of that type.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -25,7 +23,7 @@ An example XML document is:
 </bulkDatumUpload>
 ```
 
-#### Common attributes
+### Common attributes
 
 The following table contains the attributes that are common to all datum elements:
 
@@ -47,7 +45,7 @@ The following table contains the attributes that are common to all datum element
 	</tr>
 </table>
 
-#### Consumption datum
+### Consumption datum
 
 A `<ConsumptionDatum>` element represents electric power consumption. The supported attributes are:
 
@@ -64,13 +62,13 @@ A `<ConsumptionDatum>` element represents electric power consumption. The suppor
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <ConsumptionDatum created="2013-01-01 13:01:22.233Z" watts="862" wattHourReading="109298309"/>
 ```
 
-#### Day datum
+### Day datum
 
 A `<DayDatum>` element represents daily conditions such as sunrise and sunset. The `locationId` attribute is required.
 
@@ -92,13 +90,13 @@ A `<DayDatum>` element represents daily conditions such as sunrise and sunset. T
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <DayDatum day="2013-01-01" sunrise="06:10" sunset="20:23"/>
 ```
 
-#### HardwareControl datum
+### HardwareControl datum
 
 A `<HardwareControlDatum>` element represents the value of a control on the node. The `sourceId` value is required. See also [NodeControlInfo](#NodeControlInfo), which is mapped into this object.
 
@@ -115,13 +113,13 @@ A `<HardwareControlDatum>` element represents the value of a control on the node
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <HardwareControlDatum created="2013-01-01 13:01:22.233Z" integerValue="1"/>
 ```
 
-#### InstructionStatus
+### InstructionStatus
 
 A `<InstructionStatus>` element is a special datum that is used to relay the status of an instruction previously requested by SolarNetwork.
 
@@ -138,13 +136,13 @@ A `<InstructionStatus>` element is a special datum that is used to relay the sta
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <InstructionStatus created="2013-01-01 13:01:22.233Z" instructionId="34982379" status="Completed"/>
 ```
 
-#### NodeControlInfo
+### NodeControlInfo
 
 A `<NodeControlInfo>` element is a special datum that gets mapped into a `HardwareControlDatum` object by SolarIn.
 
@@ -171,13 +169,13 @@ A `<NodeControlInfo>` element is a special datum that gets mapped into a `Hardwa
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <NodeControlInfo created="2013-01-01 13:01:22.233Z" controlId="/power/switch/1" value="true" type="Boolean"/>
 ```
 
-#### Power datum
+### Power datum
 
 A `<PowerDatum>` element represents electric power generation. The supported attributes are:
 
@@ -209,13 +207,13 @@ A `<PowerDatum>` element represents electric power generation. The supported att
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <PowerDatum created="2013-01-01 13:01:22.233Z" watts="862" wattHourReading="109298309"/>
 ```
 
-#### Price datum
+### Price datum
 
 A `<PriceDatum>` element represents a monetary cost. The `locationId` attribute is required and represents a specific *price location* registered with SolarNetwork. The supported attributes are:
 
@@ -227,13 +225,13 @@ A `<PriceDatum>` element represents a monetary cost. The `locationId` attribute 
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <PriceDatum created="2013-01-01 13:01:22.233Z" price="12.57"/>
 ```
 
-#### Weather datum
+### Weather datum
 
 A `<WeatherDatum>` element represents weather conditions. The `locationId` attribute is required.
 
@@ -290,18 +288,18 @@ A `<WeatherDatum>` element represents weather conditions. The `locationId` attri
 	</tr>
 </table>
 
-##### Example element
+#### Example element
 
 ```xml
 <WeatherDatum infoDate="2013-01-01 13:01:22.233Z" skyConditions="partly cloudy" temperatureCelsius="19.2"/>
 ```
 
 
-## Identity
+# Identity
 
 This method is used in the SolarNode setup process to associate the node with SolarNetwork via an invitation from SolarNetwork. A client X.509 certificate is **not** required for this method, and it does not **need** to be called using TLS when the <strong>username</strong> and <strong>key</strong> parameters are omitted. Calling in that form will respond only with basic public details on the SolarNetwork service at the requested host. When the <strong>username</strong> and <strong>key</strong> parameters are included, TLS **should** be used as in this case the user's email and security phrase are included in the response.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -344,11 +342,11 @@ An example XML response is when a valid username/key are provided:
 ```
 
 
-## Price location lookup
+# Price location lookup
 
 This method is used to look up a price location ID based on a search criteria. The price location ID can then be used to associate that location with `PriceDatum` posted to SolarIn. A client X.509 certificate is **not** required for this method, and it does not **need** to be called using TLS. All query parameters are joined together using a logical **and** operand.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -377,11 +375,11 @@ An example XML response is:
 ```
 
 
-## Weather location lookup
+# Weather location lookup
 
 This method is used to look up a weather location ID based on a search criteria. The weather location ID can then be used to associate that location with `WeatherDatum` posted to SolarIn. A client X.509 certificate is **not** required for this method, and it does not **need** to be called using TLS. All query parameters are joined together using a logical **and** operand.
 
-### Request
+## Request
 
 <table>
 	<tr>
