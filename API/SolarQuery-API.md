@@ -876,3 +876,210 @@ Each `location` object contains the following properties:
 	</tr>
 </table>
 
+
+# Raw datum query
+
+This method returns raw (non aggregated) datum values. See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition, each datum type supports filtering and sorting the results based on the properties of the datum being queried.
+
+## Request common parameters
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/datum/list</td>
+	</tr>
+	<tr>
+		<th><code>type</code></th>
+		<td>The datum type to query for.</td>
+	</tr>
+	<tr>
+		<th><code>startDate</code></th>
+		<td>An inclusive starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>endDate</code></th>
+		<td>An _exclusive_ ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+	</tr>
+</table>
+
+## Day/Weather datum
+
+Day and weather queries support the following additional request parameters:
+
+<table>
+	<tr>
+		<th><code>locationId</code></th>
+		<td>The ID of the weather location.</td>
+	</tr>
+	<tr>
+		<th><code>location.name</code></th>
+		<td>A name for the <em>weather location</em>.</td>
+	</tr>
+	<tr>
+		<th><code>location.country</code></th>
+		<td>A 2-character country code for the country the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.region</code></th>
+		<td>A region name the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.stateOrProvince</code></th>
+		<td>A state or province name the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.postalCode</code></th>
+		<td>A postal code for the place the location represents.</td>
+	</tr>
+</table>
+
+Weather queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `locationId`
+ * `infoDate`
+ * `location.name`
+ * `location.country`
+ * `location.region`
+ * `location.stateOrProvince`
+ * `location.postalCode`
+
+### Example day response
+
+```json
+{
+    "success": true,
+    "data": {
+        "results": [{
+            "id": 9722620,
+            "created": "2012-10-09 13:15:00.073Z",
+            "locationId": 4298974,
+            "day": "2012-10-10",
+            "sunrise": "06:40",
+            "sunset": "19:37",
+            "temperatureHighCelsius": 14.7,
+            "temperatureLowCelsius": 10.8,
+            "skyConditions": "Few showers",
+            "condition": "ShowersScattered"
+        }],
+        "totalResults": 133,
+        "startingOffset": 0,
+        "returnedResultCount": 1
+    }
+}
+```
+
+### Example weather response
+
+```json
+{
+    "success": true,
+    "data": {
+        "results": [{
+            "id": 9734072,
+            "created": "2012-10-10 10:30:00.279Z",
+            "locationId": 4298974,
+            "infoDate": "2012-10-10 10:28:00.000Z",
+            "skyConditions": "Fine",
+            "temperatureCelsius": 11.4,
+            "humidity": 78,
+            "barometricPressure": 1009,
+            "condition": "Clear"
+        }],
+        "totalResults": 9067,
+        "startingOffset": 0,
+        "returnedResultCount": 1
+    }
+}
+```
+
+### Day response object
+
+A day object contains the following properties:
+
+<table>
+	<tr>
+		<th><code>id</code></th>
+		<td>number</td>
+		<td>The unique ID of the datum.</td>
+	</tr>
+	<tr>
+		<th><code>locationId</code></th>
+		<td>number</td>
+		<td>The ID of the weather location associated with this datum.</td>
+	</tr>
+	<tr>
+		<th><code>day</code></th>
+		<td>string</td>
+		<td>The date of the datum, in <code>YYYY-MM-DD</code> format, in the local time zone of the datum's location.</td>
+	</tr>
+	<tr>
+		<th><code>sunrise</code></th>
+		<td>string</td>
+		<td>The time of sunrise, in <code>HH:mm</code> format, in the local time zone of the datum's location.</td>
+	</tr>
+	<tr>
+		<th><code>sunset</code></th>
+		<td>string</td>
+		<td>The time of sunset, in <code>HH:mm</code> format, in the local time zone of the datum's location.</td>
+	</tr>
+	<tr>
+		<th><code>temperatureHighCelsius</code></th>
+		<td>number</td>
+		<td>The recorded high temperature for the weather location associated with this datum. This value will change during the day while weather data is collected.</td>
+	</tr>
+	<tr>
+		<th><code>temperatureLowCelsius</code></th>
+		<td>number</td>
+		<td>The recorded low temperature for the weather location associated with this datum. This value will change during the day while weather data is collected.</td>
+	</tr>
+	<tr>
+		<th><code>condition</code></th>
+		<td>string</td>
+		<td>The average <a href="SolarQuery-API-enumerated-types#weather-conditions">weather condition</a> value for the weather location associated with this datum. This value will change during the day while weather data is collected.</td>
+	</tr>
+</table>
+
+### Weather response object
+
+A weather object contains the following properties:
+
+<table>
+	<tr>
+		<th><code>id</code></th>
+		<td>number</td>
+		<td>The unique ID of the datum.</td>
+	</tr>
+	<tr>
+		<th><code>locationId</code></th>
+		<td>number</td>
+		<td>The ID of the weather location associated with this datum.</td>
+	</tr>
+	<tr>
+		<th><code>infoDate</code></th>
+		<td>string</td>
+		<td>The date of the datum, in <code>YYYY-MM-DD HH:mm:ss.SSSZ</code> format, in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>condition</code></th>
+		<td>string</td>
+		<td>The <a href="SolarQuery-API-enumerated-types#weather-conditions">weather condition</a> value.</td>
+	</tr>
+	<tr>
+		<th><code>temperatureCelsius</code></th>
+		<td>number</td>
+		<td>The air temperature.</td>
+	</tr>
+	<tr>
+		<th><code>humidity</code></th>
+		<td>number</td>
+		<td>The relative humidity, as an integer percentage from 0-100.</td>
+	</tr>
+	<tr>
+		<th><code>barometricPressure</code></th>
+		<td>number</td>
+		<td>The barometric pressure, in millibars.</td>
+	</tr>
+</table>
+

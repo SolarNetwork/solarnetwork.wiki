@@ -5,8 +5,10 @@ This page lists the enumerated types used throughout the SolarQuery API.
 Datum types represent the high-level types of data SolarNet collects.
 
   * `Consumption`
+  * `Day`
   * `HardwareControl`
   * `Power`
+  * `Weather`
 
 # Weather conditions
 
