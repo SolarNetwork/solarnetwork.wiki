@@ -1,14 +1,20 @@
-# SolarQuery API
-
 The SolarQuery API provides methods to query the data collected by SolarNodes. All paths are relative to a <code>/solarquery</code> prefix. All dates and times are represented in the Gregorian calendar system. API methods are usually offered under both <code>/pub</code> and <code>/sec</code> paths, the former is for SolarNodes which publicly share their data, and the later is for SolarNodes that require a secure authentication token to access their data. When you see a path like <code>/api/v1/{pub,sec}</code> that should use **either** <code>/pub</code> or <code>/sec</code> for the URL. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for information on how to use <code>/sec</code> paths.
 
-## Reportable interval
+# Response formats
+
+SolarQuery supports different response data formats, which are based on the **Accept** HTTP header used in the request. The supported formats, and their associated **Accept** header values, are:
+
+ * [JSON](http://en.wikipedia.org/wiki/JSON) - `application/json`
+ * [XML](http://en.wikipedia.org/wiki/XML) - `text/xml`
+ * [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) - `text/csv`
+
+# Reportable interval
 
 This method returns information about the span of time data is available for a particular node.
 
 See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -25,7 +31,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -43,7 +49,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 }
 ```
 
-### Response object
+## Response object
 
 <table>
 	<tr>
@@ -90,13 +96,13 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 	</tr>
 </table>
 
-## Reportable sources
+# Reportable sources
 
 This method returns the available *source ID* values for a given node and data type.
 
 See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -121,7 +127,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -134,18 +140,18 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 }
 ```
 
-### Response object
+## Response object
 
 The response is an array of strings, each value representing a single source ID. They are not returned in any particular order.
 
 
-## Most recent weather conditions
+# Most recent weather conditions
 
 This method returns details about the weather conditions most recently reported for a SolarNode. This data is only available for nodes that are configured to collect weather information. 
 
 See [Weather conditions](SolarQuery-API-enumerated-types#Weather-conditions) for possible *condition* values.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -158,7 +164,7 @@ See [Weather conditions](SolarQuery-API-enumerated-types#Weather-conditions) for
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -192,7 +198,7 @@ See [Weather conditions](SolarQuery-API-enumerated-types#Weather-conditions) for
 }
 ```
 
-### Response object
+## Response object
 
 The response object contains the node's time zone and `day` and `weather` nested objects.
 
@@ -214,7 +220,7 @@ The response object contains the node's time zone and `day` and `weather` nested
 	</tr>
 </table>
 
-#### Day response object
+### Day response object
 
 <table>
 	<tr>
@@ -259,7 +265,7 @@ The response object contains the node's time zone and `day` and `weather` nested
 	</tr>
 </table>
 
-#### Weather response object
+### Weather response object
 
 <table>
 	<tr>
@@ -310,13 +316,13 @@ The response object contains the node's time zone and `day` and `weather` nested
 </table>
 
 
-## Most recent datum
+# Most recent datum
 
 This method returns the most recently posted datum of a specific type for a given SolarNode.
 
 See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -333,7 +339,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -353,7 +359,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 }
 ```
 
-### Response object
+## Response object
 
 The response will contain an array of objects, one for each available *source ID* of the requested datum type. All response objects have the following properties:
 
@@ -380,7 +386,7 @@ The response will contain an array of objects, one for each available *source ID
 	</tr>
 </table>
 
-#### Consumption response object
+### Consumption response object
 
 For datum of type `Consumption` the following additional properties will be returned:
 
@@ -397,7 +403,7 @@ For datum of type `Consumption` the following additional properties will be retu
 	</tr>
 </table>
 
-#### Power response object
+### Power response object
 
 For datum of type `Power` the following additional properties will be returned:
 
@@ -414,7 +420,7 @@ For datum of type `Power` the following additional properties will be returned:
 	</tr>
 </table>
 
-#### HardwareControl response object
+### HardwareControl response object
 
 For datum of type `HardwareControl` the following additional properties may be returned (often just one value property is returned for each datum):
 
@@ -432,13 +438,13 @@ For datum of type `HardwareControl` the following additional properties may be r
 </table>
 
 
-## Aggregated datum query
+# Aggregated datum query
 
 This method returns time-aggregated datum values.
 
 See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types. See [Aggregation types](SolarQuery-API-enumerated-types#Aggregation-types) for possible aggregate types.
 
-### Request
+## Request
 
 <table>
 	<tr>
@@ -471,7 +477,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 	</tr>
 </table>
 
-### Example response
+## Example response
 
 ```json
 {
@@ -499,7 +505,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 }
 ```
 
-### Response object
+## Response object
 
 The response contains an array of aggregated datum objects. All datum objects contain the following properties:
 
@@ -531,7 +537,7 @@ The response contains an array of aggregated datum objects. All datum objects co
 	</tr>
 </table>
 
-#### Consumption response object
+### Consumption response object
 
 For datum of type `Consumption` the following additional properties will be returned:
 
@@ -548,7 +554,7 @@ For datum of type `Consumption` the following additional properties will be retu
 	</tr>
 </table>
 
-#### Power response object
+### Power response object
 
 For datum of type `Power` the following additional properties will be returned:
 
@@ -564,3 +570,308 @@ For datum of type `Power` the following additional properties will be returned:
 		<td>The overall watt hours for the aggregated datum.</td>
 	</tr>
 </table>
+
+
+# Price location lookup
+
+Price data is associated with a unique _price location_, so many SolarNodes can share the same data. This method allows you to look up the unique ID for a price location based on its name and other attributes.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#Paged-query-parameters).
+
+## Request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/location/price</td>
+	</tr>
+	<tr>
+		<th><code>id</code></th>
+		<td>A specific unique ID for the location.</td>
+	</tr>
+	<tr>
+		<th><code>currency</code></th>
+		<td>The currency code to look up.</td>
+	</tr>
+	<tr>
+		<th><code>sourceName</code></th>
+		<td>A name for the <em>price source</em> associated with the price location. A source is an entity providing one or more price locations, e.g. a utility that offers many different price schemes.</td>
+	</tr>
+	<tr>
+		<th><code>location.name</code></th>
+		<td>A name for the <em>price location</em>.</td>
+	</tr>
+	<tr>
+		<th><code>location.timeZoneId</code></th>
+		<td>A time zone name for the price location, e.g. <code>Pacific/Auckland</code>.</td>
+	</tr>
+</table>
+
+### Request sort parameters
+
+This method supports the following [sort query parameter](SolarQuery-API-global-objects#Sort-query-parameters) keys:
+
+ * `currency`
+ * `sourceName`
+ * `location.name`
+ * `location.timeZoneId`
+
+## Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "id": 2502287,
+        "currency": "NZD",
+        "unit": "MWh",
+        "timeZoneId": "Pacific/Auckland",
+        "locationName": "HAY2201",
+        "sourceName": "electricityinfo.co.nz"
+      },
+      {
+        "id": 2964749,
+        "currency": "NZD",
+        "unit": "MWh",
+        "timeZoneId": "Pacific/Auckland",
+        "locationName": "OTA2201",
+        "sourceName": "electricityinfo.co.nz"
+      },
+      {
+        "id": 2502286,
+        "currency": "--",
+        "unit": "--",
+        "timeZoneId": "GMT",
+        "locationName": "Unknown",
+        "sourceName": "Unknown"
+      }
+    ],
+    "totalResults": 3,
+    "startingOffset": 0,
+    "returnedResultCount": 3
+  }
+}
+```
+
+## Response object
+
+The response contains a [paged results object](SolarQuery-API-global-objects#Paged-results-object) with an array of location objects. All location objects contain the following properties:
+
+<table>
+	<tr>
+		<th>id</th>
+		<td>number</td>
+		<td>The unique ID of the price location.</td>
+	</tr>
+	<tr>
+		<th>sourceName</th>
+		<td>string</td>
+		<td>The name of the price source.</td>
+	</tr>
+	<tr>
+		<th>locationName</th>
+		<td>string</td>
+		<td>The name of the price location.</td>
+	</tr>
+	<tr>
+		<th>currency</th>
+		<td>string</td>
+		<td>The currency code for this price location.</td>
+	</tr>
+	<tr>
+		<th>unit</th>
+		<td>string</td>
+		<td>The currency unit that price data is collected with for this location.</td>
+	</tr>
+</table>
+
+
+# Weather location lookup
+
+Weather data is associated with a unique _weather location_, so many SolarNodes can share the same data. This method allows you to look up the unique ID for a weather location based on its name and other attributes.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#Paged-query-parameters).
+
+## Request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/location/weather</td>
+	</tr>
+	<tr>
+		<th><code>id</code></th>
+		<td>A specific unique ID for the location.</td>
+	</tr>
+	<tr>
+		<th><code>sourceName</code></th>
+		<td>A name for the <em>weather source</em> associated with the weather location. A source is an entity providing one or more weather locations, e.g. a weather service that offers weather details for many different locations.</td>
+	</tr>
+	<tr>
+		<th><code>location.name</code></th>
+		<td>A name for the <em>weather location</em>.</td>
+	</tr>
+	<tr>
+		<th><code>location.country</code></th>
+		<td>A 2-character country code for the country the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.region</code></th>
+		<td>A region name the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.stateOrProvince</code></th>
+		<td>A state or province name the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.postalCode</code></th>
+		<td>A postal code for the place the location represents.</td>
+	</tr>
+	<tr>
+		<th><code>location.timeZoneId</code></th>
+		<td>A time zone name for the weather location, e.g. <code>Pacific/Auckland</code>.</td>
+	</tr>
+</table>
+
+### Request sort parameters
+
+This method supports the following [sort query parameter](SolarQuery-API-global-objects#Sort-query-parameters) keys:
+
+ * `sourceName`
+ * `location.name`
+ * `location.country`
+ * `location.region`
+ * `location.stateOrProvince`
+ * `location.postalCode`
+ * `location.timeZoneId`
+
+## Example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "id": 301025,
+        "created": "2009-09-14 00:48:03.014Z",
+        "location": {
+          "id": 301025,
+          "created": "2009-09-14 00:48:03.014Z",
+          "name": "Auckland",
+          "country": "NZ",
+          "region": "Auckland",
+          "timeZoneId": "Pacific/Auckland"
+        },
+        "sourceData": "NZXX0003",
+        "sourceName": "weather.com",
+        "locationName": "Auckland"
+      },
+      {
+        "id": 301026,
+        "created": "2009-09-14 00:48:03.014Z",
+        "location": {
+          "id": 301026,
+          "created": "2009-09-14 00:48:03.014Z",
+          "name": "Wellington",
+          "country": "NZ",
+          "region": "Wellington",
+          "timeZoneId": "Pacific/Auckland"
+        },
+        "sourceData": "NZXX0049",
+        "sourceName": "weather.com",
+        "locationName": "Wellington"
+      },
+      {
+        "id": 4298974,
+        "created": "2011-10-19 02:56:15.350Z",
+        "location": {
+          "id": 301026,
+          "created": "2009-09-14 00:48:03.014Z",
+          "name": "Wellington",
+          "country": "NZ",
+          "region": "Wellington",
+          "timeZoneId": "Pacific/Auckland"
+        },
+        "sourceData": "Wellington",
+        "sourceName": "NZ MetService",
+        "locationName": "Wellington"
+      }
+    ],
+    "totalResults": 3,
+    "startingOffset": 0,
+    "returnedResultCount": 3
+  }
+}
+```
+
+## Response object
+
+The response contains a [paged results object](SolarQuery-API-global-objects#Paged-results-object) with an array of location objects. All location objects contain the following properties:
+
+<table>
+	<tr>
+		<th><code>id</code></th>
+		<td>number</td>
+		<td>The unique ID of the weather location.</td>
+	</tr>
+	<tr>
+		<th><code>sourceData</code></th>
+		<td>string</td>
+		<td>Some source-specific information.</td>
+	</tr>
+	<tr>
+		<th><code>sourceName</code></th>
+		<td>A name for the <em>weather source</em> associated with the weather location. A source is an entity providing one or more weather locations, e.g. a weather service that offers weather details for many different locations.</td>
+	</tr>
+	<tr>
+		<th><code>locationName</code></th>
+		<td>string</td>
+		<td>The name of the weather location.</td>
+	</tr>
+	<tr>
+		<th><code>location</code></th>
+		<td>object</td>
+		<td>The base location details, see below.</td>
+	</tr>
+</table>
+
+### Location response object
+
+Each `location` object contains the following properties:
+
+<table>
+	<tr>
+		<th><code>id</code></th>
+		<td>number</td>
+		<td>The unique ID of the location.</td>
+	</tr>
+	<tr>
+		<th><code>name</code></th>
+		<td>string</td>
+		<td>The name of the location.</td>
+	</tr>
+	<tr>
+		<th><code>country</code></th>
+		<td>string</td>
+		<td>The 2-character country code of the location.</td>
+	</tr>
+	<tr>
+		<th><code>region</code></th>
+		<td>string</td>
+		<td>The region of the location.</td>
+	</tr>
+	<tr>
+		<th><code>postalCode</code></th>
+		<td>string</td>
+		<td>The postal code of the location.</td>
+	</tr>
+	<tr>
+		<th><code>timeZoneId</code></th>
+		<td>string</td>
+		<td>The time zone of the location, e.g. <code>Pacific/Auckland</code>.</td>
+	</tr>
+</table>
+
