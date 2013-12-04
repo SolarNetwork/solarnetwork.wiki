@@ -1,1 +1,5 @@
-[[SolarIn-API]]
+ * [SolarNetwork API authentication](SolarNet-API-authentication-scheme)
+ * [SolarIn API](SolarIn-API)
+ * [SolarQuery API](SolarQuery-API)
+   * [SolarQuery enumerated types](SolarQuery-API-enumerated-types)
+   * [SolarQuery global objects](SolarQuery-API-global-objects)
