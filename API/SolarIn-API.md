@@ -98,7 +98,7 @@ A `<DayDatum>` element represents daily conditions such as sunrise and sunset. T
 
 ### HardwareControl datum
 
-A `<HardwareControlDatum>` element represents the value of a control on the node. The `sourceId` value is required. See also [NodeControlInfo](#NodeControlInfo), which is mapped into this object.
+A `<HardwareControlDatum>` element represents the value of a control on the node. The `sourceId` value is required. See also [NodeControlInfo](#nodecontrolinfo), which is mapped into this object.
 
 <table>
 	<tr>
