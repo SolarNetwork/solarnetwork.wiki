@@ -900,7 +900,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 	</tr>
 	<tr>
 		<th><code>endDate</code></th>
-		<td>An _exclusive_ ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+		<td>An <b>exclusive<b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 </table>
 
