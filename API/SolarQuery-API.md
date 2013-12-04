@@ -12,7 +12,7 @@ SolarQuery supports different response data formats, which are based on the **Ac
 
 This method returns information about the span of time data is available for a particular node.
 
-See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types.
+See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
 
 ## Request
 
@@ -100,7 +100,7 @@ See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datu
 
 This method returns the available *source ID* values for a given node and data type.
 
-See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types.
+See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
 
 ## Request
 
@@ -149,7 +149,7 @@ The response is an array of strings, each value representing a single source ID.
 
 This method returns details about the weather conditions most recently reported for a SolarNode. This data is only available for nodes that are configured to collect weather information. 
 
-See [Weather conditions](SolarQuery-API-enumerated-types#Weather-conditions) for possible *condition* values.
+See [Weather conditions](SolarQuery-API-enumerated-types#weather-conditions) for possible *condition* values.
 
 ## Request
 
@@ -320,7 +320,7 @@ The response object contains the node's time zone and `day` and `weather` nested
 
 This method returns the most recently posted datum of a specific type for a given SolarNode.
 
-See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types.
+See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
 
 ## Request
 
@@ -442,7 +442,7 @@ For datum of type `HardwareControl` the following additional properties may be r
 
 This method returns time-aggregated datum values.
 
-See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types. See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for possible aggregate types.
+See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types. See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for possible aggregate types.
 
 ## Request
 
@@ -809,7 +809,7 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
 
 ## Response object
 
-The response contains a [paged results object](SolarQuery-API-global-objects#Paged-results-object) with an array of location objects. All location objects contain the following properties:
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object) with an array of location objects. All location objects contain the following properties:
 
 <table>
 	<tr>

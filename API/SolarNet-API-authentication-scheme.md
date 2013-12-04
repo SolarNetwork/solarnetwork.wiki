@@ -2,7 +2,7 @@ SolarNet uses a custom HTTP authentication scheme roughly similar to the Amazon 
 
 # Request date
 
-The request *must* include a HTTP date header, either using the standard HTTP `Date` header or the custom `X-SN-Date` header. If `X-SN-Date` is provided, it will be used in preference to the `Date` header. The exact date included in HTTP header is included in the [message digest](#Digest-message-content) so its value must be known by the client. As many browser AJAX fameworks set the `Date` header automatically, the `X-SN-Date` can be easier to use.
+The request *must* include a HTTP date header, either using the standard HTTP `Date` header or the custom `X-SN-Date` header. If `X-SN-Date` is provided, it will be used in preference to the `Date` header. The exact date included in HTTP header is included in the [message digest](#digest-message-content) so its value must be known by the client. As many browser AJAX fameworks set the `Date` header automatically, the `X-SN-Date` can be easier to use.
 
 The value of the request date must match the current date on SolarNetwork at the time the request is made, within a small tolerance value. If the difference between the HTTP header date and the SolarNetwork system date is too large, a HTTP **401** error will be returned with a message along the lines of *date skew too large*.
 

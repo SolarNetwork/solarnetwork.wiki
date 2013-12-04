@@ -4,7 +4,7 @@ The SolarUser API provides methods to manipulate nodes. All paths are relative t
 
 This method queues an instruction for a SolarNode to execute at some point in the future.
 
-See [Node instruction state type](SolarUser-API-enumerated-types#Node-instruction-state-type) for possible state types.
+See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible state types.
 
 ## Request
 
@@ -185,7 +185,7 @@ Obtain a list of *active* instructions, that is instructions that have not reach
 
 ## Response object
 
-The response contains an array of instruction objects, as detailed in the [Queue instruction response object](#Response-object).
+The response contains an array of instruction objects, as detailed in the [Queue instruction response object](#response-object).
 
 
 # View instruction
@@ -231,12 +231,12 @@ Obtain details on a single instruction.
 
 ## Response object
 
-The response contains an instruction object, as detailed in the [Queue instruction response object](#Response-object).
+The response contains an instruction object, as detailed in the [Queue instruction response object](#response-object).
 
 
 # Update instruction state
 
-Change the state of an instruction. See [Node instruction state type](SolarUser-API-enumerated-types#Node-instruction-state-type) for possible state types.
+Change the state of an instruction. See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible state types.
 
 ## Request
 
