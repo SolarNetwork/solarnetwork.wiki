@@ -935,7 +935,7 @@ Day and weather queries support the following additional request parameters:
 	</tr>
 </table>
 
-Weather queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+Day and weather queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
  * `locationId`
  * `infoDate`
