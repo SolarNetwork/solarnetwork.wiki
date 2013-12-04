@@ -737,7 +737,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 
 ### Request sort parameters
 
-This method supports the following [sort query parameter](SolarQuery-API-global-objects#Sort-query-parameters) keys:
+This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
  * `sourceName`
  * `location.name`
