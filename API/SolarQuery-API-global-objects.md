@@ -45,6 +45,12 @@ For API methods that return paged results objects, the following query parameter
 	</tr>
 </table>
 
+## Example
+
+An example URL query string to return page 2 of a result set using 100 results per page:
+
+	?max=100&offset=100
+	
 # Sort query parameters
 
 For API methods that support sorting the result, an array of sort descriptors can be provided on the `sorts` query parameter. Array parameters must be specified as `sort[x].y` where _x_ is a 0-based index that specifies the order of the sort descriptor and _y_ is the sort descriptor property as detailed here:
@@ -60,4 +66,8 @@ For API methods that support sorting the result, an array of sort descriptors ca
 	</tr>
 </table>
 
+## Example
 
+An example URL query string to sort by creation in descending order:
+
+	?sorts%5B0%5D.sortKey=created&sorts%5B0%5D.descending=true
