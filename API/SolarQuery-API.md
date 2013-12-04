@@ -442,7 +442,7 @@ For datum of type `HardwareControl` the following additional properties may be r
 
 This method returns time-aggregated datum values.
 
-See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types. See [Aggregation types](SolarQuery-API-enumerated-types#Aggregation-types) for possible aggregate types.
+See [Datum types](SolarQuery-API-enumerated-types#Datum-types) for possible datum types. See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for possible aggregate types.
 
 ## Request
 
@@ -576,7 +576,7 @@ For datum of type `Power` the following additional properties will be returned:
 
 Price data is associated with a unique _price location_, so many SolarNodes can share the same data. This method allows you to look up the unique ID for a price location based on its name and other attributes.
 
-This method supports [paged query parameters](SolarQuery-API-global-objects#Paged-query-parameters).
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
 ## Request
 
@@ -609,7 +609,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#Page
 
 ### Request sort parameters
 
-This method supports the following [sort query parameter](SolarQuery-API-global-objects#Sort-query-parameters) keys:
+This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
  * `currency`
  * `sourceName`
@@ -657,7 +657,7 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
 
 ## Response object
 
-The response contains a [paged results object](SolarQuery-API-global-objects#Paged-results-object) with an array of location objects. All location objects contain the following properties:
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object) with an array of location objects. All location objects contain the following properties:
 
 <table>
 	<tr>
@@ -692,7 +692,7 @@ The response contains a [paged results object](SolarQuery-API-global-objects#Pag
 
 Weather data is associated with a unique _weather location_, so many SolarNodes can share the same data. This method allows you to look up the unique ID for a weather location based on its name and other attributes.
 
-This method supports [paged query parameters](SolarQuery-API-global-objects#Paged-query-parameters).
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
 ## Request
 
