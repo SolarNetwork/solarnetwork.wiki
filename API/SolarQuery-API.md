@@ -824,6 +824,7 @@ The response contains a [paged results object](SolarQuery-API-global-objects#pag
 	</tr>
 	<tr>
 		<th><code>sourceName</code></th>
+		<td>string</td>
 		<td>A name for the <em>weather source</em> associated with the weather location. A source is an entity providing one or more weather locations, e.g. a weather service that offers weather details for many different locations.</td>
 	</tr>
 	<tr>
