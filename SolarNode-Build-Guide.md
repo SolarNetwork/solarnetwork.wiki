@@ -188,17 +188,7 @@ That produces the **generic/build/node-bundles.tgz** archive, which you can then
 	$ cd ~solar
 	$ tar xzf /tmp/node-bundles.tgz
 
-**Note:** the build can take a while to run, and you might see memory errors like the following:
-
-	java.lang.OutOfMemoryError: PermGen space
-		at org.apache.tools.ant.Main.runBuild(Main.java:834)
-		at org.apache.tools.ant.Main.startAnt(Main.java:217)
-		at org.apache.tools.ant.launch.Launcher.run(Launcher.java:280)
-		at org.apache.tools.ant.launch.Launcher.main(Launcher.java:109)
-
-This is a problem with some JVMs and Apache Ivy. Just run the build again, and it will continue from where it left off. Eventually the build will complete; you might have to do this a few times.
-
-### Other tasks
+## Other tasks
 
 Over time, as bundle versions evolve, the build task may break because of versioned conflicts (for example, if two versions of the same dependency exist, the build may use the wrong version). To remedy this, run the `clean-jar` task.
 
