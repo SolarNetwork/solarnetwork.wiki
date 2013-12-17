@@ -1,18 +1,16 @@
-# Building the SolarNode application
-
 If you haven't read the [Building SolarNetwork applications](Build-Guide) page, please read that and then return here.
 
 Some specialized build scripts exist to help build all the bundles necessary for a SolarNode application. These are located in the **solarnetwork-build/solarnode-deploy** directory.
 
-## SolarNode base Equinox system
+# SolarNode base Equinox system
 
 A SolarNode _base system_ is a package of bundles and configuration files organized in a way that forms a minimal SolarNode application. You must build a base system at least once, and afterwards you can skip this part when you just want to deploy new or updated feature bundles to your SolarNode system. The _Equinox base system_ is a SolarNode application that runs on the [Eclipse Equinox][equinox] OSGi container.
 
-### Base system dependencies
+## Base system dependencies
 
 You must create a **equinox/ivy.xml** file to pull in the necessary dependencies for the base system to run. Copy the **equinox/example/ivy.xml** file to **equinox/ivy.xml** as a starting point. Most likely you can use this copy without making any modifications.
 
-### Base system build properties
+## Base system build properties
 
 You can modify some of the settings in the generated base system by creating a **equinox/build.properties** file, using the following (an example file exists in **equinox/example**):
 
@@ -33,7 +31,7 @@ You can modify some of the settings in the generated base system by creating a *
 	</tbody>
 </table>
 
-### Building the base system
+## Building the base system
 
 To build the base system, run the `archive` task on the **equinox/build.xml** Ant script. For example:
 
@@ -81,7 +79,7 @@ That will result in a base system directory structure like this:
 	|
 	+-- var/
 
-### Running the base system
+## Running the base system
 
 The system starts up bundles in stages. The stages, which are divided into directories, and the order they are loaded, are:
 
@@ -118,11 +116,11 @@ You can start up the base system to verify it runs correctly (note that the vers
 
 Here you can see the base system started up. You can also inspect the system log file, which is located at the path specified by the `log.file` build property when you built the base system.
 
-## SolarNode application setup
+# SolarNode application setup
 
 Once you've set up a base Equinox system, you'll run the `archive` task of the **generic/build.xml** Ant build script. This task will assemble the necessary SolarNode bundles tailored specifically for the components you need to deploy to your node.
 
-### Application build properties
+## Application build properties
 
 You'll need to create a **generic/build.properties** file that specifies what SolarNode bundles you want to include in your application. An example file exists in **generic/example**:
 
@@ -158,7 +156,7 @@ You must specify all the components required by the main components you're inter
 
 Next, you'll need to create the **generic/ivy.xml** Ivy configuration file. This configures the external dependencies required by your selected SolarNode bundles. The **generic/example** directory contains an example to start with.
 
-### Building the application
+## Building the application
 
 To build the base system, run the `archive` task on the **generic/build.xml** Ant script. For example:
 
