@@ -206,9 +206,12 @@ To sum all of this up briefly, once you have the build properties and Ivy config
 	
 	cd ../solarnetwork-node
 	git pull
+	
+	cd ../solarnetwork-Build
+	git pull
 
 	# create the solarnode-deploy/equinox/build/base-equinox-node.tgz archive
-	cd ../solarnetwork-build/solarnode-deploy/equinox
+	cd solarnode-deploy/equinox
 	ant clean archive
 	
 	# create the solarnode-deploy/generic/build/node-bundles.tgz archive
