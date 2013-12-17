@@ -8,6 +8,10 @@ Some specialized build scripts exist to help build all the bundles necessary for
 
 A SolarNode _base system_ is a package of bundles and configuration files organized in a way that forms a minimal SolarNode application. You must build a base system at least once, and afterwards you can skip this part when you just want to deploy new or updated feature bundles to your SolarNode system. The _Equinox base system_ is a SolarNode application that runs on the [Eclipse Equinox][equinox] OSGi container.
 
+### Base system dependencies
+
+You must create a **equinox/ivy.xml** file to pull in the necessary dependencies for the base system to run. Copy the **equinox/example/ivy.xml** file to **equinox/ivy.xml** as a starting point. Most likely you can use this copy without making any modifications.
+
 ### Base system build properties
 
 You can modify some of the settings in the generated base system by creating a **equinox/build.properties** file, using the following (an example file exists in **equinox/example**):
