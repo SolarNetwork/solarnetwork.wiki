@@ -196,6 +196,27 @@ The `clean` task will delete the assembled build files from the **generic/build*
 
 The `assemble` task assembles the deployable bundles into the **generic/build/assemble** directory, without the last step of archiving them into a tarball that the `archive` task does.
 
+# Summary
+
+To sum all of this up briefly, once you have the build properties and Ivy configuration files configured, the following steps can be used to perform a clean build:
+
+	# get the latest common sources
+	cd solarnetwork-common
+	git pull
+	
+	cd ../solarnetwork-node
+	git pull
+
+	# create the solarnode-deploy/equinox/build/base-equinox-node.tgz archive
+	cd ../solarnetwork-build/solarnode-deploy/equinox
+	ant clean archive
+	
+	# create the solarnode-deploy/generic/build/node-bundles.tgz archive
+	cd ../generic
+	ant clean clean-jar archive
+
+**Note** the `clean-jar` task on the generic build. This makes the build slower, but will produce more consisten results as the versions of bundles evolve over time.
+
   [1]: https://github.com/SolarNetwork/solarnetwork-build
   [2]: https://github.com/SolarNetwork/solarnetwork-common
   [3]: https://github.com/SolarNetwork/solarnetwork-external
