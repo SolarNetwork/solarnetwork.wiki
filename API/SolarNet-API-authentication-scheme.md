@@ -14,7 +14,7 @@ The request *must* include a standard HTTP `Authorization` header using `SolarNe
 
 Each request must generate a message out of details included with the request; that message is then used as the input to the HMAC+SHA1 digest algorithm used to authenticate the request. The message consists of the following items, _delimited_ by a newline character such that the last item does not have a newline character added to it (_newline character_  is `0x0A`, or `\n` in most programming languages):
 
- 1. HTTP request method, e.g. `GET`
+ 1. HTTP request method in **upper-case**, e.g. `GET`
  2. Value of `Content-MD5` header (or empty string if none)
  3. Value of `Content-Type` header (or empty string if no content)
  4. Request date, from either a `X-SN-Date` header or a standard `Date` header, using the pattern `EEE, dd MMM yyyy HH:mm:ss zzz` in the GMT time zone (the `zzz` value must be the literal text *GMT*)
