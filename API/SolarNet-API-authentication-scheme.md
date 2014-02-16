@@ -18,9 +18,31 @@ Each request must generate a message out of details included with the request; t
  2. Value of `Content-MD5` header (or empty string if none)
  3. Value of `Content-Type` header (or empty string if no content)
  4. Request date, from either a `X-SN-Date` header or a standard `Date` header, using the pattern `EEE, dd MMM yyyy HH:mm:ss zzz` in the GMT time zone (the `zzz` value must be the literal text *GMT*)
- 5. Request URI, including sorted request parameters
- 
-The request parameters must be included regardless of the HTTP method. For example, if a POST request includes parameters via `application/x-www-form-urlencoded` encoded body content, those parameters must be included in the request URI.
+ 5. Request URI, including **lexicographically sorted** request parameters. The request parameters must be included regardless of the HTTP method if `application/x-www-form-urlencoded` encoding is used, for example, a `POST` request (see below).
+
+## Digest request URI
+
+The request URI component of the message digest must contain the request parameters, sorted lexicographically. If the HTTP body is encoded as `application/x-www-form-urlencoded`, the parameters must be added to the URI as well. For example, imagine a HTTP request such as:
+
+	POST /solaruser/api/v1/sec/instr/add HTTP/1.1
+	Host: data.solarnetwork.net
+	Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+	Content-Length: 100
+	
+	nodeId=11&topic=SetControlParameter&parameters%5B0%5D.name=/power/switch/1&parameters%5B0%5D.value=1
+	
+For the message request URI, the POST parameters would be sorted into
+
+ 1. `nodeId=1`
+ 2. `parameters[0].name=/power/switch/1`
+ 3. `parameters[0].value=1`
+ 4. `topic=SetControlParameter`
+
+and appended like it were a HTTP GET request, like this:	
+
+	/solaruser/api/v1/sec/instr/add?nodeId=11&parameters[0].name=/power/switch/1&parameters[0].value=1&topic=SetControlParameter
+
+Note the parameters are **not** URL encoded for the message URI!
 
 # Putting it all together
 
