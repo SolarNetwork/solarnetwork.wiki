@@ -8,7 +8,7 @@ The value of the request date must match the current date on SolarNetwork at the
 
 # Authorization
 
-The request *must* include a standard HTTP `Authorization` header using `SolarNetworkWS` as the authorization scheme. The authorization value is in the form `token:hash` where `token` is a SolarUser generated authorization token and `hash` is the HMAC+SHA1 hash generated from the token secret and message content.
+The request *must* include a standard HTTP `Authorization` header using `SolarNetworkWS` as the authorization scheme. The authorization value is in the form `token:hash` where `token` is a SolarUser generated authorization token and `hash` is the HMAC+SHA1 hash generated from the token secret and message content, encoded as a [Base64](http://en.wikipedia.org/wiki/Base64) string.
 
 # Digest message content
 
@@ -42,10 +42,10 @@ The raw value of the message content is below (note how lines #2 and #3 are empt
 Assuming the message is stored in a variable `msg` then the `Authorization` header would be calculated like this, using pseudo code:
 	
 ```javascript
-token = "a09sjds09wu9wjsd9uy2";
-secret = "my secret token";
+token = "a09sjds09wu9wjsd9uy2";          // the SolarNet auth token
+secret = "my token secret";              // the secret associated with the SolarNet auth token
 msg = "...";                             // calculated via rules above
-hash = HmacSHA1(msg, secret);
+hash = Base64(HmacSHA1(msg, secret));    // call function to hash message, then Base64 encode
 authHeader = "Authorization: SolarNetworkWS " +token + ":" + hash;
 ```
 
