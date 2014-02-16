@@ -12,7 +12,7 @@ The request *must* include a standard HTTP `Authorization` header using `SolarNe
 
 # Digest message content
 
-Each request must generate a message out of details included with the request; that message is then used as the input to the HMAC+SHA1 digest algorithm used to authenticate the request. The message consists of the following items, each separated by a newline character (`\n` in most programming languages):
+Each request must generate a message out of details included with the request; that message is then used as the input to the HMAC+SHA1 digest algorithm used to authenticate the request. The message consists of the following items, _delimited_ by a newline character such that the last item does not have a newline character added to it (_newline character_  is `0x0A`, or `\n` in most programming languages):
 
  1. HTTP request method, e.g. `GET`
  2. Value of `Content-MD5` header (or empty string if none)
@@ -20,8 +20,6 @@ Each request must generate a message out of details included with the request; t
  4. Request date, from either a `X-SN-Date` header or a standard `Date` header, using the pattern `EEE, dd MMM yyyy HH:mm:ss zzz` in the GMT time zone (the `zzz` value must be the literal text *GMT*)
  5. Request URI, including sorted request parameters
  
-The date of the request may be provided via either the `X-SN-Date` HTTP header or the 
-
 The request parameters must be included regardless of the HTTP method. For example, if a POST request includes parameters via `application/x-www-form-urlencoded` encoded body content, those parameters must be included in the request URI.
 
 # Putting it all together
@@ -40,6 +38,16 @@ The raw value of the message content is below (note how lines #2 and #3 are empt
 
 	Mon, 23 Sep 2013 03:39:39 GMT
 	/solaruser/api/v1/sec/instr/viewActive?nodeId=11
+
+Assuming the message is stored in a variable `msg` then the `Authorization` header would be calculated like this, using pseudo code:
+	
+```javascript
+token = "a09sjds09wu9wjsd9uy2";
+secret = "my secret token";
+msg = "...";                             // calculated via rules above
+hash = HmacSHA1(msg, secret);
+authHeader = "Authorization: SolarNetworkWS " +token + ":" + hash;
+```
 
 # API Sampler
 
