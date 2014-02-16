@@ -22,7 +22,7 @@ Each request must generate a message out of details included with the request; t
 
 ## Digest request URI
 
-The request URI component of the message digest must contain the request parameters, sorted lexicographically. If the HTTP body is encoded as `application/x-www-form-urlencoded`, the parameters must be added to the URI as well. For example, imagine a HTTP request such as:
+The request URI component of the message digest must contain the request parameters, sorted lexicographically by their keys. If the HTTP body is encoded as `application/x-www-form-urlencoded`, the parameters must be added to the URI as well. For example, imagine a HTTP request such as:
 
 	POST /solaruser/api/v1/sec/instr/add HTTP/1.1
 	Host: data.solarnetwork.net
