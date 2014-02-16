@@ -18,7 +18,7 @@ Each request must generate a message out of details included with the request; t
  2. Value of `Content-MD5` header (or empty string if none)
  3. Value of `Content-Type` header (or empty string if no content)
  4. Request date, from either a `X-SN-Date` header or a standard `Date` header, using the pattern `EEE, dd MMM yyyy HH:mm:ss zzz` in the GMT time zone (the `zzz` value must be the literal text *GMT*)
- 5. Request path, including **lexicographically sorted** request parameters encoded as `key=value` and delimited by `&`. **Note** the keys and values are **not** URL encoded. The request parameters must be included regardless of the HTTP method if `application/x-www-form-urlencoded` encoding is used, for example, a `POST` request (see below).
+ 5. Request path, including **lexicographically sorted** request parameters appended after a `?` character and encoded as `key=value` and delimited by `&`. **Note** the keys and values are **not** URL encoded. The request parameters must be included regardless of the HTTP method if `application/x-www-form-urlencoded` encoding is used, for example, a `POST` request (see below).
 
 ## Digest request path canonicalization
 
