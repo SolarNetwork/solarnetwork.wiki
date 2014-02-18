@@ -8,7 +8,7 @@ The value of the request date must match the current date on SolarNetwork at the
 
 # Authorization
 
-The request *must* include a standard HTTP `Authorization` header using `SolarNetworkWS` as the authorization scheme. The authorization value is in the form `token:hash` where `token` is a SolarUser generated authorization token and `hash` is the HMAC+SHA1 hash generated from the token secret and message content, encoded as a [Base64](http://en.wikipedia.org/wiki/Base64) string.
+The request *must* include a standard HTTP `Authorization` header using `SolarNetworkWS` as the authorization scheme. The authorization value is in the form `token:hash` where `token` is a SolarUser generated authorization token and `hash` is the HMAC+SHA1 hash generated from the token secret and message content (described in detail next), encoded as a [Base64](http://en.wikipedia.org/wiki/Base64) string.
 
 # Digest message content
 
