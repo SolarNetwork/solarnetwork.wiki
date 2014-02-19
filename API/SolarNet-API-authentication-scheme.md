@@ -72,3 +72,48 @@ authHeader = "Authorization: SolarNetworkWS " +token + ":" + hash;
 # API Sampler
 
 See http://data.solarnetwork.net/dev/api/sample.html for a jQuery client implementation of the SolarNetworkWS authentication scheme designed to showcase how the API can be used.
+
+# Sample code
+
+Here is some examples on using the SolarNetworkWS authentication scheme:
+
+## PHP
+
+This example shows a PHP script that uses `curl` to query data:
+
+```php
+// auth tokens provided by user somewhere...
+$token = "abc123";
+$secret = "def456";
+
+// gather request details
+$now = gmdate('D, d M Y H:i:s \G\M\T');
+$path = "/solarquery/api/v1/sec/datum/query";
+$query = "?endDate=2014-02-08&nodeId=1&startDate=2014-02-01&type=Consumption";
+
+// construct the message to digest
+$msg = "GET\n";
+$msg .= "\n";
+$msg .= "\n";
+$msg .= $now . "\n";
+$msg .= $path . $query;
+
+// create HMAC+SHA1 digest
+$hash = base64_encode(hash_hmac('sha1', $msg, $secret, true));
+
+$httpHeaders = array(
+	"X-SN-Date: " . now, 
+	"Authorization SolarNetworkWS " . $token . ":" . $hash
+);
+
+// execute request using curl
+$curlOpts = array(
+	CURLOPT_URL        => "https://data.solarnetwork.net" . $path . $query,
+	CURLOPT_HTTPHEADER => httpHeaders
+);
+
+$curl = curl_init();
+curl_setopt_array($curl, $opts);
+$data = curl_exec($curl);
+curl_close($curl);
+```
