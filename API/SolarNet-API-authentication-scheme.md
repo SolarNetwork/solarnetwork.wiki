@@ -75,11 +75,50 @@ See http://data.solarnetwork.net/dev/api/sample.html for a jQuery client impleme
 
 # Sample code
 
-Here is some examples on using the SolarNetworkWS authentication scheme:
+Here is some examples on using the SolarNetworkWS authentication scheme. Note that the snippets are greatly simplified, and don't handle the canonicalization rules for arbitrary requests. Notably, the query strings are sorted already, and don't require any URI escaping.
 
-## PHP
+## JavaScript with jQuery and CryptoJS
 
-This example shows a PHP script that uses `curl` to query data:
+This example shows JavaScript using [jQuery](http://jquery.com/) and [CryptoJS](https://code.google.com/p/crypto-js/)
+to query data:
+
+```javascript
+// auth tokens provided by user somewhere...
+var token = "abc123";
+var secret = "def456";
+
+// gather request details
+var now = new Date().toUTCString();
+var path = "/solarquery/api/v1/sec/datum/query";
+var query = "?endDate=2014-02-08&nodeId=1&startDate=2014-02-01&type=Consumption";
+
+// construct the message to digest
+var msg = "GET\n";
+msg += "\n";
+msg += "\n";
+msg += now + "\n";
+msg += path + query;
+
+// create HMAC+SHA1 digest
+var hash = CryptoJS.enc.Base64.stringify(CryptoJS.HmacSHA1(msg, secret));
+
+$.ajax({
+	type: 'GET',
+	url: "https://data.solarnetwork.net" + path + query,
+	dataType: 'json',
+	beforeSend: function(xhr) {
+		// set the headers on our request
+		xhr.setRequestHeader('X-SN-Date', now);
+		xhr.setRequestHeader('Authorization', 'SolarNetworkWS ' + token + ":" + hash);
+	}
+}).done(function (data) {
+	// do something with data object
+});
+```
+
+## PHP with cURL
+
+This example shows a PHP script that uses [curl](https://php.net/curl) to query data:
 
 ```php
 // auth tokens provided by user somewhere...
