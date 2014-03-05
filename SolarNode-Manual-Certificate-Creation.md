@@ -1,4 +1,4 @@
-If you'd like to obtain the necessary X.509 certificate to post data to SolarNetwork, this guide will show you how you can do that.
+If you'd like to obtain the necessary X.509 certificate to post data to SolarNetwork without using the SolarNode setup web console, this guide will show you how you obtain the certificate manually.
 
 # Create a SolarNode invitation code
 
