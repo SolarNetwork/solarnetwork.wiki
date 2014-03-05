@@ -1142,7 +1142,7 @@ This method returns aggregated datum values. This is not a stand-alone endpoint,
 	</tr>
 	<tr>
 		<th><code>aggregation</code></th>
-		<td>The [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). Not all types are supported for all data types.</td>
+		<td>The <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a>. Not all types are supported for all data types.</td>
 	</tr>
 </table>
 
