@@ -904,6 +904,35 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 	</tr>
 </table>
 
+## Consumption datum
+
+Consumption queries support the following additional request parameters:
+
+<table>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The ID of a single node.</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A comma-delimited list of node IDs.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The ID of a single source.</td>
+	</tr>
+	<tr>
+		<th><code>sourceIds</code></th>
+		<td>A comma-delimited list of source IDs.</td>
+	</tr>
+</table>
+
+Consumption queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `node`
+ * `source`
+
 ## Day/Weather datum
 
 Day and weather queries support the following additional request parameters:
@@ -994,6 +1023,23 @@ Day and weather queries support the following [sort query parameter](SolarQuery-
 }
 ```
 
+## Consumption response object
+
+A `Consumption` object contains the following properties:
+
+<table>
+	<tr>
+		<th>watts</th>
+		<td>number</td>
+		<td>The measured instantaneous watts. This field may not be present, for example if <code>wattHourReading</code> is present.</td>
+	</tr>
+	<tr>
+		<th>wattHourReading</th>
+		<td>number</td>
+		<td>An instantaneous watt hour reading. This field may not be present, for example if <code>watts</code> is present.</td>
+	</tr>
+</table>
+
 ### Day response object
 
 A day object contains the following properties:
@@ -1080,6 +1126,40 @@ A weather object contains the following properties:
 		<th><code>barometricPressure</code></th>
 		<td>number</td>
 		<td>The barometric pressure, in millibars.</td>
+	</tr>
+</table>
+
+# Aggregated list datum query
+
+This method returns aggregated datum values. This is not a stand-alone endpoint, but rather the same [/list](SolarQuery-API#raw-datum-query) endpoint that returns aggregated results with the `aggregation` parameter is specified. See the documentation for that endpoint for more details.
+
+## Aggregation parameters
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/datum/list</td>
+	</tr>
+	<tr>
+		<th><code>aggregation</code></th>
+		<td>The [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). Not all types are supported for all data types.</td>
+	</tr>
+</table>
+
+## Consumption response object
+
+For datum of type `Consumption` the following additional properties will be returned:
+
+<table>
+	<tr>
+		<th>watts</th>
+		<td>number</td>
+		<td>The average instantaneous watts for the aggregated datum.</td>
+	</tr>
+	<tr>
+		<th>wattHours</th>
+		<td>number</td>
+		<td>The overall watt hours for the aggregated datum.</td>
 	</tr>
 </table>
 
