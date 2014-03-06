@@ -8,7 +8,7 @@ This guide explains how to create your first SolarNetwork OSGi bundle, using the
 
 If you haven't already set up your SolarNetwork development environment, go through the [SolarNode Developement Guide][solarnode-dev-guide] first, and then return here.
 
-# Create new Eclipse Plug-in project for Foobar Power
+# Create new Plug-in project for Foobar Power
 
 Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as Plug-in Development Environment, or PDE. Create a new _Plug-in project_ by selecting **File > New > Project...**. From the dialog window that appears, select **Plug-in Project** and click **Next**.
 
@@ -32,7 +32,7 @@ In the next screen, fill in some details for the new project. We'll be following
 
 That's all you need to configure to get started, so click **Finish** now.
 
-# Add SolarNode supporting OSGi package imports
+# Implementation plan
 
 There are two main interfaces our Foobar SolarNode bundle could implement to support the collection of power data: 
 
