@@ -8,7 +8,7 @@ to have support for.
  * Owl CM160 wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * Cent-a-meter wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * Hsiang Cheng EM 5610 Wh meter
- * Schneider Electric PM3200 series Wh meter
+ * Schneider Electric [PM3200 series Wh meter](http://www.schneider-electric.com/products/ww/en/4100-power-energy-monitoring-system/4115-basic-multi-function-metering/61274-powerlogic-pm3000-series/)
  
 ## Solar photovoltaic electricity generation
 
