@@ -7,14 +7,15 @@ to have support for.
 
  * Owl CM160 wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * Cent-a-meter wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
- * Hsiang Cheng EM 5610 kWh meter
+ * Hsiang Cheng EM 5610 Wh meter
+ * Schneider Electric PM3200 series Wh meter
  
 ## Solar photovoltaic electricity generation
 
- * Enasolar inverter range
+ * [Enasolar inverter range](http://www.enasolar.net/products)
  * Morningstar TS-45 charge controller
  * Outback MX60 charge controller
- * SMA inverter range
+ * [SMA inverter range](http://www.sma-australia.com.au/en_AU/products/solar-inverters.html)
  * Xantrex inverter range, via freeware GT-View application
  
 ## Electricity grid market price
@@ -26,3 +27,7 @@ to have support for.
  * Weather.com
  * New Zealand Metservice
 
+## Switches and control devices
+
+ * [LATA switch](http://sourceforge.net/projects/lata/)
+ * SMA [Power Control Module](http://www.sma-australia.com.au/en_AU/products/accessories.html)
