@@ -1,28 +1,26 @@
-# Eclipse IDE Setup Guide
-
 This guide explains how to setup a development environment for contributing to or modifying SolarNetwork code using the popular [Eclipse IDE][1]. Although Eclipse is not actually required to work with SolarNetwork code, it is a very good option and the remainder of this guide will describe setting up Eclipse for viewing and running the code for development purposes.
 
 The SolarNetwork projects consists of many small [OSGi](http://en.wikipedia.org/wiki/OSGi) bundle projects that, when combined and run in an OSGi container, form a complete application such as SolarNode or SolarNet. Each OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as the Eclipse _Plugin Development Environment_ or just _PDE_. 
 
-## Eclipse Setup
+# Eclipse Setup
 
 Download a recent version of the Eclipse IDE from <http://www.eclipse.org/downloads/>. At a minimum you'll want the _Eclipse for RCP/Plug-in Developers_ package, but if you plan to also work on the SolarNet code you should get the _Eclipse IDE for Java EE Developers_.
 
 Most likely you will want to start with a new workspace for SolarNetwork development. When you launch Eclipse it might ask you for a workspace location, at which time you can point it at a new directory, or once Eclipse is running you can choose _File > Switch Workspace > Other..._ to create a new one.
 
-### Eclipse Git support
+## Eclipse Git support
 
 Once you have Eclipse installed and running, you'll need to install support for Git, via the EGit plug-in. Navigate to _Help > Eclipse Marketplace_ and search for "egit", and then install the **EGit - Git Team Provider** plug-in.
 
 ![](images/eclipse-egit-install.png)
 
-### Eclipse Spring support
+## Eclipse Spring support
 
 Another useful plug-in for SolarNetwork development in Eclipse is the [Spring IDE][4]. Navigate to _Help > Eclipse Marketplace_ and search for "spring", and then install the **Spring IDE** plug-in.
 
 ![](images/eclipse-springide-install.png)
 
-## SSH setup
+# SSH setup
 
 This guide will describe using SSH to access the Git repositories (it is possible to use HTTPS, however this guide will not discuss that). You'll need to make sure you have your SSH keys set up properly. On GitHub, make sure your public SSH key (`~/.ssh/id_rsa.pub` usually) has been uploaded in your GitHub account.
 
@@ -31,7 +29,7 @@ If `~/.ssh/id_rsa.pub` SSH key doesn't yet exist you can generate via Eclipse in
 
 ![](images/eclipse-ssh-keygen.png)
 
-## Clone Git repositories
+# Clone Git repositories
 
 The SolarNetwork platform is broken up into multiple Git repositories. You will need to clone a few of them to work on _any_ SolarNetwork application. You can clone a Git repository by going to _Window > Open Perspective > Git Repository Exploring_ (you may need to choose "Other..." under _Open Perspective_ if Git does not appear there).
 
@@ -55,7 +53,7 @@ Click the _Finish_ button to check out the projects. It will take several more m
 
 **Note** that Eclipse will report errors in most projects, which we will fix in the next step.
 
-## Set up Eclipse Target Platform
+# Set up Eclipse Target Platform
 
 Eclipse PDE provides you with an OSGi development environment based on the Equinox OSGi container that allows you to write, compile, and run OSGi bundles in easily. SolarNetwork depends on a number of 3rd-party OSGi bundles, and those bundles, combined with the SolarNetwork bundles, are combined into what Eclipse calls a _Target Platform_. You must configure the Target Platform so that Eclipse can compile and compile and run the SolarNetwork bundles.
 
@@ -73,7 +71,7 @@ Click on the **Environment** tab at the bottom, then under the _Arguments_ secti
 
 ![][14]
 
-## Configure OSGi Runtime
+# Configure OSGi Runtime
 
 In order to run the SolarNetwork platform within Eclipse, you must configure the OSGi runtime environment. First, create the directory **/solarnetwork-osgi-target/config**. Then copy all the files from **/solarnetwork-osgi-target/example/config** into that directory.
 
@@ -91,7 +89,7 @@ Next, you must change some of the start levels for a handful of bundles, to ensu
 
 1. Change `derby` to **1**.
 2. Change `org.apache.felix.eventadmin` to **1**.
-3. Change `org.apache.felix.eventadmin` to **1**.
+3. Change `org.apache.felix.fileinstall` to **1**.
 4. Change `org.eclipse.equinox.cm` to **1**.
 5. Change `org.eclipse.gemini.blueprint.extender` to **2**.
 6. Change `org.eclipse.gemini.web.extender` to **5**.
@@ -114,13 +112,13 @@ Next, click on the **Settings** tag and change the JRE to use the _Execution env
 
 You can now click the **Close** button to dismiss the runtime configuration dialog.
 
-## Eclipse code templates and formatter
+# Eclipse code templates and formatter
 
 If you will be developing code to contribute to the SolarNetwork project, you should also import the SolarNetwork Eclipse code templates and formatter configuration. The templates are located in the **/solarnetwork-osgi-target/defs/solarnetwork-codetemplates.xml** file. To import them, open the Eclipse preferences, go to **Java > Code Style > Code Templates** and click the **Import...** button, and select the _solarnetwork-codetemplates.xml_ file. To import the formatter configuration, open the Eclipse preferences, go to **Java > Code Style > Formatter** and click the **Import...** button, and select the _solarnetwork-codeformat.xml_ file.
 
 ![][20]
 
-## Configure logging
+# Configure logging
 
 The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **org.springframework.osgi.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and copy the **example/log4j.properties** file to the root of the project.
 
@@ -128,7 +126,7 @@ The SolarNetwork code makes extensive use of logging to aid monitoring what the 
 
 You can then modify the root-level file, which is ignored by Git. Consult the [log4j][24] documentation for help on configuring logging. The example file will log everything to the Eclipse console.
 
-## Phew, you made it!
+# Phew, you made it!
 
 Now that you've got Eclipse set up, you'll want to consult the setup guides for specific SolartNetwork applications to get started working on what you're interested in:
 
