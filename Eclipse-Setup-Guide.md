@@ -14,9 +14,9 @@ Once you have Eclipse installed and running, you'll need to install support for 
 
 ![](images/eclipse-egit-install.png)
 
-## Eclipse Spring support
+## Eclipse Spring support (optional)
 
-Another useful plug-in for SolarNetwork development in Eclipse is the [Spring IDE][4]. Navigate to _Help > Eclipse Marketplace_ and search for "spring", and then install the **Spring IDE** plug-in.
+Another optional, but useful plug-in for SolarNetwork development in Eclipse is the [Spring IDE][4]. Navigate to _Help > Eclipse Marketplace_ and search for "spring", and then install the **Spring IDE** plug-in.
 
 ![](images/eclipse-springide-install.png)
 
