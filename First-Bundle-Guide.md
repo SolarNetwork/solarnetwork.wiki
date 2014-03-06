@@ -6,7 +6,7 @@ This guide explains how to create your first SolarNetwork OSGi bundle, using the
 
 # Eclipse Setup
 
-If you haven't already set up your SolarNetwork development environment, go through the [Eclipse Setup Guide][2] first, and then return here.
+If you haven't already set up your SolarNetwork development environment, go through the [SolarNode Developement Guide][solarnode-dev-guide] first, and then return here.
 
 # Create new Eclipse Plug-in project for Foobar Power
 
@@ -65,5 +65,6 @@ public interface DatumDataSource<T extends Datum> {
  `net.solarnetwork.node.power.PowerDatum` 
 
   [eclipse-ide]: http://www.eclipse.org/
+  [solarnode-dev-guide]: SolarNode-Development-Guide 
   [img-new-project]: images/bundle-guide/eclipse-new-plugin-project.png
   [img-new-project-bundle-props]: images/bundle-guide/eclipse-new-plugin-project-bundle-props.png
