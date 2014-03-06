@@ -1,16 +1,14 @@
-# Node supported device list
-
 This page describes the list of devices the SolarNode framework is known
 to have support for.
 
-## Electricity consumption
+# Electricity consumption
 
  * Owl CM160 wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * Cent-a-meter wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * Hsiang Cheng EM 5610 Wh meter
  * Schneider Electric [PM3200 series Wh meter](http://www.schneider-electric.com/products/ww/en/4100-power-energy-monitoring-system/4115-basic-multi-function-metering/61274-powerlogic-pm3000-series/)
  
-## Solar photovoltaic electricity generation
+# Solar photovoltaic electricity generation
 
  * [Enasolar inverter range](http://www.enasolar.net/products)
  * Morningstar TS-45 charge controller
@@ -18,16 +16,16 @@ to have support for.
  * [SMA inverter range](http://www.sma-australia.com.au/en_AU/products/solar-inverters.html)
  * Xantrex inverter range, via freeware GT-View application
  
-## Electricity grid market price
+# Electricity grid market price
 
  * New Zealand Wholesale Information Trading System
  
-## Weather observation
+# Weather observation
 
  * Weather.com
  * New Zealand Metservice
 
-## Switches and control devices
+# Switches and control devices
 
  * [LATA switch](http://sourceforge.net/projects/lata/)
  * SMA [Power Control Module](http://www.sma-australia.com.au/en_AU/products/accessories.html)
