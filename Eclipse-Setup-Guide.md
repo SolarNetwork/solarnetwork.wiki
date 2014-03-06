@@ -91,8 +91,7 @@ Next, you must change some of the start levels for a handful of bundles, to ensu
 2. Change `org.apache.felix.eventadmin` to **1**.
 3. Change `org.apache.felix.fileinstall` to **1**.
 4. Change `org.eclipse.equinox.cm` to **1**.
-5. Change `org.eclipse.gemini.blueprint.extender` to **2**.
-6. Change `org.eclipse.gemini.web.extender` to **5**.
+5. Change `org.eclipse.gemini.web.extender` to **5**.
 
 
 ![][18]
