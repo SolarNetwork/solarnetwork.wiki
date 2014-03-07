@@ -176,7 +176,7 @@ We won't go into the details of how this all works, but this guide will show you
 
 ## Create Blueprint XML
 
-The OSGi Blueprint service will look for XML files located in the `OSGI-INF/blueprint` path of bundle. Create those directories in the `net.solarnetwork.node.power.foobar` project now, and then create a new file named `module.xml` with the following content:
+The OSGi Blueprint service will look for XML files located in the `OSGI-INF/blueprint` path of the bundle. Create those directories in the `net.solarnetwork.node.power.foobar` project now, and then create a new file named `module.xml` with the following content:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
