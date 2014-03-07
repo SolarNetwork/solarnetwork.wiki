@@ -7,7 +7,11 @@ This guide explains how to integrate your first SolarNetwork OSGi bundle into th
 
 The SolarNode application defines a way for bundles to describe themselves to the application, to support showing users of the application what bundles are installed as well as allowing users to configure components within the bundle. SolarNode provides a web-based GUI that makes it easy for users to configure those components using a web browser. For example, here is a picture of what we will end up with at the end of this guide:
 
-**TODO: add picture**
+![][gui-settings]
+
+Clicking on the **Manage** button for the **Foobar Power** component then results in a screen like this:
+
+![][gui-foobar-component]
 
 The mechanism for bundles to describe themselves in this way is called the **Settings API**. Classes that wish to participate in this system expose metadata about their configurable properties, and then SolarNode displays a GUI based on that metadata. The process is similar to the built-in **Settings** app on iOS: iOS applications can publish configurable properties via an XML file and the Settings app displays a GUI that allows users to modify those properties.
 
@@ -162,8 +166,96 @@ Then we can add a minimal implementation of the required methods:
 		return results;
 	}
 ```
+# Configure OSGi Blueprint
+
+The [OSGi Blueprint][osgi-blueprint] service provides a way for OSGi bundles to declare and instantiate their services when deployed into an OSGi container, via an XML file deployed with the bundle. SolarNetwork uses the [Eclipse Gemini][eclipse-gemini-blueprint] implementation of that service.
+
+What we'd like to provide is a way for users to manage instances of the `FoobarDatumDataSource` dynamically. They should be able to configure more than one instance and configure each with a different *sourceId* value. The SolarNode application provides support for this, in conjunction with another OSGi service called [Configuration Admin][config-admin].
+
+We won't go into the details of how this all works, but this guide will show you how to get this done. Also note that strictly speaking, you don't have to use Blueprint to configure the bundle. We're using Blueprint here because it is very convenient and easy to configure.
+
+## Create Blueprint XML
+
+The OSGi Blueprint service will look for XML files located in the `OSGI-INF/blueprint` path of bundle. Create those directories in the `net.solarnetwork.node.power.foobar` project now, and then create a new file named `module.xml` with the following content:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<blueprint xmlns="http://www.osgi.org/xmlns/blueprint/v1.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:ctx="http://www.springframework.org/schema/context"
+	xmlns:osgix="http://www.eclipse.org/gemini/blueprint/schema/blueprint-compendium"
+	xmlns:beans="http://www.springframework.org/schema/beans"
+	xsi:schemaLocation="
+		http://www.osgi.org/xmlns/blueprint/v1.0.0
+		http://www.osgi.org/xmlns/blueprint/v1.0.0/blueprint.xsd
+		http://www.eclipse.org/gemini/blueprint/schema/blueprint-compendium
+		http://www.eclipse.org/gemini/blueprint/schema/blueprint-compendium/gemini-blueprint-compendium.xsd
+		http://www.springframework.org/schema/beans
+		http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+		http://www.springframework.org/schema/context
+		http://www.springframework.org/schema/context/spring-context-3.1.xsd">
+
+	<bean id="settingsFactory" 
+		class="net.solarnetwork.node.settings.support.BasicSettingSpecifierProviderFactory">
+		<property name="displayName" value="Foobar Power"/>
+		<property name="factoryUID" value="net.solarnetwork.node.power.foobar"/>
+	</bean>
+
+	<service ref="settingsFactory" interface="net.solarnetwork.node.settings.SettingSpecifierProviderFactory"/>
+	
+	<osgix:managed-service-factory factory-pid="net.solarnetwork.node.power.foobar" autowire-on-update="true">
+		<osgix:interfaces>
+			<beans:value>net.solarnetwork.node.DatumDataSource</beans:value>
+			<beans:value>net.solarnetwork.node.settings.SettingSpecifierProvider</beans:value>
+		</osgix:interfaces>
+		<osgix:service-properties>
+			<beans:entry key="datumClassName" value="net.solarnetwork.node.power.PowerDatum"/>
+			<beans:entry key="settingPid" value="net.solarnetwork.node.power.foobar"/>
+		</osgix:service-properties>
+		
+		<!-- Here is our DatumDataSource class! -->
+		<bean class="net.solarnetwork.node.power.foobar.FoobarDatumDataSource"/>
+	</osgix:managed-service-factory>
+	
+</blueprint>
+```
+
+Quite a lot of the start of the XML is simply declaring various namespaces used by the document. The interesting configuration starts with the `<bean id="settingsFactory"` line. This declares an instance of the `net.solarnetwork.node.settings.support.BasicSettingSpecifierProviderFactory` class, which is then published as an OSGi service of type `net.solarnetwork.node.settings.SettingSpecifierProviderFactory` via the `<service ref="settingsFactory"` line. Notice the `factoryUID` property of that bean:
+
+```xml
+		<property name="factoryUID" value="net.solarnetwork.node.power.foobar"/>
+```
+
+This informs the SolarNode application that we have a configurable component, and notice the value is the same as declared in our class:
+
+```java
+	@Override
+	public String getSettingUID() {
+		return "net.solarnetwork.node.power.foobar";
+	}
+```
+
+The final element is the `<osgix:managed-service-factory ...` declaration. This integrates our class with the OSGi Configuration Admin service we mentioned earlier, and basically allows the SolarNode GUI to let users add and remove any number of instances of the `FoobarDatumDataSource` class at runtime.
+
+Notice that there are two more references to that same UID value in this XML:
+
+```xml
+	<osgix:managed-service-factory factory-pid="net.solarnetwork.node.power.foobar" ...>
+```
+
+and
+
+```xml
+			<beans:entry key="settingPid" value="net.solarnetwork.node.power.foobar"/>
+```
 
   [part-one]: First-Bundle-Guide
   [eclipse-ide]: http://www.eclipse.org/
+  [gui-settings]: images/bundle-guide/solarnode-gui-settings.png
   [ss-class-hier]: images/bundle-guide/setting-specifier-class-hierarchy.png
   [eclipse-package-import-props]: images/bundle-guide/eclipse-o-s-context-import-properties.png
+  [osgi-blueprint]: http://wiki.osgi.org/wiki/Blueprint
+  [eclipse-gemini-blueprint]: http://www.eclipse.org/gemini/blueprint/
+  [config-admin]: http://blog.osgi.org/2010/06/how-to-use-config-admin.html
+  [gui-foobar-component]: images/bundle-guide/solarnode-gui-settings-foobar-component.png
+  
