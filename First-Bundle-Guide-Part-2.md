@@ -21,12 +21,8 @@ The `net.solarnetwork.node.settings.SettingSpecifierProvider` interface defines 
 public interface SettingSpecifierProvider {
 
 	/**
-	 * Get a unique, application-wide setting ID.
-	 * 
-	 * <p>
-	 * This ID must be unique across all setting providers registered within the
-	 * system.
-	 * </p>
+	 * Get a unique, application-wide setting ID. This ID must be unique across all setting 
+	 * providers registered within the system.
 	 * 
 	 * @return unique ID
 	 */
@@ -40,12 +36,8 @@ public interface SettingSpecifierProvider {
 	String getDisplayName();
 
 	/**
-	 * Get a MessageSource to localize the setting text.
-	 * 
-	 * <p>
-	 * This method can return <em>null</em> if the provider does not have any
-	 * localized resources.
-	 * </p>
+	 * Get a MessageSource to localize the setting text. This method can return <em>null</em> 
+	 * if the provider does not have any localized resources.
 	 * 
 	 * @return the MessageSource, or <em>null</em>
 	 */
