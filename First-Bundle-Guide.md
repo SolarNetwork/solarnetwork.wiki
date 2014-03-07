@@ -2,7 +2,6 @@ This guide explains how to create your first SolarNetwork OSGi bundle, using the
 
  1. Creating a SolarNode OSGi bundle project for capturing power data (e.g. Wh generated) from a fake source
  2. Creating an associated JUnit unit test bundle project
- 3. Adding support for the SolarNode web GUI configuration
 
 # Eclipse Setup
 
@@ -320,7 +319,11 @@ That means you haven't configured the necessary **log4j.properties** file for lo
 	Mar-07 11:21:10 DEBUG node.power.foobar.test.FoobarDatumDataSourceTests - Got Wh reading: 107
 	Mar-07 11:21:10 DEBUG node.power.foobar.test.FoobarDatumDataSourceTests - Got Wh reading: 115
 
+# Continue...
 
+We've got some working code now, but it still isn't integrated into SolarNode. Continue to [part two][part-two] to see how that works.
+
+  [part-two]: First-Bundle-Guide-Part-2
   [eclipse-ide]: http://www.eclipse.org/
   [solarnode-dev-guide]: SolarNode-Development-Guide 
   [img-new-project]: images/bundle-guide/eclipse-new-plugin-project.png
