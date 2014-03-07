@@ -49,6 +49,7 @@ public interface SettingSpecifierProvider {
 	 * @return list of {@link SettingSpecifier}
 	 */
 	List<SettingSpecifier> getSettingSpecifiers();
+}
 ```
 
 The `getSettingUID()` method defines a unique ID for the configurable component. By convention the class name of the component (or a derivative of it) is often used as the ID.
