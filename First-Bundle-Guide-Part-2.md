@@ -261,7 +261,7 @@ Now we're ready to start up the SolarNode application in Eclipse. If you haven't
  * `net.solarnetwork.node.power.dao.jdbc`
  * `net.solarnetwork.node.power.foobar`
  * `net.solarnetwork.node.settings.ca`
- * `net.solarnetwork.node.setup`
+ * `net.solarnetwork.node.setup.developer`
  * `net.solarnetwork.node.setup.web`
 
 You can also keep the following unit test projects open, as we're working with them:
@@ -278,13 +278,39 @@ Now launch the _SolarNetwork_ OSGi platform (via **Run > Run Configurations...**
 	Mar-08 13:53:46 INFO  org.springframework.web.servlet.DispatcherServlet - FrameworkServlet 'setup': initialization completed in 22 ms
 	Mar-08 13:53:58 INFO  org.springframework.scheduling.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now, after delay of 60 seconds
 	Mar-08 13:53:58 INFO  org.quartz.core.QuartzScheduler - Scheduler Solar Node_$_NON_CLUSTERED started.
-	
-Shortly afterwards, once per minute, you should see messages like this:
+
+# Configure a Foobar Power component
+
+The SolarNode application is now running, but it won't be collecting any samples from the `FoobarDatumDataSource` yet because we haven't configured an instance of one yet. To do that, open a web browser and point it at [http://localhost:8080/setup](http://localhost:8080/setup).
+
+**Note** that that is the default port configuration for the SolarNode web server. You may have configured this to something else. The Eclipse Console will have printed out messages regarding the port the server is listening on.
+
+You should see a screen like this:
+
+![][setup-gui-hello]
+
+Click on the **Settings** link at the top, and you'll see a screen like this:
+
+![][gui-settings]
+
+Click on the **Manage** link next to **Foobar Power** and you'll come to the configuration screen for the `FoobarDatumDataSource`, which should look like this:
+
+![][setup-gui-foobar-component-start]
+
+Click on the **Add new Foobar Power configuration** button. The screen will refresh, and then it should look like this:
+
+![][gui-foobar-component]
+
+You've now deployed an instance of the `FoobarDatumDataSource` class into the SolarNode application. If you now return to the Eclipse console and watch for a little while, about once per minute you should see messages where SolarNode is reading samples from this data source, like this:
 
 	Mar-08 13:54:00 DEBUG net.solarnetwork.node.job.DatumDataSourceLoggerJob - Collecting [PowerDatum] from [net.solarnetwork.node.power.foobar.FoobarDatumDataSource@5add9fcc]
 	Mar-08 13:54:00 INFO  net.solarnetwork.node.job.DatumDataSourceLoggerJob - Got Datum to persist: PowerDatum{watts=219,wattHourReading=5}
 
-Your first SolarNode bundle is working, and emitting `PowerDatum` bundles as desired, well done!
+Your first SolarNode bundle is working, and emitting `PowerDatum` bundles as desired, well done! As per the design of the data source, you'll notice for each sample that the `watts` value collected is somewhat random, and the `wattHourReading` will be ever increasing.
+
+# Continue
+
+The next guide (TODO) will refine the bundle to support localized messages and tips for the SolarNode GUI to display.
 
   [part-one]: First-Bundle-Guide
   [eclipse-ide]: http://www.eclipse.org/
@@ -297,3 +323,6 @@ Your first SolarNode bundle is working, and emitting `PowerDatum` bundles as des
   [gui-foobar-component]: images/bundle-guide/solarnode-gui-settings-foobar-component.png
   [debug-in-eclipse]: Debugging-In-Eclipse
   [eclipse-project-explorer]: images/bundle-guide/eclipse-project-explorer.png
+  [setup-gui-hello]: images/bundle-guide/setup-gui-hello.png
+  [setup-gui-foobar-component-start]: images/bundle-guide/solarnode-gui-settings-foobar-component-start.png
+  
