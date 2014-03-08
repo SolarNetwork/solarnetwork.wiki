@@ -13,7 +13,8 @@ This page describes how to view, modify, and contribute to the source code behin
 SolarNode is the distributed component of the SolarNetwork platform, and typically runs on small, low-power computers.
 
 * [SolarNode Development Guide][1] describes how to set up a development environment for the SolarNode application.
-* [Building the SolarNode application][12] shows how to build the SolarNode application 
+* [Building the SolarNode application][12] shows how to build the SolarNode application
+* [First Bundle Guide][13] is a tutorial for developing your first SolarNode OSGi bundle
 
 ## SolarNet Development
 
@@ -36,3 +37,4 @@ SolarDRAS is a centralized demand-response application where SolarNodes can part
   [10]: Debugging-In-Eclipse
   [11]: Build-Guide
   [12]: SolarNode-Build-Guide
+  [13]: First-Bundle-Guide
