@@ -226,7 +226,7 @@ Quite a lot of the start of the XML is simply declaring various namespaces used 
 		<property name="factoryUID" value="net.solarnetwork.node.power.foobar"/>
 ```
 
-This informs the SolarNode application that we have a configurable component, and notice the value is the same as declared in our class:
+The `SettingSpecifierProviderFactory` API informs the SolarNode application that we have a configurable component which allows any number to be configured at runtime. Notice the `factoryUID` value is the same as declared in our class:
 
 ```java
 	@Override
@@ -249,6 +249,42 @@ and
 			<beans:entry key="settingPid" value="net.solarnetwork.node.power.foobar"/>
 ```
 
+# Start up SolarNode
+
+Now we're ready to start up the SolarNode application in Eclipse. If you haven't read through the [Debuging in Eclipse][debug-in-eclipse] guide, read that now and then return here. To simplify things, close all SolarNode projects in Eclipse _except_ the following:
+
+ * `net.solarnetwork.node`
+ * `net.solarnetwork.node.dao.jdbc`
+ * `net.solarnetwork.node.dao.jdbc.derby`
+ * `net.solarnetwork.node.dao.jdbc.derby.ext`
+ * `net.solarnetwork.node.power`
+ * `net.solarnetwork.node.power.foobar`
+ * `net.solarnetwork.node.settings.ca`
+ * `net.solarnetwork.node.setup`
+ * `net.solarnetwork.node.setup.web`
+
+You can also keep the following unit test projects open, as we're working with them:
+
+ * `net.solarnetwork.node.power.foobar.test`
+ * `net.solarnetwork.node.test`
+
+In Eclipse you can hide closed projects from the Project Explorer, which can help you focus on what you're working on. After doing that, you would see something like this:
+
+![][eclipse-project-explorer]
+
+Now launch the _SolarNetwork_ OSGi platform (via **Run > Run Configurations...** for example) and in the Console you should see many messages logged, ending up with this:
+
+	Mar-08 13:53:46 INFO  org.springframework.web.servlet.DispatcherServlet - FrameworkServlet 'setup': initialization completed in 22 ms
+	Mar-08 13:53:58 INFO  org.springframework.scheduling.quartz.SchedulerFactoryBean - Starting Quartz Scheduler now, after delay of 60 seconds
+	Mar-08 13:53:58 INFO  org.quartz.core.QuartzScheduler - Scheduler Solar Node_$_NON_CLUSTERED started.
+	
+Shortly afterwards, once per minute, you should see messages like this:
+
+	Mar-08 13:54:00 DEBUG net.solarnetwork.node.job.DatumDataSourceLoggerJob - Collecting [PowerDatum] from [net.solarnetwork.node.power.foobar.FoobarDatumDataSource@5add9fcc]
+	Mar-08 13:54:00 INFO  net.solarnetwork.node.job.DatumDataSourceLoggerJob - Got Datum to persist: PowerDatum{watts=219,wattHourReading=5}
+
+Your first SolarNode bundle is working, and emitting `PowerDatum` bundles as desired, well done!
+
   [part-one]: First-Bundle-Guide
   [eclipse-ide]: http://www.eclipse.org/
   [gui-settings]: images/bundle-guide/solarnode-gui-settings.png
@@ -258,4 +294,5 @@ and
   [eclipse-gemini-blueprint]: http://www.eclipse.org/gemini/blueprint/
   [config-admin]: http://blog.osgi.org/2010/06/how-to-use-config-admin.html
   [gui-foobar-component]: images/bundle-guide/solarnode-gui-settings-foobar-component.png
-  
+  [debug-in-eclipse]: Debugging-In-Eclipse
+  [eclipse-project-explorer]: images/bundle-guide/eclipse-project-explorer.png
