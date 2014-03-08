@@ -258,6 +258,7 @@ Now we're ready to start up the SolarNode application in Eclipse. If you haven't
  * `net.solarnetwork.node.dao.jdbc.derby`
  * `net.solarnetwork.node.dao.jdbc.derby.ext`
  * `net.solarnetwork.node.power`
+ * `net.solarnetwork.node.power.dao.jdbc`
  * `net.solarnetwork.node.power.foobar`
  * `net.solarnetwork.node.settings.ca`
  * `net.solarnetwork.node.setup`
