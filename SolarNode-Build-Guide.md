@@ -96,7 +96,7 @@ You can start up the base system to verify it runs correctly (note that the vers
 	$ java -Xmx48m -Dsn.home=${PWD} -Dderby.system.home=${PWD} \
 		-Dsolarnetwork.pidfile=/tmp/solarnode.pid -jar \
 		app/org.eclipse.osgi-3.8.1.v20120830-144521.jar \
-		-configuration conf -console 4202
+		-configuration conf -console 4202 -clean
 	Listening on port 4202 ... 
 	PID file created: /tmp/solarnode.pid
 	-> DEBUG: EventAdmin: org.apache.felix.eventadmin.CacheSize=30
