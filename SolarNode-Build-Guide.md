@@ -95,7 +95,7 @@ You can start up the base system to verify it runs correctly (note that the vers
 
 	$ java -Xmx48m -Dsn.home=${PWD} -Dderby.system.home=${PWD} \
 		-Dsolarnetwork.pidfile=/tmp/solarnode.pid -jar \
-		app/org.eclipse.osgi_3.6.2.R36x_v20110210.jar \
+		app/org.eclipse.osgi-3.8.1.v20120830-144521.jar \
 		-configuration conf -console 4202
 	Listening on port 4202 ... 
 	PID file created: /tmp/solarnode.pid
