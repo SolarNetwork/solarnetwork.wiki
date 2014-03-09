@@ -1,4 +1,8 @@
-This guide explains how to integrate your first SolarNetwork OSGi bundle into the SolarNode application, using the [Eclipse IDE][eclipse-ide]. If you haven't started from [part one][part-one] you'll want to go back and follow that part first before continuing here. In this part we will:
+This guide explains how to integrate your first SolarNetwork OSGi bundle into the SolarNode application, using the [Eclipse IDE][eclipse-ide]. If you haven't started from [part one][part-one] you'll want to go back and follow that part first before continuing here.
+
+The source for this part of the guide is available in the [solarnetwork-example repository][repo], under the [First-Bundle-Part-2][repo-tag] tag.
+
+In this part we will:
 
  1. Add support for configuring our `DatumDataSource` via the SolarNode Settings API
  2. Add OSGi Blueprint configuration to wire up our `DatumDataSource` into the SolarNode application.
@@ -313,6 +317,8 @@ Your first SolarNode bundle is working, and emitting `PowerDatum` bundles as des
 In [Part 3][part-three] we will refine the bundle to support localized messages and tips for the SolarNode GUI to display.
 
   [part-one]: First-Bundle-Guide
+  [repo]: https://github.com/SolarNetwork/solarnetwork-example
+  [repo-tag]: https://github.com/SolarNetwork/solarnetwork-example/tree/First-Bundle-Part-2/SolarNode/net.solarnetwork.node.power.foobar
   [part-three]: First-Bundle-Guide-Part-3
   [eclipse-ide]: http://www.eclipse.org/
   [gui-settings]: images/bundle-guide/solarnode-gui-settings.png

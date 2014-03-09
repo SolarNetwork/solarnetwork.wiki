@@ -1,8 +1,12 @@
-This guide explains how to add support for localized messages in the Settings API to your _Foobar Power_ SolarNode OSGi bundle. If you haven't read [part two][part-two] you'll want to go back and follow that part first before continuing here. In this part we will:
+This guide explains how to add support for localized messages in the Settings API to your _Foobar Power_ SolarNode OSGi bundle. If you haven't read [part two][part-two] you'll want to go back and follow that part first before continuing here.
+
+The source for this part of the guide is available in the [solarnetwork-example repository][repo], under the [First-Bundle-Part-3][repo-tag] tag.
+
+In this part we will:
 
  1. Add Spring `MessageSource` configuration
  2. Add localized message properties
-
+ 
 To see why this is useful, take a closer look at how the SolarNode GUI rendered our component in [part two][part-two] of our guide:
 
 ![][missing-i18n]
@@ -114,6 +118,8 @@ That is much better indeed, as far as users will be concerned.
 The next guide (TODO) will show how to add an Apache Ant build script so the bundle can be built from the command line.
 
   [part-two]: First-Bundle-Guide-Part-2
+  [repo]: https://github.com/SolarNetwork/solarnetwork-example
+  [repo-tag]: https://github.com/SolarNetwork/solarnetwork-example/tree/First-Bundle-Part-3/SolarNode/net.solarnetwork.node.power.foobar
   [missing-i18n]: images/bundle-guide/solarnode-gui-label-sans-i18n.png
   [message-source]: http://docs.spring.io/spring/docs/3.1.x/javadoc-api/org/springframework/context/MessageSource.html
   [resource-bundle-message-source]: http://docs.spring.io/spring/docs/3.1.x/javadoc-api/org/springframework/context/support/ResourceBundleMessageSource.html
