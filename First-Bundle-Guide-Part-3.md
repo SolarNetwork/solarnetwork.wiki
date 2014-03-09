@@ -105,10 +105,6 @@ We've added two properties here: **sourceId.key** and **sourceId.desc**. The Sol
 
 Now you can start up (or restart if still running) the **SolarNetwork** OSGi runtime in Eclipse, and then refresh the [detail screen][gui-settings-detail] in your browser. You should now see the following:
 
-![][i18n-title-list]
-
-The SolarNode GUI uses the supplied `title` message in place of the one defined in the XML configuration. If you click on the **Manage** button to view the detail screen for this component, you should see the following:
-
 ![][i18n-prop-detail]
 
 That is much better indeed, as far as users will be concerned.
