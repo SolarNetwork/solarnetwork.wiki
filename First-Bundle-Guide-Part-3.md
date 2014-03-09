@@ -67,7 +67,7 @@ The SolarNode GUI uses the supplied `title` message in place of the one defined 
 
 ![][i18n-title-detail]
 
-If this doesn't reinforcing the name of our inverter in user's minds I'm not sure what will.
+If this doesn't reinforce the name of our inverter in user's minds I'm not sure what will.
 
 # Add MessageSource configuration for component properties
 
