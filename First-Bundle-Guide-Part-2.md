@@ -310,9 +310,10 @@ Your first SolarNode bundle is working, and emitting `PowerDatum` bundles as des
 
 # Continue
 
-The next guide (TODO) will refine the bundle to support localized messages and tips for the SolarNode GUI to display.
+In [Part 3][part-three] we will refine the bundle to support localized messages and tips for the SolarNode GUI to display.
 
   [part-one]: First-Bundle-Guide
+  [part-three]: First-Bundle-Guide-Part-3
   [eclipse-ide]: http://www.eclipse.org/
   [gui-settings]: images/bundle-guide/solarnode-gui-settings.png
   [ss-class-hier]: images/bundle-guide/setting-specifier-class-hierarchy.png
