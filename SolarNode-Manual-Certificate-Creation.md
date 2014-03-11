@@ -72,7 +72,7 @@ Now generate the CSR. **Note** the `-subj` value is a _reverse_ ordered version 
 	
 This generates the CSR in the file **mynode.csr**.
 
-# Email the CSR to SolarNetwork.
+# Email the CSR to SolarNetwork
 
 Your CSR must be approved by SolarNetwork. Once approved, the signed X.509 certificate will be emailed to you. Save the certificate to a file, e.g. **mynode.crt**.
 
