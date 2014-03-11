@@ -29,37 +29,10 @@ That should produce an XML document like this:
 
 The SolarNetwork service acts as its own [Certification Authority](http://en.wikipedia.org/wiki/Certificate_authority) and as such tools that access it must be told to _trust_ its X.509 certificate. You must save this certificate to a file so you can use it later on. An easy way to do this is to use `openssl`:
 
-	openssl s_client -showcerts -connect in.solarnetwork.net:11444 </dev/null
+	openssl s_client -showcerts -connect in.solarnetwork.net:11444 </dev/null 2>/dev/null \
+		| openssl x509 -out SolarNetworkRootCA.crt
 		
-This will output the certificate chain; the last certificate will be:
-
-	/O=SolarNetwork/OU=SolarNetwork Certification Authority/CN=SolarNetwork Root CA
-	-----BEGIN CERTIFICATE-----
-	MIID7zCCAtegAwIBAgIBATANBgkqhkiG9w0BAQsFADBlMRUwEwYDVQQKEwxTb2xh
-	ck5ldHdvcmsxLTArBgNVBAsTJFNvbGFyTmV0d29yayBDZXJ0aWZpY2F0aW9uIEF1
-	dGhvcml0eTEdMBsGA1UEAxMUU29sYXJOZXR3b3JrIFJvb3QgQ0EwHhcNMTMwMTIw
-	MDAxMDEyWhcNMjEwMTIwMDAxMDEyWjBlMRUwEwYDVQQKEwxTb2xhck5ldHdvcmsx
-	LTArBgNVBAsTJFNvbGFyTmV0d29yayBDZXJ0aWZpY2F0aW9uIEF1dGhvcml0eTEd
-	MBsGA1UEAxMUU29sYXJOZXR3b3JrIFJvb3QgQ0EwggEiMA0GCSqGSIb3DQEBAQUA
-	A4IBDwAwggEKAoIBAQC4XWopWuuiObrsnAT5jjekpGHc+/6T+wGhvuJ536+zSkAa
-	L6ZaEKtPBrmpEH0VsJd5R8v/WjsZQO0jkajWV2lv+ZB1xqgbf04UqfEE6bfBU5xP
-	x1nk/ZUPDB2Ry87hyxwAVh1vz6NIBQgrXd20yfveDwEXH43u9Xt/nNqYQidhG6Fs
-	TsE3mvnygWjwl6gdj7dLL078Dn55naQ0VpaTmy+26uAUPK6YV2WippfdCAO3j6X0
-	gCEvG/vT9bbZ9HP03znJeofgMbj+ySzAkbGTzWhD0szdUXqXITkWvCH3c8AepCll
-	2ZOC5eblDyQ5fVIAYSUafzzBj6+6tYNDitcdHVCfAgMBAAGjgakwgaYwHwYDVR0j
-	BBgwFoAUQONYy4tIvomXxbFIwOLrlfjOmCUwDwYDVR0TAQH/BAUwAwEB/zAOBgNV
-	HQ8BAf8EBAMCAcYwHQYDVR0OBBYEFEDjWMuLSL6Jl8WxSMDi65X4zpglMEMGCCsG
-	AQUFBwEBBDcwNTAzBggrBgEFBQcwAYYnaHR0cDovL2NhLnNvbGFybmV0d29yay5u
-	ZXQ6ODA4MC9jYS9vY3NwMA0GCSqGSIb3DQEBCwUAA4IBAQCDYl5b5NFQ4ut7WZqG
-	99aLfigP6zHaLp+ltWGBdXacH/jYZRJedsjxLDGOx2UGinbW7ZOTCyuFRBBIAdsS
-	KH/84l3KwEM7rK3CODOoeBsA4AlNIaY49NKbETvBDnJOsGfbCaU1fHly7A/G/f0U
-	Ftbicaz8MpWWn1LCeJtxQeREnwkHtcToTKlCGAH8SsaAvQ/QoO9EUP/b+IObjQCo
-	tVGQBzqOBvefm4GDV2BZY5Zj1QuKZcfy2OSviCGxy4aXsQO0tNo/pgklY0DIc6XK
-	Q4GIctOWR07MnGeNzeyogRxfweSy7po7mHb23qK4wJ9tWMKlmdJnrKGHGf+Pazoj
-	glzU
-	-----END CERTIFICATE-----
-
-Save that text to a file named **SolarNetworkRootCA.crt**. Alternatively you can use a web browser, such as Firefox, to connect to `https://in.solarnetwork.net:11444` and save the certificate to a file. Note that browsers will present a warning about the connection being _untrusted_ because it is not signed by a recognized CA.
+This will save the certificate to a file named **SolarNetworkRootCA.crt**. Alternatively you can use a web browser, such as Firefox, to connect to `https://in.solarnetwork.net:11444` and save the certificate to a file. Note that browsers will present a warning about the connection being _untrusted_ because it is not signed by a recognized CA.
 
 # Confirm SolarNode association and obtain node ID
 
