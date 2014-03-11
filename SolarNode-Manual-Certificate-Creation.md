@@ -42,6 +42,8 @@ Post the **confirmationKey** and **username** parameters to `https://in.solarnet
 		-d 'key= 7fc63f44508bbc909cf34a1808681b8bdf3e29c3a7ae3618b66364e08d8f1f7e' \
 		-d 'username=test@localhost' \
 		https://in.solarnetwork.net:11444/solaruser/associate.xml
+		
+**Note** if the command fails with an error like _curl: (60) SSL certificate problem: Invalid certificate chain_ you can add the `-k` flag to the command to allow curl to process the request anyway.
 
 That will return an XML document that contains your new node's assigned ID as well as the required X.509 subject name, for example:
 
