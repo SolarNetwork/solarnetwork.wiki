@@ -1,4 +1,4 @@
-# Node OS Setup Guide Debian 7
+# SolarNode OS Setup Guide Debian 7
 
 This guide describes the steps I took to create a "minimal" Debian 7 based system with base SolarNode deployment configured on an eBox 3300 (NorhTec JrMX) computer. The overall goals were these:
 
