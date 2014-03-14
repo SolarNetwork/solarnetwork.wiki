@@ -99,7 +99,13 @@ Now I manually removed and added the software I deemed appropriate for the node.
 4. Install monit
   1. `apt-get install monit`
   2. Configure `/etc/default/monit` to enable, e.g. **START=yes**
-  3. Configure `/etc/monit/monitrc` with startup delay, e.g. **set daemon 120 with start delay 240**; change state path to **/var/run** from **/var/lib**.
+  3. Configure `/etc/monit/monitrc` with startup delay, e.g. **set daemon 120 with start delay 240**; change the `statefile`, `idfile`, and `eventqueue basedir` paths to start with **/var/run** instead of **/var/lib**, e.g.
+  
+  		set idfile /var/run/monit/id
+  		set statefile /var/run/monit/state
+  		set eventqueue
+  			basedir /var/run/monit/events
+  		
   4. Add `/etc/init.d/monit-prep.sh` script that makes sure **/var/run/monit** exists at startup, as `/var/run` is a **tmpfs** filesystem.
 
 			#!/bin/sh
@@ -127,10 +133,12 @@ Now I manually removed and added the software I deemed appropriate for the node.
 				mkdir -p $EDIR
 				chmod 700 $EDIR
 			fi 
-			
+
 			exit 0
 
-  5. `update-rc.d monit-prep.sh defaults`
+  5. `chmod 755 /etc/init.d/monit-prep.sh`
+
+  6. `update-rc.d monit-prep.sh defaults`
 
 5. Install OpenNTPD
 
