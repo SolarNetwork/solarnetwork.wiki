@@ -12,7 +12,7 @@ This guide describes the steps I took to create a "minimal" Raspbian based syste
 
 With these goals in mind, let's dive in. Raspbian comes pre-configured as an OS disk image already, so our tasks mainly consist of removing packages not meeting our requirements and tweaking some settings a bit. 
 
-_Note: Binary images for the **SolarNode OS** are also available here: <http://sourceforge.net/projects/solarnetwork/files/solarnode> These are great if you are after a quick OS setup (but they do not always contain the latest updates), if you want the latest and greatest you should continue reading below._
+_Note: Binary images for the **SolarNode Raspbian OS** are also available here: <http://sourceforge.net/projects/solarnetwork/files/solarnode/pi> These are great if you are after a quick OS setup (but they do not always contain the latest updates), if you want the latest and greatest you should continue reading below._
 
 # Download Raspbian and copy to SD card
 
