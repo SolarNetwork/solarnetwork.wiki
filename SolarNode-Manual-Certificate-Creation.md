@@ -92,3 +92,70 @@ GZIP-compressed data can be sent as well, to conserve bandwidth. Assuming you to
 	  -H 'Content-Encoding: gzip' \
 	  --data-binary @upload.xml.gz  \
 	  https://in.solarnetwork.net:11444/solarin/bulkCollector.do
+
+# Manually associate SolarNode
+
+If you later decide you'd like to run the SolarNode application, you'll have to manually import your certificate with the following steps:
+
+ 1. Convert your private key and certificate into a PKCS12 file. **Note** you will need to set a password on the PKCS12 file.
+ 
+ 		openssl pkcs12 -export -in mynode.crt -inkey mynode.key -out mynode.p12 -name node
+
+ 2. Convert the PKCS12 file into JKS file. **Note** you will need to enter the PKCS12 file password from the previous command, **and** you will need to set both a "store" password and a "key" password for the new JKS file. You **must** use the same password for both.
+
+ 		keytool -importkeystore -destkeystore mynode.jks -srckeystore mynode.p12 -srcstoretype PKCS12
+ 		
+   You should see output like the following:
+   
+ 		Enter destination keystore password:  
+		Re-enter new password: 
+		Enter source keystore password:  
+		Entry for alias node successfully imported.
+		Import command completed:  1 entries successfully imported, 0 entries failed or cancelled
+
+ 3. Import the SolarNetwork CA certificate into the JKS file as the **ca** alias.
+ 
+ 		keytool -import -trustcacerts -alias ca -file SolarNetworkRootCA.crt -keystore mynode.jks
+ 		
+ 	You should see output like the following (type **yes** when prompted):
+ 	
+		Enter keystore password:  
+		Owner: CN=SolarNetwork Root CA, OU=SolarNetwork Certification Authority, O=SolarNetwork
+		Issuer: CN=SolarNetwork Root CA, OU=SolarNetwork Certification Authority, O=SolarNetwork
+		...
+
+		Trust this certificate? [no]:  yes
+		Certificate was added to keystore
+
+ 4. Create a manual SolarNode restore archive. The archive will contain your JKS file and various settings SolarNode requires to communicate with SolarNetwork.
+    
+    1. Create a directory **restore-archive** to contain the archive data, with two subdirectories named **net.solarnetwork.node.settings.ca.CASettingsService** and **net.solarnetwork.node.setup.impl.DefaultKeystoreService**.
+    
+    		mkdir restore-archive
+    		mkdir restore-archive/net.solarnetwork.node.settings.ca.CASettingsService
+    		mkdir restore-archive/net.solarnetwork.node.setup.impl.DefaultKeystoreService
+    		
+    2. Copy your JKS file to **restore-archive/net.solarnetwork.node.setup.impl.DefaultKeystoreService/node.jks**.
+    
+    		cp mynode.jks restore-archive/net.solarnetwork.node.setup.impl.DefaultKeystoreService/node.jks
+    
+    3. Create a CSV text file named **restore-archive/net.solarnetwork.node.settings.ca.CASettingsService/settings.csv** with the following content, replacing things in `<>` with your details, and all records can use any date for the **modeified** column:
+    
+			key,type,value,flags,modified
+			solarnode.id,solarnode.setup,<nodeId>,0,2013-03-16 12:00:00
+			solarnode.keystore.pw,solarnode.setup,"<JKS password>",0,2013-03-16 12:00:00
+			solarnode.solarnet.confirmation,solarnode.setup,<confirmationKey>,0,2013-03-16 12:00:00
+			solarnode.solarnet.forceTLS,solarnode.setup,true,0,2013-03-16 12:00:00
+			solarnode.solarnet.host,solarnode.setup,in.solarnetwork.net,0,2013-03-16 12:00:00
+			solarnode.solarnet.port,solarnode.setup,11444,0,2013-03-16 12:00:00
+   
+    4. Zip up the directories **under** `restore-archive`. Don't include the `restore-archive` directory in your zip archive:
+    
+    		cd restore-archive
+			zip -r ../mynode-restore-archive.zip *
+			adding: net.solarnetwork.node.settings.ca.CASettingsService/ (stored 0%)
+			adding: net.solarnetwork.node.settings.ca.CASettingsService/settings.csv (deflated 49%)
+			adding: net.solarnetwork.node.setup.impl.DefaultKeystoreService/ (stored 0%)
+			adding: net.solarnetwork.node.setup.impl.DefaultKeystoreService/node.jks (deflated 12%)
+
+ 5. Upload **mynode-restore-archive.zip** to your node's setup screen (<http://mynode:8080/setup/associate/restore>). When the restore completes, you should see a successful message, and must now restart the SolarNode service for the changes to take effect. Once SolarNode has been restarted, you can navigate to the normal setup screen <http://mynode:8080/setup>. Your certificate should appear in the **Certificates** screen.
