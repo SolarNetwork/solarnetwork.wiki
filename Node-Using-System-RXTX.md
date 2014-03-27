@@ -20,5 +20,5 @@ After installing the **librxtx-java** package, create a symlink to `/usr/share/j
 
 ## FreeBSD
 
-Installing the **comms/rxtx** port, which automatically puts the JAR and shared library into the JRE directly. Note that the port might not support the OpenJDK 7 port, and might require OpenJDK 6.
+Installing the **comms/rxtx** port, which automatically puts the JAR and shared library into the JRE directly. Note that the port might default to installing in the Java 6 JRE. To use a Java 7 JRE, for example, add `JAVA_VERSION=1.7+` to the `make` command.
 
