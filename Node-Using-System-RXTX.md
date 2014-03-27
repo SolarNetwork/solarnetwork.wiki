@@ -18,6 +18,10 @@ After installing the **librxtx-java** package, create a symlink to `/usr/share/j
 	ln -s /usr/share/java/RXTXcomm.jar \
 	/usr/lib/jvm/java-7-openjdk-i386/jre/lib/ext/RXTXcomm.jar
 
+Then you must add the following to your `solarnode` startup script's `JVM_ARGS`:
+
+	-Djava.library.path=/usr/lib/jni
+
 ## FreeBSD
 
 Installing the **comms/rxtx** port, which automatically puts the JAR and shared library into the JRE directly. Note that the port might default to installing in the Java 6 JRE. To use a Java 7 JRE, for example, add `JAVA_VERSION=1.7+` to the `make` command.
