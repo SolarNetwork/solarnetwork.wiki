@@ -461,11 +461,11 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 	</tr>
 	<tr>
 		<th><code>startDate</code></th>
-		<td>The starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.</td>
+		<td>The starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>endDate</code></th>
-		<td>The ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.</td>
+		<td>The ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>aggregate</code></th>
