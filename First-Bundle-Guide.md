@@ -33,7 +33,7 @@ That's all you need to configure to get started, so click **Finish** now.
 
 # SolarNode datum
 
-SolarNode collects samples of data from sensors, meters, etc. and refers to each sample as a _datum_. SolarNode provides a basic API all datum are required to implement, `net.solarnetwork.node.Datum`, which looks like this:
+SolarNode collects samples of data from sensors, meters, etc. and refers to each sample as a _datum_. SolarNode provides a basic API all datum are required to implement, `net.solarnetwork.node.domain.Datum`, which looks like this:
 
 ```java
 public interface Datum {
@@ -97,7 +97,7 @@ SolarNode defines two APIs for classes that can sample data and produce `Datum` 
 These APIs are very simple: they return the type of datum they can produce and they return new datum instances of that `Datum` when asked. The general idea is that SolarNode will periodically query the data source for new data, so all we need to do is provide that data when asked. To keep things simple, we'll implement just `net.solarnetwork.node.DatumDataSource`, which looks like this:
 
 ```java
-public interface DatumDataSource<T extends Datum> {
+public interface DatumDataSource<T extends Datum> extends Identifiable {
 
 	/**
 	 * Get the class supported by this DataSource.
@@ -113,6 +113,30 @@ public interface DatumDataSource<T extends Datum> {
 	 * @return Datum
 	 */
 	T readCurrentDatum();
+
+}
+```
+
+You'll notice that `DatumDataSource` extends `net.solarnetwork.node.Identifiable`, which is another pretty simple API used by the SolarNode framework to support selecting specific service instances for specific tasks. We won't worry much about this API for the purposes of this guide, but the API looks like this:
+
+```java
+public interface Identifiable {
+
+	/**
+	 * Get a unique identifier for this service. This should be meaningful to
+	 * the service implementation.
+	 * 
+	 * @return unique identifier (should never be <em>null</em>)
+	 */
+	String getUID();
+
+	/**
+	 * Get a grouping identifier for this service. This should be meaningful to
+	 * the service implementation.
+	 * 
+	 * @return a group identifier, or <em>null</em> if not part of any group
+	 */
+	String getGroupUID();
 
 }
 ```
@@ -133,6 +157,7 @@ This guide will not go into details on OSGi, but for our bundle to have access t
 Click on the **Add...** button, and use the search field to add the following packages:
 
 * `net.solarnetwork.node`
+* `net.solarnetwork.node.domain`
 * `net.solarnetwork.node.power`
 * `net.solarnetwork.node.support`
 * `org.slf4j`
@@ -233,7 +258,6 @@ Click the **Next >** button, and on the next screen fill in the OSGi bundle info
 
 Finally click the **Finish** button and Eclipse will create the project and open the project's manifest editor. We'll be unit testing with JUnit 4 and making use of the `net.solarnetwork.node.test` project, and as such need to add the following package imports:
 
- * `net.solarnetwork.node`
  * `net.solarnetwork.node.test`
  * `org.junit`
  * `org.junit.runner`
