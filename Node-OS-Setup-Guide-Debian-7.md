@@ -276,9 +276,22 @@ Sometimes the networking on a node can be unreliable. Using ifplugd can help ens
 2. Edit `/etc/default/ifplugd`, and update the INTERFACES setting, e.g. **INTERFACES="lan0 wlan0"**
 3. Check `/etc/network/interfaces` to ensure the ones managed by ifplugd don't have auto set, e.g. comment out (or remove) lines like **#auto wlan0**.
 
+## Delete SSH key and set up to get created at boot
+
+If you're creating this as an image for many nodes to copy from, then you should delete the SSH key Debian generated for you, and add a small script to recreate the keys the next time the OS boots. First, delete the keys:
+
+	rm -f /etc/ssh/ssh_host_*
+	
+Then, add the following to `/etc/rc.local` (before the final `exit 0` line):
+
+	# Make sure SSH keys are generated if they don't exist
+	if [ -f /etc/ssh/sshd_config -a ! -f /etc/ssh/ssh_host_rsa_key ]; then
+		dpkg-reconfigure openssh-server
+	fi
+
 ## Clean Up
 
-As a final clean up, run `apt-get clean`.
+As a final clean up to free space, run `apt-get clean`.
 
 ## Install base SolarNode platform
 
