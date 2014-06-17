@@ -44,3 +44,15 @@ You can then run `yasdishell` like
 	yasdishell ~/conf/yasdi.ini
 
 Note that after modifying `~/.profile` you might need to log out and back in to pick up the change.
+
+## Note on yasdi4j shared libraries
+
+For the JVM to load the shared yasdi4j shared library included in the `net.solarnetwork.external.yasdi4j`
+bundle, the file system the bundle is deployed to must support executables. If the runtime file system is 
+a in-memory file system, such as `/run/shm` as configured in Debian Linux, often it is not configured
+with executable support and must be changed. In this Debian example, you could add an entry to 
+`/etc/fstab` like this:
+
+	tmpfs     /run/shm  tmpfs     rw,nosuid,nodev,exec,relatime,size=50%    0    0
+
+The only difference here is the addition of the `exec` mount option.
