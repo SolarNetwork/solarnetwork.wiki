@@ -11,7 +11,7 @@ libraries directly into YASDI, please chime in!
  
 ## Getting yasdi libraries
 
-The `libyassdi-linux-i386.tgz` archive included in the `net.solarnetwork.external.yasdi4j/example` directory
+The `libyasdi-linux-i386.tgz` archive included in the `net.solarnetwork.external.yasdi4j/example` directory
 contains the compiled shared libraries and the `yasdishell` program.
 Expand this into solar's home directory like
 
