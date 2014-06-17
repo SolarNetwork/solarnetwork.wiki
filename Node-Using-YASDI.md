@@ -1,6 +1,6 @@
 # Using YASDI in SolarNode
 
-SolarNode can make use of the SMA [YASDI](http://www.sma.de/en/products/monitoring-systems/yasdi.html) framework to communicate with SMA inverters. SolarNode provides a yasdi4j bundle (`net.solarnetwork.external.jasdi4j`) which uses JNI to access the yasdi dynamic library.
+SolarNode can make use of the SMA [YASDI](http://www.sma.de/en/products/monitoring-systems/yasdi.html) framework to communicate with SMA inverters. SolarNode provides a yasdi4j bundle (`net.solarnetwork.external.yasdi4j`) which uses JNI to access the yasdi dynamic library.
 
 Unfortunately, the YASDI driver libraries will not load from the
 bundle because **libyasdi** calls `dlopen`. It must be installed in a location 
