@@ -269,6 +269,21 @@ Finally, edit `/etc/network/interfaces` to rename all references to **eth0** to 
 	allow-hotplug lan0
 	iface lan0 inet dhcp
 
+
+### Alternative udev rule file to support multiple ethernet devices
+
+The previous udev rules will only work for the first ethernet device, unfortunately. If you must support multiple ethernet devices, you can take a slightly different approach, and create a `/etc/udev/rules.d/lan-count.sh` script containing:
+
+	#!/bin/sh
+	egrep '[^w]lan[0-9]+' /proc/net/dev |wc -l
+
+Make sure it is executable, i.e. `chmod 755 /etc/udev/rules.d/lan-count.sh`. Then update the first line in `/etc/udev/rules.d/a10-solarnode.rules` so the contents look like this:
+
+	# Rename network interfaces NOT using MAC addresses, so this image can be copied to other devices
+	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", PROGRAM="/etc/udev/rules.d/lan-count.sh", NAME:="lan%c"
+	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="wlan*", NAME="wlan%n"
+
+
 ## Remove extra console ttys
 
 Free up RAM by disabling some extra console TTYs. Edit `/etc/inittab` and comment out the TTYs you don't need, e.g.
