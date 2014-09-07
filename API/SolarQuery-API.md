@@ -405,7 +405,7 @@ For example:
 	"nodeId": 30,
 	"sourceId": "Main",
 	"localDate": "2014-02-03",
-	"localTime": "08:06"
+	"localTime": "08:06",
 	"watts": 1065.228,
 	"wattHours": 12775.876,
 	"tags": [
