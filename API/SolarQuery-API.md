@@ -955,10 +955,20 @@ The following additional properties will be returned:
 		<td>string</td>
 		<td>The time of the datum, in a <code>HH:mm</code> pattern in the node's local time zone.</td>
 	</tr>
+	<tr>
+		<th><i>samples</i></th>
+		<td>varies</td>
+		<td>The general node datum <b>samples</b> <code>a</code>, <code>i</code>, and <code>s</code> objects will have their properties returned <i>directly
+		    on the response object</i>.</td>
+	</tr>
+	<tr>
+		<th>tags</th>
+		<td>array</td>
+		<td>An array of associated tag string values.</td>
+	</tr>
 </table>
 
-The `samples` object properties `a`, `i`, and `s` will have their values directly returned on the response object.
-The `t` array will be returned as a `tags` property. For example:
+An example response object looks like this:
 
 ```json
 {
