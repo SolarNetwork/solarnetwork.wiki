@@ -79,6 +79,10 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 		
 4. Edit `/etc/default/tmpfs` and set **RAMTMP=yes** to enable /tmp as a RAM filesystem.
 
+5. Disable persistent history in bash, by editing `/etc/bash.bashrc` and adding
+	
+		unset HISTFILE
+
 ## Software setup
 
 Now I manually removed and added the software I deemed appropriate for the node.
@@ -92,11 +96,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install localepurge
 
-3. Install sshd
-
-		apt-get install ssh
-
-4. Install monit
+3. Install monit
   1. `apt-get install monit`
   2. Configure `/etc/default/monit` to enable, e.g. **START=yes**
   3. Configure `/etc/monit/monitrc` with startup delay, e.g. **set daemon 120 with start delay 240**; change the `statefile`, `idfile`, and `eventqueue basedir` paths to start with **/var/run** instead of **/var/lib**, e.g.
@@ -140,28 +140,57 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
   6. `update-rc.d monit-prep.sh defaults`
 
+4. Install sshd
+
+  1. `apt-get install ssh`
+  3. Add a Monit script to keep `sshd` running:
+  
+	 check process sshd with pidfile /var/run/sshd.pid
+	   group system
+	   group sshd
+	   start program = "/etc/init.d/ssh start"
+	   stop  program = "/etc/init.d/ssh stop"
+	   if failed host localhost port 22 with proto ssh then restart
+	   if 5 restarts with 5 cycles then timeout
+	   depend on sshd_bin
+	   depend on sftp_bin
+	   depend on sshd_rc
+
+	 check file sshd_bin with path /usr/sbin/sshd
+	   group sshd
+	   include /etc/monit/templates/rootbin
+
+	 check file sftp_bin with path /usr/lib/openssh/sftp-server
+	   group sshd
+	   include /etc/monit/templates/rootbin
+
+	 check file sshd_rc with path /etc/ssh/sshd_config
+	   group sshd
+	   include /etc/monit/templates/rootrc
+
+
 5. Install OpenNTPD
 
   1. `apt-get install openntpd`
   2. Edit `/etc/default/openntpd` and add `-s` to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
   3. With the **-s** flag, if NTP can't connect to the network it can prevent the node from booting for a long time. Instead of letting the OS start OpenNTP, we can let Monit do this later on. Run `update-rc.d openntpd remove` to remove it from system startup, then create a Monit script `/etc/monit/conf.d/openntpd` with the following:
   
-			check process openntpd matching /usr/sbin/ntpd
-				group system
-				group ntpd
-				start program = "/etc/init.d/openntpd start"
-				stop  program = "/etc/init.d/openntpd stop"
-				if 4 restarts within 12 cycles then timeout
-				depend ntpd_bin
-				depend ntpd_rc
+	check process openntpd matching /usr/sbin/ntpd
+		group system
+		group ntpd
+		start program = "/etc/init.d/openntpd start"
+		stop  program = "/etc/init.d/openntpd stop"
+		if 4 restarts within 12 cycles then timeout
+		depend ntpd_bin
+		depend ntpd_rc
 
-			 check file ntpd_bin with path /usr/sbin/ntpd
-			   group ntpd
-			   include /etc/monit/templates/rootbin
+	check file ntpd_bin with path /usr/sbin/ntpd
+		group ntpd
+		include /etc/monit/templates/rootbin
 
-			 check file ntpd_rc with path /etc/init.d/openntpd
-			   group ntpd
-			   include /etc/monit/templates/rootbin
+	check file ntpd_rc with path /etc/init.d/openntpd
+		group ntpd
+		include /etc/monit/templates/rootbin
 
 6. Remove nano and docs
 
@@ -318,7 +347,10 @@ Then, add the following to `/etc/rc.local` (before the final `exit 0` line):
 
 ## Clean Up
 
-As a final clean up to free space, run `apt-get clean`.
+As a final clean up to free space, run `apt-get clean`. The `sfill` program, available in the
+*secure-delete* package, can help make compressed images created with `dd` smaller by forcing
+all unused blocks to `0`. Run `sfill -f -z -I -ll /` to zero out all unused space. This can
+take some time to run.
 
 ## Install base SolarNode platform
 
