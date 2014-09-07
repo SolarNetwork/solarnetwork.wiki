@@ -473,8 +473,7 @@ See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for p
 	</tr>
 	<tr>
 		<th><code>type</code></th>
-		<td>The datum type to query for. This parameter is <b>deprecated</b> in favor of the 
-		    <code>sourceIds</code> parameter and will be removed at some point. If this parameter is provided, the <code>sourceIds</code> parameter is ignored.</td>
+		<td>The datum type to query for.</td>
 	</tr>
 	<tr>
 		<th><code>startDate</code></th>
@@ -542,7 +541,7 @@ The response contains an array of aggregated datum objects. All datum objects co
 
 ### Consumption response object
 
-This type of object is only returned if the **deprecated** `type=Consumption` parameter is provided. The following additional properties will be returned:
+The following additional properties will be returned:
 
 <table>
 	<tr>
@@ -559,7 +558,7 @@ This type of object is only returned if the **deprecated** `type=Consumption` pa
 
 ### Power response object
 
-This type of object is only returned if the **deprecated** `type=Power` parameter is provided. The following additional properties will be returned:
+The following additional properties will be returned:
 
 <table>
 	<tr>
