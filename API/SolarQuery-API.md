@@ -12,8 +12,6 @@ SolarQuery supports different response data formats, which are based on the **Ac
 
 This method returns information about the span of time data is available for a particular node.
 
-See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
-
 ## Request
 
 <table>
@@ -26,8 +24,14 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 		<td>The ID of the SolarNode</td>
 	</tr>
 	<tr>
+		<th><code>sourceId</code></th>
+		<td>An optional source ID value to limit the result to. If not provided the returned interval represents 
+		    all available node data.</td>
+	</tr>
+	<tr>
 		<th><code>types</code></th>
-		<td>List of datum types to query for the range, separated by commas. If more than one type is specified, the returned interval represents the union of all individual type's intervals.</td>
+		<td>List of datum types to query for the range, separated by commas. If more than one type is specified, the returned interval represents the union of all individual type's intervals. This parameter is <b>deprecated</b> in favor of the 
+		    <code>sourceId</code> parameter and will be removed at some point. If this parameter is provided, the <code>sourceId</code> parameter is ignored.</td>
 	</tr>
 </table>
 
@@ -98,9 +102,7 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 
 # Reportable sources
 
-This method returns the available *source ID* values for a given node and data type.
-
-See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
+This method returns the available *source ID* values for a given node.
 
 ## Request
 
@@ -115,15 +117,15 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 	</tr>
 	<tr>
 		<th><code>type</code></th>
-		<td>The datum type to query for the available source IDs.</td>
+		<td>The datum type to query for the available source IDs. This parameter is <b>deprecated</b> and will be removed at some point.</td>
 	</tr>
 	<tr>
 		<th><code>start</code></th>
-		<td>An <em>optional</em> start date, in <code>YYYY-MM-dd</code> format in the SolarNode's time zone, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date.</td>
+		<td>An <em>optional</em> start date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>end</code></th>
-		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> format in the SolarNode's time zone, to restrict the query range to. If omitted, the last available data for the SolarNode will be used as the end date.</td>
+		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the most recent available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone.</td>
 	</tr>
 </table>
 
@@ -320,8 +322,6 @@ The response object contains the node's time zone and `day` and `weather` nested
 
 This method returns the most recently posted datum of a specific type for a given SolarNode.
 
-See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
-
 ## Request
 
 <table>
@@ -334,8 +334,15 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 		<td>The ID of the SolarNode</td>
 	</tr>
 	<tr>
+		<th><code>sourceIds</code></th>
+		<td>An optional list of source ID values to limit the returned results to. This parameter may be provided 
+		multiple times to filter the results to multiple source IDs. If not provided, the most recently available
+		data for <i>all</i> sources will be returned.</td>
+	</tr>
+	<tr>
 		<th><code>type</code></th>
-		<td>The datum type to query for the available source IDs.</td>
+		<td>The datum type to query for the most recent data. This parameter is <b>deprecated</b> in favor of the 
+		    <code>sourceIds</code> parameter and will be removed at some point. If this parameter is provided, the <code>sourceIds</code> parameter is ignored.</td>
 	</tr>
 </table>
 
@@ -361,7 +368,7 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 
 ## Response object
 
-The response will contain an array of objects, one for each available *source ID* of the requested datum type. All response objects have the following properties:
+The response will contain an array of objects, one for each available *source ID*. All response objects have the following properties:
 
 <table>
 	<tr>
@@ -386,9 +393,30 @@ The response will contain an array of objects, one for each available *source ID
 	</tr>
 </table>
 
+### General node datum response object
+
+The `samples` object properties `a`, `i`, and `s` will have their values directly returned on the response object.
+The `t` array will be returned as a `tags` property.
+For example:
+
+```json
+{
+	"created": "2014-02-02 21:06:22.122Z",
+	"nodeId": 30,
+	"sourceId": "Main",
+	"localDate": "2014-02-03",
+	"localTime": "08:06"
+	"watts": 1065.228,
+	"wattHours": 12775.876,
+	"tags": [
+	  "consumption"
+	]
+}
+```
+
 ### Consumption response object
 
-For datum of type `Consumption` the following additional properties will be returned:
+This type of object is only returned if the **deprecated** `type=Consumption` parameter is provided. The following additional properties will be returned:
 
 <table>
 	<tr>
@@ -405,7 +433,7 @@ For datum of type `Consumption` the following additional properties will be retu
 
 ### Power response object
 
-For datum of type `Power` the following additional properties will be returned:
+This type of object is only returned if the **deprecated** `type=Power` parameter is provided. The following additional properties will be returned:
 
 <table>
 	<tr>
@@ -420,29 +448,11 @@ For datum of type `Power` the following additional properties will be returned:
 	</tr>
 </table>
 
-### HardwareControl response object
-
-For datum of type `HardwareControl` the following additional properties may be returned (often just one value property is returned for each datum):
-
-<table>
-	<tr>
-		<th>integerValue</th>
-		<td>number</td>
-		<td>An integer value for the control.</td>
-	</tr>
-	<tr>
-		<th>floatValue</th>
-		<td>number</td>
-		<td>A floating-point value for the control.</td>
-	</tr>
-</table>
-
-
 # Aggregated datum query
 
 This method returns time-aggregated datum values.
 
-See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types. See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for possible aggregate types.
+See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for possible aggregate types.
 
 ## Request
 
@@ -456,24 +466,26 @@ See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datu
 		<td>The ID of the SolarNode</td>
 	</tr>
 	<tr>
+		<th><code>sourceIds</code></th>
+		<td>An optional list of source IDs to restrict the results to. This parameter may be provided 
+		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
+	</tr>
+	<tr>
 		<th><code>type</code></th>
-		<td>The datum type to query for.</td>
+		<td>The datum type to query for. This parameter is <b>deprecated</b> in favor of the 
+		    <code>sourceIds</code> parameter and will be removed at some point. If this parameter is provided, the <code>sourceIds</code> parameter is ignored.</td>
 	</tr>
 	<tr>
 		<th><code>startDate</code></th>
-		<td>The starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+		<td>The <i>inclusive</i> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>endDate</code></th>
-		<td>The ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+		<td>The <i>exclusive</i> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>aggregate</code></th>
 		<td>The aggregation type. SolarNet may or may not honor the requested aggregation type. If the requested time span is very large, for example, SolarNet might restrict the aggregate type to <code>Month</code>.</td>
-	</tr>
-	<tr>
-		<th><code>sourceIds</code></th>
-		<td>An optional comma-delimited list of source IDs to restrict the results to. If omitted, data for all available sources will be returned.</td>
 	</tr>
 </table>
 
@@ -525,21 +537,11 @@ The response contains an array of aggregated datum objects. All datum objects co
 		<td>string</td>
 		<td>The time of the datum, in a <code>HH:mm</code> pattern in the node's time zone.</td>
 	</tr>
-	<tr>
-		<th>cost</th>
-		<td>number</td>
-		<td>If available, the monetary cost of the associated aggregated datum.</td>
-	</tr>
-	<tr>
-		<th>currency</th>
-		<td>string</td>
-		<td>If available, the currency code of the cost value.</td>
-	</tr>
 </table>
 
 ### Consumption response object
 
-For datum of type `Consumption` the following additional properties will be returned:
+This type of object is only returned if the **deprecated** `type=Consumption` parameter is provided. The following additional properties will be returned:
 
 <table>
 	<tr>
@@ -556,7 +558,7 @@ For datum of type `Consumption` the following additional properties will be retu
 
 ### Power response object
 
-For datum of type `Power` the following additional properties will be returned:
+This type of object is only returned if the **deprecated** `type=Power` parameter is provided. The following additional properties will be returned:
 
 <table>
 	<tr>
@@ -571,6 +573,25 @@ For datum of type `Power` the following additional properties will be returned:
 	</tr>
 </table>
 
+### General node datum response object
+
+The `samples` object properties `a`, `i`, and `s` will have their values directly returned on the response object.
+The `t` array will be returned as a `tags` property. For example:
+
+```json
+{
+	"created": "2011-10-05 11:00:00.000Z",
+	"nodeId": 30,
+	"sourceId": "Main",
+	"localDate": "2011-10-06",
+	"localTime": "00:00",
+	"watts": 1065.228,
+	"wattHours": 12775.876,
+	"tags": [
+	  "consumption"
+	]
+}
+```
 
 # Price location lookup
 
@@ -877,9 +898,9 @@ Each `location` object contains the following properties:
 </table>
 
 
-# Raw datum query
+# Datum list
 
-This method returns raw (non aggregated) datum values. See [Datum types](SolarQuery-API-enumerated-types#datum-types) for possible datum types.
+This method returns non-aggregated datum values.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition, each datum type supports filtering and sorting the results based on the properties of the datum being queried.
 
@@ -903,6 +924,71 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 </table>
+
+## General node datum
+
+General node datum queries support the following additional request parameters:
+
+<table>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The ID of a single node.</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A list of node IDs. This parameter may be provided multiple times to filter the results to multiple node IDs.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The ID of a single source.</td>
+	</tr>
+	<tr>
+		<th><code>sourceIds</code></th>
+		<td>A list of source IDs to restrict the results to. This parameter may be provided 
+		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
+	</tr>
+</table>
+
+General node datum queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `node`
+ * `source`
+
+### General node datum response
+
+The following additional properties will be returned:
+
+<table>
+	<tr>
+		<th>localDate</th>
+		<td>string</td>
+		<td>The date of the datum, in a <code>YYYY-MM-dd</code> pattern in the node's local time zone.</td>
+	</tr>
+	<tr>
+		<th>localTime</th>
+		<td>string</td>
+		<td>The time of the datum, in a <code>HH:mm</code> pattern in the node's local time zone.</td>
+	</tr>
+</table>
+
+The `samples` object properties `a`, `i`, and `s` will have their values directly returned on the response object.
+The `t` array will be returned as a `tags` property. For example:
+
+```json
+{
+	"created": "2011-10-05 11:00:00.000Z",
+	"nodeId": 30,
+	"sourceId": "Main",
+	"localDate": "2011-10-06",
+	"localTime": "00:00",
+	"watts": 1065.228,
+	"wattHours": 12775.876,
+	"tags": [
+	  "consumption"
+	]
+}
+```
 
 ## Consumption datum
 
@@ -932,6 +1018,69 @@ Consumption queries support the following [sort query parameter](SolarQuery-API-
  * `created`
  * `node`
  * `source`
+
+### Consumption response
+
+This type of object is only returned if the **deprecated** `type=Consumption` parameter is provided. The following additional properties will be returned:
+
+<table>
+	<tr>
+		<th>watts</th>
+		<td>number</td>
+		<td>The measured instantaneous watts. This field may not be present, for example if <code>wattHourReading</code> is present.</td>
+	</tr>
+	<tr>
+		<th>wattHourReading</th>
+		<td>number</td>
+		<td>An instantaneous watt hour reading. This field may not be present, for example if <code>watts</code> is present.</td>
+	</tr>
+</table>
+
+## Power datum
+
+Power queries support the following additional request parameters:
+
+<table>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The ID of a single node.</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A comma-delimited list of node IDs.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The ID of a single source.</td>
+	</tr>
+	<tr>
+		<th><code>sourceIds</code></th>
+		<td>A comma-delimited list of source IDs.</td>
+	</tr>
+</table>
+
+Power queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `node`
+ * `source`
+
+### Power response
+
+This type of object is only returned if the **deprecated** `type=Power` parameter is provided. The following additional properties will be returned:
+
+<table>
+	<tr>
+		<th>watts</th>
+		<td>number</td>
+		<td>The measured instantaneous watts. This field may not be present, for example if <code>wattHourReading</code> is present.</td>
+	</tr>
+	<tr>
+		<th>wattHourReading</th>
+		<td>number</td>
+		<td>An instantaneous watt hour reading. This field may not be present, for example if <code>watts</code> is present.</td>
+	</tr>
+</table>
 
 ## Day/Weather datum
 
@@ -1022,23 +1171,6 @@ Day and weather queries support the following [sort query parameter](SolarQuery-
     }
 }
 ```
-
-## Consumption response object
-
-A `Consumption` object contains the following properties:
-
-<table>
-	<tr>
-		<th>watts</th>
-		<td>number</td>
-		<td>The measured instantaneous watts. This field may not be present, for example if <code>wattHourReading</code> is present.</td>
-	</tr>
-	<tr>
-		<th>wattHourReading</th>
-		<td>number</td>
-		<td>An instantaneous watt hour reading. This field may not be present, for example if <code>watts</code> is present.</td>
-	</tr>
-</table>
 
 ### Day response object
 
@@ -1145,21 +1277,3 @@ This method returns aggregated datum values. This is not a stand-alone endpoint,
 		<td>The <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a>. Not all types are supported for all data types.</td>
 	</tr>
 </table>
-
-## Consumption response object
-
-For datum of type `Consumption` the following additional properties will be returned:
-
-<table>
-	<tr>
-		<th>watts</th>
-		<td>number</td>
-		<td>The average instantaneous watts for the aggregated datum.</td>
-	</tr>
-	<tr>
-		<th>wattHours</th>
-		<td>number</td>
-		<td>The overall watt hours for the aggregated datum.</td>
-	</tr>
-</table>
-
