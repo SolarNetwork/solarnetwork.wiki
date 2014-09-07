@@ -450,7 +450,8 @@ This type of object is only returned if the **deprecated** `type=Power` paramete
 
 # Aggregated datum query
 
-This method returns time-aggregated datum values.
+This method returns time-aggregated datum values. Note this endpoint is **deprecated** in favor of the [Datum list](#datum-list) endpoint,
+and will be removed at some point.
 
 See [Aggregation types](SolarQuery-API-enumerated-types#aggregation-types) for possible aggregate types.
 
@@ -572,26 +573,6 @@ This type of object is only returned if the **deprecated** `type=Power` paramete
 		<td>The overall watt hours for the aggregated datum.</td>
 	</tr>
 </table>
-
-### General node datum response object
-
-The `samples` object properties `a`, `i`, and `s` will have their values directly returned on the response object.
-The `t` array will be returned as a `tags` property. For example:
-
-```json
-{
-	"created": "2011-10-05 11:00:00.000Z",
-	"nodeId": 30,
-	"sourceId": "Main",
-	"localDate": "2011-10-06",
-	"localTime": "00:00",
-	"watts": 1065.228,
-	"wattHours": 12775.876,
-	"tags": [
-	  "consumption"
-	]
-}
-```
 
 # Price location lookup
 
