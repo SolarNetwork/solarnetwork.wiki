@@ -880,7 +880,7 @@ Each `location` object contains the following properties:
 
 # Datum list
 
-This method returns non-aggregated datum values.
+This method returns datum values, either raw data or aggregated if the `aggregation` parameter is provided. 
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition, each datum type supports filtering and sorting the results based on the properties of the datum being queried.
 
@@ -897,11 +897,16 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 	</tr>
 	<tr>
 		<th><code>startDate</code></th>
-		<td>An inclusive starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>endDate</code></th>
 		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>aggregation</code></th>
+		<td>An optional <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a>. Not all types are supported for all data types.
+		    If not provided, then non-aggregated data will be returned.</td>
 	</tr>
 </table>
 
@@ -972,7 +977,7 @@ The `t` array will be returned as a `tags` property. For example:
 
 ## Consumption datum
 
-Consumption queries support the following additional request parameters:
+This type of query is only performed if the **deprecated** `type=Consumption` parameter is provided. Consumption queries support the following additional request parameters:
 
 <table>
 	<tr>
@@ -1018,7 +1023,7 @@ This type of object is only returned if the **deprecated** `type=Consumption` pa
 
 ## Power datum
 
-Power queries support the following additional request parameters:
+This type of query is only performed if the **deprecated** `type=Power` parameter is provided. Power queries support the following additional request parameters:
 
 <table>
 	<tr>
@@ -1238,22 +1243,5 @@ A weather object contains the following properties:
 		<th><code>barometricPressure</code></th>
 		<td>number</td>
 		<td>The barometric pressure, in millibars.</td>
-	</tr>
-</table>
-
-# Aggregated list datum query
-
-This method returns aggregated datum values. This is not a stand-alone endpoint, but rather the same [/list](SolarQuery-API#raw-datum-query) endpoint that returns aggregated results with the `aggregation` parameter is specified. See the documentation for that endpoint for more details.
-
-## Aggregation parameters
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td>/api/v1/{pub,sec}/datum/list</td>
-	</tr>
-	<tr>
-		<th><code>aggregation</code></th>
-		<td>The <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a>. Not all types are supported for all data types.</td>
 	</tr>
 </table>
