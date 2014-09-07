@@ -912,7 +912,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 
 ## General node datum
 
-General node datum queries support the following additional request parameters:
+For general node datum, the <b>type</b> parameter <i>must not be supplied</i>. General node datum queries support the following additional request parameters:
 
 <table>
 	<tr>
