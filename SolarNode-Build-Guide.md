@@ -1,8 +1,37 @@
 If you haven't read the [Building SolarNetwork applications](Build-Guide) page, please read that and then return here.
 
-Some specialized build scripts exist to help build all the bundles necessary for a SolarNode application. These are located in the **solarnetwork-build/solarnode-deploy** directory.
+# Building individual bundles
 
-# SolarNode base Equinox system
+Each bundle includes an Ant build script with the following targets:
+
+<table>
+	<thead>
+		<tr>
+			<th>target</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<th><code>clean</code></th>
+			<td>Delete any build artifacts.</td>
+		</tr>
+		<tr>
+			<th><code>jar</code></th>
+			<td>Compile the bundle classes and assemble into a JAR file.</td>
+		</tr>
+		<tr>
+			<th><code>src-jar</code></th>
+			<td>Assemble a JAR with the bundle's source files.</td>
+		</tr>
+		<tr>
+			<th><code>publish</code></th>
+			<td>Publish the binary and source JARs to the SolarNetwork repository.</td>
+		</tr>
+	</tbody>
+</table>
+
+# Build the SolarNode base Equinox system
 
 A SolarNode _base system_ is a package of bundles and configuration files organized in a way that forms a minimal SolarNode application. You must build a base system at least once, and afterwards you can skip this part when you just want to deploy new or updated feature bundles to your SolarNode system. The _Equinox base system_ is a SolarNode application that runs on the [Eclipse Equinox][equinox] OSGi container.
 
@@ -26,7 +55,7 @@ You can modify some of the settings in the generated base system by creating a *
 		<tr>
 			<th><code>log.file</code></th>
 			<td>Path to the SolarNode application log file.</td>
-			<td><code>/dev/shm/solar/log/solarnode.log</code></td>
+			<td><code>/run/shm/solar/log/solarnode.log</code></td>
 		</tr>
 	</tbody>
 </table>
@@ -116,45 +145,16 @@ You can start up the base system to verify it runs correctly (note that the vers
 
 Here you can see the base system started up. You can also inspect the system log file, which is located at the path specified by the `log.file` build property when you built the base system.
 
-# SolarNode application setup
+# Assemble a SolarNode application
 
 Once you've set up a base Equinox system, you'll run the `archive` task of the **generic/build.xml** Ant build script. This task will assemble the necessary SolarNode bundles tailored specifically for the components you need to deploy to your node.
 
 ## Application build properties
 
-You'll need to create a **generic/build.properties** file that specifies what SolarNode bundles you want to include in your application. An example file exists in **generic/example**:
+You must create a **generic/ivy.xml** file that specifies what SolarNode bundles you want to include in your application. Copy the **generic/example/ivy.xml** file to **generic/ivy.xml** as a starting point. Add `<dependency/>` elements as needed to add in the bundles you want to deploy. For example, to support collecting *power* data from an EnaSolar inverter, you'd want to add:
 
-<table>
-	<thead>
-		<tr>
-			<th>Property</th>
-			<th>Value</th>
-			<th>Example</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<th><code>bundles</code></th>
-			<td>Comma-delimited list of bundle project names.</td>
-			<td><pre># EnaSolar power
-bundles = \
-	net.solarnetwork.common.pki.bc,\
-	net.solarnetwork.node.dao.jdbc.derby,\
-	net.solarnetwork.node.power.dao.jdbc,\
-	net.solarnetwork.node.power.enasolar.ws,\
-	net.solarnetwork.node.price.location.ws,\
-	net.solarnetwork.node.settings.ca,\
-	net.solarnetwork.node.setup,\
-	net.solarnetwork.node.setup.web,\
-	net.solarnetwork.node.upload.bulkxmlwebpost
-</pre></td>
-		</tr>
-	</tbody>
-</table>
-
-You must specify all the components required by the main components you're interested in. In the above example, the main component is __EnaSolar power__ so the `net.solarnetwork.node.power.enasolar.ws` bundle is required; that bundle requires the `net.solarnetwork.node.power.dao.jdbc` bundle. The `net.solarnetwork.node.setup.web` bundle provides the node's web-based setup GUI, which requires the `net.solarnetwork.node.setup`, `net.solarnetwork.node.settings.ca`, and `net.solarnetwork.common.pki.bc` bundles. To upload the data to SolarNet, the `net.solarnetwork.node.upload.bulkxmlwebpost` bundle is required.
-
-Next, you'll need to create the **generic/ivy.xml** Ivy configuration file. This configures the external dependencies required by your selected SolarNode bundles. The **generic/example** directory contains an example to start with.
+	<dependency org="net.solarnetwork.node" name="net.solarnetwork.node.power.dao.jdbc" rev="latest.release"/>
+	<dependency org="net.solarnetwork.node" name="net.solarnetwork.node.power.enasolar.ws" rev="latest.release"/>
 
 ## Building the application
 
@@ -165,15 +165,14 @@ To build the base system, run the `archive` task on the **generic/build.xml** An
 	
 	Buildfile: build.xml
 
+	ivy-init:
+
 	prepare:
 		[mkdir] Created dir: build/assemble
+		[mkdir] Created dir: build/jars
 
-	jar:
-	   [subant] Including bundle net.solarnetwork.common.pki.bc
-	   [subant] Including bundle net.solarnetwork.yasdi4j
-	   [subant] Including bundle net.solarnetwork.node.dao.jdbc.derby
-	   [subant] Including bundle net.solarnetwork.node.hw.sma
-	   [subant] Including bundle net.solarnetwork.node.io.yasdi4j
+	jars:
+	[ivy:resolve] :: Apache Ivy 2.3.0 - 20130110142753 :: http://ant.apache.org/ivy/ ::
 		...
 	
 	archive:
@@ -190,8 +189,6 @@ That produces the **generic/build/node-bundles.tgz** archive, which you can then
 
 ## Other tasks
 
-Over time, as bundle versions evolve, the build task may break because of versioned conflicts (for example, if two versions of the same dependency exist, the build may use the wrong version). To remedy this, run the `clean-jar` task.
-
 The `clean` task will delete the assembled build files from the **generic/build** directory.
 
 The `assemble` task assembles the deployable bundles into the **generic/build/assemble** directory, without the last step of archiving them into a tarball that the `archive` task does.
@@ -200,14 +197,7 @@ The `assemble` task assembles the deployable bundles into the **generic/build/as
 
 To sum all of this up briefly, once you have the build properties and Ivy configuration files configured, the following steps can be used to perform a clean build:
 
-	# get the latest common sources
-	cd solarnetwork-common
-	git pull
-	
-	cd ../solarnetwork-node
-	git pull
-	
-	cd ../solarnetwork-build
+	cd solarnetwork-build
 	git pull
 
 	# create the solarnode-deploy/equinox/build/base-equinox-node.tgz archive
@@ -216,9 +206,8 @@ To sum all of this up briefly, once you have the build properties and Ivy config
 	
 	# create the solarnode-deploy/generic/build/node-bundles.tgz archive
 	cd ../generic
-	ant clean clean-jar archive
+	ant clean archive
 
-**Note** the `clean-jar` task on the generic build. This makes the build slower, but will produce more consisten results as the versions of bundles evolve over time.
 
   [1]: https://github.com/SolarNetwork/solarnetwork-build
   [2]: https://github.com/SolarNetwork/solarnetwork-common
