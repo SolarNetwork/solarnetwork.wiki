@@ -145,28 +145,28 @@ Now I manually removed and added the software I deemed appropriate for the node.
   1. `apt-get install ssh`
   3. Add a Monit script to keep `sshd` running:
   
-	 check process sshd with pidfile /var/run/sshd.pid
-	   group system
-	   group sshd
-	   start program = "/etc/init.d/ssh start"
-	   stop  program = "/etc/init.d/ssh stop"
-	   if failed host localhost port 22 with proto ssh then restart
-	   if 5 restarts with 5 cycles then timeout
-	   depend on sshd_bin
-	   depend on sftp_bin
-	   depend on sshd_rc
+		 check process sshd with pidfile /var/run/sshd.pid
+		   group system
+		   group sshd
+		   start program = "/etc/init.d/ssh start"
+		   stop  program = "/etc/init.d/ssh stop"
+		   if failed host localhost port 22 with proto ssh then restart
+		   if 5 restarts with 5 cycles then timeout
+		   depend on sshd_bin
+		   depend on sftp_bin
+		   depend on sshd_rc
 
-	 check file sshd_bin with path /usr/sbin/sshd
-	   group sshd
-	   include /etc/monit/templates/rootbin
+		 check file sshd_bin with path /usr/sbin/sshd
+		   group sshd
+		   include /etc/monit/templates/rootbin
 
-	 check file sftp_bin with path /usr/lib/openssh/sftp-server
-	   group sshd
-	   include /etc/monit/templates/rootbin
+		 check file sftp_bin with path /usr/lib/openssh/sftp-server
+		   group sshd
+		   include /etc/monit/templates/rootbin
 
-	 check file sshd_rc with path /etc/ssh/sshd_config
-	   group sshd
-	   include /etc/monit/templates/rootrc
+		 check file sshd_rc with path /etc/ssh/sshd_config
+		   group sshd
+		   include /etc/monit/templates/rootrc
 
 
 5. Install OpenNTPD
@@ -175,22 +175,22 @@ Now I manually removed and added the software I deemed appropriate for the node.
   2. Edit `/etc/default/openntpd` and add `-s` to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
   3. With the **-s** flag, if NTP can't connect to the network it can prevent the node from booting for a long time. Instead of letting the OS start OpenNTP, we can let Monit do this later on. Run `update-rc.d openntpd remove` to remove it from system startup, then create a Monit script `/etc/monit/conf.d/openntpd` with the following:
   
-	check process openntpd matching /usr/sbin/ntpd
-		group system
-		group ntpd
-		start program = "/etc/init.d/openntpd start"
-		stop  program = "/etc/init.d/openntpd stop"
-		if 4 restarts within 12 cycles then timeout
-		depend ntpd_bin
-		depend ntpd_rc
+		check process openntpd matching /usr/sbin/ntpd
+			group system
+			group ntpd
+			start program = "/etc/init.d/openntpd start"
+			stop  program = "/etc/init.d/openntpd stop"
+			if 4 restarts within 12 cycles then timeout
+			depend ntpd_bin
+			depend ntpd_rc
 
-	check file ntpd_bin with path /usr/sbin/ntpd
-		group ntpd
-		include /etc/monit/templates/rootbin
+		check file ntpd_bin with path /usr/sbin/ntpd
+			group ntpd
+			include /etc/monit/templates/rootbin
 
-	check file ntpd_rc with path /etc/init.d/openntpd
-		group ntpd
-		include /etc/monit/templates/rootbin
+		check file ntpd_rc with path /etc/init.d/openntpd
+			group ntpd
+			include /etc/monit/templates/rootbin
 
 6. Remove nano and docs
 
