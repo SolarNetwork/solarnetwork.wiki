@@ -145,7 +145,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
   1. `apt-get install ssh`
   3. Add a Monit script to keep `sshd` running:
   
-			 check process sshd with pidfile /var/run/sshd.pid
+			check process sshd with pidfile /var/run/sshd.pid
 			   group system
 			   group sshd
 			   start program = "/etc/init.d/ssh start"
@@ -156,15 +156,15 @@ Now I manually removed and added the software I deemed appropriate for the node.
 			   depend on sftp_bin
 			   depend on sshd_rc
 
-			 check file sshd_bin with path /usr/sbin/sshd
+			check file sshd_bin with path /usr/sbin/sshd
 			   group sshd
 			   include /etc/monit/templates/rootbin
 
-			 check file sftp_bin with path /usr/lib/openssh/sftp-server
+			check file sftp_bin with path /usr/lib/openssh/sftp-server
 			   group sshd
 			   include /etc/monit/templates/rootbin
 
-			 check file sshd_rc with path /etc/ssh/sshd_config
+			check file sshd_rc with path /etc/ssh/sshd_config
 			   group sshd
 			   include /etc/monit/templates/rootrc
 
