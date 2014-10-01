@@ -932,6 +932,12 @@ For general node datum, the <b>type</b> parameter <i>must not be supplied</i>. G
 		<td>A list of source IDs to restrict the results to. This parameter may be provided 
 		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
 	</tr>
+	<tr>
+		<th><code>dataPath</code></th>
+		<td>An optional JavaScript-like object access path to limit the returned data to. Some aggregate levels require this,
+		such as the <code>HourOfDay</code> and <code>DayOfWeek</code> levels. For example, pass <code>i.watts</code> to return
+		just the watts data value in the result JSON.</td> 
+	</tr>
 </table>
 
 General node datum queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
