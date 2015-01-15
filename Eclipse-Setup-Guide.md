@@ -119,7 +119,7 @@ If you will be developing code to contribute to the SolarNetwork project, you sh
 
 # Configure logging
 
-The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **org.springframework.osgi.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and copy the **example/log4j.properties** file to the root of the project.
+The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **net.solarnetwork.org.apache.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and copy the **example/log4j.properties** file to the root of the project.
 
 ![](images/logging-project.png)
 
