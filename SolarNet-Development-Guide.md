@@ -50,6 +50,26 @@ There are SQL setup scripts to create the initial database tables located in the
 
 PostgreSQL administration is beyond the scope of this article. Please see the [PostgreSQL documentation](http://www.postgresql.org/docs/) available online for more information.
 
+### plv8 global startup configuration
+
+SolarNet expects some plv8 functions to be available globally, which means they must be added to plv8's installation-wide function configured by the `plv8.start_proc` database setting in **postgresql.conf**. As this is shared with all databases in the installation, you might have other global functions defined already. All SolarNet global functions are created within a top-level **sn** object, e.g.
+
+		CREATE OR REPLACE FUNCTION public.plv8_startup()
+		  RETURNS void 
+		  LANGUAGE plv8 AS
+		$BODY$
+		'use strict';
+		/**
+		 * @namespace
+		 */
+		this.sn = {
+			...
+		};
+		...
+		$BODY$;
+
+You could easily merge the contents of the **public.plv8_startup()** function defined in **postgres-init-plv8.sql** into your own startup function, as long as you are not already using a top-level object named **sn**.
+
 ## Running or debugging the SolarNet application
 
 See the [Debugging SolarNetwork with Eclipse][3] page for information on running SolarNetwork applications within Eclipse.
