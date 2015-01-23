@@ -42,11 +42,11 @@ SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 9
 
 There are SQL setup scripts to create the initial database tables located in the **net.solarnetwork.central.datum** project, in the **defs/sql/postgres** directory. The **postgres-init-plv8.sql** script is designed to be run by the `psql` utility and create the necessary plv8 shared global functions. The **postgres-init.sql** script is designed to be run by the `psql` utility and create all other necessary database tables, functions, and indices used by SolarNet. For example, to create a new _solarnetwork_ user, new _solarnetwork_ database, and initialize all the necessary structures, you could do the following steps (assuming you've configured the `plv8.start_proc` property as shown previously):
 	
-		createuser -ADEP solarnetwork
-		createdb -E UNICODE -O solarnetwork solarnetwork
-		createlang plv8 solarnetwork 
-		psql -U solarnetwork -d solarnetwork -f postgres-init-plv8.sql
-		psql -U solarnetwork -d solarnetwork -f postgres-init.sql
+	createuser -ADEP solarnetwork
+	createdb -E UNICODE -O solarnetwork solarnetwork
+	createlang plv8 solarnetwork 
+	psql -U solarnetwork -d solarnetwork -f postgres-init-plv8.sql
+	psql -U solarnetwork -d solarnetwork -f postgres-init.sql
 
 PostgreSQL administration is beyond the scope of this article. Please see the [PostgreSQL documentation](http://www.postgresql.org/docs/) available online for more information.
 
@@ -54,19 +54,19 @@ PostgreSQL administration is beyond the scope of this article. Please see the [P
 
 SolarNet expects some plv8 functions to be available globally, which means they must be added to plv8's installation-wide function configured by the `plv8.start_proc` database setting in **postgresql.conf**. As this is shared with all databases in the installation, you might have other global functions defined already. All SolarNet global functions are created within a top-level **sn** object, e.g.
 
-		CREATE OR REPLACE FUNCTION public.plv8_startup()
-		  RETURNS void 
-		  LANGUAGE plv8 AS
-		$BODY$
-		'use strict';
-		/**
-		 * @namespace
-		 */
-		this.sn = {
-			...
-		};
+	CREATE OR REPLACE FUNCTION public.plv8_startup()
+	  RETURNS void 
+	  LANGUAGE plv8 AS
+	$BODY$
+	'use strict';
+	/**
+	 * @namespace
+	 */
+	this.sn = {
 		...
-		$BODY$;
+	};
+	...
+	$BODY$;
 
 You could easily merge the contents of the **public.plv8_startup()** function defined in **postgres-init-plv8.sql** into your own startup function, as long as you are not already using a top-level object named **sn**.
 
