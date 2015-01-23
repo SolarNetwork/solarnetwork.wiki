@@ -36,11 +36,17 @@ For example, the _net.solarnetwork.central.in.biz_ project exposes some configur
 
 ## Database setup
 
-SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 9.1 or higher, to operate. Please note that only version 9.1 has been extensively tested. There are SQL setup scripts to create the initial database tables located in the **net.solarnetwork.central.datum** project, in the **defs/sql/postgres** directory. The **postgres-init.sql** script is designed to be run by the `psql` utility and create all the necessary database structures used by SolarNet, once a database has been created. For example, to create a new _solarnetwork_ user, new _solarnetwork_ database, and initialize all the necessary structures, you could do the following steps:
+SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 9.3 or higher, to operate. Please note that only version 9.3 has been extensively tested. It also requires the [plv8][plv8] extension and a related configuration setting added to **postgresql.conf**:
+
+		plv8.start_proc = 'plv8_startup'
+
+There are SQL setup scripts to create the initial database tables located in the **net.solarnetwork.central.datum** project, in the **defs/sql/postgres** directory. The **postgres-init-plv8.sql** script is designed to be run by the `psql` utility and create the necessary plv8 shared global functions. The **postgres-init.sql** script is designed to be run by the `psql` utility and create all other necessary database tables, functions, and indices used by SolarNet. For example, to create a new _solarnetwork_ user, new _solarnetwork_ database, and initialize all the necessary structures, you could do the following steps (assuming you've configured the `plv8.start_proc` property as shown previously):
 	
-	createuser -ADEP solarnetwork
-	createdb -E UNICODE -O solarnetwork solarnetwork 
-	psql -U solarnetwork -d solarnetwork -f postgres-init.sql
+		createuser -ADEP solarnetwork
+		createdb -E UNICODE -O solarnetwork solarnetwork
+		createlang plv8 solarnetwork 
+		psql -U solarnetwork -d solarnetwork -f postgres-init-plv8.sql
+		psql -U solarnetwork -d solarnetwork -f postgres-init.sql
 
 PostgreSQL administration is beyond the scope of this article. Please see the [PostgreSQL documentation](http://www.postgresql.org/docs/) available online for more information.
 
@@ -51,3 +57,5 @@ See the [Debugging SolarNetwork with Eclipse][3] page for information on running
   [1]: http://www.eclipse.org/
   [2]: Eclipse-Setup-Guide
   [3]: Debugging-In-Eclipse
+  [plv8]: http://pgxn.org/dist/plv8/doc/plv8.html
+
