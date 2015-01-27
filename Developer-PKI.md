@@ -156,7 +156,7 @@ SimpleNetworkIdentityBiz.forceTLS = true</code></pre>
 			</td>
 		</tr>
 		<tr>
-			<td><b>net.solarnetwork.central.user.biz.cfg</b></td>
+			<td><b>net.solarnetwork.central.user.biz.dao.DaoRegistrationBiz.cfg</b></td>
 			<td>
 				<p>Configure a development certificate subject DN template that matches the PKI infrastructure you want to set up. For example:</p>
 				
