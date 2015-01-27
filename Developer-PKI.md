@@ -150,10 +150,9 @@ You need to configure some development settings in the **/solarnetwork-osgi-targ
 				<p>Configure the host as the DNS name you assigned earlier, and the same port that 
 				you configured the Tomcat server to use. For example:</p>
 				
-				<p><code>SimpleNetworkIdentityBiz.host = solarnetworkdev.net<br/>
-				SimpleNetworkIdentityBiz.port = 8683<br/>
-				SimpleNetworkIdentityBiz.forceTLS = true</code></p>
-				<br/>
+<pre><code>SimpleNetworkIdentityBiz.host = solarnetworkdev.net
+SimpleNetworkIdentityBiz.port = 8683
+SimpleNetworkIdentityBiz.forceTLS = true</code></pre>
 			</td>
 		</tr>
 		<tr>
@@ -161,7 +160,7 @@ You need to configure some development settings in the **/solarnetwork-osgi-targ
 			<td>
 				<p>Configure a development certificate subject DN template that matches the PKI infrastructure you want to set up. For example:</p>
 				
-				<p><code>RegistrationBiz.networkCertificateSubjectDNFormat = UID=%s,O=SolarDev</code></p>
+				<p><code>networkCertificateSubjectDNFormat = UID=%s,O=SolarDev</code></p>
 				<br/>
 			</td>
 		</tr>
