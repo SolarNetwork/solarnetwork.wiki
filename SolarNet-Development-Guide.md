@@ -96,6 +96,10 @@ jdbc.pass = solarnet</code></pre>
 	</tbody>
 </table>
 
+## SolarIn PKI
+
+If you want to support SolarNode development alongside SolarNet development, you'll need to configure the proper TLS support, as described in the [Developer PKI][pki] guide.
+
 ## Running or debugging the SolarNet application
 
 See the [Debugging SolarNetwork with Eclipse][3] page for information on running SolarNetwork applications within Eclipse.
@@ -104,4 +108,5 @@ See the [Debugging SolarNetwork with Eclipse][3] page for information on running
   [2]: Eclipse-Setup-Guide
   [3]: Debugging-In-Eclipse
   [plv8]: http://pgxn.org/dist/plv8/doc/plv8.html
+  [pki]: Developer-PKI
 
