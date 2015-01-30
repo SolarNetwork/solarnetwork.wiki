@@ -96,7 +96,7 @@ jdbc.pass = solarnet</code></pre>
 	</tbody>
 </table>
 
-## SolarIn PKI
+## SolarNode-SolarNet integration
 
 If you want to support SolarNode development alongside SolarNet development, you'll need to configure the proper TLS support, as described in the [Developer PKI][pki] guide.
 
