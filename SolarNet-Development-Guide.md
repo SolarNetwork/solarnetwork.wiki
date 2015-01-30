@@ -70,6 +70,32 @@ SolarNet expects some plv8 functions to be available globally, which means they 
 
 You could easily merge the contents of the **public.plv8_startup()** function defined in **postgres-init-plv8.sql** into your own startup function, as long as you are not already using a top-level object named **sn**.
 
+## Configure development settings
+
+You need to configure some development settings in the **/solarnetwork-osgi-target/configurations/services** directory.
+
+<table>
+	<thead>
+		<tr>
+			<th>File</th>
+			<th>Description</th>
+		</tr>
+	</thead>
+	<tbody valign="top">
+		<tr>
+			<td><b>net.solarnetwork.central.dao.jdbc.cfg</b></td>
+			<td>
+				<p>Configure JDBC settings that match your local Postgres server environment. For example:</p>
+				
+<pre><code>jdbc.driver = org.postgresql.Driver
+jdbc.url = jdbc:postgresql://localhost:5432/solarnet
+jdbc.user = solarnet
+jdbc.pass = solarnet</code></pre>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
 ## Running or debugging the SolarNet application
 
 See the [Debugging SolarNetwork with Eclipse][3] page for information on running SolarNetwork applications within Eclipse.
