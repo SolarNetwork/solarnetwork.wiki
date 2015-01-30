@@ -75,15 +75,6 @@ SimpleNetworkIdentityBiz.forceTLS = true</code></pre>
 				<br/>
 			</td>
 		</tr>
-		<tr>
-			<td><b>net.solarnetwork.node.setup.cfg</b></td>
-			<td>
-				<p>Configure a simple manual password for the node's key store. This will simplify configuring TLS in Tomcat. For example:</p>
-				
-				<p><code>PKIService.manualKeyStorePassword = dev123</code></p>
-				<br/>
-			</td>
-		</tr>
 	</tbody>
 </table>
 
