@@ -113,7 +113,7 @@ That's it for this guide. Happy coding!
   [img-import-team-project-set-file]: images/dev-vm/import-team-project-set-file.png
   [img-platform-run-configuration]: images/dev-vm/platform-run-configuration.png
   [img-solaruser-hello]: images/dev-vm/solaruser-hello.png
-  [img-solaruser-registration]: images/dev-vm/solaruser-registration.png
+  [img-solaruser-register]: images/dev-vm/solaruser-register.png
   [img-solaruser-mynodes]: images/dev-vm/solaruser-mynodes.png
   [img-solaruser-invite-node]: images/dev-vm/solaruser-invite-node.png
   [img-solarnode-associate-complete]: images/dev-vm/solarnode-associate-complete.png
