@@ -56,7 +56,9 @@ Go to **Run > Run Configurations... > OSGi Framework > SolarNetwork** and click 
 
 ![][img-platform-run-configuration]
 
-After a few minutes, the SolarNetwork platform should finish starting up, and you'll see many log messages printed to the Eclipse console, including some errors. Some of the errors will be as a result of the missing keystores, which the `net.solarnetwork.central.user.pki.dev` bundle will create these when it starts up if they don't already exist. Once they have been created, you can stop the SolarNetwork platform. The next time you start it, the keystore related errors will go away.
+After a few minutes, the SolarNetwork platform should finish starting up, and you'll see many log messages printed to the Eclipse console, including some errors. Some of the errors will be as a result of the missing keystores, which the `net.solarnetwork.central.user.pki.dev` bundle will create these when it starts up if they don't already exist.
+
+Once the SolarNetwork platform has completed starting up, stop it by either clicking on the red square "stop" icon that appears with the Eclipse console, or type `shutdown` (and return) in the Eclipse console. The next time the platform starts, the keystore related errors will not occur.
 
 # Create a development SolarNet account
 
