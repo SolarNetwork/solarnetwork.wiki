@@ -1,6 +1,6 @@
 # SolarNetwork Developer Virtual Machine Guide
 
-This guide describes how to set up a SolarNetwork development virtual machine (VM) using [Virtual Box][virtual-box] and [Vagrant][vagrant]. This is a convenient way to get started with SolarNetwork development, as all the required software will be available in the VM. The VM features:
+This guide describes how to set up a SolarNetwork development virtual machine (VM) using [VirtualBox][virtual-box] and [Vagrant][vagrant]. This is a convenient way to get started with SolarNetwork development, as all the required software will be available in the VM. The VM features:
 
   1. Ubuntu host with minimal X window manager
   2. Postgres server with plv8 for SolarNet development
@@ -12,7 +12,7 @@ This guide describes how to set up a SolarNetwork development virtual machine (V
 
 ## Requirements
 
-The VM requires [Virtual Box][virtual-box] and is initially set up using [Vagrant][vagrant]. Install both of these before continuing. The VM will be allocated 1GB of RAM by default, but you may want to configure more if your system has enough RAM. The VM will also be allocated a 20 GB disk image (although only a few GB will be used at the start), so you must have that much disk space available.
+The VM requires [VirtualBox][virtual-box] and is initially set up using [Vagrant][vagrant]. Install both of these before continuing. The VM will be allocated 1GB of RAM by default, but you may want to configure more if your system has enough RAM. The VM will also be allocated a 20 GB disk image (although only a few GB will be used at the start), so you must have that much disk space available.
 
 # Virtual Machine setup
 
@@ -33,6 +33,12 @@ Vagrant will download the VM image and then start configuring the SolarNetwork e
 	SolarNetwork development environment setup complete. Log into the VM as
 	solardev:solardev and Eclipse will launch automatically. Right-click on
 	the desktop to access a menu of other options. 
+
+Switch over to the VM in VirtualBox, and log in as **solardev** with the password **solardev**. You should end up with a screen like this:
+
+![][img-vm-first-login]
+
+Click on the **Workbench** big-arrow icon to dismiss the welcome screen.
 
 # Eclipse setup
 
@@ -94,10 +100,15 @@ Congratulations, your SolarNetwork development environment is set up, and you ha
 
 ![][img-solarquery-most-recent]
 
+# VM tuning
+
+If you have sufficient RAM and CPU cores on your host machine, you might make the development machine a bit snappier by allocating more RAM and/or CPU cores to the VM. You can tweak any of the VM settings you like, you just need to shut down the VM first. An easy way to do this is to run `vagrant halt`, back in the terminal in the directory you ran `vagrant up` from. Once the VM is shut down, you can open it in VirtualBox directly to modify the settings. By default VirtualBox stores your machine files in `~/VirtualBox VMs`.
+
 That's it for this guide. Happy coding!
 
   [vagrant]: http://vagrantup.com/
   [virtual-box]: https://www.virtualbox.org/
+  [img-vm-first-login]: images/dev-vm/vm-first-login.png
   [img-import-team-project-set]: images/dev-vm/import-team-project-set.png
   [img-import-team-project-set-file]: images/dev-vm/import-team-project-set-file.png
   [img-platform-run-configuration]: images/dev-vm/platform-run-configuration.png
