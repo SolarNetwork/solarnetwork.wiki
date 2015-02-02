@@ -42,9 +42,68 @@ When Eclipse first launches, it won't have any projects configured. A Team Proje
 
 Click **Next >** and in the dialog that follows, enter a **File** path of `/home/solardev/SolarNetworkTeamProjectSet.psf` (or use the **Browse...** button to select this file), and then click **Finished**. This will import all the projects into Eclipse.
 
- ![][img-import-team-project-set-file]
+![][img-import-team-project-set-file]
+
+Once the import completes, you should have all the SolarNetwork projects available in your Eclipse workspace. You need to launch the SolarNetwork platform once and it will generate the necessary X.509 certificates to enable your development SolarNode to communicate with your development SolarNet service.
+
+Go to **Run > Run Configurations... > OSGi Framework > SolarNetwork** and click **Run**.
+
+![][img-platform-run-configuration]
+
+After a few minutes, the SolarNetwork platform should finish starting up, and you'll see many log messages printed to the Eclipse console, including some errors. Some of the errors will be as a result of the missing keystores, which the `net.solarnetwork.central.user.pki.dev` bundle will create these when it starts up if they don't already exist. Once they have been created, you can stop the SolarNetwork platform. The next time you start it, the keystore related errors will go away.
+
+# Create a development SolarNet account
+
+Now you should set up a SolarNet account so you can set up a development SolarNode. Launch the SolarNetwork framework again (it should show up under **Run > Run History > SolarNetwork** now) and wait for the platform to start up. After everything settles down, open a browser window (click the little earth icon in Eclipse) and visit  `http://localhost:8080/solaruser/`. You should see a page like this:
+
+![][img-solaruser-hello]
+
+Click on the **Login** link, then click **goto the User Registration page** to register as a new user. Fill in the form and submit it.
+
+![][img-solaruser-register]
+
+When you submit the registration, SolarNet will send a confirmation email to the address provided with a confirmation URL in the message body. The development environment is set up to simply log outbound email messages, so look in the Eclipse console and you should see the confirmation URL there. Is will take the form of
+
+	http://localhost:8080/solaruser/register/confirm.do?...
+	
+Copy that entire URL, and paste it into the browser to visit it. That will complete the registration process, and you should then log in. That will land you on the _My Nodes_ page:
+
+![][img-solaruser-mynodes]
+
+# Set up development SolarNode
+
+Now you are ready to set up your development SolarNode. Start by clicking on the **Invite New SolarNode** button on the _My Nodes_ page you landed on after logging in. Fill in and submit the form that appears, which will generate an invitation code like this:
+
+![][img-solaruser-invite-node]
+
+Copy the entire invitation code, and then visit `http://localhost:8080/setup/`. You will be greeted with a form that you can paste the invitation code into. Paste in the code and click the **Verify** button. You will be guided through the association process. Note the host will be shown as `solarnetworkdev.net`, which the VM has configured to map to `127.0.0.1` (e.g. _localhost_). Be sure to enter a certificate password when asked, so SolarNet can generate the node's certificate for you.
+
+When the association is complete, you should see a screen like this (your node ID might differ):
+
+![][img-solarnode-associate-complete]
+
+# Eclipse code formatting
+
+If you plan on contributing code to the SolarNetwork project, you should also import the SolarNetwork Eclipse code templates and formatter configuration. The templates are located in the `solarnetwork-build/solarnetwork-osgi-target/defs/solarnetwork-codetemplates.xml` file. To import them, open the Eclipse preferences, go to **Java > Code Style > Code Templates** and click the **Import...** button, and select the `solarnetwork-codetemplates.xml` file. To import the formatter configuration, open the Eclipse preferences, go to **Java > Code Style > Formatter** and click the **Import...** button, and select the `solarnetwork-codeformat.xml` file.
+
+You can also let Eclipse apply this formatting when files are saved, and then you don't have to worry about remembering to apply the formatting. Go to **Java > Editor > Save Actions** and check the **Perform the selected actions on save** checkbox. Then check the **Format source code** and **Additional actions** checkboxes (the **Organize imports** checkbox should already be checked, but check that if not, too).
+
+# Setup complete!
+
+Congratulations, your SolarNetwork development environment is set up, and you have created your own development SolarNet server and SolarNode to work with. Your node probably started collecting mock data and uploading it to your local SolarNet service. You can visit `file:///home/solardev/git/solarnetwork-central/net.solarnetwork.central.query.web/example/web-service/sample.html` in the VM (either using the included Firefox or the Eclipse internal browser) to explore the data posted by your node. Make sure the host points to `http://localhost:8080` and enter a service URL like `/solarquery/api/v1/pub/datum/mostRecent?nodeId=1` to see the most recently collected data:
+
+![][img-solarquery-most-recent]
+
+That's it for this guide. Happy coding!
 
   [vagrant]: http://vagrantup.com/
   [virtual-box]: https://www.virtualbox.org/
   [img-import-team-project-set]: images/dev-vm/import-team-project-set.png
   [img-import-team-project-set-file]: images/dev-vm/import-team-project-set-file.png
+  [img-platform-run-configuration]: images/dev-vm/platform-run-configuration.png
+  [img-solaruser-hello]: images/dev-vm/solaruser-hello.png
+  [img-solaruser-registration]: images/dev-vm/solaruser-registration.png
+  [img-solaruser-mynodes]: images/dev-vm/solaruser-mynodes.png
+  [img-solaruser-invite-node]: images/dev-vm/solaruser-invite-node.png
+  [img-solarnode-associate-complete]: images/dev-vm/solarnode-associate-complete.png
+  [img-solarquery-most-recent]: images/dev-vm/solarquery-most-recent.png
