@@ -100,9 +100,17 @@ Congratulations, your SolarNetwork development environment is set up, and you ha
 
 ![][img-solarquery-most-recent]
 
+See the [API Guide](API/API-Developer-Guide) for more information on the available web services.
+
 # VM tuning
 
 If you have sufficient RAM and CPU cores on your host machine, you might make the development machine a bit snappier by allocating more RAM and/or CPU cores to the VM. You can tweak any of the VM settings you like, you just need to shut down the VM first. An easy way to do this is to run `vagrant halt`, back in the terminal in the directory you ran `vagrant up` from. Once the VM is shut down, you can open it in VirtualBox directly to modify the settings. By default VirtualBox stores your machine files in `~/VirtualBox VMs`.
+
+# Parting thoughts
+
+If you only want to work on SolarNet development, you can streamline your workspace by closing all Eclipse projects whose name matches `net.solarnetwork.node*`. Simply select the projects in Eclipse and choose **Project > Close Project**. See the [SolarNet Development Guide](SolarNet-Development-Guide) for more information.
+
+Similarly if you only want to work on SolarNode development, you can close all Eclipse projects whose name matches `net.solarnetwork.central*`. If you do so, you can also import the `solarnetwork-node/net.solarnetwork.node.upload.mock` Git project and close the `net.solarnetwork.node.upload.bulkjsonwebpost` project so your node isn't trying to post data to your local SolarNet. Also, your development environment will start with _all_ the available SolarNode projects enabled, which can slow your environment down. You can selectively close projects you know you don't need, such as all `net.solarnetwork.node.power*` projects if you're only working on consumption. See the [SolarNode Development Guide](SolarNode-Development-Guide) for more information.
 
 That's it for this guide. Happy coding!
 
