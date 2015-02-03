@@ -4,7 +4,7 @@ This page describes how to view, modify, and contribute to the source code behin
 
 ## Getting Started
 
-* [Eclipse Setup Guide][9] is the place to start for configuring an Eclipse IDE development environment for working with the SolarNetwork code.
+* [Developer VM][dev-vm] is a good place to start if you're new to SolarNetwork. It will guide you through setting up a fully configured SolarNetwork development environment running in a virtual machine. Alternatively, the [Eclipse Setup Guide][9] will guide you through manually configuring an Eclipse IDE development environment for working with the SolarNetwork code.
 * [Debugging SolarNetwork with Eclipse][10] shows how to run and debug SolarNetwork applications inside Eclipse
 * [Building SolarNetwork applications][11] describes how to build applications (without using Eclipse)
 
@@ -38,3 +38,5 @@ SolarDRAS is a centralized demand-response application where SolarNodes can part
   [11]: Build-Guide
   [12]: SolarNode-Build-Guide
   [13]: First-Bundle-Guide
+  [dev-vm]: Developer-VM
+
