@@ -1,6 +1,6 @@
 # SolarNode OS Setup Guide - Raspbian
 
-This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer, similar to the [SolarNode OS Setup Guide for Debian 7][Node-OS-Setup-Guide-Debian-7]. The overall goals were these:
+This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer, similar to the [SolarNode OS Setup Guide for Debian 7](Node-OS-Setup-Guide-Debian-7). The overall goals were these:
 
 1. No X window system.
 2. No development tools.
