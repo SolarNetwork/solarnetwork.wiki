@@ -71,7 +71,7 @@ SimpleNetworkIdentityBiz.forceTLS = true</code></pre>
 			<td>
 				<p>Configure a development certificate subject DN template that matches the PKI infrastructure you want to set up. For example:</p>
 				
-				<p><code>networkCertificateSubjectDNFormat = UID=%s,O=SolarDev</code></p>
+				<p><code>networkCertificateSubjectDNFormat = CN=%s,O=SolarDev</code></p>
 				<br/>
 			</td>
 		</tr>
