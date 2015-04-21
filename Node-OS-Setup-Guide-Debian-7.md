@@ -332,6 +332,54 @@ Sometimes the networking on a node can be unreliable. Using ifplugd can help ens
 2. Edit `/etc/default/ifplugd`, and update the INTERFACES setting, e.g. **INTERFACES="lan0 wlan0"**
 3. Check `/etc/network/interfaces` to ensure the ones managed by ifplugd don't have auto set, e.g. comment out (or remove) lines like **#auto wlan0**.
 
+## Add firewall and redirect port 80
+
+The SolarNode web application runs on port `8080` by default, but we'd like to be able to access it via the standard HTTP port, `80`. We can use `iptables` to both provide a firewall for the node as well as setup NAT to translate port 80 into 8080 for us. First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables.rules`:
+
+		*filter
+
+		# Allows all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
+		-A INPUT -i lo -j ACCEPT
+		-A INPUT ! -i lo -d 127.0.0.0/8 -j REJECT
+
+		# Allow all established inbound connections
+		-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+		# Allow outbound traffic
+		-A OUTPUT -j ACCEPT
+
+		# Allows HTTP
+		-A INPUT -p tcp --dport 80 -j ACCEPT
+		-A INPUT -p tcp --dport 8080 -j ACCEPT
+
+		# Allow SSH 
+		-A INPUT -p tcp -m state --state NEW --dport 22 -j ACCEPT
+
+		# Allow ping
+		-A INPUT -p icmp -m icmp --icmp-type 8 -j ACCEPT
+
+		# log iptables denied calls (access via 'dmesg' command)
+		-A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
+
+		-A INPUT -j REJECT
+		-A FORWARD -j REJECT
+
+		COMMIT
+
+		*nat
+
+		# Redirect port 80 to 8080 for SolarNode
+		-A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
+
+		COMMIT
+
+Then create an **executable** file `/etc/network/if-pre-up.d/iptables` with
+
+		#!/bin/sh
+		/sbin/iptables-restore </etc/iptables.rules
+
+You can manually load these rules by executing this file directly, too.
+
 ## Delete SSH key and set up to get created at boot
 
 If you're creating this as an image for many nodes to copy from, then you should delete the SSH key Debian generated for you, and add a small script to recreate the keys the next time the OS boots. First, delete the keys:
