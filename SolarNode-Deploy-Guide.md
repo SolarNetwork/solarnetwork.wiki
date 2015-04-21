@@ -11,10 +11,10 @@ A SolarNode _base system_ is a package of bundles and configuration files organi
 
 ## Download additional components
 
-The base system does not perform any useful tasks by itself. You'll want to install additional bundles that provide support for a variety of components. You can download pre-packaged sets of bundles for common scenarios [from the same place as the base system][1]. For example, to monitor an SMA inverter along with New Zealand market grid prices and New Zealand weather, you could download the `node-bundles_sma-yasdi-power_nz-price_nz-weather.tgz` archive. Once you've downloaded the archive, unpack it the same way you unpacked the base system, for example:
+The base system does not perform any useful tasks by itself. You'll want to install additional bundles that provide support for a variety of components. The easiest option is to download the **OBR** (OSGi Bundle Repository) archive that allows you to download components directly from the SolarNode. Download the latest file named `obr-node-bundles-X.tgz` (where `X` is a date) [from the same place as the base system][1]. Once you've downloaded the archive, unpack it the same way you unpacked the base system, for example:
 
 	cd ~solar
-	tar xzf /tmp/node-bundles_sma-yasdi-power_nz-price_nz-weather.tgz
+	tar xzf /tmp/obr-node-bundles-20150315.tgz
 
 ## System startup configuration
 
@@ -47,7 +47,7 @@ Make sure the `pidfile` path matches that path SolarNode is configured to use.
 
 ## SolarNode web-based setup
 
-Once SolarNode has been deployed and started successfully, you'll need to associate the SolarNode with its SolarNet service and then configure the components you've installed. These tasks are all done via the SolarNode web-based setup, available at whatever your device's DNS name or IP address is followed by `:8080/setup`. For example, if the device's IP address is `192.168.1.2` you should visit `http://192.168.1.2:8080/setup`.
+Once SolarNode has been deployed and started successfully, you'll need to associate the SolarNode with its SolarNet service and then configure the components you've installed. These tasks are all done via the SolarNode web-based setup, available at whatever your device's DNS name or IP address is. For example, if the device's DNS entry is `solarnode` you should visit `http://solarnode/` or if the device's IP address is `192.168.1.2` you should visit `http://192.168.1.2/`.
 
   [1]: http://sourceforge.net/projects/solarnetwork/files/node-framework/
   [2]: http://mmonit.com/monit/
