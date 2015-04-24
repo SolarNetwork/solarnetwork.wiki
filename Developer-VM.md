@@ -84,7 +84,7 @@ Now you are ready to set up your development SolarNode. Start by clicking on the
 
 ![][img-solaruser-invite-node]
 
-Copy the entire invitation code, and then visit `http://localhost:8080/setup/`. You will be greeted with a form that you can paste the invitation code into. Paste in the code and click the **Verify** button. You will be guided through the association process. Note the host will be shown as `solarnetworkdev.net`, which the VM has configured to map to `127.0.0.1` (e.g. _localhost_). Be sure to enter a certificate password when asked, so SolarNet can generate the node's certificate for you.
+Copy the entire invitation code, and then visit `http://localhost:8080/`. You will be greeted with a form that you can paste the invitation code into. Paste in the code and click the **Verify** button. You will be guided through the association process. Note the host will be shown as `solarnetworkdev.net`, which the VM has configured to map to `127.0.0.1` (e.g. _localhost_). Be sure to enter a certificate password when asked, so SolarNet can generate the node's certificate for you.
 
 When the association is complete, you should see a screen like this (your node ID might differ):
 
