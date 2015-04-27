@@ -206,6 +206,10 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install librxtx-java libjna-java
 
+10. Install `daemon` package, which is used to manage the SolarNode process:
+ 
+ 		apt-get install deamon
+
 Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
 ## WiFi configuration

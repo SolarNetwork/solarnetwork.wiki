@@ -18,7 +18,7 @@ The base system does not perform any useful tasks by itself. You'll want to inst
 
 ## System startup configuration
 
-The base system comes with a system startup script in `bin/solarnode-equinox-ramdisk.sh` so SolarNode starts up with the device boots. This script is known to work on Debian and FreeBSD based systems. Copy this into the appropriate system location and configure the OS to start the SolarNode application when it starts, for example on Debian you could do (as the superuser):
+The base system comes with a system startup script in `bin/solarnode-equinox-daemon-ramdisk.sh` so SolarNode starts up with the device boots. This script is known to work on Debian Linux systems with the `daemon` package installed. Copy this into the appropriate system location and configure the OS to start the SolarNode application when it starts, for example on Debian you could do (as the superuser):
 
 	cp bin/solarnode-equinox-ramdisk.sh /etc/init.d/solarnode
 	update-rc.d solarnode defaults
