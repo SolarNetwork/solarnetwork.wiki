@@ -16,7 +16,7 @@ The base system does not perform any useful tasks by itself. You'll want to inst
 	cd ~solar
 	tar xzf /tmp/obr-node-bundles-20150315.tgz
 
-## System startup configuration
+## System startup configuration (SysV init)
 
 The base system comes with a system startup script in `bin/solarnode-equinox-daemon-ramdisk.sh` so SolarNode starts up with the device boots. This script is known to work on Debian Linux systems with the `daemon` package installed. Copy this into the appropriate system location and configure the OS to start the SolarNode application when it starts, for example on Debian you could do (as the superuser):
 
@@ -35,9 +35,30 @@ and to check if SolarNode is running:
 
 	sudo service solarnode status
 
+## System startup configuration (systemd)
+
+The base system comes with a systemd unit file in `bin/solarnode.service`. This in turn relies on the `bin/utilities.sh` script. Copy these to the appropriate places, then enable the service:
+
+	cp bin/solarnode.service /lib/systemd/system/
+	mkdir /usr/share/solarnode
+	cp bin/utilities.sh /usr/share/solarnode/
+	systemctl enable solarnode
+	
+You may need to tweak some of the paths or arguments defined in the unit file or script to match your system. Once this is configured, you can use the `systemctl` command to start and stop the SolarNode service:
+
+	sudo systemctl start solarnode
+	
+and to stop:
+
+	sudo systemctl stop solarnode
+	
+and to check if SolarNode is running:
+
+	sudo systemctl status solarnode
+
 ## Monit configuration
 
-[Monit][2] is a great tool to monitor the SolarNode process and re-start it if it happens to die. The SolarNode application is configured to generate a PID file (the path is configured in the system startup script) that you can configure Monit to monitor. An example Monit script, which on Debian might be placed at `/etc/monit/conf.d/solarnode`, would be:
+[Monit][2] is a great tool to monitor the SolarNode process and re-start it if it happens to die. **Note** Monit isn't quite necessary if using **systemd** as that restarts the process automatically. The SolarNode application is configured to generate a PID file (the path is configured in the system startup script) that you can configure Monit to monitor. An example Monit script, which on Debian might be placed at `/etc/monit/conf.d/solarnode`, would be:
 
 	check process solarnode with pidfile /run/shm/solar/solarnode.pid
 			start = "/etc/init.d/solarnode start"
