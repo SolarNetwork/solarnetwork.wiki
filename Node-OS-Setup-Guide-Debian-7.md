@@ -217,9 +217,9 @@ Further savings can be found by installing the **deborphan** and **debfoster** p
 If you plan to use WiFi, you'll need to install some firmware for the radio and install the **wpasupplicant** package.
 
 1. `apt-get install wpasupplicant`
-2. You need the **rtl8712u.bin** firmware file, which is [available in git](https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/tree/rtlwifi/rtl8712u.bin?id=HEAD). You can clone this repository via
+2. You need the **rtl8712u.bin** firmware file, which is [available in git](http://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git/plain/rtlwifi/rtl8712u.bin?id=HEAD). You can clone this repository via
 
-		git clone https://git.kernel.org/cgit/linux/kernel/git/firmware/linux-firmware.git
+		git clone git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 
    Then copy the **linux-firmware/rtlwifi/rtl8712u.bin** file to `/lib/firmware/rtlwifi/rtl8712u.bin`.
 3. Configure a **wlan0** device in `/etc/network/interfaces` to match your <WiFi> network settings, e.g.
@@ -340,47 +340,47 @@ Sometimes the networking on a node can be unreliable. Using ifplugd can help ens
 
 The SolarNode web application runs on port `8080` by default, but we'd like to be able to access it via the standard HTTP port, `80`. We can use `iptables` to both provide a firewall for the node as well as setup NAT to translate port 80 into 8080 for us. First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables.rules`:
 
-		*filter
+	*filter
 
-		# Allows all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
-		-A INPUT -i lo -j ACCEPT
-		-A INPUT ! -i lo -d 127.0.0.0/8 -j REJECT
+	# Allows all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
+	-A INPUT -i lo -j ACCEPT
+	-A INPUT ! -i lo -d 127.0.0.0/8 -j REJECT
 
-		# Allow all established inbound connections
-		-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+	# Allow all established inbound connections
+	-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
-		# Allow outbound traffic
-		-A OUTPUT -j ACCEPT
+	# Allow outbound traffic
+	-A OUTPUT -j ACCEPT
 
-		# Allows HTTP
-		-A INPUT -p tcp --dport 80 -j ACCEPT
-		-A INPUT -p tcp --dport 8080 -j ACCEPT
+	# Allows HTTP
+	-A INPUT -p tcp --dport 80 -j ACCEPT
+	-A INPUT -p tcp --dport 8080 -j ACCEPT
 
-		# Allow SSH 
-		-A INPUT -p tcp -m state --state NEW --dport 22 -j ACCEPT
+	# Allow SSH 
+	-A INPUT -p tcp -m state --state NEW --dport 22 -j ACCEPT
 
-		# Allow ping
-		-A INPUT -p icmp -m icmp --icmp-type 8 -j ACCEPT
+	# Allow ping
+	-A INPUT -p icmp -m icmp --icmp-type 8 -j ACCEPT
 
-		# log iptables denied calls (access via 'dmesg' command)
-		-A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
+	# log iptables denied calls (access via 'dmesg' command)
+	-A INPUT -m limit --limit 5/min -j LOG --log-prefix "iptables denied: " --log-level 7
 
-		-A INPUT -j REJECT
-		-A FORWARD -j REJECT
+	-A INPUT -j REJECT
+	-A FORWARD -j REJECT
 
-		COMMIT
+	COMMIT
 
-		*nat
+	*nat
 
-		# Redirect port 80 to 8080 for SolarNode
-		-A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
+	# Redirect port 80 to 8080 for SolarNode
+	-A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
 
-		COMMIT
+	COMMIT
 
 Then create an **executable** file `/etc/network/if-pre-up.d/iptables` with
 
-		#!/bin/sh
-		/sbin/iptables-restore </etc/iptables.rules
+	#!/bin/sh
+	/sbin/iptables-restore </etc/iptables.rules
 
 You can manually load these rules by executing this file directly, too.
 
