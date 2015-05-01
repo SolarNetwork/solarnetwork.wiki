@@ -155,7 +155,13 @@ The Debian installer will have configured Grub as the boot loader, but `extlinux
 
 ## Add udev rule file to remove MAC address associations
 
-The Debian installer will have set up a udev rule that associates the ethernet and <WiFi> devices with persistent device names, eth0 and wlan0, based on those devices' hardware MAC addresses. In order to make this system easier to clone onto other SD cards, I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` with the following content:
+The Debian installer will have set up a udev rule that associates the ethernet and WiFi devices with persistent device names, eth0 and wlan0, based on those devices' hardware MAC addresses. In order to make this system easier to clone onto other SD cards, I disabled the automatic generation of this file:
+
+	# Disable the automatic, MAC-based naming rules file generation
+	rm /etc/udev/rules.d/70-persistent-net.rules
+	ln -s /dev/null /etc/udev/rules.d/70-persistent-net.rules
+	
+Next I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` with the following content:
 
 	# Rename network interfaces NOT using MAC addresses, so this image can be copied to other devices
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", NAME="eth%n"
