@@ -57,7 +57,7 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 ## Post install tasks
 
-1. Edit `/etc/fstab` to change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**, and replace `UUID=XXX` with `LABEL=SOLARNODE` (to make it easier to share this image) so it should look like this:
+1. Edit `/etc/fstab` to replace `UUID=XXX` with `LABEL=SOLARNODE` (to make it easier to share this image) so it should look like this:
 
      		LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
 
