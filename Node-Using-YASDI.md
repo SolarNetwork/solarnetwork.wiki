@@ -16,7 +16,7 @@ directly into YASDI, please chime in!
 ## Getting yasdi libraries
 
 You can download the YASDI shared libraries at
-<https://sourceforge.net/projects/solarnetwork/upload/solarnode/yasdi/> which
+<https://sourceforge.net/projects/solarnetwork/files/solarnode/yasdi/> which
 contains the compiled shared libraries and the `yasdishell` program. Expand this
 into solar's home directory like
 
