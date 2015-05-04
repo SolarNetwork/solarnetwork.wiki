@@ -57,14 +57,9 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 ## Post install tasks
 
-1. Edit `/etc/fstab` to:
-  1. Change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**, and replace `UUID=XXX` with `LABEL=SOLARNODE` (to make it easier to share this image) so it should look like this:
+1. Edit `/etc/fstab` to change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**, and replace `UUID=XXX` with `LABEL=SOLARNODE` (to make it easier to share this image) so it should look like this:
 
      		LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
-
-  2. Add a manual entry for `/run/shm`. Debian provides this by default, but adds the **noexec** flag, which causes bundles with native libraries in them to fail to load. Add an entry like this:
-     
-     		tmpfs /dev/shm tmpfs rw,nosuid,nodev,exec,relatime,size=102860k 0 0
 
 2. Edit `/etc/apt/sources.list` to:
   1. Remove the **cdrom** entry (which is really the USB stick).
