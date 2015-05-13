@@ -72,7 +72,7 @@ Then,
 	systemctl start systemd-resolved
 	
 	# now map resolve.conf to resolved
-	rm /etc/resolve.conf
+	rm /etc/resolv.conf
 	ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf
 
 # systemd managed iptables
@@ -115,6 +115,10 @@ Create `/lib/systemd/scripts/iptables-flush` with:
 	if (( ${#tables[*]} )); then
 	  cat "${tables[@]}" | "$iptables-restore"
 	fi
+
+Make it executable:
+
+	chmod 755 /lib/systemd/scripts/iptables-flush
 
 Create `/var/lib/iptables/empty-filter.rules` with:
 
