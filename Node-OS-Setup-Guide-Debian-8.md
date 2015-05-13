@@ -110,7 +110,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
-## WiFi configuration
+## WiFi support
 
 If you plan to use WiFi, you'll need to install some firmware for the radio and install the **wpasupplicant** package.
 
@@ -120,16 +120,6 @@ If you plan to use WiFi, you'll need to install some firmware for the radio and 
 		git clone git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
 
    Then copy the **linux-firmware/rtlwifi/rtl8712u.bin** file to `/lib/firmware/rtlwifi/rtl8712u.bin`.
-3. Configure a **wlan0** device in `/etc/network/interfaces` to match your <WiFi> network settings, e.g.
-
-		# WiFi
-		auto wlan0
-		iface wlan0 inet dhcp
-		  wpa-ssid mywifi
-		  # hexadecimal psk, use wpa_passphrase to generate
-		  wpa-psk c0c5618c9d2efc45d02db5b460...
-		  # can enable debugging with:
-		  # wpa-debug-level 3
 
 ## Use extlinux in place of Grub bootloader
 
@@ -162,12 +152,85 @@ Next I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` wi
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", NAME="eth%n"
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="wlan*", NAME="wlan%n"
 
-This will map ethernet devices to **ethX** and WiFi to **wlanX** where X starts at 0. This thus provides the **eth0** and **wlan0** network device names.
+This will map ethernet devices to **ethX** and WiFi to **wlanX** where X starts at 0. 
+This thus provides the **eth0** and **wlan0** network device names.
 
+
+## Use systemd-networkd for network configuration
+
+Create `/etc/systemd/network/eth.network` with:
+
+	[Match]
+	Name=eth0
+	
+	[Network]
+	DHCP=yes
+
+	[DHCP]
+	RouteMetric=10
+	
+Then to support WiFi, which will have lower precedence to the wired network, 
+create `/etc/systemd/network/wlan.network` with:
+
+	[Match]
+	Name=wlan0
+	
+	[Network]
+	DHCP=yes
+
+	[DHCP]
+	RouteMetric=20
+
+Create unit `/lib/systemd/system/wpa_supplicant@.service` with:
+
+	[Unit]
+	Description=WPA supplicant daemon (interface-specific version)
+	Requires=sys-subsystem-net-devices-%i.device
+	After=sys-subsystem-net-devices-%i.device
+
+	[Service]
+	Type=simple
+	ExecStart=/sbin/wpa_supplicant -c/etc/wpa_supplicant/wpa_supplicant-%I.conf -i%I -Dwext
+
+	[Install]
+	Alias=multi-user.target.wants/wpa_supplicant@%i.service
+
+Create [WPA configuration][wpa-conf] `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf` with:
+
+	network={
+		ssid="ssid"
+		#psk="passphrase"
+		psk=2b1d17284c5410ee5eaae7151290e9744af2182b0eb8af20dd4ebb415928f726
+
+		# if the SSID is hidden, add
+		#scan_ssid=1
+	}
+
+Then,
+
+	systemctl enable systemd-networkd
+	systemctl enable wpa_supplicant\@wlan0
+	systemctl enable systemd-resolved
+	systemctl start systemd-networkd
+	systemctl start wpa_supplicant\@wlan0
+	systemctl start systemd-resolved
+	
+Now map resolve.conf to `systemd-resolved`:
+
+	rm /etc/resolv.conf
+	ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf
+
+Finally, can remove `ifupdown`:
+
+	apt-get purge ifupdown
+	
+**Note** as the WPA settings are just placeholders, after testing the setup works the service was disabled:
+
+	systemctl disable wpa_supplicant\@wlan0
 
 ## Add firewall and redirect port 80
 
-The SolarNode web application runs on port `8080` by default, but we'd like to be able to access it via the standard HTTP port, `80`. We can use `iptables` to both provide a firewall for the node as well as setup NAT to translate port 80 into 8080 for us. First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables.rules`:
+The SolarNode web application runs on port `8080` by default, but we'd like to be able to access it via the standard HTTP port, `80`. We can use `iptables` to both provide a firewall for the node as well as setup NAT to translate port `80` into `8080` for us. This is adapted from Arch Linux. First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables/iptables.rules`:
 
 	*filter
 
@@ -206,12 +269,77 @@ The SolarNode web application runs on port `8080` by default, but we'd like to b
 
 	COMMIT
 
-Then create an **executable** file `/etc/network/if-pre-up.d/iptables` with
+Create `/lib/systemd/system/iptables.service` with:
 
-	#!/bin/sh
-	/sbin/iptables-restore </etc/iptables.rules
+	[Unit]
+	Description=Packet Filtering Framework
+	DefaultDependencies=no
+	After=systemd-sysctl.service
+	Before=sysinit.target
 
-You can manually load these rules by executing this file directly, too.
+	[Service]
+	Type=oneshot
+	ExecStart=/sbin/iptables-restore /etc/iptables/iptables.rules
+	ExecReload=/sbin/iptables-restore /etc/iptables/iptables.rules
+	ExecStop=/lib/systemd/scripts/iptables-flush
+	RemainAfterExit=yes
+
+	[Install]
+	WantedBy=multi-user.target
+
+Create `/lib/systemd/scripts/iptables-flush` with:
+
+	#!/bin/bash
+	#
+	# Usage: iptables-flush [6]
+	#
+
+	iptables=ip$1tables
+	if ! type -p "$iptables"; then
+	  echo "error: invalid argument"
+	  exit 1
+	fi
+
+	while read -r table; do
+	  tables+=("/var/lib/$iptables/empty-$table.rules")
+	done <"/proc/net/ip$1_tables_names"
+
+	if (( ${#tables[*]} )); then
+	  cat "${tables[@]}" | "$iptables-restore"
+	fi
+
+Make it executable:
+
+	chmod 755 /lib/systemd/scripts/iptables-flush
+
+Create `/var/lib/iptables/empty-filter.rules` with:
+
+	# Empty iptables filter table rule file
+	*filter
+	:INPUT ACCEPT [0:0]
+	:FORWARD ACCEPT [0:0]
+	:OUTPUT ACCEPT [0:0]
+	COMMIT
+
+Create `/var/lib/iptables/empty-nat.rules` with:
+
+	# Empty iptables nat table rules file
+	*nat
+	:PREROUTING ACCEPT [0:0]
+	:INPUT ACCEPT [0:0]
+	:OUTPUT ACCEPT [0:0]
+	:POSTROUTING ACCEPT [0:0]
+	COMMIT
+
+Now enable the iptables service:
+
+	systemctl enable iptables
+	systemctl start iptables
+
+You can check the **filter** and **nat** tables with:
+
+	iptables -L
+	iptables -L -t nat
 
 ## Delete SSH key and set up to get created at boot
 
@@ -239,8 +367,9 @@ Then add a `/lib/systemd/system/sshdgenkeys.service` unit file with:
 	Type=oneshot
 	RemainAfterExit=yes
 
-Edit the `[Unit]` section of `/lib/systemd/system/ssh.service` to add dependency on `sshdgenkeys.service`:
+Create `/etc/systemd/system/ssh.service.d/local.conf` to add dependency on `sshdgenkeys.service`:
 
+	[Unit]
 	Wants=sshdgenkeys.service
 	After=network.target auditd.service sshdgenkeys.service
 
@@ -257,4 +386,7 @@ take some time to run.
 
 ## Install base SolarNode platform
 
-Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
+Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. 
+See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
+
+ [wpa-conf]: http://linux.die.net/man/5/wpa_supplicant.conf
