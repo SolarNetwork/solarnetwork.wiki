@@ -215,16 +215,38 @@ You can manually load these rules by executing this file directly, too.
 
 ## Delete SSH key and set up to get created at boot
 
-If you're creating this as an image for many nodes to copy from, then you should delete the SSH key Debian generated for you, and add a small script to recreate the keys the next time the OS boots. First, delete the keys:
+If you're creating this as an image for many nodes to copy from, then you should delete the SSH key Debian generated for you, and add a small systemd unit to recreate the keys the next time the OS boots. First, delete the keys:
 
 	rm -f /etc/ssh/ssh_host_*
-	
-Then, add the following to `/etc/rc.local` (before the final `exit 0` line):
 
-	# Make sure SSH keys are generated if they don't exist
-	if [ -f /etc/ssh/sshd_config -a ! -f /etc/ssh/ssh_host_rsa_key ]; then
-		dpkg-reconfigure openssh-server
-	fi
+Then add a `/lib/systemd/system/sshdgenkeys.service` unit file with:
+
+	[Unit]
+	Description=SSH Key Generation
+	ConditionPathExists=|!/etc/ssh/ssh_host_key
+	ConditionPathExists=|!/etc/ssh/ssh_host_key.pub
+	ConditionPathExists=|!/etc/ssh/ssh_host_rsa_key
+	ConditionPathExists=|!/etc/ssh/ssh_host_rsa_key.pub
+	ConditionPathExists=|!/etc/ssh/ssh_host_dsa_key
+	ConditionPathExists=|!/etc/ssh/ssh_host_dsa_key.pub
+	ConditionPathExists=|!/etc/ssh/ssh_host_ecdsa_key
+	ConditionPathExists=|!/etc/ssh/ssh_host_ecdsa_key.pub
+	ConditionPathExists=|!/etc/ssh/ssh_host_ed25519_key
+	ConditionPathExists=|!/etc/ssh/ssh_host_ed25519_key.pub
+
+	[Service]
+	ExecStart=/usr/bin/ssh-keygen -A
+	Type=oneshot
+	RemainAfterExit=yes
+
+Edit the `[Unit]` section of `/lib/systemd/system/ssh.service` to add dependency on `sshdgenkeys.service`:
+
+	Wants=sshdgenkeys.service
+	After=network.target auditd.service sshdgenkeys.service
+
+**Note** the `Wants` line was added, while the `After` line was edited to add ` sshdgenkeys.service`. Finally, reload the configuration:
+
+	systemctl daemon-reload
 
 ## Clean Up
 
