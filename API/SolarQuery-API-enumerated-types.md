@@ -38,6 +38,7 @@ Normalized set of weather conditions.
   * `SeasonalDayOfWeek`
   * `Week`
   * `Month`
+  * `RunningTotal`
 
 For the `HourOfDay` type, the timestamps in returned objects will not have any
 meaning other than providing the associated _hour of the day_ the result represents
@@ -55,3 +56,7 @@ other than providing the associated _day of the week_ the result represents (usi
 Gregorian calendar). For the `SeasonalDayOfWeek` type, the dates in returned objects
 will be further qualified with a _month_ representing the start of a season, with
 seasons as defined previously.
+
+For the `RunningTotal` time, a single row will be returned with an aggregate of
+all data up to the specified end date. If no end date is specified, the current 
+time is used. The timestamps returned reflect the end date used.
