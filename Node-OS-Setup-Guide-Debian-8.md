@@ -230,9 +230,14 @@ Finally, can remove `ifupdown`:
 
 ## Add firewall and redirect port 80
 
-The SolarNode web application runs on port `8080` by default, but we'd like to be able to access it via the standard HTTP port, `80`. We can use `iptables` to both provide a firewall for the node as well as setup NAT to translate port `80` into `8080` for us. This is adapted from Arch Linux. First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables/iptables.rules`:
+The SolarNode web application runs on port `8080` by default, but we'd like to be able to access it via the standard HTTP port, `80`. We can use `iptables` to both provide a firewall for the node as well as setup NAT to translate port `80` into `8080` for us. This is adapted from Arch Linux. In addition we will configure support for SSH password brute-force mitigation by dynamically blocking IP addresses after failed password login attempts via SSH.
+
+First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables/iptables.rules`:
 
 	*filter
+	
+	# Create chain for SSH brute-force password cracking mitigation
+	-N dropBrute
 
 	# Allows all loopback (lo0) traffic and drop all traffic to 127/8 that doesn't use lo0
 	-A INPUT -i lo -j ACCEPT
@@ -249,7 +254,8 @@ The SolarNode web application runs on port `8080` by default, but we'd like to b
 	-A INPUT -p tcp --dport 8080 -j ACCEPT
 
 	# Allow SSH 
-	-A INPUT -p tcp -m state --state NEW --dport 22 -j ACCEPT
+	-A INPUT -p tcp -m state --state NEW --dport 22 -j dropBrute
+	-A INPUT -p tcp -m state --state NEW --dport 22 -m limit --limit 6/min --limit-burst 6 -j ACCEPT
 
 	# Allow ping
 	-A INPUT -p icmp -m icmp --icmp-type 8 -j ACCEPT
@@ -340,6 +346,34 @@ You can check the **filter** and **nat** tables with:
 
 	iptables -L
 	iptables -L -t nat
+
+## Configure SSH password brute-force attack mitigation
+
+Create a `/usr/share/solarnode/drop-brute.sh` script using the [script on GitHub](https://github.com/SolarNetwork/solarnetwork-build/blob/develop/solarnode-deploy/generic/scripts/drop-brute.sh).
+
+Make this executable:
+
+	chmod 755 /usr/share/solarnode/drop-brute.sh
+	
+Then add a file `/etc/cron.d/drop-brute` with the following content, to run the `drop-brute.sh` script every 2 minutes:
+
+	# SSH password brute-force mitigation
+	*/2 * * * * root /usr/share/solarnode/drop-brute.sh >/dev/null 2>&1
+
+
+## Configure kernel to reboot on error
+
+If the SolarNode process (or any process) becomes unresponsive, we can make the kernel panic and reboot by adding a file `/etc/sysctl.d/solarnode.conf` with the following content:
+
+	# Reboot 5 seconds after panic
+	kernel.panic = 5
+
+	# Panic if a hung task was found
+	kernel.hung_task_panic = 1
+
+	# Setup timeout for hung task to 300 seconds
+	kernel.hung_task_timeout_secs = 300
+
 
 ## Delete SSH key and set up to get created at boot
 
