@@ -11,16 +11,23 @@ For all systems, first modify the Equinox configuration file `conf/config.ini` a
 
 Then complete the remaining steps specific to your node's OS, listed below.
 
-## Debian 7
+
+## Debian
 
 After installing the **librxtx-java** package, create a symlink to `/usr/share/java/RXTXcomm.jar` in the JRE's **lib/ext** directory. For example using the OpenJDK 7 JVM:
 
 	ln -s /usr/share/java/RXTXcomm.jar \
 	/usr/lib/jvm/java-7-openjdk-i386/jre/lib/ext/RXTXcomm.jar
+	
+or for OpenJDK 8:
+
+	ln -s /usr/share/java/RXTXcomm.jar \
+	/usr/lib/jvm/java-8-openjdk-i386/jre/lib/ext/RXTXcomm.jar
 
 Then you must add the following to your `solarnode` startup script's `JVM_ARGS`:
 
 	-Djava.library.path=/usr/lib/jni
+
 
 ## FreeBSD
 
