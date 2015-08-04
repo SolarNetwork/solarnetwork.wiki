@@ -9,7 +9,7 @@ This guide describes the steps I took to create a "minimal" Debian 8 based syste
 5. NTP daemon for time synchronization.
 6. Monit daemon for SolarNode monitoring.
 7. Boot from SD card.
-8. Java 7 JRE.
+8. Java 8 JRE.
 
 With these goals in mind, let's dive in. You'll need a Linux-based system to work with.
 
@@ -64,7 +64,8 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 2. Edit `/etc/apt/sources.list` to:
   1. Remove the **cdrom** entry (which is really the USB stick).
   2. Remove all **-src** sources.
-  3. Run `apt-get update`.
+  3. Add `deb http://ftp.nz.debian.org/debian jessie-backports main` to support Java 8.
+  4. Run `apt-get update`.
 
 3. Add **solar** user to **dialout** group, to allow use of serial ports.
 
@@ -82,15 +83,7 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 ## Software setup
 
-Now I manually removed and added the software I deemed appropriate for the node. To use Java 8 we have to include the **backports** source, so update `/etc/apt/sources.list` to add:
-
-	deb http://ftp.nz.debian.org/debian jessie-backports main
-	
-followed by
-
-	apt-get update
-
-to pull down the backports package database.
+Now I manually removed and added the software I deemed appropriate for the node.
 
 1. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
 
