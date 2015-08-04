@@ -70,7 +70,11 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 		usermod -a -G dialout solar
 		
-4. Edit `/etc/default/tmpfs` and set **RAMTMP=yes** to enable /tmp as a RAM filesystem.
+4. Make `/tmp` mounted as a **tmpfs** (RAM) filesystem with:
+
+		systemctl enable tmp.mount
+		rm -rf /tmp/*
+		systemctl start tmp.mount
 
 5. Disable persistent history in bash, by editing `/etc/bash.bashrc` and adding
 	
