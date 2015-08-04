@@ -78,7 +78,15 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 ## Software setup
 
-Now I manually removed and added the software I deemed appropriate for the node.
+Now I manually removed and added the software I deemed appropriate for the node. To use Java 8 we have to include the **backports** source, so update `/etc/apt/sources.list` to add:
+
+	deb http://ftp.nz.debian.org/debian jessie-backports main
+	
+followed by
+
+	apt-get update
+
+to pull down the backports package database.
 
 1. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
 
@@ -98,7 +106,9 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get remove --purge nano info manpages
 
-5. Install Java (this pulls in a whopping 85MB+ of stuff) with `apt-get install --no-install-recommends openjdk-7-jre-headless`
+5. Install Java (this pulls in a whopping 250MB+ of stuff):
+
+		apt-get -t jessie-backports install --no-install-recommends openjdk-8-jre-headless
 
 6. Install rsync (required for node database backups)
 
@@ -107,6 +117,9 @@ Now I manually removed and added the software I deemed appropriate for the node.
 7. Install RXTX and JNA Java libraries, to support serial ports in Java:
 
 		apt-get install --no-install-recommends librxtx-java libjna-java
+
+   Then follow the [RXTX setup](https://github.com/SolarNetwork/solarnetwork/wiki/Node-Using-System-RXTX) guide
+   to configure RXTX with the JVM.
 
 Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
