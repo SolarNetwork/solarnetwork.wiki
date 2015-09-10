@@ -45,7 +45,7 @@ Then here are some important options I chose during the Debian install:
 
 1. DHCP for network configuration, with **solarnode.localdomain** as the host name.
 2. **No** root user, with a single **solar** user.
-3. **No** NTP time synchronization. The installer will install **ntpd** but we want to install **openntpd** manually later, which is smaller and easier to manage.
+3. **No** NTP time synchronization. The installer will install **ntpd** but we want to use **systemd-timesyncd** manually later, which is smaller and easier to manage.
 4. Use the pre-existing ext4 partition created earlier, with a label **SOLARNODE** and the **noatime** option enabled. Also mark this partition **bootable**.
 5. **No** swap partition. This is to minimize wear on the SD card.
 6. Select the most recent available i586 kernel.
@@ -94,10 +94,10 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install localepurge
 
-3. Install OpenNTPD
+3. Configure systemd-timesyncd
 
-  1. `apt-get install --no-install-recommends openntpd`
-  2. Edit `/etc/default/openntpd` and add `-s` to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
+  1. Edit `/etc/systemd/timesyncd.conf` and uncomment the `SERVERS=` line, optionally editing the default server list.
+  2. Run `timedatectl set-ntp true`
 
 4. Remove nano and docs... any anything else you can, like `exim`, `gcc`, `perl`, `python`, etc.
 
