@@ -371,6 +371,27 @@ Then add a file `/etc/cron.d/drop-brute` with the following content, to run the 
 	*/2 * * * * root /usr/share/solarnode/drop-brute.sh >/dev/null 2>&1
 
 
+## Configure systemd-tmpfiles
+
+Create a memory-only location for application files under a `/run/solar`
+directory, by adding a `/usr/lib/tmpfiles.d/solarnode.conf` file with the
+following content:
+
+	# SolarNode tmpfile configuration
+
+	# Type Path Mode UID GID Age Argument
+
+	# Create primary work area
+	d /run/solar 0755 solar solar - 
+
+	# For history compatibility, create symlink
+	L /run/shm/solar - - - - /run/solar
+
+	# Do not clean up any files in these areas
+	x /run/solar/*
+	x /run/shm/solar/*
+
+
 ## Configure kernel to reboot on error
 
 If the SolarNode process (or any process) becomes unresponsive, we can make the kernel panic and reboot by adding a file `/etc/sysctl.d/solarnode.conf` with the following content:
