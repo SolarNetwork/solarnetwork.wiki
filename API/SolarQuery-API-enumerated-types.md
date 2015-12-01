@@ -30,6 +30,7 @@ Normalized set of weather conditions.
   * `FiveMinute`
   * `TenMinute`
   * `FifteenMinute`
+  * `ThirtyMinute`
   * `Hour`
   * `HourOfDay`
   * `SeasonalHourOfDay`
@@ -50,7 +51,7 @@ season, with seasons defined as:
  2. **Mar**, Apr, May: northern hemisphere spring, southern autumn
  3. **Jun**, Jul, Aug: northern hemisphere summer, southern winter
  4. **Sep**, Oct, Nov: northern hemisphere autumn, southern spring
- 
+
 For the `DayOfWeek` type, the dates in returned objects will not have any meaning
 other than providing the associated _day of the week_ the result represents (using a
 Gregorian calendar). For the `SeasonalDayOfWeek` type, the dates in returned objects
@@ -58,5 +59,5 @@ will be further qualified with a _month_ representing the start of a season, wit
 seasons as defined previously.
 
 For the `RunningTotal` time, a single row will be returned with an aggregate of
-all data up to the specified end date. If no end date is specified, the current 
+all data up to the specified end date. If no end date is specified, the current
 time is used. The timestamps returned reflect the end date used.
