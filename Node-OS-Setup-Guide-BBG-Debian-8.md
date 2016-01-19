@@ -1,4 +1,4 @@
-# SolarNode OS Setup Guide Debian 8
+# SolarNode OS Setup Guide: Beagle Bone, Debian 8
 
 This guide describes the steps I took to create a "minimal" Debian 8 based system with base SolarNode deployment configured on a Beagle Bone Green (BBG) computer. The overall goals were these:
 
