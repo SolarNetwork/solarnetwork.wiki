@@ -118,6 +118,29 @@ Further savings can be found by installing the **deborphan** and **debfoster** p
 9. Add `telnet` via `apt-get install telnet`.
 
 
+## Install rng-tools for faster entropy gathering
+
+The SolarNode application can get stuck starting up if `/dev/random` does not have enough entropy added to it. Found the **rng-tools** package which can increase the available entropy and speed startup times via the `rngd` daemon:
+
+	apt-get install rng-tools
+
+Unfortunately, I found that rng-tools does not provide a native systemd unit file, and when started via the SysV init compatibility feature of systemd, started _before_ the `/dev/hwrng` device was available and promptly crashed. Thus I created a manual unit file in `/lib/systemd/system/rng-tools.path` with:
+
+	[Unit]
+	Description=Hardware RNG Device Check
+
+	[Path]
+	PathExists=/dev/hwrng
+
+	[Install]
+	WantedBy=paths.target
+
+And then enable via:
+
+	systemctl enable rng-tools.path
+	systemctl enable rng-tools
+	systemctl start rng-tools.path
+
 
 ## Add udev rule file to remove MAC address associations
 
