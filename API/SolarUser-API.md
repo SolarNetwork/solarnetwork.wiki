@@ -1,5 +1,63 @@
 The SolarUser API provides methods to manipulate nodes. All paths are relative to a <code>/solaruser</code> prefix.All dates and times are represented in the Gregorian calendar system. All requests must provide a valid authentication token. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for information on how to use authentication tokens.
 
+# List SolarNodes
+
+This method will return a list of all the SolarNode IDs associated with the account.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+## Request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/sec/nodes</td>
+	</tr>
+</table>
+
+## Example response
+
+```json
+{
+    "success": true,
+    "data": {
+    "results": [
+      {
+        "created": "2015-02-26 21:00:00.000Z",
+        "description": "Example SolarNode",
+        "id": 123,
+        "idAndName": "160 - Home",
+        "name": "Home",
+        "node": {
+          "created": "2015-02-26 21:00:00.000Z",
+          "id": 160,
+          "locationId": 11532079,
+          "timeZone": "Pacific/Auckland"
+        },
+        "nodeLocation": {
+          "country": "NZ",
+          "created": "2013-05-29 22:00:00.000Z",
+          "id": 11532079,
+          "timeZoneId": "Pacific/Auckland"
+        },
+        "requiresAuthorization": false,
+        "user": {
+          "created": "2015-06-09 02:00:00.000Z",
+          "email": "owner@localhost",
+          "enabled": true,
+          "id": 234,
+          "name": "Example Owner"
+        }
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  }
+}
+```
+
+
 # Queue instruction
 
 This method queues an instruction for a SolarNode to execute at some point in the future.
@@ -265,4 +323,4 @@ Change the state of an instruction. See [Node instruction state type](SolarUser-
 
 ## Response object
 
-The response contains no data. 
+The response contains no data.
