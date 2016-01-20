@@ -106,7 +106,7 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install librxtx-java
 		ln -s /usr/share/java/RXTXcomm.jar \
-		/usr/lib/jvm/java-8-openjdk-armhf/jre/lib/ext/RXTXcomm.jar
+		/opt/jdk/jdk1.8.0_65/jre/lib/ext/RXTXcomm.jar
 
    See the [RXTX setup](https://github.com/SolarNetwork/solarnetwork/wiki/Node-Using-System-RXTX) guide
    for more details.
