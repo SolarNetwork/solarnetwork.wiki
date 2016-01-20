@@ -115,6 +115,9 @@ Further savings can be found by installing the **deborphan** and **debfoster** p
 
 8. Install YASDI libraries, to support SMA inverters. Follow the [YASDI guide](https://github.com/SolarNetwork/solarnetwork/wiki/Node-Using-YASDI).
 
+9. Add `telnet` via `apt-get install telnet`.
+
+
 
 ## Add udev rule file to remove MAC address associations
 
