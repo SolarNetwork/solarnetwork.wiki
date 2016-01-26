@@ -13,8 +13,9 @@ values.
 
 For example, to change the baud to 9600 (the fastest it supports), you need to
 set address **28** to **2**, which in raw Modbus translates to setting 2
-registers at address **0x1C** to `0x4000 0x0000` (`0x40000000` is the IEEE-754
-representation for _2.0_). The raw Modbus message and response looks like this:
+registers via function code **0x10** (decimal 16) at address **0x1C** to `0x4000
+0x0000` (`0x40000000` is the IEEE-754 representation for _2.0_). The raw Modbus
+message and response looks like this:
 
 	-> [01h] [10h] [00h] [1Ch] [00h] [02h] [04h] [40h] [00h] [00h] [00h] [E7h] [36h]
 	<- [01h] [10h] [00h] [1Ch] [00h] [02h] [80h] [0Eh]
