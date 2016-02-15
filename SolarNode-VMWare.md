@@ -10,7 +10,7 @@ The [ebox SolarNode images][images] are i386 Debian based disk images that can r
 
 VMWare comes with the utility `vmware-rawdiskCreator` which can create a virtual disk configuration out of a physical disk. With the USB stick or SD card still attached (but make sure the partition is _not mounted by your host OS_) run this utility like this:
 
-		vmware-rawdiskCreator create /dev/disk4 1 SolarNode-USB ide
+	vmware-rawdiskCreator create /dev/disk4 1 SolarNode-USB ide
 
 That will create an IDE based virtual disk out of the `/dev/disk4` device, partition `1` named **SolarNode-USB.vmdk**. Note this virtual disk will still read/write from/to the USB stick/SD card.
 
@@ -18,7 +18,7 @@ That will create an IDE based virtual disk out of the `/dev/disk4` device, parti
 
 You can turn the USB/SD-backed disk into a regular file-backed virtual disk using the `vmware-vdiskmanager` utility. Run it like this:
 
-		vmware-vdiskmanager -r SolarNode-USB.vmdk -t 0 SolarNode.vmdk
+	vmware-vdiskmanager -r SolarNode-USB.vmdk -t 0 SolarNode.vmdk
 
 This will create a new **SolarNode.vmdk** virtual disk as a single file, copied from the USB stick/SD card.
 
