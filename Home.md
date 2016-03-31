@@ -6,4 +6,4 @@ If you are an application developer interested in using the SolarNet web service
 
 If you are a user with questions, comments or feedback on the SolarNetwork platform, please start a discussion on the community mailing list hosted on sourceforge or add specific feedback to the SolarNetwork JIRA instance:
 * https://sourceforge.net/projects/solarnetwork/support (community mailing list)
-* https://data.solarnetwork.net/jira (Bug reports and new feature suggestions)
+* https://data.solarnetwork.net/jira (bug reports and new feature suggestions)
