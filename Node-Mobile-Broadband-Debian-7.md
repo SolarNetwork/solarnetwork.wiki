@@ -4,7 +4,7 @@ Debian 7 supports mobile broadband connections provided by USB modems with just 
 
 ## 2degrees, New Zealand
 
-The following steps can get a SolarNode working with a 2degrees mobile broadband USB stick.  This was adapted from (http://www.techytalk.info/manage-gsm-mobile-broadband-connections-without-network-manager-ubuntu-mint-debian/)[this informative page].
+The following steps can get a SolarNode working with a 2degrees mobile broadband USB stick.  This was adapted from [this informative page](http://www.techytalk.info/manage-gsm-mobile-broadband-connections-without-network-manager-ubuntu-mint-debian/).
 
 Create **/etc/chatscripts/2degrees** chat script:
 
