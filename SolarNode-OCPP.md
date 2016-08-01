@@ -24,7 +24,9 @@ The OCPP _charge box identity_ reported by the SolarNode is derived from the Sol
 
 An example header looks like this:
 
+```xml
 <chargeBoxIdentity xmlns="urn://Ocpp/Cs/2012/06/">UID=1013,O=SolarDev</chargeBoxIdentity>
+```
 
 ## WS-Addressing From handler
 
