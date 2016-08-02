@@ -1,4 +1,4 @@
-# Debian 8 based networking
+# Debian 8 SolarNode based networking
 
 Networking is managed by `systemd-networkd`.
 
