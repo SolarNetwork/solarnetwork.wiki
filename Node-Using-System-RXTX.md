@@ -24,6 +24,12 @@ or for OpenJDK 8:
 	ln -s /usr/share/java/RXTXcomm.jar \
 	/usr/lib/jvm/java-8-openjdk-i386/jre/lib/ext/RXTXcomm.jar
 
+or for Oracle JDK on a Rasberry Pi:
+
+	ln -s /usr/share/java/RXTXcomm.jar \
+	/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt/jre/lib/ext/RXTXcomm.jar
+
+
 Then you must add the following to your `solarnode` startup script's `JVM_ARGS`:
 
 	-Djava.library.path=/usr/lib/jni
