@@ -6,7 +6,7 @@ This guide explains how to create a SolarNode plug-in to capture data from a fic
  2. Implementing code for capturing power data (e.g. Wh generated) from a fake _Foobar_ brand solar inverter
  3. Creating an associated JUnit unit test project with some unit tests
 
-The [code for this example is available](https://github.com/SolarNetwork/solarnetwork-example/tree/Datum-Capture-Part-1/SolarNode/net.solarnetwork.node.example.datum-capture) as well.
+The [code for this example is available][repo-tag] as well.
 
 # Eclipse Setup
 
@@ -387,6 +387,7 @@ Aug-16 11:53:58 DEBUG - Got Wh reading: 68
 We've got some working code now, but it still isn't integrated into SolarNode. Continue to [part two][part-two] to see how that works.
 
   [eclipse-ide]: http://www.eclipse.org/
+  [repo-tag]: https://github.com/SolarNetwork/solarnetwork-example/tree/Datum-Capture-Part-1/SolarNode/net.solarnetwork.node.example.datum-capture
   [solarnode-dev-guide]: SolarNode-Development-Guide
   [developer-vm]: Developer-VM
   [osgi]: https://www.osgi.org/
