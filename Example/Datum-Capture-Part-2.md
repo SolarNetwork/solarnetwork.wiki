@@ -2,7 +2,7 @@
 
 This guide explains how to integrate the [SolarNode plug-in from Part 1][part-one] into the SolarNode runtime, using the [Eclipse IDE][eclipse-ide]. If you haven't started from [the previous part][part-one] you'll want to go back and follow that first before continuing here.
 
-The source for this part of the guide [is available as well][repo-tag] tag.
+The source for this part of the guide [is available as well][repo-tag].
 
 In this part we will:
 
