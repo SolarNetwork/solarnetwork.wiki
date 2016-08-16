@@ -1,6 +1,6 @@
 # SolarNode Datum Capture Plug-in Example, Part 3
 
-This guide explains how to add support for localized messages in the Settings API to your _Foobar Power_ SolarNode OSGi bundle. If you haven't read [part two][part-two] you'll want to go back and follow that part first before continuing here.
+This guide explains how to add support for localized messages in the Settings API to your _Foobar Power_ SolarNode plug-in. If you haven't read [part two][part-two] you'll want to go back and follow that part first before continuing here.
 
 The source for this part of the guide [is available as well][repo-tag].
 
@@ -129,7 +129,7 @@ That is much better indeed, as far as users will be concerned.
 
 The next guide (TODO) will show how to add an Apache Ant build script so the bundle can be built from the command line.
 
-  [part-two]: Datum-Capture-Part-3
+  [part-two]: Datum-Capture-Part-2
   [repo-tag]: https://github.com/SolarNetwork/solarnetwork-example/tree/Datum-Capture-Part-3/SolarNode/net.solarnetwork.node.example.datum-capture
   [setup-gui-foobar-component-no-18n]: images/datum-capture/solarnode-gui-settings-foobar-component-no-i18n.png
   [message-source]: http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/context/MessageSource.html
