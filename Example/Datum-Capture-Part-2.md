@@ -137,7 +137,7 @@ To recap what we have learned, we know we want to:
 
 ## OSGi package imports
 
-We'll need to import some additional packages to support the Settings API. Open the `META-INF/MANIFEST.MF` file in Eclipse and navigate to the **Dependencies** tap. Then add the following package imports:
+We'll need to import some additional packages to support the Settings API. Open the `META-INF/MANIFEST.MF` file in Eclipse and navigate to the **Dependencies** tab. Then add the following package imports:
 
 * `net.solarnetwork.node.settings`
 * `net.solarnetwork.node.settings.support`
@@ -199,7 +199,7 @@ We won't go into the details of how this all works, but this guide will show you
 
 ## Create Blueprint XML
 
-We'll need to import a few more packages to support configuring the periodic job to call our data source. Open the `META-INF/MANIFEST.MF` file again in Eclipse and navigate to the **Dependencies** tap. Then add the following package imports:
+We'll need to import a few more packages to support configuring the periodic job to call our data source. Open the `META-INF/MANIFEST.MF` file again in Eclipse and navigate to the **Dependencies** tab. Then add the following package imports:
 
 * `net.solarnetwork.node.dao`
 * `net.solarnetwork.node.job`
