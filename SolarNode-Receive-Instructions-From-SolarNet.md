@@ -42,7 +42,7 @@ At this point in the process, an instruction from SolarNet will have been handle
  2. The job uses the `InstructionAcknowledgementService` to [post the acknowledgements][ack-job-post] to SolarNet.
  3. The acknowledged state is persisted on the local `Instruction`.
 
- # Instruction cleanup
+# Instruction cleanup
 
 Another periodic job runs and deletes old acknowledged `Instruction` objects from local storage, so they don't accumulate forever.
 
