@@ -1,6 +1,6 @@
 This guide explains how to setup a development environment for contributing to or modifying SolarNetwork code using the popular [Eclipse IDE][1]. Although Eclipse is not actually required to work with SolarNetwork code, it is a very good option and the remainder of this guide will describe setting up Eclipse for viewing and running the code for development purposes.
 
-The SolarNetwork projects consists of many small [OSGi](http://en.wikipedia.org/wiki/OSGi) bundle projects that, when combined and run in an OSGi container, form a complete application such as SolarNode or SolarNet. Each OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as the Eclipse _Plugin Development Environment_ or just _PDE_. 
+The SolarNetwork projects consists of many small [OSGi](http://en.wikipedia.org/wiki/OSGi) bundle projects that, when combined and run in an OSGi container, form a complete application such as SolarNode or SolarNet. Each OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as the Eclipse _Plugin Development Environment_ or just _PDE_.
 
 # Eclipse Setup
 
@@ -98,11 +98,11 @@ Next, you must change some of the start levels for a handful of bundles, to ensu
 
 Next, click on the **Arguments** tab and change the _Working directory_ to _Other_ and specify `${workspace_loc:solarnetwork-osgi-target}` as the path. In the _VM arguments_ section, paste in the arguments you copied from the target platform configuration in the previous section, which should look something like
 
-	-Dderby.system.home=${workspace_loc:solarnetwork-osgi-target}/var/db 
-	-Dosgi.java.profile=file:config/java6-server.profile 
-	-Dorg.apache.felix.eventadmin.Timeout=120000 
-	-Dfelix.fileinstall.dir=configurations/services 
-	-Dfelix.fileinstall.filter=.*\.cfg 
+	-Dderby.system.home=${workspace_loc:solarnetwork-osgi-target}/var/db
+	-Dosgi.java.profile=file:config/java6-server.profile
+	-Dorg.apache.felix.eventadmin.Timeout=120000
+	-Dfelix.fileinstall.dir=configurations/services
+	-Dfelix.fileinstall.filter=.*\.cfg
 	-Dfelix.fileinstall.noInitialDelay=true
 
 Next, click on the **Settings** tag and change the JRE to use the _Execution environment_ value of **JavaSE-1.6**.
@@ -119,11 +119,13 @@ If you will be developing code to contribute to the SolarNetwork project, you sh
 
 # Configure logging
 
-The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **net.solarnetwork.org.apache.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and copy the **example/log4j.properties** file to the root of the project.
+The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **net.solarnetwork.org.apache.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and copy the `example/log4j.properties` file to the root of the project.
 
 ![](images/logging-project.png)
 
 You can then modify the root-level file, which is ignored by Git. Consult the [log4j][24] documentation for help on configuring logging. The example file will log everything to the Eclipse console.
+
+For unit tests, a different log configuration is used. In the **net.solarnetwork.node.test** project, copy the `environment/example/*.properties` files into `environment/local`. You can then edit the ones in `local` as needed.
 
 # Phew, you made it!
 
@@ -149,4 +151,4 @@ Now that you've got Eclipse set up, you'll want to consult the setup guides for 
   [22]: SolarNet-Development-Guide
   [23]: SolarDRAS-Development-Guide
   [24]: http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/PropertyConfigurator.html#doConfigure%28java.lang.String,%20org.apache.log4j.spi.LoggerRepository%29
-  
+
