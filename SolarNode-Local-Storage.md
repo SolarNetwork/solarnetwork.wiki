@@ -87,7 +87,18 @@ If you wanted to express that `datum` object as JSON, you might get:
 }
 ```
 
-That's pretty much the way SolarNetwork sees your datum as well.
+That's pretty much the way SolarNetwork sees your datum as well, except that the categories are kind of conceptual, and a better way of thinking of this in JSON would be:
+
+```json
+{
+    "created"         : "2016-08-17T01:00:00.000Z",
+    "sourceId"        : "Meter1",
+    "watts"           : 2250.0,
+    "wattHourReading" : 372909820990,
+    "opMode"          : "Normal"
+}
+```
+
 
   [derby]: https://db.apache.org/derby/
   [jdbc]: https://en.wikipedia.org/wiki/Java_Database_Connectivity
