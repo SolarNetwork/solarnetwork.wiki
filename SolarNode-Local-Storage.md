@@ -61,6 +61,7 @@ String operatingMode = "Normal";
 
 // now translate those values into GeneralNodeDatum
 GeneralNodeDatum datum = new GeneralNodeDatum();
+datum.setCreated(new Date());
 datum.setSourceId(sourceId);
 datum.putInstantaneousSampleValue("watts", wattReading);
 datum.putAccumulatingSampleValue("wattHourReading", wattHourMeterReading);
@@ -72,6 +73,7 @@ If you wanted to express that `datum` object as JSON, you might get:
 
 ```json
 {
+	"created" : "2016-08-17T01:00:00.000Z",
 	"sourceId" : "Meter1",
 	"instantaneous" : {
 		"watts" : 2250.0
