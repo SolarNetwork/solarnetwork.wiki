@@ -15,6 +15,7 @@ SolarNode is the distributed component of the SolarNetwork platform, and typical
 * [SolarNode Development Guide][1] describes how to set up a development environment for the SolarNode application.
 * [Building the SolarNode application][12] shows how to build the SolarNode application
 * [Local data storage][local-storage] talks about how data is stored locally in SolarNode
+* [Pushing data to SolarNet][push-data] discusses how data stored locally in SolarNode is pushed up to SolarNet
 * [Datum Capture Guide][13] is a tutorial for developing your first SolarNode OSGi bundle that captures data from a fictional power inverter
 
 ## SolarNet Development
