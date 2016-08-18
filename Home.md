@@ -11,5 +11,5 @@ If you are a user with questions, comments or feedback on the SolarNetwork platf
 * Join the [community mailing list][maillist-dev]
 * Submit [bug reports][bugs] and new feature suggestions
 
-  [maillist-dev]: ttps://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
+  [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
   [bugs]: https://data.solarnetwork.net/jira
