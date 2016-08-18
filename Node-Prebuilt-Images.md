@@ -47,4 +47,4 @@ To continue, you will want to [associate your SolarNode with SolarNet][associate
   [ebox]: https://sourceforge.net/projects/solarnetwork/files/solarnode/ebox/
   [bbone]: https://sourceforge.net/projects/solarnetwork/files/solarnode/bbone/
   [minipc]: https://sourceforge.net/projects/solarnetwork/files/solarnode/minipc/
-  [associate]: Node-Associate
+  [associate]: SolarNode-Associate
