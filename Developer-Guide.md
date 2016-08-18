@@ -8,6 +8,11 @@ This page describes how to view, modify, and contribute to the source code behin
 * [Debugging SolarNetwork with Eclipse][10] shows how to run and debug SolarNetwork applications inside Eclipse
 * [Building SolarNetwork applications][11] describes how to build applications (without using Eclipse)
 
+## SolarNode Devices
+
+ * Deploy a new SolarNode device (e.g. Raspberry Pi) [using a prebuilt image](Node-Prebuilt-Images)
+ * Get a SolarNode device to [join SolarNetwork](SolarNode-Associate) so it can start posting data
+
 ## SolarNode Development
 
 SolarNode is the distributed component of the SolarNetwork platform, and typically runs on small, low-power computers.
