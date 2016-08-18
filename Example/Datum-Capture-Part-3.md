@@ -127,9 +127,10 @@ That is much better indeed, as far as users will be concerned.
 
 # Continue
 
-The next guide (TODO) will show how to add an Apache Ant build script so the bundle can be built from the command line.
+In [Part 4][part-four] we will show how to add an Apache Ant build script so the bundle can be built from the command line.
 
   [part-two]: Datum-Capture-Part-2
+  [part-four]: Datum-Capture-Part-4
   [repo-tag]: https://github.com/SolarNetwork/solarnetwork-example/tree/Datum-Capture-Part-3/SolarNode/net.solarnetwork.node.example.datum-capture
   [setup-gui-foobar-component-no-18n]: images/datum-capture/solarnode-gui-settings-foobar-component-no-i18n.png
   [message-source]: http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/context/MessageSource.html
