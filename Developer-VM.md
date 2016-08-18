@@ -29,16 +29,75 @@ Vagrant will download the VM image and then start configuring the SolarNetwork e
 	==> solarnet: Checking if box 'ubuntu/trusty32' is up to date...
 	==> solarnet: Setting the name of the VM: SolarNet Dev
 	...
-	
+
 	SolarNetwork development environment setup complete. Log into the VM as
 	solardev:solardev and Eclipse will launch automatically. Right-click on
-	the desktop to access a menu of other options. 
+	the desktop to access a menu of other options.
+
+## If mounting shared folders fails
+
+Depending on the version of VirtualBox you're using, `vagrant up` might fail with an error like this:
+
+	Vagrant was unable to mount VirtualBox shared folders. This is usually
+	because the filesystem "vboxsf" is not available. This filesystem is
+	made available via the VirtualBox Guest Additions and kernel module.
+	Please verify that these guest additions are properly installed in the
+	guest. This is not a bug in Vagrant and is usually caused by a faulty
+	Vagrant box. For context, the command attemped was:
+
+If this happens, try doing
+
+```sh
+vagrant ssh
+sudo apt-get update
+sudo apt-get install -y virtualbox-guest-dkms
+exit
+vagrant halt
+```
+
+Then repeat `vagrant up` and hopefully things go more smoothly.
+
+# Log In
 
 Switch over to the VM in VirtualBox, and log in as **solardev** with the password **solardev**. You should end up with a screen like this:
 
 ![][img-vm-first-login]
 
 Click on the **Workbench** big-arrow icon to dismiss the welcome screen.
+
+## Prepare screen resolution
+
+The default screen size might be pretty small to work with when you eventually log in. Minimize Eclipse, then you can open up a shell by right-clicking on the desktop and choose **Shells > bash**. Then run `xrandr -q` to get a list of available screen resolutions:
+
+	Screen 0: minimum 64 x 64, current 800 x 600, maximum 32766 x 32766
+	VGA-0 connected 800x600+0+0 0mm x 0mm
+	   800x600       60.00*+  60.00*
+	   2560x1600     60.00
+	   2560x1440     60.00
+	   2048x1536     60.00
+	   1920x1600     60.00
+	   1920x1080     60.00
+	   1600x1200     60.00
+	   1680x1050     60.00
+	   1400x1050     60.00
+	   1280x1024     60.00
+	   1024x768      60.00
+	   640x480       60.00
+
+You can tell X to switch to one of those resolutions by editing `.fluxbox/startup`. Add the following as the first line, after `#!/bin/sh`:
+
+	xrandr --size 1400x1050
+
+## Enable swap
+
+You might need to enable swap memory, if your VM is not configured at least 3GB or so. From a bash shell (via `vagrant ssh`) execute:
+
+```sh
+sudo fallocate -l 1G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
 
 # Eclipse setup
 
@@ -73,7 +132,7 @@ Click on the **Login** link, then click **goto the User Registration page** to r
 When you submit the registration, SolarNet will send a confirmation email to the address provided with a confirmation URL in the message body. The development environment is set up to simply log outbound email messages, so look in the Eclipse console and you should see the confirmation URL there. Is will take the form of
 
 	http://localhost:8080/solaruser/register/confirm.do?...
-	
+
 Copy that entire URL, and paste it into the browser to visit it. That will complete the registration process, and you should then log in. That will land you on the _My Nodes_ page:
 
 ![][img-solaruser-mynodes]
