@@ -57,6 +57,25 @@ vagrant halt
 
 Then repeat `vagrant up` and hopefully things go more smoothly.
 
+## Enable swap
+
+You might need to enable swap memory, if your VM is not configured at least 3GB or so. Starting again from the `solarnetwork-dev` directory, execute:
+
+```sh
+vagrant ssh
+sudo fallocate -l 1G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+## VM tuning
+
+If you have sufficient RAM and CPU cores on your host machine, you might make the development machine a bit snappier by allocating more RAM and/or CPU cores to the VM. Allocating more RAM is especially useful; 2GB makes Eclipse run much more smoothly, and 3GB even more so. You can tweak any of the VM settings you like, you just need to shut down the VM first. An easy way to do this is to run `vagrant halt`, and once the VM is shut down open VirtualBox directly and modify the VM's settings. By default VirtualBox stores your machine files in `~/VirtualBox VMs`.
+
+**Note** that future use of `vagrant up` might reset the memory configuration of the VM back to the 1GB default. You can avoid that by simply opening VirtualBox directly and starting the VM there.
+
 # Log In
 
 Switch over to the VM in VirtualBox, and log in as **solardev** with the password **solardev**. You should end up with a screen like this:
@@ -84,20 +103,12 @@ The default screen size might be pretty small to work with when you eventually l
 	   1024x768      60.00
 	   640x480       60.00
 
-You can tell X to switch to one of those resolutions by editing `.fluxbox/startup`. Add the following as the first line, after `#!/bin/sh`:
+You can tell X to switch to one of those resolutions by executing
 
 	xrandr --size 1400x1050
 
-## Enable swap
+(using whatever resolution you like). Make that change permanent by editing `.fluxbox/startup` and adding that same line to the start of that file, right after the `#!/bin/sh` line.
 
-You might need to enable swap memory, if your VM is not configured at least 3GB or so. From a bash shell (via `vagrant ssh`) execute:
-
-```sh
-sudo fallocate -l 1G /swapfile
-sudo chmod 600 /swapfile
-sudo mkswap /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
-```
 
 # Eclipse setup
 
@@ -162,10 +173,6 @@ Congratulations, your SolarNetwork development environment is set up, and you ha
 ![][img-solarquery-most-recent]
 
 See the [API Guide](API-Developer-Guide) for more information on the available web services.
-
-# VM tuning
-
-If you have sufficient RAM and CPU cores on your host machine, you might make the development machine a bit snappier by allocating more RAM and/or CPU cores to the VM. You can tweak any of the VM settings you like, you just need to shut down the VM first. An easy way to do this is to run `vagrant halt`, back in the terminal in the directory you ran `vagrant up` from. Once the VM is shut down, you can open it in VirtualBox directly to modify the settings. By default VirtualBox stores your machine files in `~/VirtualBox VMs`.
 
 # Parting thoughts
 
