@@ -13,6 +13,7 @@ This page describes how to view, modify, and contribute to the source code behin
  * Deploy a new SolarNode device (e.g. Raspberry Pi) [using a prebuilt image](Node-Prebuilt-Images)
  * Get a SolarNode device to [join SolarNetwork](SolarNode-Associate) so it can start posting data
  * Learn to [debug SolarNode running on a device](SolarNode-Debugging)
+ * Interact with the [OSGi shell](SolarNode-OSGi-Shell) to inspect OSGi services, install new plugins, and more
 
 ## SolarNode Development
 
