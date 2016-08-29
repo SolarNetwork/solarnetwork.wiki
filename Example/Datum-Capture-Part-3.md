@@ -82,7 +82,7 @@ We've provided a nice localizable title for our inverter, but now we must provid
 </bean>
 ```
 
-We've configured the `FoobarDatumDataSource` class to use  the `jobMessageSource` bean as its `messageSource`. This is necessary because we are wrapping the data source within a periodic job (the `net.solarnetwork.node.job.SimpleManagedTriggerAndJobDetail` class). It is the `SimpleManagedTriggerAndJobDetail` object that actually appears at runtime to the SolarNode settings system, not `FoobarDatumDataSource`. Did you wonder where that **trigger.cronExpression** setting came from, seeing as you never defined a setting for that yourself?
+We've configured the `FoobarDatumDataSource` class to use  the `jobMessageSource` bean as its `messageSource`. This is necessary because we are wrapping the data source within a periodic job (the `net.solarnetwork.node.job.SimpleManagedTriggerAndJobDetail` class). It is the `SimpleManagedTriggerAndJobDetail` object that actually appears at runtime to the SolarNode settings system, not `FoobarDatumDataSource`. Did you wonder where that **triggerCronExpression** setting came from, seeing as you never defined a setting for that yourself?
 
 ![][job-cron-no-i18n]
 
@@ -90,7 +90,7 @@ Well `SimpleManagedTriggerAndJobDetail` implements `SettingSpecifierProvider` as
 
 ```xml
 <property name="jobDetail">
-	<bean class="org.springframework.scheduling.quartz.JobDetailBean">
+	<bean class="org.springframework.scheduling.quartz.JobDetailFactoryBean">
 		<property name="jobDataAsMap">
 			<map>
 				<entry key="datumDataSource">
@@ -101,7 +101,7 @@ If you then look on the settings GUI the label for the `FoobarDatumDataSource` l
 
 	jobDetail.jobDataMap['datumDataSource'].sourceId
 
-If you look closely back at that XML, it hopefully starts to make sense. Reading the label backwards, we have a `sourceId` property on a `FoobarDatumDataSource` object that is in a map (at key `datumDataSource`) that is a `jobDataAsMap` property on a `JobDetailBean` object that is a `jobDetail` property on that original `SimpleManagedTriggerAndJobDetail` object.
+If you look closely back at that XML, it hopefully starts to make sense. Reading the label backwards, we have a `sourceId` property on a `FoobarDatumDataSource` object that is in a map (at key `datumDataSource`) that is a `jobDataAsMap` property on a `JobDetailFactoryBean` object that is a `jobDetail` property on that original `SimpleManagedTriggerAndJobDetail` object.
 
 It can quickly get your head spinning if you are unfamiliar to all this stuff, so just trust that this setup allows us to configure _both_ our data source property messages _and_ that job cron expression in the `FoobarDatumDataSource.properties` file we already created. Let's add some messages to that file now, to provide a name and description for the **sourceId** configurable property:
 
@@ -112,14 +112,14 @@ It can quickly get your head spinning if you are unfamiliar to all this stuff, s
 
 We've added two properties here: **sourceId.key** and **sourceId.desc**. The SolarNode GUI expects all property message label keys to follow the pattern `<property>.key` and corresponding description keys to follow the pattern `<property>.desc`. The `.desc` message is used to give users a concise tip as to the purpose of the associated configurable property.
 
-To finish up, add some messages for that **trigger.cronExpression** property as well:
+To finish up, add some messages for that **triggerCronExpression** property as well:
 
-	trigger.cronExpression.key = Schedule
-	trigger.cronExpression.desc = A \
-		<a href="http://quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger">\
+	triggerCronExpression.key = Schedule
+	triggerCronExpression.desc = A \
+		<a href="{0}">\
 		cron expression</a> representing the schedule to sample data at.
 
-Now you can start up (or restart if still running) the **SolarNetwork** OSGi runtime in Eclipse, and then refresh the [detail screen][gui-settings-detail] in your browser. You should now see the following:
+The `{0}` that you see there is a special property supported by the cron setting that will render as a [URL to a help page][cron-help] for writing cron expressions. Now you can start up (or restart if still running) the **SolarNetwork** OSGi runtime in Eclipse, and then refresh the [detail screen][gui-settings-detail] in your browser. You should now see the following:
 
 ![][i18n-prop-detail]
 
@@ -140,6 +140,7 @@ In [Part 4][part-four] we will show how to add an Apache Ant build script so the
   [gui-settings]: http://localhost:8080/a/settings
   [i18n-title-list]: images/datum-capture/i18n-solarnode-setup-gui-components.png
   [i18n-title-detail]: images/datum-capture/i18n-solarnode-gui-settings-foobar-component-title.png
+  [cron-help]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNode-Cron-Job-Syntax
   [gui-settings-detail]: http://localhost:8080/a/settings/manage?uid=net.solarnetwork.node.example.datum_capture.foobar
   [job-cron-no-i18n]: images/datum-capture/job-trigger-setting-no-i18n.png
   [i18n-prop-detail]: images/datum-capture/i18n-solarnode-gui-settings-foobar-component.png

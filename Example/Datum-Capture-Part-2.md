@@ -143,7 +143,7 @@ We'll need to import some additional packages to support the Settings API. Open 
 * `net.solarnetwork.node.settings.support`
 * `org.springframework.context`
 
-**Note** by convention for _non-SolarNetwork packages_ we usually define a _version range_ for the package import. In the case of the `org.springframework.context` package, the version range should be limited to >= 3.2 and < 4.0. If you click on the **Properties** button of that package in the Eclipse editor, you can change the version range:
+**Note** by convention for _non-SolarNetwork packages_ we usually define a _version range_ for the package import. In the case of the `org.springframework.context` package, the version range should be limited to >= 4.2 and < 5.0. If you click on the **Properties** button of that package in the Eclipse editor, you can change the version range:
 
 ![][spring-context-import-props]
 
@@ -227,9 +227,9 @@ Now, be warned there will be a lot of action coming up here. You don't have to u
 		http://www.eclipse.org/gemini/blueprint/schema/blueprint-compendium
 		http://www.eclipse.org/gemini/blueprint/schema/blueprint-compendium/gemini-blueprint-compendium.xsd
 		http://www.springframework.org/schema/beans
-		http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+		http://www.springframework.org/schema/beans/spring-beans-4.2.xsd
 		http://www.springframework.org/schema/context
-		http://www.springframework.org/schema/context/spring-context-3.2.xsd">
+		http://www.springframework.org/schema/context/spring-context-4.2.xsd">
 
 	<!-- provides access to local database storage for our datum -->
 	<bean id="generalNodeDatumDao" class="net.solarnetwork.util.DynamicServiceTracker">
@@ -274,9 +274,8 @@ Now, be warned there will be a lot of action coming up here. You don't have to u
 			<!-- the trigger defines when the periodic job runs; in this case
 			     we define a cron style trigger, that by default runs once/minute -->
 			<property name="trigger">
-				<bean class="net.solarnetwork.node.job.RandomizedCronTriggerBean">
+				<bean class="net.solarnetwork.node.job.RandomizedCronTriggerFactoryBean">
 					<property name="name" value="foobarPowerDatumLoggerTrigger"/>
-					<property name="jobName" value="foobarPowerDatumLoggerJob"/>
 					<property name="cronExpression" value="5 * * * * ?"/>
 					<property name="misfireInstructionName" value="MISFIRE_INSTRUCTION_DO_NOTHING"/>
 					<property name="randomSecond" value="true"/>
@@ -310,7 +309,7 @@ Now, be warned there will be a lot of action coming up here. You don't have to u
 			     job which will invoke the readCurrentDatum() method on a DatumDataSource, which
 			     is what FoobarDatumDataSource is! -->
 			<property name="jobDetail">
-				<bean class="org.springframework.scheduling.quartz.JobDetailBean">
+				<bean class="org.springframework.scheduling.quartz.JobDetailFactoryBean">
 					<property name="name" value="foobarPowerDatumLoggerJob"/>
 					<property name="jobClass" value="net.solarnetwork.node.job.DatumDataSourceManagedLoggerJob"/>
 					<property name="jobDataAsMap">
