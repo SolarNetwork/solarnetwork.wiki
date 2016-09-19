@@ -1,6 +1,6 @@
 # SolarNetwork User Guide
 
-This page describes how to make use SolarNetwork.
+This page describes how to make use of SolarNetwork.
 
 ## Getting Started
 
