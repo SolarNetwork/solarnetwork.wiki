@@ -123,6 +123,11 @@ If you will be developing code to contribute to the SolarNetwork project, you sh
 
 ![][20]
 
+To ensure the formatting is consistent across all developers of the code, make the formatting applied automatically when files are saved. Go to **Java > Editor > Save Actions** and click the **Perform the selected actions on save** checkbox, then check **Format source code** and select **Format all lines**. The settings should look similar to this:
+
+![][eclipse-save-actions]
+
+
 # Configure logging
 
 The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing while running. For development, all logging is configured in the **net.solarnetwork.org.apache.log4j.config** bundle project, which is part of the **solarnetwork-external** repository. Open that project up and **copy** the `example/log4j.properties` file to the root of the project. Make any changes to the copied file in the root of the project, as that file is ignored by Git.
@@ -157,4 +162,4 @@ Now that you've got Eclipse set up, you'll want to consult the setup guides for 
   [22]: SolarNet-Development-Guide
   [23]: SolarDRAS-Development-Guide
   [24]: http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/PropertyConfigurator.html#doConfigure%28java.lang.String,%20org.apache.log4j.spi.LoggerRepository%29
-
+  [eclipse-save-actions]: images/eclipse-save-actions.png
