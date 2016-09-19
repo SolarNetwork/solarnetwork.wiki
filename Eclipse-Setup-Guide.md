@@ -119,9 +119,13 @@ You can now click the **Close** button to dismiss the runtime configuration dial
 
 # Eclipse code templates and formatter
 
-If you will be developing code to contribute to the SolarNetwork project, you should also import the SolarNetwork Eclipse code templates and formatter configuration. The templates are located in the `/solarnetwork-osgi-target/defs/solarnetwork-codetemplates.xml` file. To import them, open the Eclipse preferences, go to **Java > Code Style > Code Templates** and click the **Import...** button, and select the `solarnetwork-codetemplates.xml` file. To import the formatter configuration, open the Eclipse preferences, go to **Java > Code Style > Formatter** and click the **Import...** button, and select the `solarnetwork-codeformat.xml` file.
+If you will be developing code to contribute to the SolarNetwork project, you should also import the SolarNetwork Eclipse code templates and formatter configuration. The templates are located in the `/solarnetwork-osgi-target/defs/solarnetwork-codetemplates.xml` file. To import them, open the Eclipse preferences, go to **Java > Code Style > Code Templates** and click the **Import...** button, and select the `solarnetwork-codetemplates.xml` file.
 
 ![][20]
+
+To import the formatter configuration, open the Eclipse preferences, go to **Java > Code Style > Formatter** and click the **Import...** button, and select the `solarnetwork-codeformat.xml` file. The settings should look similar to this:
+
+![][eclipse-code-formatting]
 
 To ensure the formatting is consistent across all developers of the code, make the formatting applied automatically when files are saved. Go to **Java > Editor > Save Actions** and click the **Perform the selected actions on save** checkbox, then check **Format source code** and select **Format all lines**. The settings should look similar to this:
 
@@ -162,4 +166,5 @@ Now that you've got Eclipse set up, you'll want to consult the setup guides for 
   [22]: SolarNet-Development-Guide
   [23]: SolarDRAS-Development-Guide
   [24]: http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/PropertyConfigurator.html#doConfigure%28java.lang.String,%20org.apache.log4j.spi.LoggerRepository%29
+  [eclipse-code-formatting]: images/eclipse-code-formatting.png
   [eclipse-save-actions]: images/eclipse-save-actions.png
