@@ -25,6 +25,7 @@ SolarNode is the distributed component of the SolarNetwork platform, and typical
 * [Pushing data to SolarNet][push-data] discusses how data stored locally in SolarNode is pushed up to SolarNet
 * [Receiving instructions from SolarNet][receive-instr] outlines how SolarNet can send instructions to SolarNode
 * [Datum Capture Guide][13] is a tutorial for developing your first SolarNode OSGi bundle that captures data from a fictional power inverter
+* [Custom SolarNode Settings UI][custom-webapp] is a guide showing how an OSGi bundle can hook into the SolarNode web GUI to provide custom widgets
 
 ## SolarNet Development
 
@@ -52,3 +53,4 @@ SolarDRAS is a centralized demand-response application where SolarNodes can part
   [local-storage]: SolarNode-Local-Storage
   [push-data]: SolarNode-Pushing-Data-To-SolarNet
   [receive-instr]: SolarNode-Receive-Instructions-From-SolarNet
+  [custom-webapp]: SolarNode-Webapp-Customizing
