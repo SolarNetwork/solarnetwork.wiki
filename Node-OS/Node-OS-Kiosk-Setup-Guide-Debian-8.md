@@ -46,6 +46,23 @@ Edit `/etc/hosts` to change the localhost line to this:
 
 	127.0.1.1       solarkiosk.localdomain  solarkiosk
 
+## Prevent screen saver / blanking
+
+Create a `/etc/X11/xorg.conf.d/99-solarkiosk.conf` file with the following content:
+
+	Section "Monitor"
+		Identifier "LVDS0"
+		Option "DPMS" "false"
+	EndSection
+
+	Section "ServerLayout"
+		Identifier "ServerLayout0"
+		Option "StandbyTime" "0"
+		Option "SuspendTime" "0"
+		Option "OffTime"     "0"
+		Option "BlankTime"   "0"
+	EndSection
+
 ## System setup files
 
 The [solarkiosk-system-files.tgz][kiosk-files] archive contains the system files that enable the
@@ -53,6 +70,7 @@ kiosk application to run. The *kiosk* user is assumed to have been created alrea
 and then as *root* you can expand this archive from the `/` file system. The files
 included are:
 
+ * etc/X11/xorg.conf.d/99-solarkiosk.conf
  * usr/local/bin/web.py
  * usr/local/bin/web.sh
  * home/kiosk/.profile
