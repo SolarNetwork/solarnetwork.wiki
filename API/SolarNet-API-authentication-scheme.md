@@ -15,7 +15,7 @@ The request *must* include a standard HTTP `Authorization` header using `SolarNe
 Each request must generate a message out of details included with the request; that message is then used as the input to the HMAC+SHA1 digest algorithm used to authenticate the request. The message consists of the following items, _delimited_ by a newline character such that the last item does not have a newline character added to it (_newline character_  is `0x0A`, or `\n` in most programming languages):
 
  1. HTTP request method in **upper-case**, e.g. `GET`
- 2. Value of `Content-MD5` header (or empty string if none)
+ 2. Value of `Content-MD5` header (or empty string if none). The value can be either Base64 or hex encoded.
  3. Value of `Content-Type` header (or empty string if no content)
  4. Request date, from either a `X-SN-Date` header or a standard `Date` header, using the pattern `EEE, dd MMM yyyy HH:mm:ss zzz` in the GMT time zone (the `zzz` value must be the literal text *GMT*)
  5. Request path, including **lexicographically sorted** request parameters appended after a `?` character and encoded as `key=value` and delimited by `&`. **Note** the keys and values are **not** URL encoded. The request parameters must be included regardless of the HTTP method if `application/x-www-form-urlencoded` encoding is used, for example, a `POST` request (see below).
@@ -28,9 +28,9 @@ The request path component of the message digest contains the HTTP request path 
 	Host: data.solarnetwork.net
 	Content-Type: application/x-www-form-urlencoded; charset=UTF-8
 	Content-Length: 100
-	
+
 	nodeId=11&topic=SetControlParameter&parameters%5B0%5D.name=/power/switch/1&parameters%5B0%5D.value=1
-	
+
 For the message request path, the `POST` parameters would be sorted into
 
  1. `nodeId=1`
@@ -38,7 +38,7 @@ For the message request path, the `POST` parameters would be sorted into
  3. `parameters[0].value=1`
  4. `topic=SetControlParameter`
 
-and appended to the path like this:	
+and appended to the path like this:
 
 	/solaruser/api/v1/sec/instr/add?nodeId=11&parameters[0].name=/power/switch/1&parameters[0].value=1&topic=SetControlParameter
 
@@ -60,7 +60,7 @@ The raw value of the message content is below (note how lines #2 and #3 are empt
 	/solaruser/api/v1/sec/instr/viewActive?nodeId=11
 
 Assuming the message is stored in a variable `msg` then the `Authorization` header would be calculated like this, using pseudo code:
-	
+
 ```javascript
 token = "a09sjds09wu9wjsd9uy2";          // the SolarNet auth token
 secret = "my token secret";              // the secret associated with the SolarNet auth token
@@ -141,7 +141,7 @@ $msg .= $path . $query;
 $hash = base64_encode(hash_hmac('sha1', $msg, $secret, true));
 
 $httpHeaders = array(
-	"X-SN-Date: " . now, 
+	"X-SN-Date: " . now,
 	"Authorization SolarNetworkWS " . $token . ":" . $hash
 );
 
