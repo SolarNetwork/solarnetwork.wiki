@@ -90,7 +90,7 @@ Next, you must change some of the start levels for a handful of bundles, to ensu
 | Plugin | Start Level |
 |------------|---------|
 | `org.apache.felix.eventadmin` | 1 |
-| `org.apache.felix.fileinstall` | 1 |
+| `org.apache.felix.fileinstall` | **2** |
 | `org.apache.servicemix.bundles.derby` | 1 |
 | `org.eclipse.equinox.cm` | 1 |
 | `org.eclipse.gemini.web.extender` | **5** |
