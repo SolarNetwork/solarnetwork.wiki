@@ -96,4 +96,53 @@ The `~kiosk/.profile` script then starts the X server by calling `startx`. The
 launches the custom web application.
 
 
+## Launcher Web Server
+
+If the web page to be shown by the kiosk may not be available when the system boots,
+then a static "launch" HTML file with a bit of JavaScript can be used display a
+"loading" message until the real webapp is available.
+
+An example of this is [kiosk.html][launch-html]. This page looks for a query
+parameter named `url` that contains the real webapp URL to show, and will attempt to
+load that in the background. Once it is able to reach that URL, it will set the
+window's location to that URL, essentially redirecting to the real webapp.
+
+However, the browser may not allow JavaScript to change the URL to the real webapp
+when served from a file. Python provides a lightweight webserver that can be used to
+serve up the "launch" HTML file. A `systemd` unit file
+[/etc/systemd/system/kiosk-server.service][launch-unit] can be used to start this
+when the system boots:
+
+	# kiosk web service unit
+
+	[Unit]
+	Description=Kiosk Web Server.
+
+	[Service]
+	Type=simple
+	User=kiosk
+	Group=kiosk
+	WorkingDirectory=/home/kiosk/web
+	ExecStart=/usr/bin/python -m SimpleHTTPServer 8081
+	Restart=always
+	RestartSec=1
+
+	[Install]
+	WantedBy=multi-user.target
+
+That can be enabled via `systemctl enable kiosk-server` and started via `systemctl
+start kiosk-server`. Once that is in place, then the `.config/openbox/autostart` file
+can be changed to
+
+	/usr/local/bin/web.sh 'http://localhost:8081/kiosk.html' &
+
+**Note** that because the JavaScript is attempting to access a non-origin resource,
+[CORS][cors] support for the "launch" URL would need to be enabled in the real
+webapp.
+
   [kiosk-files]: https://sourceforge.net/projects/solarnetwork/files/solarkiosk/
+  [launch-html]: https://github.com/SolarNetwork/solarnetwork-node/blob/9540ffd815c19455dd69d47d6fb67892c3ca2015/net.solarnetwork.node.ocpp.kiosk.web/def/web/kiosk.html
+  [launch-unit]: https://github.com/SolarNetwork/solarnetwork-node/blob/8f09ae9d55790473e71c1e89a9506ac61b8cbf25/net.solarnetwork.node.ocpp.kiosk.web/def/kiosk-server.service
+  [cors]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Access_control_CORS
+
+
