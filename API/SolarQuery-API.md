@@ -895,3 +895,137 @@ An example response object looks like this:
     }
 }
 ```
+
+
+# Node metadata
+
+Node [metadata](SolarNet-API-global-objects#metadata) may be queried using the following endpoints. All returned metadata objects will include a `nodeId` property for the ID of the node the metadata is associated with.
+
+## Find node metadata
+
+This endpoint returns a list of node metadata for multiple nodes.
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/nodes/meta</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned.</td>
+	</tr>
+</table>
+
+### Example find node metadata response
+
+```json
+{
+	"success": true,
+	"data": {
+	"results": [
+		{
+			"nodeId": 1,
+			"created": "2016-11-11 08:06:10.866Z",
+			"updated": "2016-11-13 21:40:08.015Z",
+			"m": {
+				"a": "1",
+				"b": "2"
+			},
+			"pm": {
+				"A": {
+					"a": "3",
+					"b": "4"
+				}
+			},
+			"t": [
+				"test",
+				"fun"
+			]
+		}
+	],
+	"totalResults": 1,
+	"startingOffset": 0,
+	"returnedResultCount": 1
+	}
+}
+```
+
+## Get node metadata
+
+This endpoint returns a single node metadata.
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/nodes/meta/<code>{nodeId}</code></td>
+	</tr>
+</table>
+
+### Example get node metadata response
+
+```json
+{
+	"success": true,
+	"data": {
+		"nodeId": 1,
+		"created": "2016-11-11 08:06:10.866Z",
+		"updated": "2016-11-13 21:40:08.015Z",
+		"m": {
+			"a": "1",
+			"b": "2"
+		},
+		"pm": {
+			"A": {
+				"a": "3",
+				"b": "4"
+			}
+		},
+		"t": [
+			"test",
+			"fun"
+		]
+	}
+}
+```
+
+
+# User metadata
+
+User [metadata](SolarNet-API-global-objects#metadata) may be queried using the following endpoints. All returned metadata objects will include a `userId` property for the ID of the user the metadata is associated with.
+
+**Note** that by default user metadata is not accessible. It can only be accessed with an appropriate user security token or a data security token with a `userMetadataPaths` [security policy](SolarNet-API-global-objects#security-policy) specified.
+
+## Get user metadata
+
+This endpoint returns a single user metadata.
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/users/meta/<code>{userId}</code></td>
+	</tr>
+</table>
+
+### Example get user metadata response
+
+```json
+{
+	"success": true,
+	"data": {
+		"userId": 2,
+		"created": "2016-11-11 08:06:10.866Z",
+		"updated": "2016-11-13 21:40:08.015Z",
+		"m": {
+			"a": "6",
+			"b": "7"
+		},
+		"pm": {
+			"A": {
+				"a": "8",
+				"b": "9"
+			}
+		}
+	}
+}
+```
+
