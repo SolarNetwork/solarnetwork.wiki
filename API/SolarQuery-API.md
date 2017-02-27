@@ -104,7 +104,8 @@ This method returns information about the span of time data is available for a p
 
 # Reportable sources
 
-This method returns the available *source ID* values for a given node.
+This method returns the available *source ID* values for a given node, or all *source ID* values matching
+a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
 
 ## Request
 
@@ -128,6 +129,10 @@ This method returns the available *source ID* values for a given node.
 	<tr>
 		<th><code>end</code></th>
 		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the most recent available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>metadataFilter</code></th>
+		<td>An <em>optional</em> <a href="SolarNet-API-global-objects#metadata-filter">metadata filter</a> to limit the results to. If provided, the <code>start</code> and <code>end</code> dates are ignored. Additionally, multiple node IDs may be specified using a <code>nodeIds</code> parameter with a comma-delimited list of node IDs to search for.</td>
 	</tr>
 </table>
 
