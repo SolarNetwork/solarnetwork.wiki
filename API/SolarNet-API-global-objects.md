@@ -224,7 +224,7 @@ Security policy objects can be associated with security tokens. A policy object 
 	<tr>
 		<th><code>minAggregation</code></th>
 		<td>string</td>
-		<td>A minimum datum <a href="SolarQuery-API-enumerated-types#aggregation-types">gggregation type</a> to restrict access to.</td>
+		<td>A minimum datum <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a> to restrict access to.</td>
 	</tr>
 	<tr>
 		<th><code>nodeMetadataPaths</code></th>
