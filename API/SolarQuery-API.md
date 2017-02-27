@@ -897,6 +897,121 @@ An example response object looks like this:
 ```
 
 
+# Node datum metadata
+
+Node datum [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a specific source ID of a specific node ID. It may be queried using the following endpoints. All returned metadata objects will include `nodeId` and `sourceId` properties for the ID of the node and source the metadata is associated with.
+
+## Find node datum metadata
+
+This endpoint returns a list of node metadata for multiple nodes.
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</td>
+	</tr>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The node ID to get metadata for.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The source ID to get metadata for. If not specified, then all available sources for the associated node ID will be returned. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
+	</tr>
+</table>
+
+### Example find node datum metadata response
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "created": "2017-02-27 04:41:17.510Z",
+        "updated": "2017-02-27 05:01:32.198Z",
+        "nodeId": 250,
+        "sourceId": "MockMeterA",
+        "m": {
+          "num": 12
+        },
+        "pm": {
+          "room": {
+            "foo": "bar"
+          }
+        },
+        "t": [
+          "green",
+          "yellow"
+        ],
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  },
+}
+```
+
+## Add node datum metadata
+
+This endpoint allows updating existing node datum metadata by adding new values (or replacing existing values). The request body should be a metadata document with values you want to merge into any existing values. If no metadata exists, it will be created.
+
+<table>
+	<tr>
+		<th>POST</th>
+		<td>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</td>
+	</tr>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The node ID to update metadata for.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
+	</tr>
+</table>
+
+## Store node datum metadata
+
+This endpoint allows storing complete node datum metadata documents, replacing any existing metadata for the given node and source ID. The request body should be the complete metadata document to store.
+
+<table>
+	<tr>
+		<th>PUT</th>
+		<td>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</td>
+	</tr>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The node ID to store metadata for.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
+	</tr>
+</table>
+
+
+## Delete node datum metadata
+
+This endpoint allows deleting entire node datum metadata documents.
+
+<table>
+	<tr>
+		<th>DELETE</th>
+		<td>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</td>
+	</tr>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The node ID to delete metadata for.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
+	</tr>
+</table>
+
+
 # Node metadata
 
 Node [metadata](SolarNet-API-global-objects#metadata) may be queried using the following endpoints. All returned metadata objects will include a `nodeId` property for the ID of the node the metadata is associated with.
