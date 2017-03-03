@@ -183,7 +183,7 @@ The SolarUser token secret is not used directly to sign the final HMAC message. 
 
 	HMAC_SHA256(HMAC_SHA256("SNWS2"+tokenSecret, utcDate), "snws2_request")
 
-The <code>utcDate</code> value is the request date formatted as <code>YYYYMMDD</code>.
+The <code>utcDate</code> value is the signing date formatted as <code>YYYYMMDD</code>. A signing key is valid for up to **7 days** from the date it is signed. For some security-sensitive applications this can be useful so the actual token secret does not have to be held in memory, just the derived signing key does. After the signing key expires, the token secret would then need to be used again to generate a new signing key.
 
 For example, if the token secret is <code>ABC123</code> and the UTC date is January 1, 2017, the result is derived like:
 
