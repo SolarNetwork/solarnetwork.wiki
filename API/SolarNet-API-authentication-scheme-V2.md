@@ -85,7 +85,7 @@ A set of *6* items from the request is used to form a _canonical request message
 		</tr>
 		<tr>
 			<td><b>Body content SHA256 digest</b></td>
-			<td>This is a Hex(SHA256) digest of the request body content, unless the content is the <code>application/x-www-form-urlencoded</code> type. If no body content is included then the Hex(SHA256) digest of an empty string must be used. For example a JSON body of <code>{"m":{"foo":"BAR"}}</code> would result in <code>3fb055786e256de47c267183d53d67337afe7aed40e200a7ad798a256688782b</code></td>
+			<td>This is a <code>Hex(SHA256())</code> digest of the request body content, unless the content is the <code>application/x-www-form-urlencoded</code> type. If no body content is included then the <code>Hex(SHA256())</code> digest of an empty string must be used. For example a JSON body of <code>{"m":{"foo":"BAR"}}</code> would result in <code>3fb055786e256de47c267183d53d67337afe7aed40e200a7ad798a256688782b</code></td>
 		</tr>
 	</tbody>
 </table>
