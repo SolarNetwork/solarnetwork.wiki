@@ -125,9 +125,8 @@ Here's an example of a `POST` request:
 
 The canonical query parameters string is formed via this algorithm:
 
- 1. Lowercase all query parameter keys
- 2. Sort the lowercase keys
- 3. For each sorted, lowercase `key` + associated `value` pair:
+ 1. Sort all query parameter keys
+ 3. For each sorted `key` + associated `value` pair:
    1. If this is not the first key, append `&` to the result
    2. Append `UriEncode(key)`, `=`, and `UriEncode(value)` to the result
 
