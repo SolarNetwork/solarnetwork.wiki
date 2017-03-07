@@ -60,7 +60,7 @@ rm -rf home/solar/var home/solar/work home/solar/conf/tls/node.jks
 Now delete the generated SSH keys, so new nodes generate their own:
 
 ```shell
-rm -rf /etc/ssh/ssh_host_*
+rm -rf etc/ssh/ssh_host_*
 ```
 
 ## Zero out unused data
