@@ -80,11 +80,15 @@ An example header looks like this:
 	ts="2015-01-01T12:00:00.000Z">doEIdjlsdkfjsopdifjso==</Authentication>
 ```
 
+The `@ts` attribute is the system's current time, in the ISO 8601 format in
+the UTC time zone.
+
 ### SolarNode authentication signature details
 
 The signature is computed as a `HMAC-SHA256` digest using a configurable shared
-key. The digest is derived from the contents of the OCPP message itself and
-includes the following values:
+key, the result of which is Base64 encoded and added as the `<Authentication>`
+element's content. The digest is derived from the contents of the OCPP message
+itself and includes the following values:
 
  1. The OCPP [charge point identity](#charge-box-identity), or an empty string if
     not available (i.e. in server response messages).
