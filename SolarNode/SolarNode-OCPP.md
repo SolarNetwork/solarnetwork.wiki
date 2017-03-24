@@ -88,7 +88,7 @@ includes the following values:
 
  1. The OCPP [charge point identity](#charge-box-identity), or an empty string if
     not available (i.e. in server response messages).
- 2. The current date,in ISO 8601 format in the UTC time zone.
+ 2. The current date, in ISO 8601 format in the UTC time zone.
  3. All top-level SOAP header elements, in DOM order. In addition, for any
     top-level element in the `http://www.w3.org/2005/08/addressing` namespace
     (WS-Addressing) then the first of any child `Address` element is included.
