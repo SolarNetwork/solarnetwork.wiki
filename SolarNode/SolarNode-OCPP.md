@@ -97,10 +97,10 @@ includes the following values:
     itself.
 
 For any SOAP element to be included in the digest, the syntax of the
-value to add is `{fqn}localName=value` where `fqn` is the fully qualified
-namespace of the element, `localName` is the element name, and `value` is the
-[normalized text value][dom-normalize] of the element. If the text value is
-only whitespace, however, the `=value` part is omitted.
+value to add is `{uri}localName=value` where `uri` is the URI of the namespace
+of the element, `localName` is the element name, and `value` is the [normalized
+text value][dom-normalize] of the element. If the text value is only whitespace,
+however, the `=value` part is omitted.
 
 ### Example authentication signature message
 
