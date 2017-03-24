@@ -1,6 +1,7 @@
 # SolarNode OCPP support
 
-SolarNode supports the [Open Charge Alliance][oca] [OCPP v1.5][ocpp-v15] standard for operating as an electric vehicle charging station.
+SolarNode supports the [Open Charge Alliance][oca] [OCPP v1.5][ocpp-v15]
+standard for operating as an electric vehicle charging station.
 
 ## Hardware setup
 
@@ -8,19 +9,29 @@ For a typical for-pay OCPP setup, the SolarNode-powered charging station require
 
  1. The SolarNode computer.
  2. Internet connectivity, e.g. WiFi, mobile, etc.
- 3. Switches to enable/disable power to the physical charging sockets (one per socket).
- 4. Energy meters to monitor the amount of energy delivered over the charging sockets (one per socket).
+ 3. Switches to enable/disable power to the physical charging sockets (one per
+    socket).
+ 4. Energy meters to monitor the amount of energy delivered over the charging
+    sockets (one per socket).
  5. RFID receiver to identify users.
 
-Many other components can be integrated, but these are the basic requirements for the SolarNode to operate as an OCCP charging station.
+Many other components can be integrated, but these are the basic requirements
+for the SolarNode to operate as an OCCP charging station.
 
 ## Software setup
 
-There are many SolarNode plugins that implement parts of the OCPP system. These are all named under the `net.solarnetwork.node.ocpp` namespace in the [SolarNode repository][sn-repo], such as the [core OCPP plugin][ocpp-plugin]. The OCPP v1.5 SOAP binding is implemented in [its own plugin][ocpp-v15-soap-plugin]. A [RFID plugin][rfid-plugin] supports scanning the RFID cards via a [helper daemon][rfid-server].
+There are many SolarNode plugins that implement parts of the OCPP system. These
+are all named under the `net.solarnetwork.node.ocpp` namespace in the [SolarNode
+repository][sn-repo], such as the [core OCPP plugin][ocpp-plugin]. The OCPP v1.5
+SOAP binding is implemented in [its own plugin][ocpp-v15-soap-plugin]. A [RFID
+plugin][rfid-plugin] supports scanning the RFID cards via a [helper
+daemon][rfid-server].
 
 ## Charge box identity
 
-The OCPP _charge box identity_ reported by the SolarNode is derived from the SolarNetwork-issued X.509 certificate. The subject DN of that certificate will be used as the identity value.
+The OCPP _charge box identity_ reported by the SolarNode is derived from the
+SolarNetwork-issued X.509 certificate. The subject DN of that certificate will
+be used as the identity value.
 
 An example header looks like this:
 
@@ -30,7 +41,11 @@ An example header looks like this:
 
 ## WS-Addressing From handler
 
-A [specialized WS-Addressing handler][soap-wsa-from-handler] is included for reporting the SolarNode's `<From>` header so the OCPP server can learn the node's IP address and be able to send OCPP messages directly to the charging station. The handler can report on the SolarNode's assigned IP address, or be configured with a manual one.
+A [specialized WS-Addressing handler][soap-wsa-from-handler] is included for
+reporting the SolarNode's `<From>` header so the OCPP server can learn the
+node's IP address and be able to send OCPP messages directly to the charging
+station. The handler can report on the SolarNode's assigned IP address, or be
+configured with a manual one.
 
 An example header looks like this:
 
@@ -42,9 +57,19 @@ An example header looks like this:
 
 ## Authentication SOAP header
 
-The OCPP standard does not directly define network-level authentication between charging stations and the server. To support operating over the public internet, ideally both the SolarNode and the server would be configured to use TLS (e.g. `https`). For practical purposes, however, it may not be possible to do so, for example on the SolarNode side.
+The OCPP standard does not directly define network-level authentication between
+charging stations and the server. To support operating over the public internet,
+ideally both the SolarNode and the server would be configured to use TLS (e.g.
+`https`). For practical purposes, however, it may not be possible to do so, for
+example on the SolarNode side.
 
-To provide confidence that the OCPP messages going to/from the SolarNode are valid, SolarNode adds an [additional SOAP header][soap-auth-handler] to all outbound messages that includes a cryptographic signature of the message. The signature is encrypted by a secret shared by the SolarNode and the OCPP server it is communicating with. For all messages that come from the OCPP server, the SolarNode looks for the authentication header and validates it before accepting the message.
+To provide confidence that the OCPP messages going to/from the SolarNode are
+valid, SolarNode adds an [additional SOAP header][soap-auth-handler] to all
+outbound messages that includes a cryptographic signature of the message. The
+signature is encrypted by a secret shared by the SolarNode and the OCPP server
+it is communicating with. For all messages that come from the OCPP server, the
+SolarNode looks for the authentication header and validates it before accepting
+the message.
 
 Both clients and servers that don't support this header will simply ignore it.
 
