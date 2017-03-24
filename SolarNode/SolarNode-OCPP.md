@@ -57,20 +57,91 @@ An example header looks like this:
 
 ### SolarNode authentication signature details
 
-The signature is computed as a `HMAC-SHA256` digest using a configurable shared key. The digest is derived from the contents of the OCPP message itself and includes the following values:
+The signature is computed as a `HMAC-SHA256` digest using a configurable shared
+key. The digest is derived from the contents of the OCPP message itself and
+includes the following values:
 
- 1. The OCPP [charge point identity](#charge-box-identity).
- 2. The current date.
- 3. All top-level SOAP header elements.
- 4. The entire SOAP body.
+ 1. The OCPP [charge point identity](#charge-box-identity), or an empty string if
+    not available (i.e. in server response messages).
+ 2. The current date,in ISO 8601 format in the UTC time zone.
+ 3. All top-level SOAP header elements, in DOM order. In addition, for any
+    top-level element in the `http://www.w3.org/2005/08/addressing` namespace
+    (WS-Addressing) then the first of any child `Address` element is included.
+    This is to ensure all WS-Addressing values are included in the digest.
+ 4. Recursive SOAP body elements, in DOM order, including the SOAP body element
+    itself.
+
+For any SOAP element to be included in the digest, the syntax of the
+value to add is `{fqn}localName=value` where `fqn` is the fully qualified
+namespace of the element, `localName` is the element name, and `value` is the
+[normalized text value][dom-normalize] of the element. If the text value is
+only whitespace, however, the `=value` part is omitted.
+
+### Example authentication signature message
+
+For an OCPP SOAP message like the following:
+
+```xml
+<S:Envelope xmlns:S="http://www.w3.org/2003/05/soap-envelope">
+	<S:Header>
+		<chargeBoxIdentity xmlns="urn://Ocpp/Cs/2012/06/">UID=1013,O=SolarDev</chargeBoxIdentity>
+		<To xmlns="http://www.w3.org/2005/08/addressing"
+			>http://localhost:9000/steve/services/CentralSystemService</To>
+		<Action xmlns="http://www.w3.org/2005/08/addressing">/BootNotification</Action>
+		<ReplyTo xmlns="http://www.w3.org/2005/08/addressing">
+			<Address>http://www.w3.org/2005/08/addressing/anonymous</Address>
+		</ReplyTo>
+		<MessageID xmlns="http://www.w3.org/2005/08/addressing"
+			>uuid:f86a3b23-5db3-4260-ab21-d72348da5ecc</MessageID>
+		<From xmlns="http://www.w3.org/2005/08/addressing">
+			<Address>http://192.168.1.44:8680/ocpp/v15</Address>
+		</From>
+	</S:Header>
+	<S:Body>
+		<bootNotificationRequest xmlns="urn://Ocpp/Cs/2012/06/">
+			<chargePointVendor>SolarNetwork</chargePointVendor>
+			<chargePointModel>SolarNode</chargePointModel>
+			<chargePointSerialNumber>155</chargePointSerialNumber>
+			<firmwareVersion>0.1.0</firmwareVersion>
+		</bootNotificationRequest>
+	</S:Body>
+</S:Envelope>
+```
+
+The resulting canonical message value would look like this, given a message
+date of 16 June 2015 6:30 AM UTC:
+
+```
+UID=1013,O=SolarDev
+2015-06-16T06:30:00.000Z
+{urn://Ocpp/Cs/2012/06/}chargeBoxIdentity=UID=1013,O=SolarDev
+{http://www.w3.org/2005/08/addressing}To=http://localhost:9000/steve/services/CentralSystemService
+{http://www.w3.org/2005/08/addressing}Action=/BootNotification
+{http://www.w3.org/2005/08/addressing}ReplyTo=http://www.w3.org/2005/08/addressing/anonymous
+{http://www.w3.org/2005/08/addressing}MessageID=uuid:f86a3b23-5db3-4260-ab21-d72348da5ecc
+{http://www.w3.org/2005/08/addressing}From=http://192.168.1.44:8680/ocpp/v15
+{http://www.w3.org/2003/05/soap-envelope}Body
+{urn://Ocpp/Cs/2012/06/}bootNotificationRequest
+{urn://Ocpp/Cs/2012/06/}chargePointVendor=SolarNetwork
+{urn://Ocpp/Cs/2012/06/}chargePointModel=SolarNode
+{urn://Ocpp/Cs/2012/06/}chargePointSerialNumber=155
+{urn://Ocpp/Cs/2012/06/}firmwareVersion=0.1.0
+```
 
 ### Replay attacks and time skew
 
-The date included in the computed signature is provided as the `@ts` attribute on the `<Authentication>` element. This allows the receiver of the message to compare what it knows the current date to be against what the sender reported, and reject messages whose time difference is greater than a configurable window. The SolarNode defaults this window to **five minutes**.
+The date included in the computed signature is provided as the `@ts` attribute
+on the `<Authentication>` element. This allows the receiver of the message to
+compare what it knows the current date to be against what the sender reported,
+and reject messages whose time difference is greater than a configurable window.
+The SolarNode defaults this window to **five minutes**.
 
 ### Implementation code
 
-A complete open source [Java-based implementation][soap-auth-handler] for this scheme is provided by SolarNetwork. This handler can also be integrated into Java-based OCPP servers, such as [this example][steve-auth-handler] in the open source SteVe OCPP server.
+A complete open source [Java-based implementation][soap-auth-handler] for this
+scheme is provided by SolarNetwork. This handler can also be integrated into
+Java-based OCPP servers, such as [this example][steve-auth-handler] in the open
+source SteVe OCPP server.
 
   [oca]: http://www.openchargealliance.org/
   [ocpp-v15]: http://www.openchargealliance.org/protocols/ocpp/ocpp-15/
@@ -82,3 +153,4 @@ A complete open source [Java-based implementation][soap-auth-handler] for this s
   [soap-wsa-from-handler]: https://github.com/SolarNetwork/solarnetwork-external/blob/master/net.solarnetwork.ocpp.client/src/ocpp/v15/support/WSAddressingFromHandler.java
   [soap-auth-handler]: https://github.com/SolarNetwork/solarnetwork-external/blob/master/net.solarnetwork.ocpp.client/src/ocpp/v15/support/HMACHandler.java
   [steve-auth-handler]: https://github.com/SolarNetwork/steve/blob/hmac-sig/src/main/java/de/rwth/idsg/steve/config/OcppConfiguration.java#L76
+  [dom-normalize]: https://www.w3.org/2003/01/dom2-javadoc/org/w3c/dom/Node.html#normalize__
