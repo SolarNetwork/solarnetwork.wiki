@@ -392,6 +392,19 @@ following content:
 	x /run/shm/solar/*
 
 
+## Configure journald, systemd
+
+Edit `/etc/systemd/journald.conf` to limit the size of the systemd journal:
+
+	[Journal]
+	RuntimeMaxUse=10M
+
+Edit `/etc/systemd/system.conf` to limit the size of the systemd journal:
+
+	[Manager]
+	DumpCore=no
+
+
 ## Configure kernel to reboot on error
 
 If the SolarNode process (or any process) becomes unresponsive, we can make the kernel panic and reboot by adding a file `/etc/sysctl.d/solarnode.conf` with the following content:
