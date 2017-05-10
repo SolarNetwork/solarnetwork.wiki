@@ -73,7 +73,7 @@ A set of *6* items from the request is used to form a _canonical request message
 		</tr>
 		<tr>
 			<td><b>Canonical query parameters</b></td>
-			<td>This is a string of all query parameters, either provided as URL query parameters or via a <code>application/x-www-form-urlencoded</code> encoded request body, for example <code>nodeId=1&sourceId=Foo</code>. See <a href="#canonical-query-parameters">Canonical query parameters</a> for more information.</td>
+			<td>This is a string of all query parameters, either provided as URL query parameters or via a <code>application/x-www-form-urlencoded</code> encoded request body on <code>POST</code> requests, for example <code>nodeId=1&sourceId=Foo</code>. See <a href="#canonical-query-parameters">Canonical query parameters</a> for more information.</td>
 		</tr>
 		<tr>
 			<td><b>Canonical headers</b></td>
@@ -85,7 +85,7 @@ A set of *6* items from the request is used to form a _canonical request message
 		</tr>
 		<tr>
 			<td><b>Body content SHA256 digest</b></td>
-			<td>This is a <code>Hex(SHA256())</code> digest of the request body content, unless the content is the <code>application/x-www-form-urlencoded</code> type. If no body content is included then the <code>Hex(SHA256())</code> digest of an empty string must be used. For example a JSON body of <code>{"m":{"foo":"BAR"}}</code> would result in <code>3fb055786e256de47c267183d53d67337afe7aed40e200a7ad798a256688782b</code></td>
+			<td>This is a <code>Hex(SHA256())</code> digest of the request body content. If no body content is included then the <code>Hex(SHA256())</code> digest of an empty string must be used. For example a JSON body of <code>{"m":{"foo":"BAR"}}</code> would result in <code>3fb055786e256de47c267183d53d67337afe7aed40e200a7ad798a256688782b</code></td>
 		</tr>
 	</tbody>
 </table>
@@ -123,14 +123,19 @@ Here's an example of a `POST` request:
 
 ## Canonical query parameters
 
-The canonical query parameters string is formed via this algorithm:
+The canonical query parameters string is formed via the following algorithm.
+Keep in mind and any `POST` request with a `Content-Type` of
+`application/x-www-form-urlencoded` the body content is treated like query
+parameters.
 
  1. Sort all query parameter keys
  3. For each sorted `key` + associated `value` pair:
    1. If this is not the first key, append `&` to the result
    2. Append `UriEncode(key)`, `=`, and `UriEncode(value)` to the result
 
-For example, if a request URL includes query parameters like `/solarquery/api/v1/sec/range/interval?nodeId=1&sourceId=/foo/bar` then the canonical query parameters string is:
+For example, if a request URL includes query parameters like
+`/solarquery/api/v1/sec/range/interval?nodeId=1&sourceId=/foo/bar` then the
+canonical query parameters string is:
 
 	nodeId=1&sourceId=%2Ffoo%2Fbar
 
@@ -170,7 +175,7 @@ For example, if the request includes the `Host` and `X-SN-Date` headers, the sig
 
 	host;x-sn-date
 
-If the HTTP request includes body content and is not the `application/x-www-form-urlencoded` type, then a `Digest` or `Content-MD5` header *should* be included. The [RFC 3230](http://sandbox.ietf.org/doc/rfc3230/) `Digest` header using the `sha-256` algorithm is preferred. Examples headers are `Digest: sha-256=P7BVeG4lbeR8JnGD1T1nM3r+eu1A4gCnrXmKJWaIeCs=` and `Content-MD5: /o1mwr8CitmYCfPTCeZp4A==`.
+If the HTTP request includes body content then a `Digest` or `Content-MD5` header *should* be included. The [RFC 3230](http://sandbox.ietf.org/doc/rfc3230/) `Digest` header using the `sha-256` algorithm is preferred. Examples headers are `Digest: sha-256=P7BVeG4lbeR8JnGD1T1nM3r+eu1A4gCnrXmKJWaIeCs=` and `Content-MD5: /o1mwr8CitmYCfPTCeZp4A==`.
 
 Another example, for a request including body content and the additional `Digest` header, would result in a signed header names string of:
 
