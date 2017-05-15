@@ -195,7 +195,7 @@ For example, if the token secret is <code>ABC123</code> and the UTC date is Janu
 
 which results in a hex-encoded key of:
 
-	feb838a641ce9ee16916335c269f7e560a1b488a9cb94704460fe980ce0b4f4d
+	1f96b28b651285e49d06989aebaee169fa67a5f6a07fb72a8325fce83b425ad6
 
 # Signing message
 
