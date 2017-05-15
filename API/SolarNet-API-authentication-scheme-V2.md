@@ -44,7 +44,7 @@ The following table describes some terms used throughout this document.
 		</tr>
 		<tr>
 			<td><code>Hex()</code></td>
-			<td>A function that accepts a UTF-8 string argument and returns an ASCII encoding where all bytes have been converted to hexidecimal string values.</td>
+			<td>A function that accepts an arbitrary array of bytes and returns an ASCII-encoded string where all bytes have been treated as unsigned values (0-255) and converted to hexidecimal string values (<code>00</code> - <code>FF</code>).</td>
 		</tr>
 		<tr>
 			<td><code>SHA256()</code></td>
