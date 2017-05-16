@@ -197,6 +197,8 @@ which results in a hex-encoded key of:
 
 	1f96b28b651285e49d06989aebaee169fa67a5f6a07fb72a8325fce83b425ad6
 
+**Note** that when signing the message, use the actual output of the `HMAC_SHA256()` function, not the hex encoded version of it.
+
 # Signing message
 
 The final message to sign is 3 lines of data delimited by a newline character:
