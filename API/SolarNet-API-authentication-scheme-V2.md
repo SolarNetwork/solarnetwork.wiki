@@ -115,7 +115,7 @@ Here's an example of a `POST` request:
 	/solarquery/api/v1/sec/datum/meta/50
 	sourceId=Foo
 	content-type:application/json; charset=UTF-8
-	digest:sha-256=P7BVeG4lbeR8JnGD1T1nM3r+eu1A4gCnrXmKJWaIeCs=
+	digest:SHA-256=P7BVeG4lbeR8JnGD1T1nM3r+eu1A4gCnrXmKJWaIeCs=
 	host:data.solarnetwork.net
 	x-sn-date:Fri, 03 Mar 2017 04:29:07 GMT
 	content-type;digest;host;x-sn-date
@@ -175,7 +175,7 @@ For example, if the request includes the `Host` and `X-SN-Date` headers, the sig
 
 	host;x-sn-date
 
-If the HTTP request includes body content then a `Digest` or `Content-MD5` header *should* be included. The [RFC 3230](http://sandbox.ietf.org/doc/rfc3230/) `Digest` header using the `sha-256` algorithm is preferred. Examples headers are `Digest: sha-256=P7BVeG4lbeR8JnGD1T1nM3r+eu1A4gCnrXmKJWaIeCs=` and `Content-MD5: /o1mwr8CitmYCfPTCeZp4A==`.
+If the HTTP request includes body content then a `Digest` or `Content-MD5` header *should* be included. The [RFC 5843](https://tools.ietf.org/html/rfc5843) `Digest` header using the `SHA-256` algorithm is preferred. Examples headers are `Digest: SHA-256=P7BVeG4lbeR8JnGD1T1nM3r+eu1A4gCnrXmKJWaIeCs=` and `Content-MD5: /o1mwr8CitmYCfPTCeZp4A==`.
 
 Another example, for a request including body content and the additional `Digest` header, would result in a signed header names string of:
 
