@@ -50,6 +50,7 @@ Then move the `app/main` directory so we can easily track what custom plugins ha
 The `solarnode` service configuration may have changed. To check, run
 
 	$ diff bin/solarnode.service /lib/systemd/system/solarnode.service
+	$ diff bin/utilities.sh /usr/share/solarnode/utilities.sh
 
 If you get any output from that command, there are differences and you should install the updated version:
 
