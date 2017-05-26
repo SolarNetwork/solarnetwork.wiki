@@ -118,6 +118,9 @@ test = 3945950b2fb29b83$131072$cad7f27dc20a77f300453921853f11b3eafa31b602f2ddbf8
 See the [Debugging SolarNetwork with Eclipse][eclipse-debugging] page for
 information on running SolarNetwork applications within Eclipse.
 
+Once the platform is running, if Tomcat is listing in port 8080 you can log into
+SolarDRAS at http://localhost:8080/sndras/u/home.do.
+
   [eclipse-ide]: http://www.eclipse.org/
   [solarnet-dev-guide]: SolarNet-Development-Guide
   [eclipse-debugging]: Debugging-In-Eclipse
