@@ -36,7 +36,7 @@ For example, the _net.solarnetwork.central.in.biz_ project exposes some configur
 
 ## Database setup
 
-SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 9.3 or higher, to operate. Please note that only version 9.3 has been extensively tested. It also requires the [plv8][plv8] extension and a related configuration setting added to **postgresql.conf**:
+SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 9.6 or higher, to operate. Please note that only version 9.6 has been extensively tested. It also requires the [plv8][plv8] extension and a related configuration setting added to **postgresql.conf**:
 
 		plv8.start_proc = 'plv8_startup'
 
