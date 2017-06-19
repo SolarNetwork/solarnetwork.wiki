@@ -193,7 +193,7 @@ The response contains an instruction object with the following properties:
 	<tr>
 		<th>instructionDate</th>
 		<td>string</td>
-		<td>The date of the instruction, , in <code>YYYY-MM-dd HH:mm:ss.SSSZ</code> format in GMT.</td>
+		<td>The date of the instruction, in <code>YYYY-MM-dd HH:mm:ss.SSSZ</code> format in GMT.</td>
 	</tr>
 	<tr>
 		<th>state</th>
@@ -240,9 +240,9 @@ Obtain a list of *active* instructions, that is instructions that are in the `Qu
   "data": [
     {
       "id": 4316529,
-      "created": 1367953666037,
+      "created": "2015-02-26 21:00:00.000Z",
       "topic": "SetControlParameter",
-      "instructionDate": 1367953666037,
+      "instructionDate": "2015-02-26 21:00:00.000Z",
       "state": "Queued",
       "parameters": [
         {
@@ -254,9 +254,9 @@ Obtain a list of *active* instructions, that is instructions that are in the `Qu
     },
     {
       "id": 4316530,
-      "created": 1368055727761,
+      "created": "2015-02-26 22:00:00.000Z",
       "topic": "SetControlParameter",
-      "instructionDate": 1368055727760,
+      "instructionDate": "2015-02-26 22:00:00.000Z",
       "state": "Queued",
       "parameters": [
         {
