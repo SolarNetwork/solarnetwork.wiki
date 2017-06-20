@@ -33,3 +33,4 @@ to have support for.
  * [LATA switch](http://sourceforge.net/projects/lata/)
  * SMA [Power Control Module](http://www.sma-australia.com.au/en_AU/products/accessories.html)
  * Automation Direct [ClickPLC](http://www.automationdirect.com/clickplcs/)
+ * Loxone [Miniserver](https://github.com/evidentlimited/solarnetwork-loxone)
