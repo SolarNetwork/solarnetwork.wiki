@@ -23,8 +23,10 @@ to have support for.
  
 # Weather observation
 
- * Weather.com
- * New Zealand Metservice
+ * [New Zealand Metservice](http://www.metservice.com/)
+ * [Weather.com](https://weather.com/)
+ * [Weather Underground](https://www.wunderground.com/)
+ * [Yr](http://yr.no/)
 
 # Switches and control devices
 
