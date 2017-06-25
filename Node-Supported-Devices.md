@@ -7,7 +7,7 @@ to have support for.
  * Cent-a-meter wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * [Hsiang Cheng](http://www.hc.com.tw/) EM 5610/5630 series Wh meters
  * Schneider Electric [PM3200 series Wh meter](http://www.schneider-electric.com/products/ww/en/4100-power-energy-monitoring-system/4115-basic-multi-function-metering/61274-powerlogic-pm3000-series/)
- * [Deson Electric](http://www.desongroup.com/) / [Eastron Group](http://www.eastrongroup.com/) SDM 120/220/360 series Wh meters
+ * [Deson Electric](http://www.desongroup.com/) / [Eastron Group](http://www.eastrongroup.com/) SDM 120/220/630 series Wh meters
  
 # Solar photovoltaic electricity generation
 
