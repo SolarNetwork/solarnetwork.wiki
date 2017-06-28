@@ -196,7 +196,7 @@ After this method returns, clients can invoke the [View instruction](SolarUser-A
 endpoint on SolarNetwork directly to find out if the instruction has been handled
 correctly by the node. Once the [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type)
 reaches the <code>Completed</code> state, the SSH connection will be ready for use
-and the [HTTP proxy](#http-proxy) and [websocket shell](#websocket-remote-shell) can
+and the [HTTP proxy](#solarnode-http-proxy) and [websocket shell](#websocket-remote-shell) can
 be used. See the [webterminal][webterm-wait] source for an example of polling for
 the <code>Completed</code> instruction state.
 
@@ -214,12 +214,12 @@ the <code>Completed</code> instruction state.
 	</tr>
 	<tr>
 		<th><code>X-SN-PreSignedAuthorization</code></th>
-		<td><p>A HTTP header containing a SNWSv2 authorization header value for making
+		<td>A HTTP header containing a SNWSv2 authorization header value for making
 		a <code>POST</code> request to the SolarUser <a href="SolarUser-API#queue-instruction">Queue
 		instruction</a> API. The <code>nodeId</code> in the authorized request must be the
 		same node ID value in the session. The <code>topic</code> in the authorized
 		request must be <code>StartRemoteSsh</code>. The order of the instruction
-		parameters in the authorized request must be:</p>
+		parameters in the authorized request must be:
 
 		<ol>
 			<li><code>host</code> - the <code>host</code> from the session</li>
