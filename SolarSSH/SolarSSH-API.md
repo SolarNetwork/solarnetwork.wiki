@@ -50,7 +50,7 @@ authorization serves a few purposes:
     request is authorized by SolarNetwork, then SolarSSH knows the API
     request is valid.
 
-The [solarnetwork-d3][snd3] project has a helper class for [computing authorization
+The [solarnetwork-d3][sn-d3] project has a helper class for [computing authorization
 header values][sn-d3-compute-auth] that can be used as an example.
 
 # REST API
