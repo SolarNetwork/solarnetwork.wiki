@@ -62,7 +62,7 @@ parameters:
 	</tr>
 	<tr>
 		<th><code>rport</code>
-		<td><p>The first of two allowable reverse port forwarding ports
+		<td><p>The first of two reverse port forwarding ports
 		the server will allow. The port provided here must be forwarded
 		back to a SSH server on the node, typically port <code>22</code>.
 		Using OpenSSH a command line argument like
