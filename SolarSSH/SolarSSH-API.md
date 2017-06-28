@@ -218,15 +218,7 @@ the <code>Completed</code> instruction state.
 		a <code>POST</code> request to the SolarUser <a href="SolarUser-API#queue-instruction">Queue
 		instruction</a> API. The <code>nodeId</code> in the authorized request must be the
 		same node ID value in the session. The <code>topic</code> in the authorized
-		request must be <code>StartRemoteSsh</code>. The order of the instruction
-		parameters in the authorized request must be:
-
-		<ol>
-			<li><code>host</code> - the <code>host</code> from the session</li>
-			<li><code>user</code> - the <code>sessionId</code> from the session</li>
-			<li><code>port</code> - the <code>port</code> from the session</li>
-			<li><code>rport</code> - the <code>reversePort</code> from the session</li>
-		</ol>
+		request must be <code>StartRemoteSsh</code>.
 		</td>
 	</tr>
 	<tr>
@@ -235,6 +227,15 @@ the <code>Completed</code> instruction state.
 		value.</td>
 	</tr>
 </table>
+
+For the <code>X-SN-PreSignedAuthorization</code> authorization, the order of the
+instruction parameters in the authorized request must be:
+
+ 1. `host` - the `host` from the session
+ 2. `user` - the `sessionId` from the session
+ 3. `port` - the `port` from the session
+ 4. `rport` - the `reversePort` from the session
+
 
 ### Start session response
 
@@ -262,19 +263,12 @@ the session will fail.
 	</tr>
 	<tr>
 		<th><code>X-SN-PreSignedAuthorization</code></th>
-		<td><p>A HTTP header containing a SNWSv2 authorization header value for making
+		<td>A HTTP header containing a SNWSv2 authorization header value for making
 		a <code>POST</code> request to the SolarUser <a href="SolarUser-API#queue-instruction">Queue
 		instruction</a> API. The <code>nodeId</code> in the authorized request must be the
 		same node ID value in the session. The <code>topic</code> in the authorized
 		request must be <code>StopRemoteSsh</code>. The order of the instruction
-		parameters in the authorized request must be:</p>
-
-		<ol>
-			<li><code>host</code> - the <code>host</code> from the session</li>
-			<li><code>user</code> - the <code>sessionId</code> from the session</li>
-			<li><code>port</code> - the <code>port</code> from the session</li>
-			<li><code>rport</code> - the <code>reversePort</code> from the session</li>
-		</ol>
+		parameters in the authorized request must be:
 		</td>
 	</tr>
 	<tr>
@@ -283,6 +277,15 @@ the session will fail.
 		value.</td>
 	</tr>
 </table>
+
+For the <code>X-SN-PreSignedAuthorization</code> authorization, the order of the
+instruction parameters in the authorized request must be:
+
+ 1. `host` - the `host` from the session
+ 2. `user` - the `sessionId` from the session
+ 3. `port` - the `port` from the session
+ 4. `rport` - the `reversePort` from the session
+
 
 ### Stop session response
 
