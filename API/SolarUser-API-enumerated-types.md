@@ -40,3 +40,43 @@ parameters:
 		<td>1</td>
 	</tr>
 </table>
+
+## StartRemoteSsh
+
+This instruction requests the node to establish a SSH connection to a specific
+host for the purposes of system administration. It contains the following
+parameters:
+
+<table>
+	<tr>
+		<th><code>host</code>
+		<td>The host to SSH to (hostname or IP address).</td>
+	</tr>
+	<tr>
+		<th><code>user</code>
+		<td>The username to connect as.</td>
+	</tr>
+	<tr>
+		<th><code>port</code>
+		<td>The port on <code>host</code> to connect on.</td>
+	</tr>
+	<tr>
+		<th><code>rport</code>
+		<td><p>The first of two allowable reverse port forwarding ports
+		the server will allow. The port provided here must be forwarded
+		back to a SSH server on the node, typically port <code>22</code>.
+		Using OpenSSH a command line argument like
+		<code>-R 127.0.0.1:rport:localhost:22</code> would be used.</p>
+		<p>A second reverse port is implied, as <code>rport + 1</code>, that
+		must be forwarded back to the HTTP server on the node, typically port
+		<code>8080</code>. Using OpenSSH a command line argument like
+		<code>-R 127.0.0.1:rport+1:localhost:8080</code> would be used.</p></td>
+	</tr>
+</table>
+
+## StopRemoteSsh
+
+This instruction requests the node to disconnect a SSH connection, presumably
+previously started via the <code>StartRemoteSsh</code> instruction. It contains
+the same parameters as <code>StartRemoteSsh</code>, so the connection can be
+uniquely identified by the parameters.
