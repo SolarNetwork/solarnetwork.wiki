@@ -288,7 +288,7 @@ explanation of the state types.
 <table>
 	<tr>
 		<th>GET</th>
-		<td>/api/v1/sec/instr/viewActive</td>
+		<td>/api/v1/sec/instr/viewPending</td>
 	</tr>
 	<tr>
 		<th><code>nodeId</code></th>
