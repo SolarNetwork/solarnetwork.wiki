@@ -1,5 +1,3 @@
-# SolarSSH API
-
 The [SolarSSH][solarssh] server acts as an intermediary between SolarNodes and an
 administrator, allowing an administrator access to nodes that are not directly
 accessible over the internet because of network configuration details (such as
@@ -12,7 +10,7 @@ To provide these features, SolarSSH exposes a RESTful API that a browser can use
 control the entire process of authenticating the administrator, getting SolarNode to
 SSH to SolarSSH, and exposing the features listed above to the browser.
 
-## Overview
+# Overview
 
 The general process of using SolarSSH follows these steps:
 
@@ -52,7 +50,10 @@ authorization serves a few purposes:
     request is authorized by SolarNetwork, then SolarSSH knows the API
     request is valid.
 
-## REST API
+The [solarnetwork-d3][snd3] project has a helper class for [computing authorization
+header values][sn-d3-compute-auth] that can be used as an example.
+
+# REST API
 
 All REST responses are encoded as a JSON object, with a minimum of a `success`
 boolean property. For example:
@@ -74,12 +75,13 @@ If an error occurs, a message and error code will be included, for example:
 { "success": true, "code": 5000, "message": "Bad credentials." }
 ```
 
-### Create session
+## Create session
 
-This method will start a new SolarSSH session and is the required first step for
-interacting with SolarSSH.
+This method will create a new SolarSSH session and is the required first step for
+interacting with SolarSSH. See the [webterminal][webterm-create] source for an
+example of invoking this endpoint.
 
-#### Create session request
+### Create session request
 
 <table>
 	<tr>
@@ -93,7 +95,7 @@ interacting with SolarSSH.
 	<tr>
 		<th><code>X-SN-PreSignedAuthorization</code></th>
 		<td>A HTTP header containing a SNWSv2 authorization header value for making
-		a request to the SolarUser <a href="SolarUser-API#view-pending-instructions">view
+		a <code>GET</code> request to the SolarUser <a href="SolarUser-API#view-pending-instructions">view
 		pending instructions</a> API for the given <code>nodeId</code>.</td>
 	</tr>
 	<tr>
@@ -103,7 +105,7 @@ interacting with SolarSSH.
 	</tr>
 </table>
 
-#### Create session response
+### Create session response
 
 The response includes a **session** object. A typical response looks like this:
 
@@ -126,7 +128,7 @@ The response includes a **session** object. A typical response looks like this:
 }
 ```
 
-#### Session object
+### Session object
 
 A session object contains the following properties:
 
@@ -185,11 +187,147 @@ A session object contains the following properties:
 	</tr>
 </table>
 
+## Start session
+
+This method will enqueue a `StartRemoteSsh` instruction for the session's node.
+See the [webterminal][webterm-start] source for an example of invoking this endpoint.
+
+After this method returns, clients can invoke the [View instruction](SolarUser-API#view-instruction)
+endpoint on SolarNetwork directly to find out if the instruction has been handled
+correctly by the node. Once the [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type)
+reaches the <code>Completed</code> state, the SSH connection will be ready for use
+and the [HTTP proxy](#http-proxy) and [websocket shell](#websocket-remote-shell) can
+be used. See the [webterminal][webterm-wait] source for an example of polling for
+the <code>Completed</code> instruction state.
+
+### Start session request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/ssh/session/:sessionId/start</td>
+	</tr>
+	<tr>
+		<th><code>sessionId</code></th>
+		<td>A path variable containing the ID of the session (originally returned
+		from the <a href="#createsession">Create session</a> endpoint).</td>
+	</tr>
+	<tr>
+		<th><code>X-SN-PreSignedAuthorization</code></th>
+		<td><p>A HTTP header containing a SNWSv2 authorization header value for making
+		a <code>POST</code> request to the SolarUser <a href="SolarUser-API#queue-instruction">Queue
+		instruction</a> API. The <code>nodeId</code> in the authorized request must be the
+		same node ID value in the session. The <code>topic</code> in the authorized
+		request must be <code>StartRemoteSsh</code>. The order of the instruction
+		parameters in the authorized request must be:</p>
+
+		<ol>
+			<li><code>host</code> - the <code>host</code> from the session</li>
+			<li><code>user</code> - the <code>sessionId</code> from the session</li>
+			<li><code>port</code> - the <code>port</code> from the session</li>
+			<li><code>rport</code> - the <code>reversePort</code> from the session</li>
+		</ol>
+		</td>
+	</tr>
+	<tr>
+		<th><code>X-SN-Date</code></th>
+		<td>A HTTP header containing the the date used in the <code>X-SN-PreSignedAuthorization</code>
+		value.</td>
+	</tr>
+</table>
+
+### Start session response
+
+The response includes a [session][session-resp] object.
+
+
+## Stop session
+
+This method will enqueue a `StopRemoteSsh` instruction for the session's node.
+See the [webterminal][webterm-stop] source for an example of invoking this endpoint.
+Once this method is invoked, the session is invalidated and subsequent use of
+the session will fail.
+
+### Stop session request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/ssh/session/:sessionId/stop</td>
+	</tr>
+	<tr>
+		<th><code>sessionId</code></th>
+		<td>A path variable containing the ID of the session (originally returned
+		from the <a href="#createsession">Create session</a> endpoint).</td>
+	</tr>
+	<tr>
+		<th><code>X-SN-PreSignedAuthorization</code></th>
+		<td><p>A HTTP header containing a SNWSv2 authorization header value for making
+		a <code>POST</code> request to the SolarUser <a href="SolarUser-API#queue-instruction">Queue
+		instruction</a> API. The <code>nodeId</code> in the authorized request must be the
+		same node ID value in the session. The <code>topic</code> in the authorized
+		request must be <code>StopRemoteSsh</code>. The order of the instruction
+		parameters in the authorized request must be:</p>
+
+		<ol>
+			<li><code>host</code> - the <code>host</code> from the session</li>
+			<li><code>user</code> - the <code>sessionId</code> from the session</li>
+			<li><code>port</code> - the <code>port</code> from the session</li>
+			<li><code>rport</code> - the <code>reversePort</code> from the session</li>
+		</ol>
+		</td>
+	</tr>
+	<tr>
+		<th><code>X-SN-Date</code></th>
+		<td>A HTTP header containing the the date used in the <code>X-SN-PreSignedAuthorization</code>
+		value.</td>
+	</tr>
+</table>
+
+### Stop session response
+
+The response includes a [session][session-resp] object.
+
+
+# SolarNode HTTP proxy
+
+Once a session has been started, then SolarSSH will expose a HTTP reverse proxy at
+`/nodeproxy/:sessionId/` that forwards all requests to the node's HTTP server.
+That URL is <em>publicly</em> available and does not require any authentication itself.
+However the node HTTP server by default shows the setup GUI, which requires authentication
+to access. The proxy URL can thus be shared with other administrators freely, and
+they can administer the node as long as they have credentials to access the node setup GUI.
+
+The HTTP proxy is valid as long as the session is valid. Once the session is
+[stopped](#stop-session) the HTTP proxy will be closed.
+
+See the [webterminal][webterm-nodeproxy] source for an example of exposing
+the HTTP proxy to the browser.
+
+
+# Websocket remote shell
+
 TODO
+
+See the [webterminal][webterm-ws-open] source for an example of opening a remote shell
+websocket connection.
+
+See the [webterminal][webterm-ws-auth] source for an example of authenticating the remote
+shell websocket connection.
+
 
  [solarssh]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/tree/master/solarssh
  [StartRemoteSsh]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarUser-API-enumerated-types#startremotessh
  [xterm.js]: https://xtermjs.org/
  [xterm.js-attach]: https://xtermjs.org/docs/api/addons/attach/
  [snws2]: SolarNet-API-authentication-scheme-V2
- [sn-d3-compute-auth]: https://github.com/SolarNetwork/solarnetwork-d3/blob/3e2730e4314d978d169ad334578c14a85d3226a8/src/net/sec.js#L305-L358
+ [sn-d3]: https://github.com/SolarNetwork/solarnetwork-d3/
+ [sn-d3-compute-auth]: https://github.com/SolarNetwork/solarnetwork-d3/blob/3e2730e4314d978d169ad334578c14a85d3226a8/src/net/sec.js#L305-L395
+ [session-resp]: #create-session-response
+ [webterm-create]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L237-L255
+ [webterm-start]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L269-L290
+ [webterm-stop]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L305-L330
+ [webterm-wait]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L343-L395
+ [webterm-nodeproxy]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L157-L160
+ [webterm-ws-open]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L430-L437
+ [webterm-ws-auth]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/blob/f1f5931d5a2eb155ef9e59818cadff10d5582b6e/solarssh-webterminal/web/solarssh.js#L440-L465
