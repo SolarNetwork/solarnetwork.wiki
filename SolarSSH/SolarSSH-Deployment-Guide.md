@@ -8,6 +8,11 @@ the core SolarNetwork infrastructure and customized to suit other needs.
 The application is a Java web application, and requires a Servlet 3.1 or
 higher servlet container to run in. It requires Java 8 or higher.
 
+Additionally, any SolarNode that will work with SolarSSH must be configured to
+support it. Recent standard SolarNode images are already configured to support
+SolarSSH running on ssh.solarnetwork.net. See the [SolarNode SolarSSH
+setup](Node-OS-SolarSSH) guide for more details.
+
 
 # Runtime configuration
 
