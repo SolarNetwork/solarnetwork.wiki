@@ -1,7 +1,7 @@
-# SolarSSH Deployment Guide
-
-This guide describes how to deploy the SolarSSH server application.
-
+This guide describes how to deploy the SolarSSH server application. SolarSSH is
+designed to be easily deployed into the cloud or onto private infrastructure. As
+SolarSSH builds on top of the SolarNetwork API, it can be deployed outside
+the core SolarNetwork infrastructure and customized to suit other needs.
 
 # Requirements
 
