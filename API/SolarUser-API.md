@@ -335,3 +335,16 @@ Change the state of an instruction. See [Node instruction state type](SolarUser-
 ## Update instruction state response object
 
 The response contains no data.
+
+
+# Get node metadata
+
+This endpoint works like the [SolarQuery Get node metadata](SolarQuery#get-node-metadata)
+endpoint, and returns the metadata for a single node.
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td>/api/v1/sec/nodes/meta/<code>{nodeId}</code></td>
+	</tr>
+</table>
