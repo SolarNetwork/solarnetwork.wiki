@@ -48,11 +48,13 @@ Now you need to disassociate the SolarNode from your account, so it no longer ha
 
 **Note** all paths are relative to the SD card's mount point, and may differ from here!
 
-Shut down the node service, and then delete the `home/solar/var`, `home/solar/work`, and `home/solar/conf/tls/node.jks` directories and file.
+Shut down the node service, and then delete the `home/solar/var`,
+`home/solar/work`, `home/solar/conf/tls/node.jks`, and `home/solar/.ssh/id*`
+directories and files.
 
 ```shell
 cd /media/joe/SOLARNODE
-rm -rf home/solar/var home/solar/work home/solar/conf/tls/node.jks
+rm -rf home/solar/var home/solar/work home/solar/conf/tls/node.jks home/solar/.ssh/id*
 ```
 
 ## Remove SSH keys
@@ -76,6 +78,6 @@ sfill -f -l -l -z /media/joe/SOLARNODE
 Unmount the disk image (`umount /media/joe/SOLARNODE`) and then you can use `dd` or a similar tool to copy the SD card into a new image file. For example, a 1GB image might be copied like this:
 
 ```shell
-dd if=/dev/sdb conv=sync,noerror bs=4k count=243712 
+dd if=/dev/sdb conv=sync,noerror bs=4k count=243712
     |xz -9 >solarnode-deb8.0-pi-MYCUSTOMNODE-1GB.img.xz
 ```
