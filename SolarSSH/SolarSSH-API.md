@@ -1,14 +1,15 @@
-The [SolarSSH][solarssh] server acts as an intermediary between SolarNodes and an
-administrator, allowing an administrator access to nodes that are not directly
-accessible over the internet because of network configuration details (such as
-firewalls). It exposes two main features for a given SolarNode:
+The [SolarSSH][solarssh] server acts as an intermediary between SolarNodes and
+an administrator, allowing an administrator access to nodes that are not
+directly accessible over the internet because of network configuration details
+(such as firewalls). It exposes two main features for a given SolarNode:
 
  1. a URL for accessing the node web server (and thus, the setup GUI)
  2. a websocket connection to a SSH terminal shell on the node
 
-To provide these features, SolarSSH exposes a RESTful API that a browser can use to
-control the entire process of authenticating the administrator, getting SolarNode to
-SSH to SolarSSH, and exposing the features listed above to the browser.
+To provide these features, SolarSSH exposes a RESTful API that a browser can use
+to control the entire process of authenticating the administrator, getting
+SolarNode to SSH to SolarSSH, and exposing the features listed above to the
+browser.
 
 # Overview
 
@@ -51,7 +52,9 @@ authorization serves a few purposes:
     request is valid.
 
 The [solarnetwork-d3][sn-d3] project has a helper class for [computing authorization
-header values][sn-d3-compute-auth] that can be used as an example.
+header values][sn-d3-compute-auth] that can be used as an example. SolarSSH issues
+all requests using HTTPS URLs to the <code>data.solarnetwork.net</code> host.
+
 
 # REST API
 
@@ -77,9 +80,9 @@ If an error occurs, a message and error code will be included, for example:
 
 ## Create session
 
-This method will create a new SolarSSH session and is the required first step for
-interacting with SolarSSH. See the [webterminal][webterm-create] source for an
-example of invoking this endpoint.
+This method will create a new SolarSSH session and is the required first step
+for interacting with SolarSSH. See the [webterminal][webterm-create] source for
+an example of invoking this endpoint.
 
 ### Create session request
 
@@ -190,15 +193,18 @@ A session object contains the following properties:
 ## Start session
 
 This method will enqueue a `StartRemoteSsh` instruction for the session's node.
-See the [webterminal][webterm-start] source for an example of invoking this endpoint.
+See the [webterminal][webterm-start] source for an example of invoking this
+endpoint.
 
-After this method returns, clients can invoke the [View instruction](SolarUser-API#view-instruction)
-endpoint on SolarNetwork directly to find out if the instruction has been handled
-correctly by the node. Once the [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type)
-reaches the <code>Completed</code> state, the SSH connection will be ready for use
-and the [HTTP proxy](#solarnode-http-proxy) and [websocket shell](#websocket-remote-shell) can
-be used. See the [webterminal][webterm-wait] source for an example of polling for
-the <code>Completed</code> instruction state.
+After this method returns, clients can invoke the [View
+instruction](SolarUser-API#view-instruction) endpoint on SolarNetwork directly
+to find out if the instruction has been handled correctly by the node. Once the
+[instruction state](SolarUser-API-enumerated-types#node-instruction-state-type)
+reaches the <code>Completed</code> state, the SSH connection will be ready for
+use and the [HTTP proxy](#solarnode-http-proxy) and [websocket
+shell](#websocket-remote-shell) can be used. See the [webterminal][webterm-wait]
+source for an example of polling for the <code>Completed</code> instruction
+state.
 
 ### Start session request
 
@@ -245,9 +251,9 @@ The response includes a [session][session-resp] object.
 ## Stop session
 
 This method will enqueue a `StopRemoteSsh` instruction for the session's node.
-See the [webterminal][webterm-stop] source for an example of invoking this endpoint.
-Once this method is invoked, the session is invalidated and subsequent use of
-the session will fail.
+See the [webterminal][webterm-stop] source for an example of invoking this
+endpoint. Once this method is invoked, the session is invalidated and subsequent
+use of the session will fail.
 
 ### Stop session request
 
@@ -267,9 +273,7 @@ the session will fail.
 		a <code>POST</code> request to the SolarUser <a href="SolarUser-API#queue-instruction">Queue
 		instruction</a> API. The <code>nodeId</code> in the authorized request must be the
 		same node ID value in the session. The <code>topic</code> in the authorized
-		request must be <code>StopRemoteSsh</code>. The order of the instruction
-		parameters in the authorized request must be:
-		</td>
+		request must be <code>StopRemoteSsh</code>.</td>
 	</tr>
 	<tr>
 		<th><code>X-SN-Date</code></th>
@@ -294,29 +298,116 @@ The response includes a [session][session-resp] object.
 
 # SolarNode HTTP proxy
 
-Once a session has been started, then SolarSSH will expose a HTTP reverse proxy at
-`/nodeproxy/:sessionId/` that forwards all requests to the node's HTTP server.
-That URL is <em>publicly</em> available and does not require any authentication itself.
-However the node HTTP server by default shows the setup GUI, which requires authentication
-to access. The proxy URL can thus be shared with other administrators freely, and
-they can administer the node as long as they have credentials to access the node setup GUI.
+Once a session has been started, then SolarSSH will expose a HTTP reverse proxy
+at `/nodeproxy/:sessionId/` that forwards all requests to the node's HTTP
+server. That URL is <em>publicly</em> available and does not require any
+authentication itself. However the node HTTP server by default shows the setup
+GUI, which requires authentication to access. The proxy URL can thus be shared
+with other administrators freely, and they can administer the node as long as
+they have credentials to access the node setup GUI.
 
 The HTTP proxy is valid as long as the session is valid. Once the session is
 [stopped](#stop-session) the HTTP proxy will be closed.
 
-See the [webterminal][webterm-nodeproxy] source for an example of exposing
-the HTTP proxy to the browser.
+See the [webterminal][webterm-nodeproxy] source for an example of exposing the
+HTTP proxy to the browser.
 
 
 # Websocket remote shell
 
-TODO
+Once a session has been started, then SolarSSH will expose a websocket
+connection at `/ssh?sessionId=:sessionId`. The session ID must be passed as the
+<code>sessionId</code> query parameter of the connect URL and a protocol of
+<code>solarssh</code>. See the [webterminal][webterm-ws-open] source for an
+example of opening a remote shell websocket connection.
 
-See the [webterminal][webterm-ws-open] source for an example of opening a remote shell
-websocket connection.
+Once the websocket is connected, then the browser must first send a text message
+with a JSON payload containing an object with the following properties outlined
+below. See the [webterminal][webterm-ws-auth] source for an example of
+authenticating the remote shell websocket connection.
 
-See the [webterminal][webterm-ws-auth] source for an example of authenticating the remote
-shell websocket connection.
+An example JSON payload looks like this:
+
+```json
+{
+  "cmd": "attach-ssh",
+  "data": {
+    "authorization": "SNWS2 Credential=0934jLKdjd09d7809djd,SignedHeaders=host;x-sn-date,Signature=910d03505e32dd96a6e1ba60f43a1455335701347249c03c5c93dc495d244ee8",
+    "authorization-date": 1498685326942,
+    "cols": 100,
+    "lines": 24,
+    "password": "solar",
+    "term": "xterm",
+    "username": "solar"
+  }
+}
+```
+
+<table>
+	<tr>
+		<th><code>cmd</code></th>
+		<td>The literal string <code>attach-ssh</code>.</td>
+	</tr>
+	<tr>
+		<th><code>data</code></th>
+		<td>A nested object with authentication details and optional terminal settings.</td>
+	</tr>
+</table>
+
+The <code>data</code> authentication object <em>must</em> contain the following
+properties:
+
+<table>
+	<tr>
+		<th><code>authorization</code></th>
+		<td>A string containing a SNWSv2 authorization HTTP header value for making
+		a <code>GET</code> request to the SolarUser <a href="SolarUser-API#get-node-metadata">Get
+		node metadata</a> endpoint. The <code>nodeId</code> in the authorized request must be the
+		same node ID value in the session.</td>
+	</tr>
+	<tr>
+		<th><code>authorization-date</code></th>
+		<td>The date used in <code>authorization</code> as a number, as milliseconds since the epoch.</td>
+	</tr>
+	<tr>
+		<th><code>username</code></th>
+		<td>A string node SSH username to use when attaching the remote shell terminal.</td>
+	</tr>
+	<tr>
+		<th><code>password</code></th>
+		<td>A string node SSH password to use when attaching the remote shell terminal.</td>
+	</tr>
+</table>
+
+In addition, the following optional properties <em>may</em> be provided:
+
+<table>
+	<tr>
+		<th><code>term</code></th>
+		<td>A string value to pass as the remote shell terminal type. Defaults to <code>xterm</code>.</td>
+	</tr>
+	<tr>
+		<th><code>cols</code></th>
+		<td>A number for the number of columns to use for the remote shell terminal. Defaults to <code>80</code>.</td>
+	</tr>
+	<tr>
+		<th><code>lines</code></th>
+		<td>The number of lines to use for the remote shell terminal. Defaults to <code>24</code>.</td>
+	</tr>
+	<tr>
+		<th><code>width</code></th>
+		<td>A number width in pixels to use for the remote shell terminal. Defaults to <code>640</code>.</td>
+	</tr>
+	<tr>
+		<th><code>height</code></th>
+		<td>>A number height in pixels to use for the remote shell terminal. Defaults to <code>480</code>.</td>
+	</tr>
+	<tr>
+		<th><code>environment</code></th>
+		<td>An object whose key/value pairs will be passed as environment variables on the remote shell.</td>
+	</tr>
+</table>
+
 
 
  [solarssh]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/tree/master/solarssh
