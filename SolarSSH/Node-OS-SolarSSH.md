@@ -30,6 +30,18 @@ the `solarssh.sh` helper script to `/usr/share/solarnode`. Create a symlink
 	sudo cp solarssh.sh /usr/share/solarnode/
 	ln -s /usr/share/solarnode/solarssh.sh ~bin/solarssh
 
+This helper script can be used to control the SSH sessions manually as well.
+For example the active sessions can be listed by running:
+
+	solarssh list
+
+and by taking one line of output from that command, a session can be stopped
+like this:
+
+	solarssh -c session-key-here stop
+
+Run `solarssh -?` for more options.
+
 ## Setup systemd service
 
 The `solarssh.sh` script uses a `solarssh@.service` systemd service unit to
