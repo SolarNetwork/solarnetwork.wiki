@@ -99,7 +99,7 @@ respond to the SolarSSH requests more quickly.
 
 Under the **SolarNet Upload Service Jobs** heading is the **Bulk Datum
 Uploader** cron expression. This controls how quickly the node can receive any
-instructions from SolarNet, because nodes receive instructions only when the
+instructions from SolarNet, because nodes receive instructions only when they
 upload data. By default this is configured to run every 5 minutes. You can make
 it run more often, for example every minute, with a cron expression like this:
 
