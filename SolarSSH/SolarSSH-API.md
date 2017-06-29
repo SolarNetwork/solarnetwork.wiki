@@ -211,7 +211,7 @@ state.
 <table>
 	<tr>
 		<th>GET</th>
-		<td>/api/v1/ssh/session/:sessionId/start</td>
+		<td>/api/v1/ssh/session/<code>{sessionId}</code>/start</td>
 	</tr>
 	<tr>
 		<th><code>sessionId</code></th>
@@ -260,7 +260,7 @@ use of the session will fail.
 <table>
 	<tr>
 		<th>GET</th>
-		<td>/api/v1/ssh/session/:sessionId/stop</td>
+		<td>/api/v1/ssh/session/<code>{sessionId}</code>/stop</td>
 	</tr>
 	<tr>
 		<th><code>sessionId</code></th>
