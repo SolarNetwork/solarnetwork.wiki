@@ -81,6 +81,11 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 	
 		unset HISTFILE
 
+6. Make `Teletype` the default frontend for debconf, because others are not installed,
+   by creating `/etc/profile.d/solarnode.sh`:
+
+		export DEBIAN_FRONTEND=teletype
+
 ## Software setup
 
 Now I manually removed and added the software I deemed appropriate for the node.
