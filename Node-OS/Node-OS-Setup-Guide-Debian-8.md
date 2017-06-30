@@ -70,7 +70,7 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 3. Add **solar** user to **dialout** group, to allow use of serial ports.
 
 		usermod -a -G dialout solar
-		
+
 4. Make `/tmp` mounted as a **tmpfs** (RAM) filesystem with:
 
 		systemctl enable tmp.mount
@@ -78,7 +78,7 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 		systemctl start tmp.mount
 
 5. Disable persistent history in bash, by editing `/etc/bash.bashrc` and adding
-	
+
 		unset HISTFILE
 
 6. Make `Teletype` the default frontend for debconf, because others are not installed,
@@ -160,14 +160,14 @@ The Debian installer will have set up a udev rule that associates the ethernet a
 	# Disable the automatic, MAC-based naming rules file generation
 	rm /etc/udev/rules.d/70-persistent-net.rules
 	ln -s /dev/null /etc/udev/rules.d/70-persistent-net.rules
-	
+
 Next I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` with the following content:
 
 	# Rename network interfaces NOT using MAC addresses, so this image can be copied to other devices
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", NAME="eth%n"
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="wlan*", NAME="wlan%n"
 
-This will map ethernet devices to **ethX** and WiFi to **wlanX** where X starts at 0. 
+This will map ethernet devices to **ethX** and WiFi to **wlanX** where X starts at 0.
 This thus provides the **eth0** and **wlan0** network device names.
 
 
@@ -177,19 +177,19 @@ Create `/etc/systemd/network/eth.network` with:
 
 	[Match]
 	Name=eth0
-	
+
 	[Network]
 	DHCP=yes
 
 	[DHCP]
 	RouteMetric=10
-	
-Then to support WiFi, which will have lower precedence to the wired network, 
+
+Then to support WiFi, which will have lower precedence to the wired network,
 create `/etc/systemd/network/wlan.network` with:
 
 	[Match]
 	Name=wlan0
-	
+
 	[Network]
 	DHCP=yes
 
@@ -229,7 +229,7 @@ Then,
 	systemctl start systemd-networkd
 	systemctl start wpa_supplicant\@wlan0
 	systemctl start systemd-resolved
-	
+
 Now map resolve.conf to `systemd-resolved`:
 
 	rm /etc/resolv.conf
@@ -238,7 +238,7 @@ Now map resolve.conf to `systemd-resolved`:
 Finally, can remove `ifupdown`:
 
 	apt-get purge ifupdown
-	
+
 **Note** as the WPA settings are just placeholders, after testing the setup works the service was disabled:
 
 	systemctl disable wpa_supplicant\@wlan0
@@ -250,7 +250,7 @@ The SolarNode web application runs on port `8080` by default, but we'd like to b
 First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables/iptables.rules`:
 
 	*filter
-	
+
 	# Create chain for SSH brute-force password cracking mitigation
 	-N dropBrute
 
@@ -268,7 +268,7 @@ First create a configuration file suitable for `iptables-restore` to read, at `/
 	-A INPUT -p tcp --dport 80 -j ACCEPT
 	-A INPUT -p tcp --dport 8080 -j ACCEPT
 
-	# Allow SSH 
+	# Allow SSH
 	-A INPUT -p tcp -m state --state NEW --dport 22 -j dropBrute
 	-A INPUT -p tcp -m state --state NEW --dport 22 -m limit --limit 6/min --limit-burst 6 -j ACCEPT
 
@@ -369,7 +369,7 @@ Create a `/usr/share/solarnode/drop-brute.sh` script using the [script on GitHub
 Make this executable:
 
 	chmod 755 /usr/share/solarnode/drop-brute.sh
-	
+
 Then add a file `/etc/cron.d/drop-brute` with the following content, to run the `drop-brute.sh` script every 2 minutes:
 
 	# SSH password brute-force mitigation
@@ -387,7 +387,7 @@ following content:
 	# Type Path Mode UID GID Age Argument
 
 	# Create primary work area
-	d /run/solar 0755 solar solar - 
+	d /run/solar 0755 solar solar -
 
 	# For history compatibility, create symlink
 	L /run/shm/solar - - - - /run/solar
@@ -469,7 +469,7 @@ take some time to run.
 
 ## Install base SolarNode platform
 
-Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. 
+Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots.
 See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
 
  [wpa-conf]: http://linux.die.net/man/5/wpa_supplicant.conf
