@@ -50,12 +50,23 @@ Then move the `app/main` directory so we can easily track what custom plugins ha
 The `solarnode` service configuration may have changed. To check, run
 
 	$ diff bin/solarnode.service /lib/systemd/system/solarnode.service
-	$ diff bin/utilities.sh /usr/share/solarnode/utilities.sh
 
 If you get any output from that command, there are differences and you should install the updated version:
 
 	$ sudo cp bin/solarnode.service /lib/systemd/system/solarnode.service
 	$ sudo systemctl daemon-reload
+
+# Check if any helper scripts changed
+
+The base platform provides some helper scripts in the `bin` directory as well, which generally go in the `/usr/share/solarnode` directory. You can see if any of these have changed, for example:
+
+	$ diff bin/utilities.sh /usr/share/solarnode/utilities.sh
+
+and replace any updated scripts, or simply move all `bin/*.sh` scripts to `/usr/share/solarnode`, e.g.
+
+	$ sudo chown root:root bin/*.sh
+	$ sudo mv bin/*.sh /usr/share/solarnode
+
 
 # Manually update custom plugins
 
