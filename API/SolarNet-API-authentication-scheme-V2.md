@@ -181,6 +181,31 @@ Another example, for a request including body content and the additional `Digest
 
 	digest;host;x-sn-date
 
+## Host header proxy support
+
+When running behind a proxy, the SolarNet server needs to know the original request's `Host` value. SolarNet expects the `Host` HTTP header value to be set to the original request host, not the proxied host. If the `Host` header value does not contain a port (i.e. the proxy server does not pass this), a `X-Forwarded-Port` header can be provided to pass the requesting port number. If `X-Forwarded-Port` is not provided, a `X-Forwarded-Proto` header can be provided; if that value is `https` then a port of `443` will be assumed.
+
+For example, given the following request headers:
+
+	Host: data.solarnetwork.net
+	X-Forwarded-Proto: https
+
+the canonical `Host` value will be treated as `data.solarnetwork.net:443`. Similarly, given the following request headers:
+
+	Host: data.solarnetwork.net
+	X-Forwarded-Port: 443
+
+the canonical `Host` value will also be treated as `data.solarnetwork.net:443`.
+
+Here is an example Nginx configuration snippet that sets these headers appropriately:
+
+```
+proxy_pass https://data.solarnetwork.net:443;
+proxy_set_header Host $http_host;
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-Port $server_port;
+```
+
 # Signing key
 
 The SolarUser token secret is not used directly to sign the final HMAC message. Instead a 32-byte key derived from the SolarUser token secret value is used. The algorithm to derive this key is defined as:
