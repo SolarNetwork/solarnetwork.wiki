@@ -138,6 +138,8 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 
 ## Example response
 
+If sources for a single node ID are found, the result will be an array of strings, like this:
+
 ```json
 {
   "success": true,
@@ -145,6 +147,19 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
     "Main2",
     "Main1",
     "Main"
+  ]
+}
+```
+
+If sources for **multiple node IDs** are found, the result will be an array of objects with `nodeId` and `sourceId` properties, like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {"nodeId":1, "sourceId":"Main"},
+    {"nodeId":2, "sourceId":"Main"},
+    {"nodeId":2, "sourceId":"Main1"}
   ]
 }
 ```
