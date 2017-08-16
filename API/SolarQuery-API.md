@@ -123,16 +123,21 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 		<td>The datum type to query for the available source IDs. This parameter is <b>deprecated</b> and will be removed at some point.</td>
 	</tr>
 	<tr>
-		<th><code>start</code></th>
+		<th><code>startDate</code></th>
 		<td>An <em>optional</em> start date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
-		<th><code>end</code></th>
+		<th><code>endDate</code></th>
 		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the most recent available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>metadataFilter</code></th>
-		<td>An <em>optional</em> <a href="SolarNet-API-global-objects#metadata-filter">metadata filter</a> to limit the results to. If provided, the <code>start</code> and <code>end</code> dates are ignored. Additionally, multiple node IDs may be specified using a <code>nodeIds</code> parameter with a comma-delimited list of node IDs to search for.</td>
+		<td>An <em>optional</em> <a href="SolarNet-API-global-objects#metadata-filter">metadata filter</a> to limit the results to. If provided, the <code>startDate</code> and <code>endDate</code> dates are ignored. Additionally, multiple node IDs may be specified using a <code>nodeIds</code> parameter with a comma-delimited list of node IDs to search for.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>An <em>optional</em> <a href="SolarNet-API-global-objects#wildcard-patterns">source ID wildcard</a> pattern to limit the results to. This pattern
+		restricts the resulting source IDs to only those that match the pattern.</td>
 	</tr>
 </table>
 
@@ -160,6 +165,46 @@ If sources for **multiple node IDs** are found, the result will be an array of o
     {"nodeId":1, "sourceId":"Main"},
     {"nodeId":2, "sourceId":"Main"},
     {"nodeId":2, "sourceId":"Main1"}
+  ]
+}
+```
+
+A **wildcard** pattern can be used to search for source IDs matching a [wildcard pattern](SolarNet-API-global-objects#metadata-filter).
+For example a URL like this would restrict the results to just those starting with `/power`:
+
+```
+/api/v1/pub/range/sources?nodeId=123&sourceId=/power/**
+```
+
+which might return results like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    "/power/switch/1",
+    "/power/switch/2",
+    "/power/switch/3",
+    "/power/switch/grid"
+  ]
+}
+```
+
+while
+
+```
+/api/v1/pub/range/sources?nodeId=123&sourceId=/power/switch/?
+```
+
+might only return results like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    "/power/switch/1",
+    "/power/switch/2",
+    "/power/switch/3"
   ]
 }
 ```
