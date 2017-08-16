@@ -232,7 +232,9 @@ This method returns the most recently posted datum of a specific type for a give
 	<tr>
 		<th><code>sourceIds</code></th>
 		<td>An optional list of source ID values to limit the returned results to. This parameter may be provided
-		multiple times to filter the results to multiple source IDs. If not provided, the most recently available
+		multiple times to filter the results to multiple source IDs. Additionally, a <b>single</b> <a
+		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be provided to restrict
+		source IDs to only those that match the pattern. If not provided, the most recently available
 		data for <i>all</i> sources will be returned.</td>
 	</tr>
 	<tr>
@@ -646,7 +648,9 @@ For general node datum, the <b>type</b> parameter <i>must not be supplied</i>. G
 	</tr>
 	<tr>
 		<th><code>sourceId</code></th>
-		<td>The ID of a single source.</td>
+		<td>The ID of a single source. A <b>single</b> <a
+		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be used to restrict
+		source IDs to only those that match the pattern.</td>
 	</tr>
 	<tr>
 		<th><code>sourceIds</code></th>
@@ -847,7 +851,9 @@ Location datum queries support the following request parameters:
 	</tr>
 	<tr>
 		<th><code>sourceId</code></th>
-		<td>The ID of a single source.</td>
+		<td>The ID of a single source. A <b>single</b> <a
+		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be used to restrict
+		source IDs to only those that match the pattern.</td>
 	</tr>
 	<tr>
 		<th><code>sourceIds</code></th>
