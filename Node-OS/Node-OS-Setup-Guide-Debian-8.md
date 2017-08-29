@@ -81,6 +81,14 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 
 		unset HISTFILE
 
+   When also installing the standard base SolarNode framework, the following can
+   also be added:
+
+		if [ -e /usr/share/solarnode/bash-utils.sh ]; then
+		        . /usr/share/solarnode/bash-utils.sh
+		fi
+
+
 6. Make `Teletype` the default frontend for debconf, because others are not installed,
    by creating `/etc/profile.d/solarnode.sh`:
 
