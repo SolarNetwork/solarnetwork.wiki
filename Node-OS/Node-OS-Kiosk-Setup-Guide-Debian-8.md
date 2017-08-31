@@ -10,9 +10,9 @@ This guide describes the steps I took to create a Debian 8 based image for use a
 
 # OS Tweaks
 
-Taking the existing OS image, first I added the new `kiosk` user:
+Taking the existing OS image, first I added the new `kiosk` user and include them in the `video` group:
 
-	useradd -c 'SolarKiosk' -m -U kiosk
+	useradd -c 'SolarKiosk' -m -U kiosk -G video
 
 Then, removed Java and related packages, and installed the X related stuff:
 
