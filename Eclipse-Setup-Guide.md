@@ -14,6 +14,16 @@ Older versions of Eclipse (before Eclipse Mars) did not come with Git support by
 
 ![](images/eclipse-egit-install.png)
 
+## Eclipse OSGi enterprise support (optional)
+
+Another optional, but useful set of plug-ins for SolarNetwork development in Eclipse are from [Project Libra][eclipse-libra]. Navigate to **Help > Install New Software...**, select the project release update site URL in the **Work with** menu (for example `http://download.eclipse.org/releases/oxygen` if you're using Eclipse Oxygen) and look under **Web, XML, Java EE and OSGi Enterprise Development** for these plug-ins:
+
+ * OSGi Bundle Facet
+ * OSGi Frarmework Editor
+ * OSGi Framework Launchers
+
+![](images/eclipse-libra-install.png)
+
 ## Eclipse Spring support (optional)
 
 Another optional, but useful plug-in for SolarNetwork development in Eclipse is the [Spring IDE][4]. Navigate to **Help > Eclipse Marketplace** and search for _spring_, and then install the **Spring IDE** plug-in.
@@ -168,3 +178,4 @@ Now that you've got Eclipse set up, you'll want to consult the setup guides for 
   [24]: http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/PropertyConfigurator.html#doConfigure%28java.lang.String,%20org.apache.log4j.spi.LoggerRepository%29
   [eclipse-code-formatting]: images/eclipse-code-formatting.png
   [eclipse-save-actions]: images/eclipse-save-actions.png
+  [eclipse-libra]: https://www.eclipse.org/libra/
