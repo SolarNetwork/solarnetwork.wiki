@@ -1,9 +1,25 @@
-# SolarNode: managed deployment with Amazon S3
-
 The [SolarNode Deploy Guide][deploy-guide] describes how to deploy the SolarNode platform
 using a _base platform_ and _additional components_. This guide describes how to make
 use of the [S3 Setup][s3-setup] and [S3 Backup][s3-backup] plugins to make management
 of a set of similar nodes easier by storing the settings on Amazon S3.
+
+# Deployment plan
+
+The goal of this S3-based deployment strategy is to create a customized
+SolarNode OS image that:
+
+ 1. At first boot will download and install the latest setup package available.
+ 2. Perform backup and restore operations to and from S3.
+ 3. Respond to a SolarNetwork instruction to update to, or rollback to,
+    a specific setup package version.
+
+To accomplish those goals, this guide will show how to setup a S3 bucket
+with the necessary setup metadata and resources, and to customize a standard
+SolarNode OS image so it supports using that S3 bucket from the start.
+
+# S3 setup
+
+TODO
 
 # Customizing the OS image
 
