@@ -86,6 +86,7 @@ in the SolarNode home directory.  The objects listed in this example are:
  5. `common-config-ebox.tgz` - configuration files for `conf/services` that
     are common to all nodes in this setup configuration group
 
+
 # Customizing the OS image
 
 This guide assumes you're starting from a SolarNode OS image, such as the
@@ -93,6 +94,8 @@ This guide assumes you're starting from a SolarNode OS image, such as the
 image so you can then deploy as many nodes as you like using your specific
 configuration. This will include adding S3 credentials to the image so
 SolarNode can access S3.
+
+## Manual image manipulation
 
 For Linux based images, the easiest way to customize the image file is to
 attach a loop device to the file, and then mount the `SOLARNODE` partition
@@ -105,11 +108,10 @@ a loop device like this:
 
 	sudo losetup -P -f --show solarnode-deb8-pi-1GB.img
 
-That will print out the name of the loop device that was attached, for
-example `/dev/loop0`. That will also have created devices like `/dev/loop0p1`
-for any partitions
-found in the image file. In the case of the Raspberry Pi, there are two
-partitions: a boot partition and a root (SOLARNODE) partition. The root
+That will print out the name of the loop device that was attached, for example
+`/dev/loop0`. That will also have created devices like `/dev/loop0p1` for any
+partitions found in the image file. In the case of the Raspberry Pi, there are
+two partitions: a boot partition and a root (SOLARNODE) partition. The root
 partition is the one you'll want to mount, like this:
 
 	mkdir /mnt/SOLARNODE
@@ -132,13 +134,19 @@ In that example, `dev/sdd` is the SD card device assigned when it was inserted
 into a USB card reader. You would need to adjust that to match whatever device
 is assigned on your system.
 
+## SolarNode Image Maker manipulation
+
+Another way to customize the node image is to use the [SolarNode Image Maker][NIM]
+app. That tool allows you to automate the image customization process by taking
+a base node image, running scripts to customize the image, and then publish the
+customized image to a location like a S3 bucket.
 
 ## Initial SolarNode configuration
 
-The S3 credentials and other settings must be available when SolarNode starts up
-if the initial update from S3 is to work properly. This can be accomplished by
-adding a few of configuration files to your customized SolarNode OS image, so
-SolarNode is configured properly when it first boots up.
+Which ever way you end up customizing the SolarNode OS image file, part of that
+customization must include the S3 credentials and other settings needed for the
+S3 Backup and S3 Setup plugins to work immediately on boot. This can be
+accomplished by adding a few of configuration files to your customized image.
 
 First, the `conf/services/net.solarnetwork.node.backup.s3.S3BackupService.cfg` file
 is where the S3 credentials, bucket name, and region settings are configured. A
@@ -226,6 +234,7 @@ send the `UpdatePlatform` instruction to the node using the SolarUser API like:
 
  [deploy-guide]: SolarNode-Deploy-Guide
  [ebox-image]: https://sourceforge.net/projects/solarnetwork/files/solarnode/ebox/
+ [NIM]: https://github.com/SolarNetwork/solarnetwork-node-image-tools/tree/master/solarnode-image-maker
  [pi-image]: https://sourceforge.net/projects/solarnetwork/files/solarnode/pi/
  [queue-instr]: SolarUser-API#queue-instruction
  [s3-backup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.backup.s3/
