@@ -15,7 +15,11 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 	</tr>
 </table>
 
-## List SolarNodes example response
+## List SolarNode response
+
+Returns an array of SolarNode objects.
+
+### List SolarNodes response example
 
 ```json
 {
@@ -60,9 +64,11 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 
 # Queue instruction
 
-This method queues an instruction for a SolarNode to execute at some point in the future.
+This method queues an instruction for a SolarNode to execute at some point in
+the future.
 
-See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible state types.
+See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type)
+for possible state types.
 
 ## Queue instruction request
 
@@ -74,6 +80,12 @@ See [Node instruction state type](SolarUser-API-enumerated-types#node-instructio
 	<tr>
 		<th><code>nodeId</code></th>
 		<td>The ID of the SolarNode to issue the instruction to.</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A comma-delimited list of SolarNode IDs to issue the instruction to;
+		takes precedence over the <code>nodeId</code> parameter. <b>Note</b> that there
+		will be one instruction queued for <em>each</em> ID provided.</td>
 	</tr>
 	<tr>
 		<th><code>topic</code></th>
@@ -93,7 +105,27 @@ See [Node instruction state type](SolarUser-API-enumerated-types#node-instructio
 	</tr>
 </table>
 
-## Queue instruction example response
+### Queue instruction example requests
+
+Enqueue a `SetControlParameter` instruction for a single node `123` to set the
+value of control `/switch/1` to `1`:
+
+	/solaruser/api/v1/sec/instr/add?nodeId=123&topic=SetControlParameter&parameters%5B0%5D.name=/switch/1&parameters%5B0%5D.value=1
+
+Enqueue an `UpdatePlatform` instruction for a nodes `123` and `234` to update to platform version `000009`:
+
+	/solaruser/api/v1/sec/instr/add?nodeIds=123,234&topic=UpdatePlatform&parameters%5B0%5D.name=Version&parameters%5B0%5D.value=000009
+
+## Queue instruction response
+
+The response contains either a single instruction object, as detailed in [View
+instruction response object](#view-instruction-response) if the `nodeId`
+request parameter is used, or an array of instruction objects if the `nodeIds`
+request parameter is used.
+
+### Queue instruction response examples
+
+Enqueue a single instruction (via a `nodeId` request parameter):
 
 ```json
 {
@@ -106,23 +138,57 @@ See [Node instruction state type](SolarUser-API-enumerated-types#node-instructio
     "state": "Queued",
     "parameters": [
       {
-        "name": "/power/switch/1",
+        "name": "/switch/1",
         "value": "1"
       }
-    ]
+    ],
+    "nodeId": 123
   }
 }
 ```
 
-## Queue instruction response object
+Enqueue multiple instructions (via the `nodeIds` request parameter):
 
-The response contains an instruction object, as detailed in [View
-instruction response object](#view-instruction-response-object).
+```json
+{
+  "success": true,
+  "data": [
+	{
+	  "id": 11537126,
+	  "created": "2017-10-30 01:08:10.052Z",
+	  "topic": "SetControlParameter",
+	  "instructionDate": "2017-10-30 01:08:10.051Z",
+	  "state": "Queued",
+	  "parameters": [
+		{
+		  "name": "/switch/1",
+		  "value": "1"
+		}
+	  ],
+	  "nodeId": 123
+	},
+	{
+	  "id": 11537127,
+	  "created": "2017-10-30 01:08:10.101Z",
+	  "topic": "SetControlParameter",
+	  "instructionDate": "2017-10-30 01:08:10.101Z",
+	  "state": "Queued",
+	  "parameters": [
+		{
+		  "name": "/switch/1",
+		  "value": "1"
+		}
+	  ],
+	  "nodeId": 234
+	}
+  ]
+}
+```
 
 
 # View instruction
 
-Obtain details on a single instruction.
+Obtain details on either a single instruction or list of instructions by their unique IDs.
 
 ## View instruction request
 
@@ -135,39 +201,17 @@ Obtain details on a single instruction.
 		<th><code>id</code></th>
 		<td>The ID of the instruction to view.</td>
 	</tr>
+	<tr>
+		<th><code>ids</code></th>
+		<td>A comma-delimited list of instruction IDs to view; takes precedence over the <code>id</code> parameter.</td>
+	</tr>
 </table>
 
-## Example view instruction response
+## View instruction response
 
-```json
-{
-  "success": true,
-  "code": null,
-  "message": null,
-  "data": {
-    "id": 4316529,
-    "created": "2015-02-26 21:00:00.000Z",
-    "nodeId": 11,
-    "topic": "SetControlParameter",
-    "instructionDate": "2015-02-26 21:00:00.000Z",
-    "state": "Declined",
-    "parameters": [
-      {
-        "name": "/power/switch/1",
-        "value": "1"
-      }
-    ],
-    "resultParameters": {
-    	"code" : "5000",
-    	"message": "Control '/power/switch/1' not available."
-    }
-  }
-}
-```
-
-## View instruction response object
-
-The response contains an instruction object with the following properties:
+The response contains either a single instruction object (if the `id` request
+parameter is used) or an array of instruction objects (if the `ids` request
+parameter is used). Each instruction object contains the following properties:
 
 <table>
 	<tr>
@@ -214,10 +258,39 @@ The response contains an instruction object with the following properties:
 	</tr>
 </table>
 
+### View instruction response example
+
+```json
+{
+  "success": true,
+  "code": null,
+  "message": null,
+  "data": {
+    "id": 4316529,
+    "created": "2015-02-26 21:00:00.000Z",
+    "nodeId": 11,
+    "topic": "SetControlParameter",
+    "instructionDate": "2015-02-26 21:00:00.000Z",
+    "state": "Declined",
+    "parameters": [
+      {
+        "name": "/power/switch/1",
+        "value": "1"
+      }
+    ],
+    "resultParameters": {
+    	"code" : "5000",
+    	"message": "Control '/power/switch/1' not available."
+    }
+  }
+}
+```
+
 
 # View active instructions
 
-Obtain a list of *active* instructions, that is instructions that are in the `Queued` state.
+Obtain a list of *active* instructions, that is instructions that are in the `Queued` state,
+for one or more nodes.
 
 ## View active instructions request
 
@@ -230,9 +303,19 @@ Obtain a list of *active* instructions, that is instructions that are in the `Qu
 		<th><code>nodeId</code></th>
 		<td>The ID of the SolarNode to view the active (queued) instructions for.</td>
 	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A comma-delimited list of SolarNode IDs to view the instructions for;
+		takes precedence over the <code>nodeId</code> parameter.</td>
+	</tr>
 </table>
 
-## View active instructions example response
+## View active instructions response
+
+The response contains an array of instruction objects, as detailed in [View
+instruction response object](#view-instruction-response).
+
+### View active instructions response example
 
 ```json
 {
@@ -270,16 +353,12 @@ Obtain a list of *active* instructions, that is instructions that are in the `Qu
 }
 ```
 
-## View active instructions response object
-
-The response contains an array of instruction objects, as detailed in [View
-instruction response object](#view-instruction-response-object).
-
 
 # View pending instructions
 
 Obtain a list of *pending* instructions, that is instructions that are in the
-`Queued`, `Received`, or `Executing` state. See [Node instruction state
+`Queued`, `Received`, or `Executing` state, for one or more nodes. See [Node
+instruction state
 type](SolarUser-API-enumerated-types#node-instruction-state-type) for an
 explanation of the state types.
 
@@ -294,18 +373,25 @@ explanation of the state types.
 		<th><code>nodeId</code></th>
 		<td>The ID of the SolarNode to view the pending (unfinished) instructions for.</td>
 	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A comma-delimited list of SolarNode IDs to view the instructions for;
+		takes precedence over the <code>nodeId</code> parameter.</td>
+	</tr>
 </table>
 
-## View pending instructions response object
+## View pending instructions response
 
 The response contains an array of instruction objects, similar to the [View
 active instructions example response](#view-active-instructions-example-response),
-with instruction objects detailed in [View instruction response object](#view-instruction-response-object).
+with instruction objects detailed in [View instruction response object](#view-instruction-response).
 
 
 # Update instruction state
 
-Change the state of an instruction. See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible state types.
+Change the state of an instruction. See [Node instruction state
+type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible
+state types.
 
 ## Update instruction state request
 
@@ -319,20 +405,16 @@ Change the state of an instruction. See [Node instruction state type](SolarUser-
 		<td>The ID of the instruction to view.</td>
 	</tr>
 	<tr>
+		<th><code>ids</code></th>
+		<td>A comma-delimited list of instruction IDs to view; takes precedence over the <code>id</code> parameter.</td>
+	</tr>
+	<tr>
 		<th><code>state</code></th>
 		<td>The instruction state to set the instruction to.</td>
 	</tr>
 </table>
 
-## Update instruction state example response
-
-```json
-{
-  "success": true
-}
-```
-
-## Update instruction state response object
+## Update instruction state response
 
 The response contains no data.
 
