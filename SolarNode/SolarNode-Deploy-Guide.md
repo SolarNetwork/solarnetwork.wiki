@@ -66,6 +66,18 @@ and to check if SolarNode is running:
 
 Make sure the `pidfile` path matches that path SolarNode is configured to use.
 
+## Expand the root filesystem
+
+The `expandfs.sh` script can be used to expand the root filesystem, in case the media you copy the OS image to is larger than the size of the image. For example if you copy a 1GB sized image to a 2GB SD card, this script will expand the OS filesystem to use the extra 1GB otherwise unavailable to it. You can run the script manually like
+
+	sudo bin/expandfs.sh -v
+
+Or if you create a `/var/local/solarnode-expandfs` file and reboot the system will do this for you, e.g.
+
+	sudo touch /var/local/solarnode-expandfs
+	sudo reboot
+
+
 ## SolarNode web-based setup
 
 Once SolarNode has been deployed and started successfully, you'll need to associate the SolarNode with its SolarNet service and then configure the components you've installed. These tasks are all done via the SolarNode web-based setup, available at whatever your device's DNS name or IP address is. For example, if the device's DNS entry is `solarnode` you should visit `http://solarnode/` or if the device's IP address is `192.168.1.2` you should visit `http://192.168.1.2/`.
