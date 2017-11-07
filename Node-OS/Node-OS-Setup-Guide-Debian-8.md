@@ -489,7 +489,48 @@ partx -u ${SOLARNODE_DEV}
 resize2fs "${SOLARNODE_PART}"
 ```
 
-The [full script][expandfs] is available in the solarnetwork-build repository.
+The [full script][expandfs] is available in the **solarnetwork-build** repository.
+
+You can verify the script ran on boot by checking that:
+
+ 1. the  `/var/local/solarnode-expandfs` file no longer exists
+ 2. the root filesystem has grown to take over all the available disk space
+ 3. `sudo journalctl -u solarnode-expandfs` shows output similar to below
+
+Here is example output of the script when the OS boots:
+
+	$ sudo journalctl -u solarnode-expandfs
+	-- Logs begin at Fri 2017-11-03 16:27:06 NZDT, end at Tue 2017-11-07 14:30:52 NZDT. --
+	Nov 03 16:27:10 solarnode systemd[1]: Starting SolarNode Filesystem Expand...
+	Nov 03 16:27:10 solarnode expandfs.sh[310]: Discovered SOLARNODE partition /dev/mmcblk0p2...
+	Nov 03 16:27:10 solarnode expandfs.sh[310]: Expanding /dev/mmcblk0 partition 2
+	Nov 03 16:27:10 solarnode expandfs.sh[310]: Saving recovery output to /var/local/solarnode-expandfs.saved...
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Disk /dev/mmcblk0: 30528 cylinders, 4 heads, 16 sectors/track
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Old situation:
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Units: sectors of 512 bytes, counting from 0
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Device Boot    Start       End   #sectors  Id  System
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p1          8192    122879     114688   c  W95 FAT32 (LBA)
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p2        122880   1949695    1826816  83  Linux
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p3             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p4             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: New situation:
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Units: sectors of 512 bytes, counting from 0
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Device Boot    Start       End   #sectors  Id  System
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p1          8192    122879     114688   c  W95 FAT32 (LBA)
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p2        122880   1953791    1830912  83  Linux
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p3             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p4             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Successfully wrote the new partition table
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Re-reading the partition table ...
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Reloading partition table for /dev/mmcblk0...
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: partx -u /dev/mmcblk0
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Expanding filesystem on partition /dev/mmcblk0p2...
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: resize2fs /dev/mmcblk0p2
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: resize2fs 1.43.3 (04-Sep-2016)
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Filesystem at /dev/mmcblk0p2 is mounted on /; on-line resizing required
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: old_desc_blocks = 1, new_desc_blocks = 1
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: The filesystem on /dev/mmcblk0p2 is now 457728 (2k) blocks long.
+	Nov 03 16:27:12 solarnode systemd[1]: Started SolarNode Filesystem Expand.
 
 ## Delete SSH key and set up to get created at boot
 
