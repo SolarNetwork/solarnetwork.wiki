@@ -1,15 +1,14 @@
 # SolarNode OS Setup Guide Debian 8
 
-This guide describes the steps I took to create a "minimal" Debian 8 based system with base SolarNode deployment configured on an eBox 3300 (NorhTec JrMX) computer. The overall goals were these:
+This guide describes the steps I took to create a "minimal" Debian 8 based system with base SolarNode deployment. The overall goals were these:
 
 1. No X window system.
 2. No development tools.
 3. No daemons or servers unless required by Debian or SolarNode.
 4. SSH daemon for network access.
 5. NTP daemon for time synchronization.
-6. Monit daemon for SolarNode monitoring.
-7. Boot from SD card.
-8. Java 8 JRE.
+6. Boot from SD card.
+7. Java 8 JRE.
 
 With these goals in mind, let's dive in. You'll need a Linux-based system to work with.
 
@@ -432,6 +431,66 @@ If the SolarNode process (or any process) becomes unresponsive, we can make the 
 	kernel.hung_task_timeout_secs = 300
 
 
+## Support expanding root filesystem on boot
+
+Often it is convenient to expand the filesystem SolarNode is running on to take advantage of all the available space on the root device.
+For example if a 1GB OS image is copied to a 2GB SD card, then 1GB of the SD card will be unused.
+
+The approach taken here is to provide a `solarnode-expandfs` service unit that expands the filesystem with the `SOLARNODE` label on it when the OS boots up, but only if a `/var/local/solarnode-expandfs` file exists. That file is **not** included by default, however, so it must be explicitly enabled by creating that file and then rebooting or manually running `systemctl start solarnode-expandfs`.
+
+First, add a `/lib/systemd/system/solarnode-expandfs.service` unit file with:
+
+	[Unit]
+	Description=SolarNode Filesystem Expand
+	After=sysinit.target local-fs.target
+	ConditionPathExists=/var/local/solarnode-expandfs
+
+	[Service]
+	Type=oneshot
+	ExecStart=/usr/share/solarnode/expandfs.sh -v -o /var/local/solarnode-expandfs.saved
+	ExecStartPost=/bin/rm -f /var/local/solarnode-expandfs
+
+	[Install]
+	WantedBy=basic.target
+
+This relies on a `/usr/share/solarnode/expandfs.sh` script, shown below. After creating the script, make it executable with
+
+	chmod 700 /usr/share/solarnode/expandfs.sh
+
+An abbreviated example of this script, without error checking, is:
+
+```bash
+#!/usr/bin/env bash
+
+OLD_GEOM_FILE=/var/local/solarnode-expandfs.saved
+SOLARNODE_PART=`lsblk -npo kname,label |grep -i SOLARNODE |cut -d' ' -f 1`
+
+# get the device and partition number with the SOLARNODE label
+SOLARNODE_DEV=
+SOLARNODE_PART_NUM=
+MMC_REGEX='(.*)p([0-9]+)'
+if [[ $SOLARNODE_PART =~ $MMC_REGEX ]]; then
+	SOLARNODE_DEV=${BASH_REMATCH[1]}
+	SOLARNODE_PART_NUM=${BASH_REMATCH[2]}
+fi
+if [ -z "$SOLARNODE_PART_NUM" ]; then
+	echo "Error: SOLARNODE partition number not discovered"
+	exit 1
+fi
+
+# Expand partition
+echo ',+' |sfdisk ${SOLARNODE_DEV} -N${SOLARNODE_PART_NUM} --no-reread \
+		-f -uS -q -O "${OLD_GEOM_FILE}" 2>/dev/null
+
+# Inform the kernel of the partition change
+partx -u ${SOLARNODE_DEV}
+
+# Resize the filesystem to use the entire partition
+resize2fs "${SOLARNODE_PART}"
+```
+
+The [full script][expandfs] is available in the solarnetwork-build repository.
+
 ## Delete SSH key and set up to get created at boot
 
 If you're creating this as an image for many nodes to copy from, then you should delete the SSH key Debian generated for you, and add a small systemd unit to recreate the keys the next time the OS boots. First, delete the keys:
@@ -481,3 +540,4 @@ Now we'll deploy a basic SolarNode platform, and configure it to startup when th
 See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
 
  [wpa-conf]: http://linux.die.net/man/5/wpa_supplicant.conf
+ [expandfs]: https://github.com/SolarNetwork/solarnetwork-build/blob/develop/solarnode-deploy/equinox/base/bin/expandfs.sh
