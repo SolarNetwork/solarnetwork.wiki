@@ -116,7 +116,7 @@ When Eclipse first launches, it won't have any projects configured. A Team Proje
 
 ![][img-import-team-project-set]
 
-Click **Next >** and in the dialog that follows, enter a **File** path of `/home/solardev/SolarNetworkTeamProjectSet.psf` (or use the **Browse...** button to select this file), and then click **Finished**. This will import all the projects into Eclipse.
+Click **Next >** and in the dialog that follows, enter a **File** path of `/home/solardev/workspace/SolarNetworkTeamProjectSet.psf` (or use the **Browse...** button to select this file), and then click **Finished**. This will import all the projects into Eclipse.
 
 ![][img-import-team-project-set-file]
 
