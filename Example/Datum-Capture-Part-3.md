@@ -17,7 +17,7 @@ The label for our configurable `sourceId` property looks like a snippet of broke
 
 # The Spring `MessageSource` API
 
-The SolarNode Settings API makes use of the popular Spring Framework's [org.springframework.context.MessageSource][message-source] API to allow bundles a way to expose localized messages to the SolarNode application. You man recall there was a method in the `net.solarnetwork.node.settings.SettingSpecifierProvider` API that returned a `MessageSource`:
+The SolarNode Settings API makes use of the popular Spring Framework's [org.springframework.context.MessageSource][message-source] API to allow bundles a way to expose localized messages to the SolarNode application. You may recall there was a method in the `net.solarnetwork.node.settings.SettingSpecifierProvider` API that returned a `MessageSource`:
 
 ```java
 /**
