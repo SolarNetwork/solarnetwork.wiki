@@ -22,11 +22,20 @@ system has enough RAM. The VM will also be allocated a 20 GB disk image
 (although only a few GB will be used at the start), so you must have that much
 disk space available.
 
+Additionally, the [Vagrant disksize plugin](https://github.com/sprotheroe/vagrant-disksize)
+is required. Once you have Vagrant installed, simply run
+
+```shell
+vagrant plugin install vagrant-disksize
+```
+
+to install the plugin.
+
 # Virtual Machine setup
 
 Download the
-[solarnetwork-dev](https://github.com/SolarNetwork/solarnetwork-dev/archive/
-master.zip) repository, or clone it via
+[solarnetwork-dev](https://github.com/SolarNetwork/solarnetwork-dev/archive/master.zip)
+repository, or clone it via
 `https://github.com/SolarNetwork/solarnetwork-dev.git`. Once downloaded or
 cloned, perform the following:
 
@@ -64,18 +73,19 @@ vagrant halt
 vagrant up
 ```
 
-## Enable swap
+More details on the Vagrant setup are available on the [project's README](https://github.com/SolarNetwork/solarnetwork-dev/#vagrant-vm).
 
-You might need to enable swap memory, if your VM is not configured at least 3GB
-or so. Starting again from the `solarnetwork-dev` directory, execute:
+## Tweak swap
+
+The VM image will have a 1GB swap file configured. You might need to enable more swap memory, if your VM is not configured at least 2GB or so. To change the swap file to 2GB, starting again from the `solarnetwork-dev` directory, execute:
 
 ```sh
 vagrant ssh
-sudo fallocate -l 1G /swapfile
+sudo swapoff /swapfile
+sudo fallocate -l 2G /swapfile
 sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 ```
 
 ## VM tuning
