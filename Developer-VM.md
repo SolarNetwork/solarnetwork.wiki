@@ -201,12 +201,12 @@ available in your Eclipse workspace. You need to launch the SolarNetwork
 platform once and it will generate the necessary X.509 certificates to enable
 your development SolarNode to communicate with your development SolarNet service.
 
+## Run SolarNetwork platform for the first time
+
 Go to **Run > Run Configurations... > OSGi Framework > SolarNetwork** and click
 **Run**.
 
 ![][img-platform-run-configuration]
-
-## Run SolarNetwork platform for the first time
 
 After a few minutes, the SolarNetwork platform should finish starting up, and
 you'll see many log messages printed to the Eclipse console, including some
