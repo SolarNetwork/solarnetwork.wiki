@@ -206,6 +206,8 @@ Go to **Run > Run Configurations... > OSGi Framework > SolarNetwork** and click
 
 ![][img-platform-run-configuration]
 
+## Run SolarNetwork platform for the first time
+
 After a few minutes, the SolarNetwork platform should finish starting up, and
 you'll see many log messages printed to the Eclipse console, including some
 errors. Some of the errors will be as a result of the missing keystores, which
