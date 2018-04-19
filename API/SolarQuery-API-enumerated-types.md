@@ -52,12 +52,17 @@ season, with seasons defined as:
  3. **Jun**, Jul, Aug: northern hemisphere summer, southern winter
  4. **Sep**, Oct, Nov: northern hemisphere autumn, southern spring
 
+## Day of week
+
 For the `DayOfWeek` type, the dates in returned objects will not have any meaning
 other than providing the associated _day of the week_ the result represents (using a
 Gregorian calendar). For the `SeasonalDayOfWeek` type, the dates in returned objects
 will be further qualified with a _month_ representing the start of a season, with
 seasons as defined previously.
 
+## Running total
+
 For the `RunningTotal` time, a single row will be returned with an aggregate of
-all data up to the specified end date. If no end date is specified, the current
-time is used. The timestamps returned reflect the end date used.
+all data up to the specified end date. At least one source ID must be provided. 
+A start date is not supported. If no end date is specified, the current time is used.
+The timestamps returned reflect the end date used.
