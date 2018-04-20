@@ -1,6 +1,6 @@
 # Deploying the SolarNode application
 
-This guide assumes you have a device and OS ready to run the SolarNode application. See [Node OS Setup Guide Debian 7](Node-OS-Setup-Guide-Debian-7) as an example.
+This guide assumes you have a device and OS ready to run the SolarNode application. See [Node OS Setup Guide Debian 8](Node-OS-Setup-Guide-Debian-8) as an example.
 
 ## Download SolarNode base system
 
@@ -22,15 +22,15 @@ The base system comes with a system startup script in `bin/solarnode-equinox-dae
 
 	cp bin/solarnode-equinox-ramdisk.sh /etc/init.d/solarnode
 	update-rc.d solarnode defaults
-	
+
 You may need to tweak some of the paths or arguments defined in the script to match your system. Once this is configured, you can use the standard system startup command to start and stop the SolarNode service, for example on Debian to start SolarNode:
 
 	sudo service solarnode start
-	
+
 and to stop:
 
 	sudo service solarnode stop
-	
+
 and to check if SolarNode is running:
 
 	sudo service solarnode status
@@ -43,15 +43,15 @@ The base system comes with a systemd unit file in `bin/solarnode.service`. This 
 	mkdir /usr/share/solarnode
 	cp bin/utilities.sh /usr/share/solarnode/
 	systemctl enable solarnode
-	
+
 You may need to tweak some of the paths or arguments defined in the unit file or script to match your system. Once this is configured, you can use the `systemctl` command to start and stop the SolarNode service:
 
 	sudo systemctl start solarnode
-	
+
 and to stop:
 
 	sudo systemctl stop solarnode
-	
+
 and to check if SolarNode is running:
 
 	sudo systemctl status solarnode
@@ -65,6 +65,18 @@ and to check if SolarNode is running:
 			stop  = "/etc/init.d/solarnode stop"
 
 Make sure the `pidfile` path matches that path SolarNode is configured to use.
+
+## Expand the root filesystem
+
+The `expandfs.sh` script can be used to expand the root filesystem, in case the media you copy the OS image to is larger than the size of the image. For example if you copy a 1GB sized image to a 2GB SD card, this script will expand the OS filesystem to use the extra 1GB otherwise unavailable to it. You can run the script manually like
+
+	sudo bin/expandfs.sh -v
+
+Or if you create a `/var/local/solarnode-expandfs` file and reboot the system will do this for you, e.g.
+
+	sudo touch /var/local/solarnode-expandfs
+	sudo reboot
+
 
 ## SolarNode web-based setup
 

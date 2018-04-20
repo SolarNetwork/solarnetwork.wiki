@@ -56,6 +56,18 @@ If you get any output from that command, there are differences and you should in
 	$ sudo cp bin/solarnode.service /lib/systemd/system/solarnode.service
 	$ sudo systemctl daemon-reload
 
+# Check if any helper scripts changed
+
+The base platform provides some helper scripts in the `bin` directory as well, which generally go in the `/usr/share/solarnode` directory. You can see if any of these have changed, for example:
+
+	$ diff bin/utilities.sh /usr/share/solarnode/utilities.sh
+
+and replace any updated scripts, or simply move all `bin/*.sh` scripts to `/usr/share/solarnode`, e.g.
+
+	$ sudo chown root:root bin/*.sh
+	$ sudo mv bin/*.sh /usr/share/solarnode
+
+
 # Manually update custom plugins
 
 If you have installed some custom plugins you might want to manually check if they also have updates and install those updates now. Otherwise you can just re-install the plugins using the SolarNode GUI later.

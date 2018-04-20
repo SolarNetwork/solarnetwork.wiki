@@ -1,3 +1,9 @@
+# Legacy Scheme
+
+This document describes the *V1* SolarNet authentication scheme. This has been superseded by the [V2 scheme](SolarNet-API-authentication-scheme-V2). The V1 scheme is still supported, but clients should migrate to the V2 scheme.
+
+# SolarNet authentication scheme
+
 SolarNet uses a custom HTTP authentication scheme roughly similar to the Amazon S3 web API scheme. Clients of the API must use a security token pair to authenticate each request using a [HMAC+SHA1](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code) digest of specific request headers.
 
 # Request date
@@ -79,7 +85,7 @@ Here is some examples on using the SolarNetworkWS authentication scheme. Note th
 
 ## JavaScript with jQuery and CryptoJS
 
-This example shows JavaScript using [jQuery](http://jquery.com/) and [CryptoJS](https://code.google.com/p/crypto-js/)
+This example shows JavaScript using [jQuery](http://jquery.com/) and [CryptoJS](https://code.google.com/archive/p/crypto-js/)
 to query data:
 
 ```javascript

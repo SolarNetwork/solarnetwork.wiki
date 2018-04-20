@@ -1,15 +1,14 @@
 # SolarNode OS Setup Guide Debian 8
 
-This guide describes the steps I took to create a "minimal" Debian 8 based system with base SolarNode deployment configured on an eBox 3300 (NorhTec JrMX) computer. The overall goals were these:
+This guide describes the steps I took to create a "minimal" Debian 8 based system with base SolarNode deployment. The overall goals were these:
 
 1. No X window system.
 2. No development tools.
 3. No daemons or servers unless required by Debian or SolarNode.
 4. SSH daemon for network access.
 5. NTP daemon for time synchronization.
-6. Monit daemon for SolarNode monitoring.
-7. Boot from SD card.
-8. Java 8 JRE.
+6. Boot from SD card.
+7. Java 8 JRE.
 
 With these goals in mind, let's dive in. You'll need a Linux-based system to work with.
 
@@ -70,7 +69,7 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 3. Add **solar** user to **dialout** group, to allow use of serial ports.
 
 		usermod -a -G dialout solar
-		
+
 4. Make `/tmp` mounted as a **tmpfs** (RAM) filesystem with:
 
 		systemctl enable tmp.mount
@@ -78,8 +77,21 @@ At this point, the installer should complete. You can reboot the node, but un-pl
 		systemctl start tmp.mount
 
 5. Disable persistent history in bash, by editing `/etc/bash.bashrc` and adding
-	
+
 		unset HISTFILE
+
+   When also installing the standard base SolarNode framework, the following can
+   also be added:
+
+		if [ -e /usr/share/solarnode/bash-utils.sh ]; then
+		        . /usr/share/solarnode/bash-utils.sh
+		fi
+
+
+6. Make `Teletype` the default frontend for debconf, because others are not installed,
+   by creating `/etc/profile.d/solarnode.sh`:
+
+		export DEBIAN_FRONTEND=teletype
 
 ## Software setup
 
@@ -155,14 +167,14 @@ The Debian installer will have set up a udev rule that associates the ethernet a
 	# Disable the automatic, MAC-based naming rules file generation
 	rm /etc/udev/rules.d/70-persistent-net.rules
 	ln -s /dev/null /etc/udev/rules.d/70-persistent-net.rules
-	
+
 Next I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` with the following content:
 
 	# Rename network interfaces NOT using MAC addresses, so this image can be copied to other devices
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", NAME="eth%n"
 	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="wlan*", NAME="wlan%n"
 
-This will map ethernet devices to **ethX** and WiFi to **wlanX** where X starts at 0. 
+This will map ethernet devices to **ethX** and WiFi to **wlanX** where X starts at 0.
 This thus provides the **eth0** and **wlan0** network device names.
 
 
@@ -172,19 +184,19 @@ Create `/etc/systemd/network/eth.network` with:
 
 	[Match]
 	Name=eth0
-	
+
 	[Network]
 	DHCP=yes
 
 	[DHCP]
 	RouteMetric=10
-	
-Then to support WiFi, which will have lower precedence to the wired network, 
+
+Then to support WiFi, which will have lower precedence to the wired network,
 create `/etc/systemd/network/wlan.network` with:
 
 	[Match]
 	Name=wlan0
-	
+
 	[Network]
 	DHCP=yes
 
@@ -224,7 +236,7 @@ Then,
 	systemctl start systemd-networkd
 	systemctl start wpa_supplicant\@wlan0
 	systemctl start systemd-resolved
-	
+
 Now map resolve.conf to `systemd-resolved`:
 
 	rm /etc/resolv.conf
@@ -233,7 +245,7 @@ Now map resolve.conf to `systemd-resolved`:
 Finally, can remove `ifupdown`:
 
 	apt-get purge ifupdown
-	
+
 **Note** as the WPA settings are just placeholders, after testing the setup works the service was disabled:
 
 	systemctl disable wpa_supplicant\@wlan0
@@ -245,7 +257,7 @@ The SolarNode web application runs on port `8080` by default, but we'd like to b
 First create a configuration file suitable for `iptables-restore` to read, at `/etc/iptables/iptables.rules`:
 
 	*filter
-	
+
 	# Create chain for SSH brute-force password cracking mitigation
 	-N dropBrute
 
@@ -263,7 +275,7 @@ First create a configuration file suitable for `iptables-restore` to read, at `/
 	-A INPUT -p tcp --dport 80 -j ACCEPT
 	-A INPUT -p tcp --dport 8080 -j ACCEPT
 
-	# Allow SSH 
+	# Allow SSH
 	-A INPUT -p tcp -m state --state NEW --dport 22 -j dropBrute
 	-A INPUT -p tcp -m state --state NEW --dport 22 -m limit --limit 6/min --limit-burst 6 -j ACCEPT
 
@@ -364,7 +376,7 @@ Create a `/usr/share/solarnode/drop-brute.sh` script using the [script on GitHub
 Make this executable:
 
 	chmod 755 /usr/share/solarnode/drop-brute.sh
-	
+
 Then add a file `/etc/cron.d/drop-brute` with the following content, to run the `drop-brute.sh` script every 2 minutes:
 
 	# SSH password brute-force mitigation
@@ -382,7 +394,7 @@ following content:
 	# Type Path Mode UID GID Age Argument
 
 	# Create primary work area
-	d /run/solar 0755 solar solar - 
+	d /run/solar 0755 solar solar -
 
 	# For history compatibility, create symlink
 	L /run/shm/solar - - - - /run/solar
@@ -390,6 +402,19 @@ following content:
 	# Do not clean up any files in these areas
 	x /run/solar/*
 	x /run/shm/solar/*
+
+
+## Configure journald, systemd
+
+Edit `/etc/systemd/journald.conf` to limit the size of the systemd journal:
+
+	[Journal]
+	RuntimeMaxUse=10M
+
+Edit `/etc/systemd/system.conf` to limit the size of the systemd journal:
+
+	[Manager]
+	DumpCore=no
 
 
 ## Configure kernel to reboot on error
@@ -405,6 +430,107 @@ If the SolarNode process (or any process) becomes unresponsive, we can make the 
 	# Setup timeout for hung task to 300 seconds
 	kernel.hung_task_timeout_secs = 300
 
+
+## Support expanding root filesystem on boot
+
+Often it is convenient to expand the filesystem SolarNode is running on to take advantage of all the available space on the root device.
+For example if a 1GB OS image is copied to a 2GB SD card, then 1GB of the SD card will be unused.
+
+The approach taken here is to provide a `solarnode-expandfs` service unit that expands the filesystem with the `SOLARNODE` label on it when the OS boots up, but only if a `/var/local/solarnode-expandfs` file exists. That file is **not** included by default, however, so it must be explicitly enabled by creating that file and then rebooting or manually running `systemctl start solarnode-expandfs`.
+
+First, add a `/lib/systemd/system/solarnode-expandfs.service` unit file with:
+
+	[Unit]
+	Description=SolarNode Filesystem Expand
+	After=sysinit.target local-fs.target
+	ConditionPathExists=/var/local/solarnode-expandfs
+
+	[Service]
+	Type=oneshot
+	ExecStart=/usr/share/solarnode/expandfs.sh -v -o /var/local/solarnode-expandfs.saved
+	ExecStartPost=/bin/rm -f /var/local/solarnode-expandfs
+
+	[Install]
+	WantedBy=basic.target
+
+This relies on a `/usr/share/solarnode/expandfs.sh` script, shown below. After creating the script, make it executable with
+
+	chmod 700 /usr/share/solarnode/expandfs.sh
+
+An abbreviated example of this script, without error checking, is:
+
+```bash
+#!/usr/bin/env bash
+
+OLD_GEOM_FILE=/var/local/solarnode-expandfs.saved
+SOLARNODE_PART=`lsblk -npo kname,label |grep -i SOLARNODE |cut -d' ' -f 1`
+
+# get the device and partition number with the SOLARNODE label
+SOLARNODE_DEV=
+SOLARNODE_PART_NUM=
+MMC_REGEX='(.*)p([0-9]+)'
+if [[ $SOLARNODE_PART =~ $MMC_REGEX ]]; then
+	SOLARNODE_DEV=${BASH_REMATCH[1]}
+	SOLARNODE_PART_NUM=${BASH_REMATCH[2]}
+fi
+if [ -z "$SOLARNODE_PART_NUM" ]; then
+	echo "Error: SOLARNODE partition number not discovered"
+	exit 1
+fi
+
+# Expand partition
+echo ',+' |sfdisk ${SOLARNODE_DEV} -N${SOLARNODE_PART_NUM} --no-reread \
+		-f -uS -q -O "${OLD_GEOM_FILE}" 2>/dev/null
+
+# Inform the kernel of the partition change
+partx -u ${SOLARNODE_DEV}
+
+# Resize the filesystem to use the entire partition
+resize2fs "${SOLARNODE_PART}"
+```
+
+The [full script][expandfs] is available in the **solarnetwork-build** repository.
+
+You can verify the script ran on boot by checking that:
+
+ 1. the  `/var/local/solarnode-expandfs` file no longer exists
+ 2. the root filesystem has grown to take over all the available disk space
+ 3. `sudo journalctl -u solarnode-expandfs` shows output similar to below
+
+Here is example output of the script when the OS boots:
+
+	$ sudo journalctl -u solarnode-expandfs
+	-- Logs begin at Fri 2017-11-03 16:27:06 NZDT, end at Tue 2017-11-07 14:30:52 NZDT. --
+	Nov 03 16:27:10 solarnode systemd[1]: Starting SolarNode Filesystem Expand...
+	Nov 03 16:27:10 solarnode expandfs.sh[310]: Discovered SOLARNODE partition /dev/mmcblk0p2...
+	Nov 03 16:27:10 solarnode expandfs.sh[310]: Expanding /dev/mmcblk0 partition 2
+	Nov 03 16:27:10 solarnode expandfs.sh[310]: Saving recovery output to /var/local/solarnode-expandfs.saved...
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Disk /dev/mmcblk0: 30528 cylinders, 4 heads, 16 sectors/track
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Old situation:
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Units: sectors of 512 bytes, counting from 0
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Device Boot    Start       End   #sectors  Id  System
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p1          8192    122879     114688   c  W95 FAT32 (LBA)
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p2        122880   1949695    1826816  83  Linux
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p3             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p4             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: New situation:
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Units: sectors of 512 bytes, counting from 0
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Device Boot    Start       End   #sectors  Id  System
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p1          8192    122879     114688   c  W95 FAT32 (LBA)
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p2        122880   1953791    1830912  83  Linux
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p3             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: /dev/mmcblk0p4             0         -          0   0  Empty
+	Nov 03 16:27:11 solarnode expandfs.sh[310]: Successfully wrote the new partition table
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Re-reading the partition table ...
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Reloading partition table for /dev/mmcblk0...
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: partx -u /dev/mmcblk0
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Expanding filesystem on partition /dev/mmcblk0p2...
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: resize2fs /dev/mmcblk0p2
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: resize2fs 1.43.3 (04-Sep-2016)
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: Filesystem at /dev/mmcblk0p2 is mounted on /; on-line resizing required
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: old_desc_blocks = 1, new_desc_blocks = 1
+	Nov 03 16:27:12 solarnode expandfs.sh[310]: The filesystem on /dev/mmcblk0p2 is now 457728 (2k) blocks long.
+	Nov 03 16:27:12 solarnode systemd[1]: Started SolarNode Filesystem Expand.
 
 ## Delete SSH key and set up to get created at boot
 
@@ -451,7 +577,8 @@ take some time to run.
 
 ## Install base SolarNode platform
 
-Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. 
+Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots.
 See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
 
  [wpa-conf]: http://linux.die.net/man/5/wpa_supplicant.conf
+ [expandfs]: https://github.com/SolarNetwork/solarnetwork-build/blob/develop/solarnode-deploy/equinox/base/bin/expandfs.sh

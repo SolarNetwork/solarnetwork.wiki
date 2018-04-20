@@ -62,6 +62,150 @@ Here's an example metadata object, expressed as JSON:
 ```
 
 
+# Metadata filter
+
+Some API method accept a metadata filter string, which is written much like a [LDAP search filter](https://tools.ietf.org/search/rfc4515). In its simplest form a filter is composed of
+a _key path_, a _comparison operator_, and a _value_, enclosed in parentheses, like this:
+
+	(t=operations)
+
+Here the _key path_ is `t`, the _comparison operator_ is `=`, and the _value_ is `operations`. The filter could be described as _find metadata with a tag equal to "operations"_. More complex filters can be formed by joining two or more of this basic form with a _logic operator_, like this:
+
+	(&(t=operations)(m/room=Office))
+
+Here the _logic operator_ is `&` which stands for a logical _and_ operation. The filter could be described as _find metadata with a tag equal to "operations" AND a "room" property equal to "Office"_.
+
+## Metadata filter comparison operators
+
+The supported comparison operators are:
+
+<table>
+	<tr>
+		<th>Operator</th>
+		<th>Description</th>
+	</tr>
+	<tr>
+		<td><code>=</code></td>
+		<td>Exact equality match.</td>
+	</tr>
+	<tr>
+		<td><code><</code></td>
+		<td>Less than; numerically when applied to number values or lexicographically when applied to strings.</td>
+	</tr>
+	<tr>
+		<td><code><=</code></td>
+		<td>Less than or equal to; numerically when applied to number values or lexicographically when applied to strings.</td>
+	</tr>
+	<tr>
+		<td><code>></code></td>
+		<td>Greater than; numerically when applied to number values or lexicographically when applied to strings.</td>
+	</tr>
+	<tr>
+		<td><code>>=</code></td>
+		<td>Greater than or equal to; numerically when applied to number values or lexicographically when applied to strings.</td>
+	</tr>
+</table>
+
+## Metadata filter logic operators
+
+The supported logic operators are:
+
+<table>
+	<tr>
+		<th>Operator</th>
+		<th>Description</th>
+	</tr>
+	<tr>
+		<td><cod>&</code></td>
+		<td>Logical "and"</td>
+	</tr>
+	<tr>
+		<td><code>|</code></td>
+		<td>Logical "or"</td>
+	</tr>
+	<tr>
+		<td><code>!</code></td>
+		<td>Logical negation, or "not"</td>
+	</tr>
+</table>
+
+## Metadata filter key paths
+
+The _key path_ of each component in a metadata filter is a URL-like path starting at the root of the metadata object. Path separators represent descending into nested objects. A leading `/` is assumed, and can be omitted if desired. Using the example metadata object above, here are key key paths available:
+
+<table>
+	<tr>
+		<th>Key path</th>
+		<th>Value</th>
+	</tr>
+	<tr>
+		<td><code>/created</code></td>
+		<td>2016-11-11 07:57:46.561Z</td>
+	</tr>
+	<tr>
+		<td><code>/updated</code></td>
+		<td>2016-11-13 19:31:53.225Z</td>
+	</tr>
+	<tr>
+		<td><code>/m/building</code></td>
+		<td>Warehouse</td>
+	</tr>
+	<tr>
+		<td><code>/m/room</code></td>
+		<td>Office</td>
+	</tr>
+	<tr>
+		<td><code>/pm/hours/M-F</code></td>
+		<td>08:00-18:00</td>
+	</tr>
+	<tr>
+		<td><code>/pm/hours/Sa-Su</code></td>
+		<td>10:00-14:00</td>
+	</tr>
+	<tr>
+		<td><code>/pm/managers/John</code></td>
+		<td>john@example.com</td>
+	</tr>
+	<tr>
+		<td><code>/pm/managers/Jane</code></td>
+		<td>jane@example.com</td>
+	</tr>
+	<tr>
+		<td><code>/t</code></td>
+		<td>Array of [operations, red].</td>
+	</tr>
+</table>
+
+For array property values such as the <code>/t</code> path, all values in the array are considered for matching.
+
+## Metadata filter key path wildcards
+
+A special `**` path segment may be used in a key path, which represents 0 or more segments of any name. The last path segment may be specified as `*` which represents any property name. Here are some examples of wildcards using the same metadata example:
+
+<table>
+	<tr>
+		<th>Key path</th>
+		<th>Matching paths</th>
+	</tr>
+	<tr>
+		<td><code>/m/*</code></td>
+		<td><code>/m/building</code>, <code>/m/room</code></td>
+	</tr>
+	<tr>
+		<td><code>/pm/hours/*</code></td>
+		<td><code>/pm/hours/M-F</code>, <code>/pm/hours/Sa-Su</code></td>
+	</tr>
+	<tr>
+		<td><code>/**/John</code></td>
+		<td><code>/pm/managers/John</code></td>
+	</tr>
+	<tr>
+		<td><code>/**/managers/*</code></td>
+		<td><code>/pm/managers/John</code>, <code>/pm/managers/Jane</code></td>
+	</tr>
+</table>
+
+
 # Security Policy
 
 Security policy objects can be associated with security tokens. A policy object contains the following items:
@@ -80,7 +224,7 @@ Security policy objects can be associated with security tokens. A policy object 
 	<tr>
 		<th><code>minAggregation</code></th>
 		<td>string</td>
-		<td>A minimum datum <a href="SolarQuery-API-enumerated-types#aggregation-types">gggregation type</a> to restrict access to.</td>
+		<td>A minimum datum <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a> to restrict access to.</td>
 	</tr>
 	<tr>
 		<th><code>nodeMetadataPaths</code></th>

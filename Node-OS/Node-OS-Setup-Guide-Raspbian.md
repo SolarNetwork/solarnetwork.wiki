@@ -33,7 +33,7 @@ Insert your freshly minted SD card into the Pi, and power the device on. You'll 
 
      		tmpfs /run/shm tmpfs rw,nosuid,nodev,exec,relatime,size=102860k 0 0
 
-4. Add a **solar** user, and them to **dialout** group, to allow use of serial ports.
+4. Add a **solar** user, add them to **dialout** group, to allow use of serial ports.
 
 		useradd -m -U -G dialout solar
 

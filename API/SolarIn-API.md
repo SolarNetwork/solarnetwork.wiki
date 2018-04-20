@@ -1,19 +1,33 @@
-The SolarIn API provides methods for nodes to post data they've collected into SolarNetwork. All paths are relative to a <code>/solarin</code> prefix. All dates and times are represented in the Gregorian calendar system. Unless noted, all requests must provide a valid X.509 client certificate (and thus, use TLS) -- typically issued as part of the SolarNode+SolarNetwork association process when nodes are first deployed.
+The SolarIn API provides methods for nodes to post data they've collected into
+SolarNetwork. All paths are relative to a <code>/solarin</code> prefix. All
+dates and times are represented in the Gregorian calendar system. Unless noted,
+all requests must provide a valid X.509 client certificate (and thus, use TLS)
+-- typically issued as part of the SolarNode+SolarNetwork association process
+when nodes are first deployed.
+
+Some [legacy API endpoints](SolarIn-API-legacy) are still available, but should
+be transitioned to the supported methods outlined here.
 
 # Bulk upload JSON datum
 
-This endpoint accepts a simple JSON array payload of JSON objects representing individual datum. Each datum type supports specific attributes representative of that type.
+This endpoint accepts a simple JSON array payload of JSON objects representing
+individual datum. Each datum type supports specific attributes representative of
+that type.
+
+**Note** this endpoint accepts `gzip` compressed body content. Just add a
+`Content-Encoding: gzip` HTTP header and then compress the JSON with the `gzip`
+compression encoding.
 
 ## Request
 
 <table>
 	<tr>
 		<th>POST</th>
-		<td>/bulkCollector.do</td>
+		<td><code>/bulkCollector.do</code></td>
 	</tr>
 	<tr>
 		<th>Content-Type</th>
-		<td>application/json</td>
+		<td><code>application/json</code></td>
 	</tr>
 	<tr>
 		<th>Content-Encoding</th>
@@ -37,6 +51,55 @@ Note this example contains a mix of _legacy_ typed node datum objects (the first
 
 For a description of the properties supported by the _legacy_ typed node datum objects, see the *Bulk upload XML datum* section later on.
 
+## Response
+
+The JSON response is in this general form:
+
+```json
+{
+  "success" : true,
+  "data" : {
+    "datum" : [ ... ],
+    "instructions": [ ... ]
+  }
+}
+```
+
+The `data.datum` array will contain objects with a minimum of an `id` property that represents a server-assigned unique ID for the uploaded datum. There will be one object for every datum object uploaded, and the order will be the same as the order of the posted datum. Depending on the datum type, additional properties may be provided in the response.
+
+The optional `data.instructions` array will contain `Instruction` objects for the node to execute.
+
+For example, here is a response document after uploading one general datum object, where an instruction is also provided:
+
+```json
+{
+  "success" : true,
+  "data" : {
+    "datum" : [ {
+      "nodeId" : 251,
+      "created" : "2017-08-08 22:13:50.321Z",
+      "sourceId" : "InverterA",
+      "id" : "2cb35d7ea8f9b1ee00c5591750a61e4d0f428f55"
+    } ],
+    "instructions" : [ {
+      "id" : 11537011,
+      "created" : "2017-08-08 21:59:11.084Z",
+      "topic" : "SetControlParameter",
+      "instructionDate" : "2017-08-08 21:59:11.084Z",
+      "state" : "Queued",
+      "parameters" : [ {
+        "name" : "/power/switch/1",
+        "value" : "1"
+      } ]
+    } ]
+  }
+}
+```
+
+## Datum types
+
+The following datum objects are supported by SolarIn.
+
 ### General node datum
 
 The _general node datum_ is a generic object that represents some form of data sampled by a node, specific to that node.
@@ -50,8 +113,8 @@ The _general node datum_ is a generic object that represents some form of data s
 	<tr>
 		<th>sourceId</th>
 		<td>string</td>
-		<td>The node-unique ID of the datum. This represents some logical type associated with the sample, such as a 
-		    name of the sensor the data was read from. This should be short and easily recognizable, such as 
+		<td>The node-unique ID of the datum. This represents some logical type associated with the sample, such as a
+		    name of the sensor the data was read from. This should be short and easily recognizable, such as
 		    "PV", "Mains", "Office", etcetera. The string can be at most 32 characters long.</td>
 	</tr>
 	<tr>
@@ -94,13 +157,115 @@ The `samples` property is a JSON object that contains the following properties, 
 	</tr>
 </table>
 
+#### Example general node datum object
+
+```json
+{
+  "created":  1410064399289,
+  "sourceId": "Office Temp",
+  "samples": {
+    "i": {
+      "temp": 22.0
+    },
+    "t": [
+      "indoor"
+    ]
+  }
+}
+```
+
+### General location datum
+
+The _general location datum_ is a generic object that represents some form of data sampled by a node, specific to a SolarNet location.
+
+<table>
+	<tr>
+		<th>created</th>
+		<td>number</td>
+		<td>The datum date, represented as the number of milliseconds since the Unix epoch (midnight 1 Jan 1970 UTC).</td>
+	</tr>
+	<tr>
+		<th>locationId</th>
+		<td>number</td>
+		<td>The SolarNet-unique ID of the location associated with this datum.</td>
+	</tr>
+	<tr>
+		<th>sourceId</th>
+		<td>string</td>
+		<td>The node-unique ID of the datum. This represents some logical type associated with the sample, such as a
+		    name of the sensor the data was read from. This should be short and easily recognizable, such as
+		    "PV", "Mains", "Office", etcetera. The string can be at most 32 characters long.</td>
+	</tr>
+	<tr>
+		<th>samples</th>
+		<td>object</td>
+		<td>The sampled data values. See the general node datum table above for detailed information on the supported properties.</td>
+	</tr>
+</table>
+
+#### Example general location datum object
+
+```json
+{
+  "created" :    1502229600000,
+  "locationId" : 11536819,
+  "sourceId" :   "NZ MetService",
+  "samples" : {
+    "i" : {
+      "temp" : 13.0,
+      "humidity" : 95,
+      "atm" : 100700
+    },
+    "s" : {
+      "sky" : "Windy"
+    }
+  }
+}
+```
+
+### InstructionStatus
+
+A `InstructionStatus` object represents the status of an instruction previously requested by SolarNet. When a node receives an `Instruction` object in the response from this endpoint, it is expected to post updates on the status of handling that instruction back to SolarNet. The node does that by posting one of these datum objects.
+
+<table>
+	<tr>
+		<th>__type__</th>
+		<td>string</td>
+		<td>Must be the constant <code>InstructionStatus</code>.</td>
+	</tr>
+	<tr>
+		<th>created</th>
+		<td>number</td>
+		<td>The datum date, represented as the number of milliseconds since the Unix epoch (midnight 1 Jan 1970 UTC).</td>
+	</tr>
+	<tr>
+		<th>instructionId</th>
+		<td>integer</td>
+		<td>The unique ID of the instruction (as originally provided by SolarNet).</td>
+	</tr>
+	<tr>
+		<th>status</th>
+		<td>string</td>
+		<td>The instruction status, one of <code>Received</code>, <code>Executing</code>, <code>Completed</code>, or <code>Declined</code>.</td>
+	</tr>
+</table>
+
 #### Example object
 
 ```json
-{"created":1410064399289,"sourceId":"Office Temp","samples":{"i":{"temp":22.0},"t":["indoor"]}}
+{
+  "__type__":      "InstructionStatus",
+  "created":       1410064399000,
+  "instructionId": 34982379,
+  "status":        "Completed"
+}
 ```
 
-### Day datum
+## Legacy datum types
+
+The following datum objects are **legacy** types still supported by SolarIn, but that will be removed at some point in the future.
+
+### Day datum (legacy)
 
 A `DayDatum` object represents daily conditions such as sunrise and sunset. The `locationId` attribute is required.
 
@@ -140,40 +305,7 @@ A `DayDatum` object represents daily conditions such as sunrise and sunset. The 
 {"__type__":"DayDatum", "created":1410004800000, "locationId":4298974, "sunrise":-19380000, "sunset":21720000}
 ```
 
-### InstructionStatus
-
-A `InstructionStatus` object represents the status of an instruction previously requested by SolarNet.
-
-<table>
-	<tr>
-		<th>__type__</th>
-		<td>string</td>
-		<td>Must be the constant <code>InstructionStatus</code>.</td>
-	</tr>
-	<tr>
-		<th>created</th>
-		<td>number</td>
-		<td>The datum date, represented as the number of milliseconds since the Unix epoch (midnight 1 Jan 1970 UTC).</td>
-	</tr>
-	<tr>
-		<th>instructionId</th>
-		<td>integer</td>
-		<td>The ID of the instruction.</td>
-	</tr>
-	<tr>
-		<th>status</th>
-		<td>string</td>
-		<td>The instruction status, one of <code>Received</code>, <code>Executing</code>, <code>Completed</code>, or <code>Declined</code>.</td>
-	</tr>
-</table>
-
-#### Example object
-
-```json
-{"__type__":"InstructionStatus", "created":1410064399000, "instructionId":34982379, "status":"Completed"}
-```
-
-### NodeControlInfo
+### Node control info (legacy)
 
 A `NodeControlInfo` object represents the status of a device a node is monitoring or controlling, such as a switch. The supported properties of this object are:
 
@@ -212,7 +344,7 @@ A `NodeControlInfo` object represents the status of a device a node is monitorin
 {"__type__":"NodeControlInfo", "created":1410064399000, "controlId":"/power/switch/1", "value":"true", "type":"Boolean"}
 ```
 
-### Price datum
+### Price datum (legacy)
 
 A `PriceDatum` object represents a monetary cost. The `locationId` attribute is required and represents a specific *price location* registered with SolarNetwork. The supported attributes are:
 
@@ -230,7 +362,7 @@ A `PriceDatum` object represents a monetary cost. The `locationId` attribute is 
 {"__type__":"PriceDatum", "created":1410064399000, "price":12.57}
 ```
 
-### Weather datum
+### Weather datum (legacy)
 
 A `WeatherDatum` object represents weather conditions. The `locationId` attribute is required.
 
@@ -293,310 +425,6 @@ A `WeatherDatum` object represents weather conditions. The `locationId` attribut
 {"__type__":"WeatherDatum", "created":1410064399000, "skyConditions":"partly cloudy", "temperatureCelsius":19.2}
 ```
 
-# Bulk upload XML datum
-
-**Note** this endpoint is **deprecated** and will be removed at some point. The JSON variant should be used instead.
-
-This endpoint accepts a simple XML payload using a root `<bulkDatumUpload>` element. Within that element can be any number of elements, each one representing a single supported datum type. Each data type element supports specific attributes representative of that type.
-
-## Request
-
-<table>
-	<tr>
-		<th>POST</th>
-		<td>/bulkCollector.do</td>
-	</tr>
-	<tr>
-		<th>Content-Type</th>
-		<td>text/xml</td>
-	</tr>
-	<tr>
-		<th>Content-Encoding</th>
-		<td>Optional; supports <code>gzip</code>.</td>
-	</tr>
-</table>
-
-An example XML document is:
-
-```xml
-<bulkDatumUpload>
-	<PowerDatum watts="862" wattHourReading="109298309"/>
-	<ConsumptionDatum created="2013-01-01 13:01:22.233Z" watts="862" wattHourReading="109298309"/>
-	<InstructionStatus created="2013-01-01 13:01:22.233Z" instructionId="34982379" status="Completed"/>
-</bulkDatumUpload>
-```
-
-### Common attributes
-
-The following table contains the attributes that are common to all datum elements:
-
-<table>
-	<tr>
-		<th>created</th>
-		<td>timestamp</td>
-		<td>The creation date of the datum, generally representing the time and date the reading was taken.</td>
-	</tr>
-	<tr>
-		<th>locationId</th>
-		<td>integer</td>
-		<td>The ID of a SolarNetwork location, used to associate the datum with a place. Not all datums support this attribute.</td>
-	</tr>
-	<tr>
-		<th>sourceId</th>
-		<td>string</td>
-		<td>A node-unique value used to distinguish two elements of the same type. This allows a single node to collect `PowerDatum` readings from more than one device.</td>
-	</tr>
-</table>
-
-### Consumption datum
-
-A `<ConsumptionDatum>` element represents electric power consumption. The supported attributes are:
-
-<table>
-	<tr>
-		<th>watts</th>
-		<td>integer</td>
-		<td>An instantaneous watt reading.</td>
-	</tr>
-	<tr>
-		<th>wattHourReading</th>
-		<td>decimal</td>
-		<td>A total cumulative watt hour reading.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<ConsumptionDatum created="2013-01-01 13:01:22.233Z" watts="862" wattHourReading="109298309"/>
-```
-
-### Day datum
-
-A `<DayDatum>` element represents daily conditions such as sunrise and sunset. The `locationId` attribute is required.
-
-<table>
-	<tr>
-		<th>day</th>
-		<td>date</td>
-		<td>The date, in <code>YYYY-MM-dd</code> pattern, in the node's local time zone.</td>
-	</tr>
-	<tr>
-		<th>sunrise</th>
-		<td>time</td>
-		<td>The time of sunrise, in <code>HH:mm</code> pattern, in the node's local time zone.</td>
-	</tr>
-	<tr>
-		<th>sunset</th>
-		<td>time</td>
-		<td>The time of sunrise, in <code>HH:mm</code> pattern, in the node's local time zone.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<DayDatum day="2013-01-01" sunrise="06:10" sunset="20:23"/>
-```
-
-### HardwareControl datum
-
-A `<HardwareControlDatum>` element represents the value of a control on the node. The `sourceId` value is required. See also [NodeControlInfo](#nodecontrolinfo), which is mapped into this object.
-
-<table>
-	<tr>
-		<th>integerValue</th>
-		<td>integer</td>
-		<td>An integer value of the control.</td>
-	</tr>
-	<tr>
-		<th>floatValue</th>
-		<td>decimal</td>
-		<td>A decimal value of the control.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<HardwareControlDatum created="2013-01-01 13:01:22.233Z" integerValue="1"/>
-```
-
-### InstructionStatus
-
-A `<InstructionStatus>` element is a special datum that is used to relay the status of an instruction previously requested by SolarNetwork.
-
-<table>
-	<tr>
-		<th>instructionId</th>
-		<td>integer</td>
-		<td>The ID of the instruction.</td>
-	</tr>
-	<tr>
-		<th>status</th>
-		<td>string</td>
-		<td>The instruction status, one of <code>Received</code>, <code>Executing</code>, <code>Completed</code>, or <code>Declined</code>.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<InstructionStatus created="2013-01-01 13:01:22.233Z" instructionId="34982379" status="Completed"/>
-```
-
-### NodeControlInfo
-
-A `<NodeControlInfo>` element is a special datum that gets mapped into a `HardwareControlDatum` object by SolarIn.
-
-<table>
-	<tr>
-		<th>controlId</th>
-		<td>string</td>
-		<td>The ID of the control. By convention these use path-like values, such as <code>/power/switch/1</code>. This is mapped into the <strong>sourceId</strong> attribute.</td>
-	</tr>
-	<tr>
-		<th>propertyName</th>
-		<td>string</td>
-		<td>If provided, this is appended to the <strong>controlId</strong> value after a semicolon when mapped to the <strong>sourceId</strong> attribute.</td>
-	</tr>
-	<tr>
-		<th>value</th>
-		<td>string</td>
-		<td>The value of the control. Depending on the <strong>type</strong> type attribute this will be mapped to the <strong>integerValue</strong> or <strong>floatValue</strong> attribute.</td>
-	</tr>
-	<tr>
-		<th>type</th>
-		<td>string</td>
-		<td>One of <code>Boolean</code>, <code>Float</code>, <code>Integer</code>, or <code>Percent</code>. <code>Boolean</code> values are mapped to the <strong>integerValue</strong> attribute using <code>1</code> for <em>true</em> or <em>yes</em> and <code>0</code> for all other values. <code>Integer</code> values are mapped directly to the <strong>integerValue</code> attribute. <code>Float</code> and <code>Percent</code> values are mapped directly to the <strong>floatValue</strong> attribute.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<NodeControlInfo created="2013-01-01 13:01:22.233Z" controlId="/power/switch/1" value="true" type="Boolean"/>
-```
-
-### Power datum
-
-A `<PowerDatum>` element represents electric power generation. The supported attributes are:
-
-<table>
-	<tr>
-		<th>watts</th>
-		<td>integer</td>
-		<td>An instantaneous watt reading.</td>
-	</tr>
-	<tr>
-		<th>batteryVolts</th>
-		<td>decimal</td>
-		<td>An instantaneous battery volt reading.</td>
-	</tr>
-	<tr>
-		<th>batteryAmpHours</th>
-		<td>decimal</td>
-		<td>An instantaneous battery amp-hours reading, for the available energy in the battery.</td>
-	</tr>
-	<tr>
-		<th>wattHourReading</th>
-		<td>decimal</td>
-		<td>A total cumulative watt hour reading.</td>
-	</tr>
-	<tr>
-		<th>KWattHoursToday</th>
-		<td>decimal</td>
-		<td>A daily cumulative watt hour reading. This is expected to reset to zero each day, and is an alternative to the `wattHourReading` attribute.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<PowerDatum created="2013-01-01 13:01:22.233Z" watts="862" wattHourReading="109298309"/>
-```
-
-### Price datum
-
-A `<PriceDatum>` element represents a monetary cost. The `locationId` attribute is required and represents a specific *price location* registered with SolarNetwork. The supported attributes are:
-
-<table>
-	<tr>
-		<th>price</th>
-		<td>decimal</td>
-		<td>The price, for the associated price location.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<PriceDatum created="2013-01-01 13:01:22.233Z" price="12.57"/>
-```
-
-### Weather datum
-
-A `<WeatherDatum>` element represents weather conditions. The `locationId` attribute is required.
-
-<table>
-	<tr>
-		<th>infoDate</th>
-		<td>timestamp</td>
-		<td>The date the weather is current of. In many cases weather readings might be from sources that do not update their data as frequently as samples are taken, so this date is used to identify when the data is valid for.</td>
-	</tr>
-	<tr>
-		<th>temperatureCelsius</th>
-		<td>decimal</td>
-		<td>The air temperature, in Celsius.</td>
-	</tr>
-	<tr>
-		<th>humidity</th>
-		<td>decimal</td>
-		<td>The relative humidity, as an integer percentage (0 - 100).</td>
-	</tr>
-	<tr>
-		<th>barometricPressure</th>
-		<td>decimal</td>
-		<td>The barometric pressure, in millibars.</td>
-	</tr>
-	<tr>
-		<th>barometerDelta</th>
-		<td>decimal</td>
-		<td>The barometric pressure, in millibars.</td>
-	</tr>
-	<tr>
-		<th>skyConditions</th>
-		<td>string</td>
-		<td>The sky conditions, using general text. For example <em>clear</em> or <em>rain</em>.</td>
-	</tr>
-	<tr>
-		<th>condition</th>
-		<td>string</td>
-		<td>The sky condition for the day, using normalized weather condition values.</td>
-	</tr>
-	<tr>
-		<th>dewPoint</th>
-		<td>decimal</td>
-		<td>The dew point.</td>
-	</tr>
-	<tr>
-		<th>uvIndex</th>
-		<td>integer</td>
-		<td>The UV index.</td>
-	</tr>
-	<tr>
-		<th>visibility</th>
-		<td>decimal</td>
-		<td>The visibility, in kilometers.</td>
-	</tr>
-</table>
-
-#### Example element
-
-```xml
-<WeatherDatum infoDate="2013-01-01 13:01:22.233Z" skyConditions="partly cloudy" temperatureCelsius="19.2"/>
-```
-
 
 # Identity
 
@@ -607,7 +435,7 @@ This method is used in the SolarNode setup process to associate the node with So
 <table>
 	<tr>
 		<th>GET</th>
-		<td>/identity.do</td>
+		<td><code>/identity.do</code></td>
 	</tr>
 	<tr>
 		<th>username</th>
@@ -622,22 +450,22 @@ This method is used in the SolarNode setup process to associate the node with So
 An example XML response when no username/key are provided:
 
 ```xml
-<BasicNetworkIdentity 
-	forceTLS="true" 
-	host="in.solarnetwork.net" 
-	port="11444" 
-	identityKey="..." 
+<BasicNetworkIdentity
+	forceTLS="true"
+	host="in.solarnetwork.net"
+	port="11444"
+	identityKey="..."
 	termsOfService="..."/>
 ```
 
 An example XML response is when a valid username/key are provided:
 
 ```xml
-<BasicNetworkIdentity 
-	forceTLS="true" 
-	host="in.solarnetwork.net" 
-	port="11444" 
-	identityKey="..." 
+<BasicNetworkIdentity
+	forceTLS="true"
+	host="in.solarnetwork.net"
+	port="11444"
+	identityKey="..."
 	termsOfService="..."
 	confirmationKey="11908udhjlsi3093y7039u3"
 	securityPhrase="It's hard to see the forest when the trees block the view."
@@ -654,7 +482,7 @@ This method is used to look up a price location ID based on a search criteria. T
 <table>
 	<tr>
 		<th>GET</th>
-		<td>/priceLocationLookup.do</td>
+		<td><code>/priceLocationLookup.do</code></td>
 	</tr>
 	<tr>
 		<th>sourceName</th>
@@ -670,8 +498,8 @@ An example XML response is:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<PriceLocation created="2011-02-21T08:44:15Z" currency="NZD" id="2502287" locationId="2502287" 
-		locationName="HAY2201" name="HAY2201" sourceName="electricityinfo.co.nz" 
+<PriceLocation created="2011-02-21T08:44:15Z" currency="NZD" id="2502287" locationId="2502287"
+		locationName="HAY2201" name="HAY2201" sourceName="electricityinfo.co.nz"
 		timeZoneId="Pacific/Auckland" unit="MWh">
 	<PriceSource created="2011-02-21T08:44:15Z" id="2502285" name="electricityinfo.co.nz"/>
 </PriceLocation>
@@ -687,7 +515,7 @@ This method is used to look up a weather location ID based on a search criteria.
 <table>
 	<tr>
 		<th>GET</th>
-		<td>/weatherLocationLookup.do</td>
+		<td><code>/weatherLocationLookup.do</code></td>
 	</tr>
 	<tr>
 		<th>sourceName</th>

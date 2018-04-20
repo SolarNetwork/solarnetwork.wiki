@@ -1,6 +1,15 @@
+This page describes how to view, modify, and contribute to the source code behind SolarNetwork.
+
+# SolarNetwork API
+
+The SolarNetwork API allows external applications to be built using the SolarNetwork platform.
+
+ * [API Guide](API-Developer-Guide) is a good place to start for understanding the SolarNewtork API.
+ * [API SDK Docs](https://solarnetwork.github.io/developers.html) are available for the SolarNetwork API SDK.
+
 # SolarNetwork Developer Guide
 
-This page describes how to view, modify, and contribute to the source code behind SolarNetwork.
+If you want to develop the SolarNetwork platform itself, there are many resources to help you get started.
 
 ## Getting Started
 
