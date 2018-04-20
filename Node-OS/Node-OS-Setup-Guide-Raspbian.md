@@ -1,16 +1,8 @@
 # SolarNode OS Setup Guide - Raspbian
 
-This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer, similar to the [SolarNode OS Setup Guide for Debian 7](Node-OS-Setup-Guide-Debian-7). The overall goals were these:
+This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer. The steps are very similar to what is described in the [SolarNode OS Setup Guide for Debian 8](Node-OS-Setup-Guide-Debian-8). This guide just documents the Raspberry Pi specific differences from that guide.
 
-1. No X window system.
-2. No development tools.
-3. No daemons or servers unless required by the OS or SolarNode.
-4. SSH daemon for network access.
-5. NTP daemon for time synchronization.
-6. Monit daemon for SolarNode monitoring.
-7. Java 7 JRE.
-
-With these goals in mind, let's dive in. Raspbian comes pre-configured as an OS disk image already, so our tasks mainly consist of removing packages not meeting our requirements and tweaking some settings a bit. 
+Raspbian comes pre-configured as an OS disk image already, so our tasks mainly consist of removing packages not meeting our requirements and tweaking some settings a bit.
 
 _Note: Binary images for the **SolarNode Raspbian OS** are also available here: <http://sourceforge.net/projects/solarnetwork/files/solarnode/pi> These are great if you are after a quick OS setup (but they do not always contain the latest updates), if you want the latest and greatest you should continue reading below._
 
@@ -27,24 +19,24 @@ Insert your freshly minted SD card into the Pi, and power the device on. You'll 
 1. Configure the local time zone
 
 	Run the `dpkg-reconfigure tzdata` command to set the time zone appropriately.
-	
+
 2. Label the root partition
 
 		e2label /dev/mmcblk0p2 SOLARNODE
 
 3. Edit `/etc/fstab` to:
   1. Change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**, it should look like this:
-     
+
      		LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
 
   2. Add a manual entry for `/run/shm`. Debian provides this by default, but adds the **noexec** flag, which causes bundles with native libraries in them to fail to load. Add an entry like this:
-     
+
      		tmpfs /run/shm tmpfs rw,nosuid,nodev,exec,relatime,size=102860k 0 0
 
 4. Add a **solar** user, and them to **dialout** group, to allow use of serial ports.
 
 		useradd -m -U -G dialout solar
-		
+
 5. Edit `/etc/default/tmpfs` and set **RAMTMP=yes** to enable /tmp as a RAM filesystem.
 
 6. Remove extra console ttys to free up RAM. Edit `/etc/inittab` and comment out the TTYs you don't need, e.g.
@@ -58,102 +50,21 @@ Insert your freshly minted SD card into the Pi, and power the device on. You'll 
 
 # Software setup
 
-Now I manually removed and added the software I deemed appropriate for the node.
+Now I manually removed and added the software I deemed appropriate for the node, as described in the [SolarNode OS Setup Guide for Debian 8 Software setup](Node-OS-Setup-Guide-Debian-8#software-setup) section.
 
-1. Replace rsyslog with busybox-syslogd, to minimize writing to the SD card:
+Raspbian comes loaded with development tools (gcc, g++, python, etc) and X11 stuff (x11, lxde, etc) that are of no use to a SolarNode. They can all be removed. Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
 
-		apt-get remove --purge rsyslog
-		apt-get install busybox-syslogd
+# Hardware watchdog
 
-2. Install monit
-  1. `apt-get install monit`
-  2. Configure `/etc/default/monit` to enable, e.g. **START=yes**
-  3. Configure `/etc/monit/monitrc` with startup delay, e.g. **set daemon 120 with start delay 240**; change the `statefile`, `idfile`, and `eventqueue basedir` paths to start with **/var/run** instead of **/var/lib**, e.g.
-  
-  		set idfile /var/run/monit/id
-  		set statefile /var/run/monit/state
-  		set eventqueue
-  			basedir /var/run/monit/events
-  		
-  4. Add `/etc/init.d/monit-prep.sh` script that makes sure **/var/run/monit** exists at startup, as `/var/run` is a **tmpfs** filesystem.
+The Raspberry Pi has a hardware "watchdog" timer that can be used to automatically restart after a fault. First update `/boot/config.txt` to add the following:
 
-			#!/bin/sh
-			
-			### BEGIN INIT INFO
-			# Provides:          monit-prep
-			# Required-Start:    $remote_fs
-			# Required-Stop:     $remote_fs
-			# X-Start-Before:    monit
-			# Default-Start:     2 3 4 5
-			# Default-Stop:      0 1 6
-			# Short-Description: prepare for monit
-			### END INIT INFO
-			
-			DIR=/var/run/monit
-			EDIR=$DIR/events
-			NAME=monit-prep
-			
-			if [ ! -d $DIR ]; then
-				mkdir -p $DIR
-				chmod 755 $DIR
-			fi 
-			
-			if [ ! -d $EDIR ]; then
-				mkdir -p $EDIR
-				chmod 700 $EDIR
-			fi 
+		dtparam=watchdog=on
 
-			exit 0
+Next, create `/etc/modprobe.d/bcm2835-wdt.conf` With the following:
 
-  5. `chmod 755 /etc/init.d/monit-prep.sh`
+		options bcm2835_wdt heartbeat=14 nowayout=0
 
-  6. `update-rc.d monit-prep.sh defaults`
+Finally, edit `/etc/systemd/system.conf` and change these lines (note `CrashReboot` is not related to the watchdog timer, but allows systemd to reboot the device if the system has a software crash):
 
-  7. `service monit-prep.sh start`
-
-5. Install OpenNTPD
-  1. `apt-get remove --purge ntp`
-  2. `apt-get install openntpd`
-  3. Edit `/etc/default/openntpd` and add `-s` to the boot parameters. This will allow NTP to adjust the clock when the system starts up, even if the time difference is very large.
-  4. With the **-s** flag, if NTP can't connect to the network it can prevent the node from booting for a long time. Instead of letting the OS start OpenNTP, we can let Monit do this later on. Run `update-rc.d openntpd remove` to remove it from system startup, then create a Monit script `/etc/monit/conf.d/openntpd` with the following:
-  
-  			check host localhost with address 127.0.0.1
-				start program = "/etc/init.d/openntpd start"
-				stop  program = "/etc/init.d/openntpd stop"
-				if failed host 127.0.0.1 port 123 type udp protocol ntp3 then restart
-
-6. Remove nano and docs
-
-		apt-get remove --purge nano info manpages
-
-7. Install RXTX and JNA Java libraries, to support serial ports in Java:
-
-		apt-get install librxtx-java libjna-java
-
-# Remove unneeded software
-
-Raspbian comes loaded with development tools (gcc, g++, python, etc) and X11 stuff (x11, lxde, etc) that are of no use to a SolarNode. They can all be removed. I used `aptitude` to browse the installed packages, and removed these things.
-Further savings can be found by installing the **deborphan** and **debfoster** packages. Use those to identify non-essential packages and remove them.
-
-# Add udev rule file to remove MAC address associations
-
-The Debian installer will have set up a udev rule that associates the ethernet and <WiFi> devices with persistent device names, eth0 and wlan0, based on those devices' hardware MAC addresses. In order to make this system easier to clone onto other SD cards, I added a custom udev rules file `/etc/udev/rules.d/a10-solarnode.rules` with the following content:
-
-	# Rename network interfaces NOT using MAC addresses, so this image can be copied to other devices
-	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="eth*", NAME="lan%n"
-	SUBSYSTEM=="net", DRIVERS=="?*", KERNEL=="wlan*", NAME="wlan%n"
-
-This will map ethernet devices to **lanX** and WiFi to **wlanX** where X starts at 0. This thus provides the **lan0** and **wlan0** network device names.
-
-Finally, edit `/etc/network/interfaces` to rename all references to **eth0** to **lan0**. There should be only two, e.g.
-
-	# The primary network interface
-	iface lan0 inet dhcp
-
-# Clean Up
-
-As a final clean up, run `apt-get clean`.
-
-# Install base SolarNode platform
-
-Now we'll deploy a basic SolarNode platform, and configure it to startup when the node boots. See [Deploying the SolarNode application](SolarNode-Deploy-Guide) for more information.
+		CrashReboot=yes
+		RuntimeWatchdogSec=14

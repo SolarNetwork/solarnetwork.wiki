@@ -1,8 +1,7 @@
 # Upgrade Raspbian to Debian 8 (Jessie)
 
-This guide describes the steps I took to create a Debian 8 based Raspbian image for 
-SolarNodes. I started with the image created in the 
-[SolarNode OS Setup Guide - Raspbian](Node-OS-Setup-Guide-Raspbian) guide.
+This guide describes the steps I took to upgrade a Debian 7 based Raspbian image
+to Debian 8 for SolarNodes.
 
 # Update the OS
 
@@ -11,7 +10,7 @@ I performed the following steps first to start with the latest Debian 7 packages
 	apt-get update
 	apt-get upgrade
 	apt-get dist-upgrade
-	
+
 I then removed the `dphys-swapfile` package to remove swap:
 
 	apt-get purge -y dphys-swapfile
@@ -19,23 +18,23 @@ I then removed the `dphys-swapfile` package to remove swap:
 Next, switch to Jessie sources:
 
 	sed -i 's/wheezy/jessie/g' /etc/apt/sources.list
-	
+
 Now upgrade to Jessie:
 
 	apt-get update
 	apt-get upgrade
 
-When apt asked what to do with changed files (a couple of bash configs), 
+When apt asked what to do with changed files (a couple of bash configs),
 I choose to use the maintainer's copy. Finally,
 
 	apt-get dist-upgrade
-	
+
 For the `sysctl.conf` file I kept the existing version when asked, because
 that contains some Pi-specific configuration.
 
 # Reapply custom bash setting
 
-I lost the custom bash settings during the upgrade. Re-apply by editing 
+I lost the custom bash settings during the upgrade. Re-apply by editing
 `/etc/bash.bashrc`, adding:
 
 		unset HISTFILE
@@ -50,11 +49,11 @@ First install `systemd-sysv`:
 
 	apt-get install systemd systemd-sysv
 	reboot
- 
+
 Then remove old sysvinit:
- 
+
  	apt-get remove sysvinit
- 
+
 # systemd-networkd
 
 Create `/etc/systemd/network/eth.network` with:
@@ -70,7 +69,7 @@ Then,
 	systemctl enable systemd-resolved
 	systemctl start systemd-networkd
 	systemctl start systemd-resolved
-	
+
 	# now map resolve.conf to resolved
 	rm /etc/resolv.conf
 	ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf
@@ -154,4 +153,4 @@ You can check the **filter** and **nat** tables with:
 The Oracle JDK was removed during the upgrade, but I want to use OpenJDK anyway.
 
 	apt-get install openjdk-8-jre-headless
-	
+
