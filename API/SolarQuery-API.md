@@ -233,7 +233,7 @@ The response is an array of strings, each value representing a single source ID.
 
 This method returns the most recently posted datum of a specific type for a given SolarNode.
 
-## Request
+## Most recent datum request
 
 <table>
 	<tr>
@@ -259,7 +259,7 @@ This method returns the most recently posted datum of a specific type for a give
 	</tr>
 </table>
 
-## Example response
+## Most recent datum example response
 
 ```json
 {
@@ -279,7 +279,7 @@ This method returns the most recently posted datum of a specific type for a give
 }
 ```
 
-## Response object
+## Most recent datum response object
 
 The response will contain an array of objects, one for each available *source ID*. All response objects have the following properties:
 
@@ -417,6 +417,12 @@ properties of the datum being queried.
 		such as the <code>HourOfDay</code> and <code>DayOfWeek</code> levels. For example, pass <code>i.watts</code> to return
 		just the watts data value in the result JSON.</td>
 	</tr>
+	<tr>
+		<th><code>withoutTotalResultsCount</code></th>
+		<td>If <code>true</code> then the results will <b>not</b> contain a <code>totalResults</code> value. This
+		allows the query to execute faster. When iterating over the result data pages, you then iterate until less
+		than the requested page size is returned.</td>
+	</tr>
 </table>
 
 Datum list queries support the following [sort query
@@ -428,7 +434,9 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
 ## Datum list response
 
-The following properties will be returned for each result datum:
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) with the following
+properties returned for each result datum:
 
 <table>
 	<tr>
@@ -971,7 +979,7 @@ This endpoint returns a single node metadata.
 <table>
 	<tr>
 		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/nodes/meta/<code>{nodeId}</code></code></td>
+		<td><code>/api/v1/{pub,sec}/nodes/meta/{nodeId}</code></td>
 	</tr>
 </table>
 
@@ -1021,7 +1029,7 @@ This endpoint returns a single user metadata.
 <table>
 	<tr>
 		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/users/meta/<code>{userId}</code></code></td>
+		<td><code>/api/v1/sec/users/meta/{userId}</code></td>
 	</tr>
 </table>
 
