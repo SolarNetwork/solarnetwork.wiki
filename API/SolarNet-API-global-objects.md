@@ -2,6 +2,82 @@
 
 This page documents objects used throughout the SolarQuery, SolarIn, and SolarUser APIs.
 
+# General Datum Sample
+
+SolarNodes collect _timestamped datum samples_ and upload them to SolarNetwork. A datum sample
+is a collection of named properties, for example:
+
+```json
+{
+	"watts": 123,
+	"wattHours": 987654321,
+	"mode": "auto"
+}
+```
+
+Internally, the properties are further organized into three classifications: `i`
+for instantaneous, `a` for accumulating, and `s` for status. These
+classifications help SolarNetwork understand how to aggregate the datum samples
+over time. When SolarNode uploads a datum to SolarNetwork, the sample will
+include the classification groups. The previous example would thus more
+accurately be represented like this:
+
+```json
+{
+	"i": {
+		"watts": 123
+	},
+	"a": {
+		"wattHours": 987654321
+	},
+	"s": {
+		"mode": "auto"
+	}
+}
+```
+
+Normally you won't have to deal with these classifications, however, as
+SolarNetwork hides them when returning datum data through the SolarQuery API.
+You might come across them in some SolarNode plugins that allow configuring
+dynamic sample properties to collect, when SolarNode can't implicitly know which
+classification to use.
+
+## Standard property names
+
+Although SolarNetwork allows for arbitrary property names in the datum samples
+it collects, there are several standard property names that you should consider
+using when appropriate.
+
+### Standard energy properties
+
+| Property               | Units | Classif. | Description                                                                                                      |
+|------------------------|-------|----------|------------------------------------------------------------------------------------------------------------------|
+| `apparentPower`        | VA    | `i`      | An apparent power reading, in volt-amperes.                                                                      |
+| `current`              | A     | `i`      | An electric current reading, in amperes.                                                                         |
+| `dcPower`              | W     | `i`      | A DC power reading, in watts.                                                                                    |
+| `dcVoltage`            | V     | `i`      | A DC electric potential reading, in volts.                                                                       |
+| `effectivePowerFactor` | VA    | `i`      | An effective power factor reading.                                                                               |
+| `frequency`            | Hz    | `i`      | An AC frequency, in hertz.                                                                                       |
+| `phase`                |       | `s`      | An AC phase value, one of: PhaseA, PhaseB, PhaseC, Total.                                                        |
+| `phaseVoltage`         |       | `i`      | An AC phase electric potential reading, between two phases or between one phase and neutral, in volts.           |
+| `powerFactor`          |       | `i`      | A power factor reading.                                                                                          |
+| `reactivePower`        | var   | `i`      | A reactive power reading, in reactive volt-amperes.                                                              |
+| `voltage`              | V     | `i`      | An electric potential reading, in volts.                                                                         |
+| `wattHours`            | Wh    | `a`      | An energy reading, in watt-hours. For example a "lifetime" accumulating value from a power meter or PV inverter. |
+| `watts`                | W     | `i`      | A real or active power reading, in watts.                                                                        |
+
+### Standard atmospheric properties
+
+| Property      | Units | Classif. | Description                                                          |
+|---------------|-------|----------|----------------------------------------------------------------------|
+| `atm`         | Pa    | `i`      | Atmospheric pressure, in pascals                                     |
+| `dew`         | C     | `i`      | A dew point, in degrees Celsius.                                     |
+| `humidity`    | %     | `i`      | A relative humidity as an integer percentage (0 - 100).              |
+| `sky`         | m     | `s`      | A textual description of the sky conditions, e.g. "clear", "cloudy". |
+| `temp`        | C     | `i`      | A temperature, in degrees Celsius.                                   |
+| `visibility`  | m     | `i`      | A visibility distance, in meters.                                    |
+
+
 # Metadata
 
 In SolarNetwork metadata can be associated with the following items:

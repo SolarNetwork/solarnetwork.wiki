@@ -157,6 +157,10 @@ The `samples` property is a JSON object that contains the following properties, 
 	</tr>
 </table>
 
+The keys within each of the `a`, `i`, and `s` objects can be any valid JSON
+identifier, however there are many [standardized keys](SolarNet-API-global-objects#standard-property-names)
+you should use when possible.
+
 #### Example general node datum object
 
 ```json
