@@ -18,20 +18,15 @@ Insert your freshly minted SD card into the Pi, and power the device on. You'll 
 
 1. Configure the local time zone
 
-	Run the `dpkg-reconfigure tzdata` command to set the time zone appropriately.
+   Run the `dpkg-reconfigure tzdata` command to set the time zone appropriately.
 
 2. Label the root partition
 
 		e2label /dev/mmcblk0p2 SOLARNODE
 
-3. Edit `/etc/fstab` to:
-  1. Change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**, it should look like this:
+3. Edit `/etc/fstab` to change the options for root filesystem to **noatime,nodiratime,errors=remount-ro**, it should look like this:
 
-     		LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
-
-  2. Add a manual entry for `/run/shm`. Debian provides this by default, but adds the **noexec** flag, which causes bundles with native libraries in them to fail to load. Add an entry like this:
-
-     		tmpfs /run/shm tmpfs rw,nosuid,nodev,exec,relatime,size=102860k 0 0
+		LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
 
 4. Add a **solar** user, add them to **dialout** group, to allow use of serial ports.
 
