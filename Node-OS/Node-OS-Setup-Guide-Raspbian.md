@@ -34,15 +34,6 @@ Insert your freshly minted SD card into the Pi, and power the device on. You'll 
 
 5. Edit `/etc/default/tmpfs` and set **RAMTMP=yes** to enable /tmp as a RAM filesystem.
 
-6. Remove extra console ttys to free up RAM. Edit `/etc/inittab` and comment out the TTYs you don't need, e.g.
-
-		1:2345:respawn:/sbin/getty 38400 tty1
-		2:23:respawn:/sbin/getty 38400 tty2
-		#3:23:respawn:/sbin/getty 38400 tty3
-		#4:23:respawn:/sbin/getty 38400 tty4
-		#5:23:respawn:/sbin/getty 38400 tty5
-		#6:23:respawn:/sbin/getty 38400 tty6
-
 # Software setup
 
 Now I manually removed and added the software I deemed appropriate for the node, as described in the [SolarNode OS Setup Guide for Debian 8 Software setup](Node-OS-Setup-Guide-Debian-8#software-setup) section.
