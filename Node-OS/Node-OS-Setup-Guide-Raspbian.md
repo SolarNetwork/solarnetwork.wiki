@@ -142,7 +142,26 @@ vm.min_free_kbytes = 16384
 
 # WiFi configuration
 
-Adapted from the **raspberrypi-sys-mods** package, added a
+Adapted from the **raspberrypi-sys-mods** package, added a `/lib/systemd/system/solarnode-wpa-config.service`
+that copies a `/boot/wpa_supplicant.conf` file to `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf` if found.
+The service is:
+
+```
+[Unit]
+Description=Copy user wpa_supplicant.conf
+ConditionPathExists=/boot/wpa_supplicant.conf
+Wants=wpa_supplicant@wlan0.service
+Before=wpa_supplicant@wlan0.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/mv /boot/wpa_supplicant.conf /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+ExecStartPost=/bin/chmod 600 /etc/wpa_supplicant/wpa_supplicant-wlan0.conf
+
+[Install]
+WantedBy=multi-user.target
+```
 
 # Hardware watchdog
 
