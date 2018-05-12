@@ -1,6 +1,6 @@
 # SolarNode OS Setup Guide - Raspbian
 
-This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer. The steps are very similar to what is described in the [SolarNode OS Setup Guide for Debian 8](Node-OS-Setup-Guide-Debian-8). This guide just documents the Raspberry Pi specific differences from that guide.
+This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer. The steps are very similar to what is described in the [SolarNode OS Setup Guide for Debian 9](Node-OS-Setup-Guide-Debian-9). This guide just documents the Raspberry Pi specific differences from that guide.
 
 Raspbian comes pre-configured as an OS disk image already, so our tasks mainly consist of removing packages not meeting our requirements and tweaking some settings a bit.
 
@@ -140,6 +140,9 @@ kernel.printk = 3 4 1 3
 vm.min_free_kbytes = 16384
 ```
 
+# WiFi configuration
+
+Adapted from the **raspberrypi-sys-mods** package, added a
 
 # Hardware watchdog
 
