@@ -86,12 +86,12 @@ which might return results like this:
 
 ```json
 [
-	{"created":"2018-05-01 12:00:00.000Z", "sourceId":"/pv/1", "wattHours":1000},
-	{"created":"2018-05-01 12:00:00.000Z", "sourceId":"/pv/2", "wattHours":1000},
-	{"created":"2018-05-01 12:00:00.000Z", "sourceId":"/pv/3", "wattHours":1000},
-	{"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/1", "wattHours":1000},
-	{"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/2", "wattHours":1000},
-	{"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/3", "wattHours":1000}
+  {"created":"2018-05-01 12:00:00.000Z", "sourceId":"/pv/1", "wattHours":1000},
+  {"created":"2018-05-01 12:00:00.000Z", "sourceId":"/pv/2", "wattHours":1000},
+  {"created":"2018-05-01 12:00:00.000Z", "sourceId":"/pv/3", "wattHours":1000},
+  {"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/1", "wattHours":1000},
+  {"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/2", "wattHours":1000},
+  {"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/3", "wattHours":1000}
 ]
 ````
 
