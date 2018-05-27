@@ -63,6 +63,16 @@ seasons as defined previously.
 ## Running total
 
 For the `RunningTotal` time, a single row will be returned with an aggregate of
-all data up to the specified end date. At least one source ID must be provided. 
+all data up to the specified end date. At least one source ID must be provided.
 A start date is not supported. If no end date is specified, the current time is used.
 The timestamps returned reflect the end date used.
+
+
+# Combining types
+
+The combining type is used when combining node IDs or source IDs into virtual IDs.
+This type represents the aggregation style to perform on the combined values. If
+not specified and not otherwise noted, the `Sum` type is assumed.
+
+ * `Average`
+ * `Sum`

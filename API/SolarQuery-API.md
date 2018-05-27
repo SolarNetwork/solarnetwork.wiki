@@ -423,6 +423,29 @@ properties of the datum being queried.
 		allows the query to execute faster. When iterating over the result data pages, you then iterate until less
 		than the requested page size is returned.</td>
 	</tr>
+	<tr>
+		<th><code>combiningType</code></th>
+		<td>An optional <a href="SolarQuery-API-enumerated-types#combining-types">combining type</a> to combine
+		raw results into virtual ones. Specifying a  type here requires some combintation of <code>nodeIdMaps</code>
+		and <code>sourceIdMaps</code> parameters also be provided. See
+		<a href="SolarQuery-API-global-objects#virtual-id-queries">Virtual IDs</a> for more information.</td>
+	</tr>
+	<tr>
+		<th><code>nodeIdMaps</code></th>
+		<td>Return combined node IDs as virtual node IDs using the specified <code>combiningType</code>. The
+		format of this parameter is <code>VID:IDLIST</code> where <code>VID</code> is a virtual node ID (integer)
+		and <code>IDLIST</code> is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned
+		by providing multiple <code>nodeIdMaps</code> query parameters.
+		See <a href="SolarQuery-API-global-objects#virtual-id-queries">Virtual IDs</a> for more information.<td>
+	</tr>
+	<tr>
+		<th><code>sourceIdMaps</code></th>
+		<td>Return combined source IDs as virtual source IDs using the specified <code>combiningType</code>. The
+		format of this parameter is <code>VID:IDLIST</code> where <code>VID</code> is a virtual source ID
+		and <code>IDLIST</code> is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned
+		by providing multiple <code>sourceIdMaps</code> query parameters.
+		See <a href="SolarQuery-API-global-objects#virtual-id-queries">Virtual IDs</a> for more information.<td>
+	</tr>
 </table>
 
 Datum list queries support the following [sort query
