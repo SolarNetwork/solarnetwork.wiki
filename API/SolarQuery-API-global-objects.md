@@ -105,7 +105,7 @@ This query will return a single result for those three real source IDs, like thi
 ```json
 [
   {"created":"2018-05-01 12:00:00.000Z", "sourceId":"PV", "wattHours":3000},
-  {"created":"2018-05-01 13:00:00.000Z", "sourceId":"PV", "wattHours":3000},
+  {"created":"2018-05-01 13:00:00.000Z", "sourceId":"PV", "wattHours":3000}
 ]
 ````
 
