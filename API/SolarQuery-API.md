@@ -122,7 +122,7 @@ This method returns information about the span of time data is available for a p
 This method returns the available *source ID* values for a given node, or all *source ID* values matching
 a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
 
-## Request
+## Reportable sources request
 
 <table>
 	<tr>
@@ -132,6 +132,10 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 	<tr>
 		<th><code>nodeId</code></th>
 		<td>The ID of the SolarNode</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A list of node IDs. This parameter may be provided multiple times to filter the results to multiple node IDs.</td>
 	</tr>
 	<tr>
 		<th><code>type</code></th>
@@ -156,7 +160,7 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 	</tr>
 </table>
 
-## Example response
+## Reportable sources example response
 
 If sources for a single node ID are found, the result will be an array of strings, like this:
 
@@ -224,7 +228,7 @@ might only return results like this:
 }
 ```
 
-## Response object
+## Reportable sources response object
 
 The response is an array of strings, each value representing a single source ID. They are not returned in any particular order.
 
