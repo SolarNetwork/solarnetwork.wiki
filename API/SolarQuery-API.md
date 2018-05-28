@@ -6,7 +6,7 @@ for SolarNodes which publicly share their data, and the later is for SolarNodes
 that require a secure authentication token to access their data. When you see a
 path like <code>/api/v1/{pub,sec}</code> that should use **either**
 <code>/pub</code> or <code>/sec</code> for the URL. See [SolarNet API
-authentication](SolarNet-API-authentication-scheme) for information on how to
+authentication](SolarNet-API-authentication-scheme-V2) for information on how to
 use <code>/sec</code> paths.
 
 Some [legacy API endpoints](SolarQuery-API-legacy) are still available, but should
