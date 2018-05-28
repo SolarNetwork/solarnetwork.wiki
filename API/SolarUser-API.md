@@ -6,6 +6,9 @@ This method will return a list of all the SolarNode IDs associated with the acco
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
+**Note** this endpoint is similar to the [SolarQuery /nodes](SolarQuery-API#reportable-nodes)
+endpoint, but requires a user security token.
+
 ## List SolarNodes request
 
 <table>

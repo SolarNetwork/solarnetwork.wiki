@@ -233,6 +233,48 @@ might only return results like this:
 The response is an array of strings, each value representing a single source ID. They are not returned in any particular order.
 
 
+# Reportable nodes
+
+This method returns the available *node ID* values for the active user. When
+accessed with a user security token, all node IDs owned by that user are
+returned. When accessed with a data security token, only the node IDs in the
+security policy attached to the token that are owned by the issuer of the data
+token are return. If the security policy does not have any node ID restrictions,
+then all node IDs owned by the issuer of the data token are returned.
+
+**Note** that archived node IDs are not returned in the results.
+
+**Note** this endpoint is similar to the [SolarUser/nodes](SolarUser-API#list-solarnodes)
+endpoint, but works with data security tokens.
+
+## Reportable nodes request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td><code>/api/v1/sec/nodes</code></td>
+	</tr>
+</table>
+
+## Reportable nodes response object
+
+The response is an array of numbers, each value representing a single node ID.
+They are returned in ascending order.
+
+## Reportable sources example response
+
+```json
+{
+  "success": true,
+  "data": [
+    123,
+    234,
+    345
+  ]
+}
+```
+
+
 # Most recent datum
 
 This method returns the most recently posted datum of a specific type for a given SolarNode.
