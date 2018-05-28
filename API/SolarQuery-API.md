@@ -244,7 +244,7 @@ then all node IDs owned by the issuer of the data token are returned.
 
 **Note** that archived node IDs are not returned in the results.
 
-**Note** this endpoint is similar to the [SolarUser/nodes](SolarUser-API#list-solarnodes)
+**Note** this endpoint is similar to the [SolarUser /nodes](SolarUser-API#list-solarnodes)
 endpoint, but works with data security tokens.
 
 ## Reportable nodes request
