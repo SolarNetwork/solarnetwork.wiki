@@ -24,6 +24,26 @@ associated **Accept** header values, are:
  * [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) - `text/csv`
 
 
+# Endpoints
+
+| Verb | Endpoint | Description |
+|------|----------|-------------|
+| `GET` | [`/datum/list`](#datum-list) | Query raw or aggregate data by time, source, and node. |
+| `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#find-node-datum-metadata) | Get metadata for node datum sources. |
+| `POST` | [`/datum/meta/{nodeId}/{sourceId}`](#add-node-datum-metadata) | Add metadata a node datum source. |
+| `PUT` | [`/datum/meta/{nodeId}/{sourceId}`](#store-node-datum-metadata) | Store metadata a node datum source. |
+| `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#delete-node-datum-metadata) | Delete metadata a node datum source. |
+| `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
+| `GET` | [`/location`](#location-lookup) | Find locations by name. |
+| `GET` | [`/location/datum/list`](#location-datum-list) | Query raw or aggregate location data by time, source, and location. |
+| `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
+| `GET` | [`/nodes/meta`](#find-node-metadata) | Get metadata for a set of nodes. |
+| `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get metadata for a single node. |
+| `GET` | [`/range/interval`](#reportable-interval) | Get the available date range for data sets. |
+| `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
+| `GET` | [`/users/meta/{userId}`](#get-user-metadata) | Get metadata for a single user. |
+
+
 # Reportable interval
 
 This method returns information about the span of time data is available for a particular node.
@@ -261,7 +281,7 @@ endpoint, but works with data security tokens.
 The response is an array of numbers, each value representing a single node ID.
 They are returned in ascending order.
 
-## Reportable sources example response
+## Reportable nodes example response
 
 ```json
 {
@@ -277,7 +297,7 @@ They are returned in ascending order.
 
 # Most recent datum
 
-This method returns the most recently posted datum of a specific type for a given SolarNode.
+This method returns the most recently posted datum, by source, for a given node or set of nodes.
 
 ## Most recent datum request
 
@@ -567,11 +587,14 @@ An example response object looks like this:
 
 # Location lookup
 
-Location data is not associated with a specific node, so many SolarNodes can share the same data. This method allows you to look up the unique ID for a location based on its name and other attributes. When querying, at least one `location.*` filter must be provided.
+Location data is not associated with a specific node, so many SolarNodes can
+share the same data. This method allows you to look up the unique ID for a
+location based on its name and other attributes. When querying, at least one
+`location.*` filter must be provided.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-## Request
+## Location lookup request
 
 <table>
 	<tr>
@@ -616,7 +639,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 	</tr>
 </table>
 
-### Request sort parameters
+### Location lookup  request sort parameters
 
 This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
@@ -628,7 +651,7 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
  * `location.postalCode`
  * `location.timeZoneId`
 
-## Example response
+## Location lookup example response
 
 ```json
 {
@@ -651,7 +674,7 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
 }
 ```
 
-## Response object
+## Location lookup response object
 
 The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object) with an array of location objects. All location objects contain the following properties:
 
@@ -707,7 +730,7 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition,
 each datum type supports filtering and sorting the results based on the
 properties of the datum being queried.
 
-## Request common parameters
+## Location datum list request common parameters
 
 <table>
 	<tr>
@@ -733,27 +756,7 @@ properties of the datum being queried.
 	</tr>
 </table>
 
-## Location datum
-
-Location datum queries support the following request parameters:
-
-<table>
-	<tr>
-		<th><code>locationId</code></th>
-		<td>The ID of a single node.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The ID of a single source. A <b>single</b> <a
-		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be used to restrict
-		source IDs to only those that match the pattern.</td>
-	</tr>
-	<tr>
-		<th><code>sourceIds</code></th>
-		<td>A list of source IDs to restrict the results to. This parameter may be provided
-		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
-	</tr>
-</table>
+## Location datum list request sort parameters
 
 Location datum queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
@@ -766,7 +769,7 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
  * `location.stateOrProvince`
  * `location.postalCode`
 
-### Location datum response
+### Location datum list response object
 
 The following additional properties will be returned:
 
@@ -811,7 +814,7 @@ An example response object looks like this:
 }
 ```
 
-### Example day location response
+### Location datum list example day location response
 
 ```json
 {
@@ -836,7 +839,7 @@ An example response object looks like this:
 }
 ```
 
-### Example weather location response
+### Location datum list example weather location response
 
 ```json
 {
@@ -889,7 +892,7 @@ This endpoint returns a list of node metadata for multiple nodes.
 	</tr>
 </table>
 
-### Example find node datum metadata response
+### Find node datum metadata example response
 
 ```json
 {
@@ -1007,7 +1010,7 @@ This endpoint returns a list of node metadata for multiple nodes.
 	</tr>
 </table>
 
-### Example find node metadata response
+### Find node metadata example response
 
 ```json
 {
@@ -1052,7 +1055,7 @@ This endpoint returns a single node metadata.
 	</tr>
 </table>
 
-### Example get node metadata response
+### Fet node metadata example response
 
 ```json
 {
@@ -1102,7 +1105,7 @@ This endpoint returns a single user metadata.
 	</tr>
 </table>
 
-### Example get user metadata response
+### Get user metadata example response
 
 ```json
 {
