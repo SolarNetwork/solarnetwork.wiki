@@ -28,6 +28,7 @@ associated **Accept** header values, are:
 
 | Verb | Endpoint | Description |
 |------|----------|-------------|
+| `GET` | [`/auth-tokens/refresh/v2`](#refresh-token) | Refresh an authentication token. |
 | `GET` | [`/datum/list`](#datum-list) | Query raw or aggregate data by time, source, and node. |
 | `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#find-node-datum-metadata) | Get metadata for node datum sources. |
 | `POST` | [`/datum/meta/{nodeId}/{sourceId}`](#add-node-datum-metadata) | Add metadata a node datum source. |
@@ -42,6 +43,56 @@ associated **Accept** header values, are:
 | `GET` | [`/range/interval`](#reportable-interval) | Get the available date range for data sets. |
 | `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
 | `GET` | [`/users/meta/{userId}`](#get-user-metadata) | Get metadata for a single user. |
+
+
+# Refresh token
+
+This method allows you to refresh the signing key of an authentication token,
+for when you have been given a token ID and a signing key, but not the original
+token secret key. A signing key is only valid for a limited time. Calling this
+method with a properly authenticated token will return a new signing key for
+that token, good for another window of time. See
+[SolarNet API authentication](SolarNet-API-authentication-scheme-V2)
+for more information on tokens.
+
+**Note** that only tokens that specifically allow refreshing will work.
+
+## Refresh token request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td><code>/api/v1/sec/auth-tokens/refresh/v2</code></td>
+	</tr>
+	<tr>
+		<th><code>date</code></th>
+		<td>The desired signing date to use, using the syntax <code>YYYY-MM-DD</code>. The
+		UTC time zone is assumed. Typically the current date will be used, which will result in
+		the maximum allowable time before the signing key expires. Use a date in the past if a
+		shorter time span is desired.</td>
+	</tr>
+</table>
+
+## Refresh token response object
+
+<table>
+	<tr>
+		<th>key</th>
+		<td>string</td>
+		<td>A hexadecimal-encoded signing key.</td>
+	</tr>
+</table>
+
+## Refresh token example response
+
+```json
+{
+    "success": true,
+    "data": {
+        "key": "22dd38b0a4c4bfc66968dd2bc153174fc1a58a03dd7d5957a9c8702d2e790ade"
+    }
+}
+```
 
 
 # Reportable interval
