@@ -52,7 +52,7 @@ for when you have been given a token ID and a signing key, but not the original
 token secret key. A signing key is only valid for a limited time. Calling this
 method with a properly authenticated token will return a new signing key for
 that token, good for another window of time. See
-[SolarNet API authentication](SolarNet-API-authentication-scheme-V2)
+[Signing key](SolarNet-API-authentication-scheme-V2#signing-key)
 for more information on tokens.
 
 **Note** that only tokens that specifically allow refreshing will work.

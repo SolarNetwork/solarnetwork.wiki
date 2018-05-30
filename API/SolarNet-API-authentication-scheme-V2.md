@@ -208,13 +208,23 @@ proxy_set_header X-Forwarded-Port $server_port;
 
 # Signing key
 
-The SolarUser token secret is not used directly to sign the final HMAC message. Instead a 32-byte key derived from the SolarUser token secret value is used. The algorithm to derive this key is defined as:
+The SolarUser token secret is not used directly to sign the final HMAC message.
+Instead a 32-byte key derived from the SolarUser token secret value is used. The
+algorithm to derive this key is defined as:
 
 	HMAC_SHA256(HMAC_SHA256("SNWS2"+tokenSecret, utcDate), "snws2_request")
 
-The <code>utcDate</code> value is the signing date formatted as <code>YYYYMMDD</code>. A signing key is valid for up to **7 days** from the date it is signed. For some security-sensitive applications this can be useful so the actual token secret does not have to be held in memory, just the derived signing key does. After the signing key expires, the token secret would then need to be used again to generate a new signing key.
+The <code>utcDate</code> value is the signing date formatted as
+<code>YYYYMMDD</code>. A signing key is valid for up to **7 days** from the date
+it is signed. For some security-sensitive applications this can be useful so the
+actual token secret does not have to be held in memory, just the derived signing
+key does. The signing key can be [refreshed](SolarQuery-API#refresh-token) before
+it expires, allowing long-running apps to work without needing to know the token
+secret. After the signing key expires, the token secret would then need to be
+used again to generate a new signing key.
 
-For example, if the token secret is <code>ABC123</code> and the UTC date is January 1, 2017, the result is derived like:
+For example, if the token secret is <code>ABC123</code> and the UTC date is
+January 1, 2017, the result is derived like:
 
 	HMAC_SHA256(HMAC_SHA256("SNWS2ABC123", "20170101"), "snws2_request")
 
@@ -222,7 +232,8 @@ which results in a hex-encoded key of:
 
 	1f96b28b651285e49d06989aebaee169fa67a5f6a07fb72a8325fce83b425ad6
 
-**Note** that when signing the message, use the actual output of the `HMAC_SHA256()` function, not the hex encoded version of it.
+**Note** that when signing the message, use the actual output of the
+`HMAC_SHA256()` function, not the hex encoded version of it.
 
 # Signing message
 
