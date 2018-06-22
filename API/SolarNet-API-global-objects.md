@@ -73,6 +73,7 @@ using when appropriate.
 | `atm`         | Pa    | `i`      | Atmospheric pressure, in pascals                                     |
 | `dew`         | C     | `i`      | A dew point, in degrees Celsius.                                     |
 | `humidity`    | %     | `i`      | A relative humidity as an integer percentage (0 - 100).              |
+| `irradiance`  | W/m^2 | `i`      | Solar irradiance, in watt per meter squared.                         |
 | `sky`         | m     | `s`      | A textual description of the sky conditions, e.g. "clear", "cloudy". |
 | `temp`        | C     | `i`      | A temperature, in degrees Celsius.                                   |
 | `visibility`  | m     | `i`      | A visibility distance, in meters.                                    |
