@@ -35,6 +35,7 @@ associated **Accept** header values, are:
 | `PUT` | [`/datum/meta/{nodeId}/{sourceId}`](#store-node-datum-metadata) | Store metadata a node datum source. |
 | `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#delete-node-datum-metadata) | Delete metadata a node datum source. |
 | `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
+| `GET` | [`/datum/reading`](#datum-reading) | Get datum at specific dates or the difference between two dates. |
 | `GET` | [`/location`](#location-lookup) | Find locations by name. |
 | `GET` | [`/location/datum/list`](#location-datum-list) | Query raw or aggregate location data by time, source, and location. |
 | `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
@@ -634,7 +635,142 @@ An example response object looks like this:
 }
 ```
 
+# Datum reading
 
+This method returns datum values, either "virtual" raw values derived from actual raw
+data across time, or aggregated as a difference between raw data at two points in time.
+This endpoint is helpful for "meter reading" style applications that need to know how
+much of something was measured over time, for example how much energy a power meter
+measured over time.
+
+The calculations used by this endpoint are not the same as those used by the
+[/datum/list](#datum-list) endpoint. That endpoint calculates aggregate values for
+individual hourly time slots, even for larger aggregates, and will ignore differences
+in data if the difference in time between two raw datum is too large. This endpoint
+will look for datum as close as possible to the requested dates, and then produce a result
+based on just those found datum. This is akin to taking a meter reading at the start
+and end of a billing cycle, where the change for the bill is the difference between the
+two readings.
+
+## Datum reading request
+
+<table>
+	<tr>
+		<th>GET</th>
+		<td><code>/api/v1/{pub,sec}/datum/reading</code></td>
+	</tr>
+	<tr>
+		<th><code>readingType</code></th>
+		<td>The type of reading to perform. One of <code>NearestDifference</code> (find datum
+		nearest to and not after the given start/end dates and compute the difference between them),
+		<code>CalculatedAt</code> (derive a reading from the datum nearest before and after the
+		given start date), or <code>CalcualtedAtDifference</code> (derive readings like <i>CalculatedAt</i>
+		for the given start and end dates and compute the difference between them).</td>
+	</tr>
+	<tr>
+		<th><code>localStartDate</code></th>
+		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
+		The date will be interpreted in the time zone of the node associated with each datum.</td>
+	</tr>
+	<tr>
+		<th><code>endDate</code></th>
+		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
+		The date will be interpreted in the time zone of the node associated with each datum.</td>
+	</tr>
+	<tr>
+		<th><code>startDate</code></th>
+		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
+		The date must be provided in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>endDate</code></th>
+		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
+		The date must be provided in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>nodeId</code></th>
+		<td>The ID of a single node.</td>
+	</tr>
+	<tr>
+		<th><code>nodeIds</code></th>
+		<td>A list of node IDs. This parameter may be provided multiple times to filter the results to multiple node IDs.</td>
+	</tr>
+	<tr>
+		<th><code>sourceId</code></th>
+		<td>The ID of a single source. A <b>single</b> <a
+		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be used to restrict
+		source IDs to only those that match the pattern.</td>
+	</tr>
+	<tr>
+		<th><code>sourceIds</code></th>
+		<td>A list of source IDs to restrict the results to. This parameter may be provided
+		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
+	</tr>
+	<tr>
+		<th><code>tolerance</code></th>
+		<td>An optional time duration to restrict how far in time the query is allowed to look
+		for matching raw datum. This duration is applied to both the start and end dates. The
+		syntax is <a href="https://en.wikipedia.org/wiki/ISO_8601#Durations">ISO 8601<a>
+		and defaults to <code>P1M</code> (one month). Generally the shorter the duration, the
+		faster the query can execute.</td>
+	</tr>
+</table>
+
+## Datum reading response
+
+The response contains a list of datum with the same basic properties as returned by
+the [/datum/list](#datum-list-response) endpoint, with some additions as shown below.
+**Note** that the <i>Difference</i> reading type queries only support returning the
+<i>accumulating</i> datum properties of the datum, as those are only ones suitable
+for those queries.
+
+<table>
+	<tr>
+		<th><code>endDate</code></th>
+		<td>string</td>
+		<td>The date of the raw datum used for the end of the time range, in <code>yyyy-MM-dd HH:mm:ss.SSS'Z'</code>
+		format in the UTC time zone.</td>
+	</tr>
+	<tr>
+		<th><code>localEndDate</code></th>
+		<td>string</td>
+		<td>The date of the raw datum used for the end of the time range, in <code>yyyy-MM-dd HH:mm:ss.SSS</code>
+		format in the time zone returned by the <code>timeZone</code> property.</td>
+	</tr>
+	<tr>
+		<th><code>timeZone</code></th>
+		<td>string</td>
+		<td>The time zone associated with the node associated with this datum, e.g. <code>Pacific/Auckland</code>.</td>
+	</tr>
+</table>
+
+In addition to the above properties, all _accumulating_ properties will have two
+additional properties added, named after the property and one a `_start`
+suffix and one with an `_end` suffix. These represent the value of the associated property in
+the found raw datum for the start and end of the time range.
+
+Here's an example response object (note the `wattHours_end` and `wattHours_start`
+properties associated with the calculated `wattHours` difference):
+
+```json
+{
+	"created": "2018-07-01 03:59:42.014Z",
+	"nodeId": 18,
+	"sourceId": "/GEN/1",
+	"localDate": "2018-06-30",
+	"localTime": "23:59",
+	"wattHours": 10320000,
+	"wattHours_end": 805703000,
+	"wattHours_start": 795383000,
+	"endDate": "2018-08-01 03:58:42.014Z",
+	"timeZone": "America/New_York",
+	"localEndDate": "2018-07-31 23:58:42.014"
+}
+```
+
+This result shows that SolarNetwork found a starting datum at *2018-07-01 03:59:42.014Z*
+with a *wattHour* reading of *795383000* and an ending datum at *2018-08-01 03:58:42.014Z*
+with a *wattHour* reading of *805703000* and calculated the difference as *10320000*.
 
 # Location lookup
 
