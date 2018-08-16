@@ -207,34 +207,66 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 	</tr>
 	<tr>
 		<th><code>nodeIds</code></th>
-		<td>A list of node IDs. This parameter may be provided multiple times to filter the results to multiple node IDs.</td>
+		<td>A list of node IDs. This parameter may be provided as a comma-delimited list
+		or multiple times to filter the results to multiple node IDs.</td>
+	</tr>
+	<tr>
+		<th><code>withNodeIds</code></th>
+		<td>If <code>true</code> then always return node ID and source ID objects in the
+		response. With <code>false</code> (or not specified) then only source ID values
+		are returned. See the <a href="#reportable-sources-response-object">response
+		object</a> section for more info.</td>
 	</tr>
 	<tr>
 		<th><code>type</code></th>
-		<td>The datum type to query for the available source IDs. This parameter is <b>deprecated</b> and will be removed at some point.</td>
+		<td>The datum type to query for the available source IDs. This parameter is
+		<b>deprecated</b> and will be removed at some point.</td>
 	</tr>
 	<tr>
 		<th><code>startDate</code></th>
-		<td>An <em>optional</em> start date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone.</td>
+		<td>An <em>optional</em> start date, in <code>YYYY-MM-dd</code> or
+		<code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If
+		omitted, the first available data for the SolarNode will be used as the start
+		date. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>endDate</code></th>
-		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If omitted, the most recent available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone.</td>
+		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> or
+		<code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If
+		omitted, the most recent available data for the SolarNode will be used as the end
+		date. The date must be provided in the UTC time zone.</td>
 	</tr>
 	<tr>
 		<th><code>metadataFilter</code></th>
-		<td>An <em>optional</em> <a href="SolarNet-API-global-objects#metadata-filter">metadata filter</a> to limit the results to. If provided, the <code>startDate</code> and <code>endDate</code> dates are ignored. Additionally, multiple node IDs may be specified using a <code>nodeIds</code> parameter with a comma-delimited list of node IDs to search for.</td>
+		<td>An <em>optional</em> <a
+		href="SolarNet-API-global-objects#metadata-filter">metadata filter</a> to limit
+		the results to. If provided, the <code>startDate</code> and <code>endDate</code>
+		dates are ignored. Additionally, multiple node IDs may be specified using a
+		<code>nodeIds</code> parameter with a comma-delimited list of node IDs to search
+		for.</td>
 	</tr>
 	<tr>
 		<th><code>sourceId</code></th>
-		<td>An <em>optional</em> <a href="SolarNet-API-global-objects#wildcard-patterns">source ID wildcard</a> pattern to limit the results to. This pattern
-		restricts the resulting source IDs to only those that match the pattern.</td>
+		<td>An <em>optional</em> <a
+		href="SolarNet-API-global-objects#wildcard-patterns">source ID wildcard</a>
+		pattern to limit the results to. This pattern restricts the resulting source IDs
+		to only those that match the pattern.</td>
 	</tr>
 </table>
 
+## Reportable sources response object
+
+The response takes one of two forms:
+
+ * an array of strings, each value representing a single source ID
+ * an array of objects with `nodeId` and `sourceId` properties, only if a `metadataFilter`
+   is provided and multiple node IDs are found, **or** if `withNodeIds=true` is specified
+
+The results are not returned in any particular order.
+
 ## Reportable sources example response
 
-If sources for a single node ID are found, the result will be an array of strings, like this:
+By default the result will be an array of strings, like this:
 
 ```json
 {
@@ -247,7 +279,9 @@ If sources for a single node ID are found, the result will be an array of string
 }
 ```
 
-If sources for **multiple node IDs** are found, the result will be an array of objects with `nodeId` and `sourceId` properties, like this:
+When searching with a `metadataFilter` and multiple node IDs are found, **or**
+`withNodesIds` is `true`, the result will be an array of objects with `nodeId` and
+`sourceId` properties, like this:
 
 ```json
 {
@@ -260,8 +294,9 @@ If sources for **multiple node IDs** are found, the result will be an array of o
 }
 ```
 
-A **wildcard** pattern can be used to search for source IDs matching a [wildcard pattern](SolarNet-API-global-objects#metadata-filter).
-For example a URL like this would restrict the results to just those starting with `/power`:
+A **wildcard** pattern can be used to search for source IDs matching a [wildcard
+pattern](SolarNet-API-global-objects#metadata-filter). For example a URL like this would
+restrict the results to just those starting with `/power`:
 
 ```
 /api/v1/pub/range/sources?nodeId=123&sourceId=/power/**
@@ -284,7 +319,7 @@ which might return results like this:
 while
 
 ```
-/api/v1/pub/range/sources?nodeId=123&sourceId=/power/switch/?
+/api/v1/pub/range/sources?nodeId=123&sourceId=/power/switch/%3F
 ```
 
 might only return results like this:
@@ -299,11 +334,6 @@ might only return results like this:
   ]
 }
 ```
-
-## Reportable sources response object
-
-The response is an array of strings, each value representing a single source ID. They are not returned in any particular order.
-
 
 # Reportable nodes
 
