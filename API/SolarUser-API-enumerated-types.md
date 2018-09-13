@@ -80,3 +80,19 @@ This instruction requests the node to disconnect a SSH connection, presumably
 previously started via the <code>StartRemoteSsh</code> instruction. It contains
 the same parameters as <code>StartRemoteSsh</code>, so the connection can be
 uniquely identified by the parameters.
+
+## UpdatePlatform
+
+This instruction is supported by the [S3 Setup][s3-setup] SolarNode plugin, and can
+be used to request a node to download and install either the latest or a specific version
+of a S3 Setup package. It supports the following parameters:
+
+<table>
+	<tr>
+		<th><code>Version</code>
+		<td>The package version to install. If not specified, then the <i>latest</i>
+		package should be installed.</td>
+	</tr>
+</table>
+
+ [s3-setup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.setup.s3
