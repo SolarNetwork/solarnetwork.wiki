@@ -63,8 +63,7 @@ information on tokens.
 
 | GET | `/api/v1/sec/auth-tokens/refresh/v2` |
 | :-- | :--- |
-| `date` | The node ID to get metadata for. |
-| `sourceId` | The desired signing date to use, using the syntax `YYYY-MM-DD`. The UTC time zone is assumed. Typically the current date will be used, which will result in the maximum allowable time before the signing key expires. Use a date in the past if a shorter time span is desired. |
+| `date` | The desired signing date to use, using the syntax `YYYY-MM-DD`. The UTC time zone is assumed. Typically the current date will be used, which will result in the maximum allowable time before the signing key expires. Use a date in the past if a shorter time span is desired. |
 
 ## Refresh token response
 
