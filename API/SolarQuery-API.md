@@ -38,6 +38,7 @@ associated **Accept** header values, are:
 | `GET` | [`/datum/reading`](#datum-reading) | Get datum at specific dates or the difference between two dates. |
 | `GET` | [`/location`](#location-lookup) | Find locations by name. |
 | `GET` | [`/location/datum/list`](#location-datum-list) | Query raw or aggregate location data by time, source, and location. |
+| `GET` | [`/location/datum/meta`](#location-datum-metadata-lookup) | Find location metadata, or locations via metadata. |
 | `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
 | `GET` | [`/nodes/meta`](#find-node-metadata) | Get metadata for a set of nodes. |
 | `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get metadata for a single node. |
@@ -1078,6 +1079,91 @@ An example response object looks like this:
         "startingOffset": 0,
         "returnedResultCount": 1
     }
+}
+```
+
+
+# Location datum metadata lookup
+
+Location data can have metadata associated with it, which is used for things like
+identifying locations with weather data. This method allows you to look up locations based
+on that metadata, returning both the matching metadata and associated location details.
+At least one query parameter must be used, and multiple parameters are logically `AND`-ed
+together.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+## Location metadata lookup request
+
+| GET | `/api/v1/{pub,sec}/location/meta` |
+| :-- | :--- |
+| `query` | An optional general text-based query to search for. |
+| `sourceId` | The ID of a single source to restrict the results to. |
+| `sourceIds` | A comma-delimited list of sources to restrict the results to. |
+| `tags` | A comma-delimited list of tag values to restrict the results to, e.g. `day`, `price`, `weather`. |
+| `location.country` | The 2-character country code for the country of the location. |
+| `location.region` | The region name of the location. |
+| `location.stateOrProvince` | The state or province name of the location. |
+| `location.postalCode` | The postal code of the location. |
+| `location.timeZoneId` | The time zone name of the location, e.g. `Pacific/Auckland`. |
+
+### Location metadata lookup request sort parameters
+
+This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created` - the metadata creation time
+ * `location` - the location ID
+ * `source` - the source ID
+ * `updated` the metadata update time
+
+## Location metadata lookup response
+
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) with an array of location
+metadata objects. Location metadata objects contain all available
+[metadata](SolarNet-API-global-objects#metadata) properties (such as `m`, `pm`, and `t`)
+along with the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | timestamp | |
+| `updated` | timestamp | |
+| `locationId` | number | The unique ID of the location associated with the metadata. |
+| `sourceId` | string | The unique source ID of the metadata. |
+| `location` | object | The [location object](#location-lookup-response-object) associated with the metadata. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 1,
+    "startingOffset": 0,
+    "returnedResultCount": 1,
+    "results": [
+      {
+        "created": "2018-09-17 22:26:13.777Z",
+        "updated": "2018-09-17 22:26:13.777Z",
+        "locationId": 11537068,
+        "sourceId": "OpenWeatherMap",
+        "location": {
+          "id": 7068,
+          "created": "2018-05-08 18:29:16.630Z",
+          "country": "US",
+          "stateOrProvince": "DE",
+          "locality": "Wilmington",
+          "timeZoneId": "America/New_York"
+        },
+        "m": {
+          "name": "Wilmington"
+        },
+        "t": [
+          "weather"
+        ]
+      }
+    ]
+  }
 }
 ```
 
