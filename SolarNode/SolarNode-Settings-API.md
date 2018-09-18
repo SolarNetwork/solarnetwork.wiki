@@ -372,56 +372,56 @@ class has a useful method to help construct the dynamic list group setting:
 ```java
 @Override
 public List<SettingSpecifier> getSettingSpecifiers() {
-	List<SettingSpecifier> results = new ArrayList<>(1);
+  List<SettingSpecifier> results = new ArrayList<>(1);
 
-	// basic dynamic list of strings
-	Collection<String> listStrings = getListString();
-	BasicGroupSettingSpecifier listStringGroup = SettingsUtil.dynamicListSettingSpecifier(
-			"listString", listStrings, new SettingsUtil.KeyedListCallback<String>() {
+  // basic dynamic list of strings
+  Collection<String> listStrings = getListString();
+  BasicGroupSettingSpecifier listStringGroup = SettingsUtil.dynamicListSettingSpecifier(
+      "listString", listStrings, new SettingsUtil.KeyedListCallback<String>() {
 
-				@Override
-				public Collection<SettingSpecifier> mapListSettingKey(String value, int index,
-						String key) {
-					return Collections.singletonList(
-							new BasicTextFieldSettingSpecifier(key, ""));
-				}
-			});
-	results.add(listStringGroup);
+        @Override
+        public Collection<SettingSpecifier> mapListSettingKey(String value, int index,
+            String key) {
+          return Collections.singletonList(
+              new BasicTextFieldSettingSpecifier(key, ""));
+        }
+      });
+  results.add(listStringGroup);
 
-	return results;
+  return results;
 }
 
 // getter for the dynamic list
 public List<String> getListString() {
-	return listString;
+  return listString;
 }
 
 // setter for the dynamic list
 public void setListString(List<String> listString) {
-	this.listString = listString;
+  this.listString = listString;
 }
 
 // getter for the dynamic list size
 public int getListStringCount() {
-	List<String> l = getListString();
-	return (l == null ? 0 : l.size());
+  List<String> l = getListString();
+  return (l == null ? 0 : l.size());
 }
 
 // setter for the dynamic list size
 public void setListStringCount(int count) {
-	if ( count < 0 ) {
-		count = 0;
-	}
-	List<String> l = getListString();
-	int lCount = (l == null ? 0 : l.size());
-	while ( lCount > count ) {
-		l.remove(l.size() - 1);
-		lCount--;
-	}
-	while ( lCount < count ) {
-		l.add("");
-		lCount++;
-	}
+  if ( count < 0 ) {
+    count = 0;
+  }
+  List<String> l = getListString();
+  int lCount = (l == null ? 0 : l.size());
+  while ( lCount > count ) {
+    l.remove(l.size() - 1);
+    lCount--;
+  }
+  while ( lCount < count ) {
+    l.add("");
+    lCount++;
+  }
 }
 ```
 
