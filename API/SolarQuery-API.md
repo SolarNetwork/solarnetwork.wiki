@@ -30,17 +30,20 @@ associated **Accept** header values, are:
 |------|----------|-------------|
 | `GET` | [`/auth-tokens/refresh/v2`](#refresh-token) | Refresh an authentication token. |
 | `GET` | [`/datum/list`](#datum-list) | Query raw or aggregate data by time, source, and node. |
-| `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#find-node-datum-metadata) | Get metadata for node datum sources. |
-| `POST` | [`/datum/meta/{nodeId}/{sourceId}`](#add-node-datum-metadata) | Add metadata a node datum source. |
-| `PUT` | [`/datum/meta/{nodeId}/{sourceId}`](#store-node-datum-metadata) | Store metadata a node datum source. |
-| `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#delete-node-datum-metadata) | Delete metadata a node datum source. |
+| `GET` | [`/datum/meta/{nodeId}`](#list-node-datum-metadata) | List metadata for all node datum sources. |
+| `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#get-node-datum-metadata) | Get metadata for a node datum source. |
+| `POST` | [`/datum/meta/{nodeId}/{sourceId}`](#add-node-datum-metadata) | Add metadata to a node datum source. |
+| `PUT` | [`/datum/meta/{nodeId}/{sourceId}`](#store-node-datum-metadata) | Store metadata for a node datum source. |
+| `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#delete-node-datum-metadata) | Delete metadata for a node datum source. |
 | `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
-| `GET` | [`/datum/reading`](#datum-reading) | Get datum at specific dates or the difference between two dates. |
+| `GET` | [`/datum/reading`](#datum-reading) | Get data at specific dates or the difference between two dates. |
 | `GET` | [`/location`](#location-lookup) | Find locations by name. |
 | `GET` | [`/location/datum/list`](#location-datum-list) | Query raw or aggregate location data by time, source, and location. |
-| `GET` | [`/location/datum/meta`](#location-datum-metadata-lookup) | Find location metadata, or locations via metadata. |
+| `GET` | [`/location/datum/meta`](#find-location-datum-metadata) | Find location datum metadata, or locations via metadata. |
+| `GET` | [`/location/datum/meta/{locationId}`](#list-location-datum-metadata) | Get all location datum metadata for a location. |
+| `GET` | [`/location/datum/meta/{locationId}/{sourceId}`](#get-location-datum-metadata) | Get location datum metadata for a location and source. |
 | `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
-| `GET` | [`/nodes/meta`](#find-node-metadata) | Get metadata for a set of nodes. |
+| `GET` | [`/nodes/meta`](#list-node-metadata) | Get metadata for one or more nodes. |
 | `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get metadata for a single node. |
 | `GET` | [`/range/interval`](#reportable-interval) | Get the available date range for data sets. |
 | `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
@@ -49,43 +52,27 @@ associated **Accept** header values, are:
 
 # Refresh token
 
-This method allows you to refresh the signing key of an authentication token,
-for when you have been given a token ID and a signing key, but not the original
-token secret key. A signing key is only valid for a limited time. Calling this
-method with a properly authenticated token will return a new signing key for
-that token, good for another window of time. See
-[Signing key](SolarNet-API-authentication-scheme-V2#signing-key)
-for more information on tokens.
+This method allows you to refresh the signing key of an authentication token, for when you
+have been given a token ID and a signing key, but not the original token secret key. A
+signing key is only valid for a limited time. Calling this method with a properly
+authenticated token will return a new signing key for that token, good for another window
+of time. See [Signing key](SolarNet-API-authentication-scheme-V2#signing-key) for more
+information on tokens.
 
 **Note** that only tokens that specifically allow refreshing will work.
 
-## Refresh token request
+| GET | `/api/v1/sec/auth-tokens/refresh/v2` |
+| :-- | :--- |
+| `date` | The node ID to get metadata for. |
+| `sourceId` | The desired signing date to use, using the syntax `YYYY-MM-DD`. The UTC time zone is assumed. Typically the current date will be used, which will result in the maximum allowable time before the signing key expires. Use a date in the past if a shorter time span is desired. |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/sec/auth-tokens/refresh/v2</code></td>
-	</tr>
-	<tr>
-		<th><code>date</code></th>
-		<td>The desired signing date to use, using the syntax <code>YYYY-MM-DD</code>. The
-		UTC time zone is assumed. Typically the current date will be used, which will result in
-		the maximum allowable time before the signing key expires. Use a date in the past if a
-		shorter time span is desired.</td>
-	</tr>
-</table>
+## Refresh token response
 
-## Refresh token response object
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `key` | string | A hexadecimal-encoded signing key. |
 
-<table>
-	<tr>
-		<th>key</th>
-		<td>string</td>
-		<td>A hexadecimal-encoded signing key.</td>
-	</tr>
-</table>
-
-## Refresh token example response
+An example response looks like:
 
 ```json
 {
@@ -101,30 +88,25 @@ for more information on tokens.
 
 This method returns information about the span of time data is available for a particular node.
 
-## Request
+| GET | `/api/v1/{pub,sec}/range/interval` |
+| :-- | :--- |
+| `nodeId` | The node ID to get the interval for. |
+| `sourceId` | An optional source ID value to limit the result to. If not provided the returned interval represents all available node data. |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/range/interval</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of the SolarNode</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>An optional source ID value to limit the result to. If not provided the returned interval represents
-		    all available node data.</td>
-	</tr>
-	<tr>
-		<th><code>types</code></th>
-		<td>List of datum types to query for the range, separated by commas. If more than one type is specified, the returned interval represents the union of all individual type's intervals. This parameter is <b>deprecated</b> in favor of the
-		    <code>sourceId</code> parameter and will be removed at some point. If this parameter is provided, the <code>sourceId</code> parameter is ignored.</td>
-	</tr>
-</table>
+## Reportable interval response
 
-## Example response
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `timeZone` | string | The time zone the node is in. |
+| `endDate` | string | The ending date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `endDateMillis` | number | The ending date of the time span, as the number of milliseconds since the epoch, in GMT. |
+| `startDate` | string | The starting date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `startDateMillis` | number | The starting date of the time span, as the number of milliseconds since the epoch, in GMT. |
+| `yearCount` | number | The number of years represented by the time span. |
+| `monthCount` | number | The number of months represented by the time span. |
+| `dayCount` | number | The number of days represented by the time span. |
+
+An example response looks like:
 
 ```json
 {
@@ -142,120 +124,24 @@ This method returns information about the span of time data is available for a p
 }
 ```
 
-## Response object
-
-<table>
-	<tr>
-		<th>timeZone</th>
-		<td>string</td>
-		<td>The time zone the node is in.</td>
-	</tr>
-	<tr>
-		<th>endDate</th>
-		<td>string</td>
-		<td>The ending date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
-		in the node's time zone.</td>
-	</tr>
-	<tr>
-		<th>startDate</th>
-		<td>string</td>
-		<td>The starting date of the time span, in <code>YYYY-MM-dd HH:mm</code> format,
-		in the node's time zone.</td>
-	</tr>
-	<tr>
-		<th>yearCount</th>
-		<td>number</td>
-		<td>The number of years represented by the time span.</td>
-	</tr>
-	<tr>
-		<th>monthCount</th>
-		<td>number</td>
-		<td>The number of months represented by the time span.</td>
-	</tr>
-	<tr>
-		<th>dayCount</th>
-		<td>number</td>
-		<td>The number of days represented by the time span.</td>
-	</tr>
-	<tr>
-		<th>endDateMillis</th>
-		<td>number</td>
-		<td>The start date of the time span, in the number of milliseconds since the epoch, in GMT.</td>
-	</tr>
-	<tr>
-		<th>startDateMillis</th>
-		<td>number</td>
-		<td>The end date of the time span, in the number of milliseconds since the epoch, in GMT.</td>
-	</tr>
-</table>
-
 
 # Reportable sources
 
 This method returns the available *source ID* values for a given node, or all *source ID* values matching
 a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
 
-## Reportable sources request
+| GET | `/api/v1/{pub,sec}/range/sources` |
+| :-- | :--- |
+| `nodeId` | The node ID to get the sources for. |
+| `nodeIds` | A comma-delimited list of node IDs, or multiple parameters, to get the sources for. |
+| `sourceId` | An _optional_ [source ID wildcard](SolarNet-API-global-objects#wildcard-patterns) pattern to limit the results to. This pattern restricts the resulting source IDs to only those that match the pattern. |
+| `withNodeIds` | If `true` then always return node ID and source ID objects in the response. With `false` (or not specified) then only source ID values are returned. See the [response section](#reportable-sources-response) for more info. |
+| `startDate` | An _optional_ start date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone. |
+| `endDate` | An _optional_ end date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the most recently available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone. |
+| `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. If provided, the `startDate` and `endDate` dates are ignored. Additionally, multiple node IDs may be specified using a `nodeIds` parameter with a comma-delimited list of node IDs to search for. |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/range/sources</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of the SolarNode</td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A list of node IDs. This parameter may be provided as a comma-delimited list
-		or multiple times to filter the results to multiple node IDs.</td>
-	</tr>
-	<tr>
-		<th><code>withNodeIds</code></th>
-		<td>If <code>true</code> then always return node ID and source ID objects in the
-		response. With <code>false</code> (or not specified) then only source ID values
-		are returned. See the <a href="#reportable-sources-response-object">response
-		object</a> section for more info.</td>
-	</tr>
-	<tr>
-		<th><code>type</code></th>
-		<td>The datum type to query for the available source IDs. This parameter is
-		<b>deprecated</b> and will be removed at some point.</td>
-	</tr>
-	<tr>
-		<th><code>startDate</code></th>
-		<td>An <em>optional</em> start date, in <code>YYYY-MM-dd</code> or
-		<code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If
-		omitted, the first available data for the SolarNode will be used as the start
-		date. The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>endDate</code></th>
-		<td>An <em>optional</em> end date, in <code>YYYY-MM-dd</code> or
-		<code>YYYY-MM-ddTHH:mm</code> patterns, to restrict the query range to. If
-		omitted, the most recent available data for the SolarNode will be used as the end
-		date. The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>metadataFilter</code></th>
-		<td>An <em>optional</em> <a
-		href="SolarNet-API-global-objects#metadata-filter">metadata filter</a> to limit
-		the results to. If provided, the <code>startDate</code> and <code>endDate</code>
-		dates are ignored. Additionally, multiple node IDs may be specified using a
-		<code>nodeIds</code> parameter with a comma-delimited list of node IDs to search
-		for.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>An <em>optional</em> <a
-		href="SolarNet-API-global-objects#wildcard-patterns">source ID wildcard</a>
-		pattern to limit the results to. This pattern restricts the resulting source IDs
-		to only those that match the pattern.</td>
-	</tr>
-</table>
 
-## Reportable sources response object
+## Reportable sources response
 
 The response takes one of two forms:
 
@@ -264,8 +150,6 @@ The response takes one of two forms:
    is provided and multiple node IDs are found, **or** if `withNodeIds=true` is specified
 
 The results are not returned in any particular order.
-
-## Reportable sources example response
 
 By default the result will be an array of strings, like this:
 
@@ -336,6 +220,7 @@ might only return results like this:
 }
 ```
 
+
 # Reportable nodes
 
 This method returns the available *node ID* values for the active user. When
@@ -345,26 +230,21 @@ security policy attached to the token that are owned by the issuer of the data
 token are return. If the security policy does not have any node ID restrictions,
 then all node IDs owned by the issuer of the data token are returned.
 
-**Note** that archived node IDs are not returned in the results.
+**Notes:**
 
-**Note** this endpoint is similar to the [SolarUser /nodes](SolarUser-API#list-solarnodes)
+ * Archived node IDs are not returned in the results.
+ * This endpoint is similar to the [SolarUser /nodes](SolarUser-API#list-solarnodes)
 endpoint, but works with data security tokens.
 
-## Reportable nodes request
+| GET | `/api/v1/sec/nodes` |
+| :-- | :--- |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/sec/nodes</code></td>
-	</tr>
-</table>
-
-## Reportable nodes response object
+## Reportable nodes response
 
 The response is an array of numbers, each value representing a single node ID.
 They are returned in ascending order.
 
-## Reportable nodes example response
+An example response looks like:
 
 ```json
 {
@@ -380,135 +260,58 @@ They are returned in ascending order.
 
 # Most recent datum
 
-This method returns the most recently posted datum, by source, for a given node or set of nodes.
+This method returns the most recently posted datum, by source, for a given node or set of
+nodes.
 
-## Most recent datum request
+| GET | `/api/v1/{pub,sec}/datum/mostRecent` |
+| :-- | :-- |
+| `nodeId` | The ID of a single node. |
+| `nodeIds` | A comma-delimited list of node IDs. This parameter may also be provided multiple times. |
+| `sourceId` | The ID of a single source. A single [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict source IDs to only those that match the pattern. |
+| `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/datum/mostRecent</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of the SolarNode</td>
-	</tr>
-	<tr>
-		<th><code>sourceIds</code></th>
-		<td>An optional list of source ID values to limit the returned results to. This parameter may be provided
-		multiple times to filter the results to multiple source IDs. Additionally, a <b>single</b> <a
-		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be provided to restrict
-		source IDs to only those that match the pattern. If not provided, the most recently available
-		data for <i>all</i> sources will be returned.</td>
-	</tr>
-	<tr>
-		<th><code>type</code></th>
-		<td>The datum type to query for the most recent data. This parameter is <b>deprecated</b> in favor of the
-		    <code>sourceIds</code> parameter and will be removed at some point. If this parameter is provided, the <code>sourceIds</code> parameter is ignored.</td>
-	</tr>
-</table>
+**Notes:**
 
-## Most recent datum example response
+ * Multiple node IDs (via the `nodeIds` parameter) cannot be combined with source IDs (
+   via either the `sourceId` or `sourceIDs` parameters). If any source ID is provided,
+   only the _first_ node ID will be used.
+
+## Most recent datum response
+
+The response will contain an array of datum objects, one for each matching source ID.
+All response objects have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `nodeId` | number | The node ID. |
+| `sourceId` | string | The source ID. |
+| `localDate` | string | The date of the datum, in a `YYYY-MM-dd` pattern in the node's local time zone. |
+| `localTime` | string | The time of the datum, in a `HH:mm` pattern in the node's local time zone. |
+| `tags` | array | An array of associated tag string values. |
+| _sample properties_ | varies | The [general node datum samples](SolarIn-API#general-node-datum) `a`, `i`, and `s` objects will have their properties returned _directly on the response object_. |
+
+An example response looks like (notice the inline `watts` and `wattHours` sample properties):
 
 ```json
 {
   "success": true,
   "data": [
     {
-      "id": 12845075,
-      "created": "2013-09-22 23:07:41.746Z",
-      "nodeId": 1,
+      "created": "2011-10-05 11:00:00.000Z",
+      "nodeId": 30,
       "sourceId": "Main",
-      "posted": "2013-09-22 23:07:42.151Z",
-      "locationId": 2502287,
-      "watts": 386,
-      "wattHourReading": 4580494
+      "localDate": "2011-10-06",
+      "localTime": "00:00",
+      "watts": 1065.228,
+      "wattHours": 12775.876,
+      "tags": [
+        "consumption"
+      ]
     }
   ]
 }
 ```
-
-## Most recent datum response object
-
-The response will contain an array of objects, one for each available *source ID*. All response objects have the following properties:
-
-<table>
-	<tr>
-		<th>id</th>
-		<td>number</td>
-		<td>A unique ID assigned to the data.</td>
-	</tr>
-	<tr>
-		<th>created</th>
-		<td>string</td>
-		<td>The date the data was captured, as reported by the node, in <code>YYYY-MM-DD HH:mm:ss.SSSZ</code> format in GMT.</td>
-	</tr>
-	<tr>
-		<th>nodeId</th>
-		<td>number</td>
-		<td>The ID of the SolarNode (will be the same as the <code>nodeId</code> request parameter).</td>
-	</tr>
-	<tr>
-		<th>sourceId</th>
-		<td>string</td>
-		<td>The source ID for the datum, as assigned by the node.</td>
-	</tr>
-</table>
-
-### General node datum response object
-
-The `samples` object properties `a`, `i`, and `s` will have their values directly returned on the response object.
-The `t` array will be returned as a `tags` property.
-For example:
-
-```json
-{
-	"created": "2014-02-02 21:06:22.122Z",
-	"nodeId": 30,
-	"sourceId": "Main",
-	"localDate": "2014-02-03",
-	"localTime": "08:06",
-	"watts": 1065.228,
-	"wattHours": 12775.876,
-	"tags": [
-	  "consumption"
-	]
-}
-```
-
-### Consumption response object
-
-This type of object is only returned if the **deprecated** `type=Consumption` parameter is provided. The following additional properties will be returned:
-
-<table>
-	<tr>
-		<th>watts</th>
-		<td>number</td>
-		<td>The instantaneous watts.</td>
-	</tr>
-	<tr>
-		<th>wattHourReading</th>
-		<td>number</td>
-		<td>An accumulative watt hour reading. Not all nodes capture this value, so it might not be present in the response.</td>
-	</tr>
-</table>
-
-### Power response object
-
-This type of object is only returned if the **deprecated** `type=Power` parameter is provided. The following additional properties will be returned:
-
-<table>
-	<tr>
-		<th>watts</th>
-		<td>number</td>
-		<td>The instantaneous watts.</td>
-	</tr>
-	<tr>
-		<th>wattHourReading</th>
-		<td>number</td>
-		<td>An accumulative watt hour reading. Not all nodes capture this value, so it might not be present in the response.</td>
-	</tr>
-</table>
 
 
 # Datum list
@@ -521,81 +324,20 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition,
 each datum type supports filtering and sorting the results based on the
 properties of the datum being queried.
 
-## Datum list request
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/datum/list</code></td>
-	</tr>
-	<tr>
-		<th><code>startDate</code></th>
-		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>endDate</code></th>
-		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>aggregation</code></th>
-		<td>An optional <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a>. Not all types are supported for all data types.
-		    If not provided, then non-aggregated data will be returned.</td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of a single node.</td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A list of node IDs. This parameter may be provided multiple times to filter the results to multiple node IDs.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The ID of a single source. A <b>single</b> <a
-		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be used to restrict
-		source IDs to only those that match the pattern.</td>
-	</tr>
-	<tr>
-		<th><code>sourceIds</code></th>
-		<td>A list of source IDs to restrict the results to. This parameter may be provided
-		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
-	</tr>
-	<tr>
-		<th><code>dataPath</code></th>
-		<td>An optional JavaScript-like object access path to limit the returned data to. Some aggregate levels require this,
-		such as the <code>HourOfDay</code> and <code>DayOfWeek</code> levels. For example, pass <code>i.watts</code> to return
-		just the watts data value in the result JSON.</td>
-	</tr>
-	<tr>
-		<th><code>withoutTotalResultsCount</code></th>
-		<td>If <code>true</code> then the results will <b>not</b> contain a <code>totalResults</code> value. This
-		allows the query to execute faster. When iterating over the result data pages, you then iterate until less
-		than the requested page size is returned.</td>
-	</tr>
-	<tr>
-		<th><code>combiningType</code></th>
-		<td>An optional <a href="SolarQuery-API-enumerated-types#combining-types">combining type</a> to combine
-		raw results into virtual ones. Specifying a  type here requires some combintation of <code>nodeIdMaps</code>
-		and <code>sourceIdMaps</code> parameters also be provided. See
-		<a href="SolarQuery-API-global-objects#virtual-id-queries">Virtual IDs</a> for more information.</td>
-	</tr>
-	<tr>
-		<th><code>nodeIdMaps</code></th>
-		<td>Return combined node IDs as virtual node IDs using the specified <code>combiningType</code>. The
-		format of this parameter is <code>VID:IDLIST</code> where <code>VID</code> is a virtual node ID (integer)
-		and <code>IDLIST</code> is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned
-		by providing multiple <code>nodeIdMaps</code> query parameters.
-		See <a href="SolarQuery-API-global-objects#virtual-id-queries">Virtual IDs</a> for more information.<td>
-	</tr>
-	<tr>
-		<th><code>sourceIdMaps</code></th>
-		<td>Return combined source IDs as virtual source IDs using the specified <code>combiningType</code>. The
-		format of this parameter is <code>VID:IDLIST</code> where <code>VID</code> is a virtual source ID
-		and <code>IDLIST</code> is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned
-		by providing multiple <code>sourceIdMaps</code> query parameters.
-		See <a href="SolarQuery-API-global-objects#virtual-id-queries">Virtual IDs</a> for more information.<td>
-	</tr>
-</table>
+| GET | `/api/v1/{pub,sec}/datum/list` |
+| :-- | :-- |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `startDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. |
+| `nodeId` | The ID of a single node. |
+| `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `dataPath` | An optional JavaScript-like object access path to limit the returned data to. Some aggregate levels require this, such as the `HourOfDay` and `DayOfWeek` levels. For example, pass `i.watts` to aggregate the `watts` data value in the result JSON. |
+| `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
+| `combiningType` | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine raw results into virtual ones. Specifying a  type here requires some combintation of `nodeIdMaps` and `sourceIdMaps` parameters also be provided. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `nodeIdMaps` | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned by providing multiple `nodeIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `sourceIdMaps` | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned by providing multiple `sourceIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 
 Datum list queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
@@ -610,59 +352,30 @@ The response contains a [paged results
 object](SolarQuery-API-global-objects#paged-results-object) with the following
 properties returned for each result datum:
 
-<table>
-	<tr>
-		<th><code>created</code></th>
-		<td>string</td>
-		<td>The datum creation date, in <code>yyyy-MM-dd HH:mm:ss.SSS'Z'</code> format in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>number</td>
-		<td>The SolarNode ID.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>string</td>
-		<td>The source ID.</td>
-	</tr>
-	<tr>
-		<th><code>localDate</code></th>
-		<td>string</td>
-		<td>The date of the datum, in a <code>YYYY-MM-dd</code> pattern in the node's local time zone.</td>
-	</tr>
-	<tr>
-		<th><code>localTime</code></th>
-		<td>string</td>
-		<td>The time of the datum, in a <code>HH:mm</code> pattern in the node's local time zone.</td>
-	</tr>
-	<tr>
-		<th><i>sample properties</i></th>
-		<td>varies</td>
-		<td>The general node datum <b>samples</b> <code>a</code>, <code>i</code>, and <code>s</code> objects will have their properties returned <i>directly
-		    on the response object</i>.</td>
-	</tr>
-	<tr>
-		<th><code>tags</code></th>
-		<td>array</td>
-		<td>An array of associated tag string values.</td>
-	</tr>
-</table>
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `nodeId` | number | The node ID. |
+| `sourceId` | string | The source ID. |
+| `localDate` | string | The date of the datum, in a `YYYY-MM-dd` pattern in the node's local time zone. |
+| `localTime` | string | The time of the datum, in a `HH:mm` pattern in the node's local time zone. |
+| `tags` | array | An array of associated tag string values. |
+| _sample properties_ | varies | The [general node datum samples](SolarIn-API#general-node-datum) `a`, `i`, and `s` objects will have their properties returned _directly on the response object_. |
 
 An example response object looks like this:
 
 ```json
 {
-	"created": "2011-10-05 11:00:00.000Z",
-	"nodeId": 30,
-	"sourceId": "Main",
-	"localDate": "2011-10-06",
-	"localTime": "00:00",
-	"watts": 1065.228,
-	"wattHours": 12775.876,
-	"tags": [
-	  "consumption"
-	]
+  "created": "2011-10-05 11:00:00.000Z",
+  "nodeId": 30,
+  "sourceId": "Main",
+  "localDate": "2011-10-06",
+  "localTime": "00:00",
+  "watts": 1065.228,
+  "wattHours": 12775.876,
+  "tags": [
+    "consumption"
+  ]
 }
 ```
 
@@ -683,97 +396,36 @@ based on just those found datum. This is akin to taking a meter reading at the s
 and end of a billing cycle, where the change for the bill is the difference between the
 two readings.
 
-## Datum reading request
+| GET | `/api/v1/{pub,sec}/datum/reading` |
+| :-- | :-- |
+| `readingType` | The type of reading to perform. One of `NearestDifference` (find datum nearest to and not after the given start/end dates and compute the difference between them), `CalculatedAt` (derive a reading from the datum nearest before and after the given start date), or `CalcualtedAtDifference` (derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them). |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `nodeId` | The ID of a single node. |
+| `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `tolerance` | An optional time duration to restrict how far in time the query is allowed to look for matching raw datum. This duration is applied to both the start and end dates. The syntax is [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) and defaults to `P1M` (one month). Generally the shorter the duration, the faster the query can execute. |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/datum/reading</code></td>
-	</tr>
-	<tr>
-		<th><code>readingType</code></th>
-		<td>The type of reading to perform. One of <code>NearestDifference</code> (find datum
-		nearest to and not after the given start/end dates and compute the difference between them),
-		<code>CalculatedAt</code> (derive a reading from the datum nearest before and after the
-		given start date), or <code>CalcualtedAtDifference</code> (derive readings like <i>CalculatedAt</i>
-		for the given start and end dates and compute the difference between them).</td>
-	</tr>
-	<tr>
-		<th><code>localStartDate</code></th>
-		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
-		The date will be interpreted in the time zone of the node associated with each datum.</td>
-	</tr>
-	<tr>
-		<th><code>endDate</code></th>
-		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
-		The date will be interpreted in the time zone of the node associated with each datum.</td>
-	</tr>
-	<tr>
-		<th><code>startDate</code></th>
-		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
-		The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>endDate</code></th>
-		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns.
-		The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of a single node.</td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A list of node IDs. This parameter may be provided multiple times to filter the results to multiple node IDs.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The ID of a single source. A <b>single</b> <a
-		href="SolarNet-API-global-objects#wildcard-patterns">wildcard pattern</a> can be used to restrict
-		source IDs to only those that match the pattern.</td>
-	</tr>
-	<tr>
-		<th><code>sourceIds</code></th>
-		<td>A list of source IDs to restrict the results to. This parameter may be provided
-		multiple times to filter the results to multiple source IDs. If omitted, data for all available sources will be returned.</td>
-	</tr>
-	<tr>
-		<th><code>tolerance</code></th>
-		<td>An optional time duration to restrict how far in time the query is allowed to look
-		for matching raw datum. This duration is applied to both the start and end dates. The
-		syntax is <a href="https://en.wikipedia.org/wiki/ISO_8601#Durations">ISO 8601<a>
-		and defaults to <code>P1M</code> (one month). Generally the shorter the duration, the
-		faster the query can execute.</td>
-	</tr>
-</table>
+**Notes:**
+
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For
+   example, providing `localStartDate` and `endDate` parameters is not supported.
 
 ## Datum reading response
 
-The response contains a list of datum with the same basic properties as returned by
-the [/datum/list](#datum-list-response) endpoint, with some additions as shown below.
-**Note** that the <i>Difference</i> reading type queries only support returning the
-<i>accumulating</i> datum properties of the datum, as those are only ones suitable
-for those queries.
+The response contains a list of datum with the same basic properties as returned by the
+[/datum/list](#datum-list-response) endpoint, with some additions as shown below. **Note**
+that the `Difference` reading type queries only support returning the _accumulating_ datum
+properties of the datum, as those are only ones suitable for those queries.
 
-<table>
-	<tr>
-		<th><code>endDate</code></th>
-		<td>string</td>
-		<td>The date of the raw datum used for the end of the time range, in <code>yyyy-MM-dd HH:mm:ss.SSS'Z'</code>
-		format in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>localEndDate</code></th>
-		<td>string</td>
-		<td>The date of the raw datum used for the end of the time range, in <code>yyyy-MM-dd HH:mm:ss.SSS</code>
-		format in the time zone returned by the <code>timeZone</code> property.</td>
-	</tr>
-	<tr>
-		<th><code>timeZone</code></th>
-		<td>string</td>
-		<td>The time zone associated with the node associated with this datum, e.g. <code>Pacific/Auckland</code>.</td>
-	</tr>
-</table>
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `endDate` | string | The date of the raw datum used for the end of the time range, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `localEndDate` | string | The date of the raw datum used for the end of the time range, in `yyyy-MM-dd HH:mm:ss.SSS` format in the time zone returned by the `timeZone` property. |
+| `timeZone` | string | The time zone associated with the node associated with this datum, e.g. `Pacific/Auckland`. |
 
 In addition to the above properties, all _accumulating_ properties will have two
 additional properties added, named after the property and one a `_start`
@@ -1083,17 +735,22 @@ An example response object looks like this:
 ```
 
 
-# Location datum metadata lookup
+# Location datum metadata
 
-Location data can have metadata associated with it, which is used for things like
-identifying locations with weather data. This method allows you to look up locations based
-on that metadata, returning both the matching metadata and associated location details.
-At least one query parameter must be used, and multiple parameters are logically `AND`-ed
-together.
+Location datum [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a
+specific source ID of a specific location ID. It may be queried using the following endpoints.
+All returned metadata objects will include `locationId` and `sourceId` properties for the ID
+of the location and source the metadata is associated with.
+
+
+## Find location datum metadata
+
+Location datum metadata is used for things like identifying locations with weather data.
+This method allows you to look up locations based on that metadata, returning both the
+matching metadata and associated location details. At least one query parameter must be
+used, and multiple parameters are logically `AND`-ed together.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
-
-## Location metadata lookup request
 
 | GET | `/api/v1/{pub,sec}/location/meta` |
 | :-- | :--- |
@@ -1107,8 +764,6 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `location.postalCode` | The postal code of the location. |
 | `location.timeZoneId` | The time zone name of the location, e.g. `Pacific/Auckland`. |
 
-### Location metadata lookup request sort parameters
-
 This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
  * `created` - the metadata creation time
@@ -1116,7 +771,7 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
  * `source` - the source ID
  * `updated` the metadata update time
 
-## Location metadata lookup response
+### Find location metadata response
 
 The response contains a [paged results
 object](SolarQuery-API-global-objects#paged-results-object) with an array of location
@@ -1126,8 +781,8 @@ along with the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
-| `created` | timestamp | |
-| `updated` | timestamp | |
+| `created` | timestamp | The creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `updated` | timestamp | The last update date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
 | `locationId` | number | The unique ID of the location associated with the metadata. |
 | `sourceId` | string | The unique source ID of the metadata. |
 | `location` | object | The [location object](#location-lookup-response-object) associated with the metadata. |
@@ -1167,35 +822,42 @@ An example response looks like this:
 }
 ```
 
+## List location datum metadata
+
+This endpoint returns a list of metadata for all location datum sources of a specific
+location.
+
+| GET | `/api/v1/{pub,sec}/location/datum/meta/{locationId}` |
+| :-- | :--- |
+| `locationId` | The location ID to get metadata for. |
+
+
+## Get location datum metadata
+
+This endpoint returns the location datum metadata for a specific location and source.
+
+| GET | `/api/v1/{pub,sec}/location/datum/meta/{locationId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to get metadata for. |
+| `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `location/datum/meta/123?sourceId=Foo`. |
+
 
 # Node datum metadata
 
-Node datum [metadata](SolarNet-API-global-objects#metadata) is metadata
-associated with a specific source ID of a specific node ID. It may be queried
-using the following endpoints. All returned metadata objects will include
-`nodeId` and `sourceId` properties for the ID of the node and source the
-metadata is associated with.
+Node datum [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a
+specific source ID of a specific node ID. It may be queried using the following endpoints.
+All returned metadata objects will include `nodeId` and `sourceId` properties for the ID
+of the node and source the metadata is associated with.
 
-## Find node datum metadata
+## List node datum metadata
 
-This endpoint returns a list of node metadata for multiple nodes.
+This endpoint returns a list of metadata for all node datum sources.
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The node ID to get metadata for.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The source ID to get metadata for. If not specified, then all available sources for the associated node ID will be returned. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
-	</tr>
-</table>
+| GET | `/api/v1/{pub,sec}/datum/meta/{nodeId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to get metadata for. |
 
-### Find node datum metadata example response
+### List node datum metadata example response
 
 ```json
 {
@@ -1228,6 +890,49 @@ This endpoint returns a list of node metadata for multiple nodes.
 }
 ```
 
+## Get node datum metadata
+
+This endpoint returns the node datum metadata for a specific node and source.
+
+| GET | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to get metadata for. |
+| `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+### Get node datum metadata example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "created": "2017-02-27 04:41:17.510Z",
+        "updated": "2017-02-27 05:01:32.198Z",
+        "nodeId": 250,
+        "sourceId": "MockMeterA",
+        "m": {
+          "num": 12
+        },
+        "pm": {
+          "room": {
+            "foo": "bar"
+          }
+        },
+        "t": [
+          "green",
+          "yellow"
+        ],
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  },
+}
+```
+
+
 ## Add node datum metadata
 
 This endpoint allows updating existing node datum metadata by adding new values
@@ -1235,20 +940,11 @@ This endpoint allows updating existing node datum metadata by adding new values
 with values you want to merge into any existing values. If no metadata exists,
 it will be created.
 
-<table>
-	<tr>
-		<th>POST</th>
-		<td><code>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The node ID to update metadata for.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
-	</tr>
-</table>
+| POST | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to update metadata for. |
+| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
 
 ## Store node datum metadata
 
@@ -1256,64 +952,38 @@ This endpoint allows storing complete node datum metadata documents, replacing
 any existing metadata for the given node and source ID. The request body should
 be the complete metadata document to store.
 
-<table>
-	<tr>
-		<th>PUT</th>
-		<td><code>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The node ID to store metadata for.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
-	</tr>
-</table>
+| PUT | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to store metadata for. |
+| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
 ## Delete node datum metadata
 
 This endpoint allows deleting entire node datum metadata documents.
 
-<table>
-	<tr>
-		<th>DELETE</th>
-		<td><code>/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The node ID to delete metadata for.</td>
-	</tr>
-	<tr>
-		<th><code>sourceId</code></th>
-		<td>The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. <code>datum/meta/123?sourceId=Foo</code>.</td>
-	</tr>
-</table>
+| DELETE | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to delete metadata for. |
+| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
 # Node metadata
 
-Node [metadata](SolarNet-API-global-objects#metadata) may be queried using the
-following endpoints. All returned metadata objects will include a `nodeId`
-property for the ID of the node the metadata is associated with.
+Node [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a
+specific node ID and **no** source ID. It may be queried using the following endpoints.
+All returned metadata objects will include a `nodeId` property for the ID of the node the
+metadata is associated with.
 
-## Find node metadata
+## List node metadata
 
-This endpoint returns a list of node metadata for multiple nodes.
+This endpoint returns node metadata for one or more nodes.
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/nodes/meta</code></td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned.</td>
-	</tr>
-</table>
+| GET | `/api/v1/{pub,sec}/nodes/meta` |
+| :-- | :--- |
+| `nodeIds` | A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned. |
 
-### Find node metadata example response
+### List node metadata example response
 
 ```json
 {
@@ -1347,18 +1017,16 @@ This endpoint returns a list of node metadata for multiple nodes.
 }
 ```
 
+
 ## Get node metadata
 
-This endpoint returns a single node metadata.
+This endpoint returns node metadata for a specific node.
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/nodes/meta/{nodeId}</code></td>
-	</tr>
-</table>
+| GET | `/api/v1/{pub,sec}/nodes/meta/{nodeId}` |
+| :-- | :--- |
+| `nodeId` | The node IDs to get metadata for. |
 
-### Fet node metadata example response
+### Get node metadata example response
 
 ```json
 {
