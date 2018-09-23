@@ -326,7 +326,7 @@ properties of the datum being queried.
 | GET | `/api/v1/{pub,sec}/datum/list` |
 | :-- | :-- |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
-| `startDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
