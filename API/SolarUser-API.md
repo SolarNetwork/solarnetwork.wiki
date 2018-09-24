@@ -1,6 +1,22 @@
-The SolarUser API provides methods to manipulate nodes. All paths are relative to a <code>/solaruser</code> prefix.All dates and times are represented in the Gregorian calendar system. All requests must provide a valid authentication token. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for information on how to use authentication tokens.
+The SolarUser API provides methods to manipulate nodes. All paths are relative to a
+<code>/solaruser</code> prefix.All dates and times are represented in the Gregorian
+calendar system. All requests must provide a valid authentication token. See [SolarNet API
+authentication](SolarNet-API-authentication-scheme) for information on how to use
+authentication tokens.
 
-# List SolarNodes
+# Endpoints
+
+| Verb | Endpoint | Description |
+|------|----------|-------------|
+| `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
+| `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
+| `POST` | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
+| `GET` | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
+| `GET` | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
+| `GET` | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
+| `POST` | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
+
+# List nodes
 
 This method will return a list of all the SolarNode IDs associated with the account.
 
@@ -9,20 +25,31 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 **Note** this endpoint is similar to the [SolarQuery /nodes](SolarQuery-API#reportable-nodes)
 endpoint, but requires a user security token.
 
-## List SolarNodes request
+| GET | `/api/v1/sec/nodes` |
+| :-- | :-- |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td>/api/v1/sec/nodes</td>
-	</tr>
-</table>
 
-## List SolarNode response
+## List nodes response
 
-Returns an array of SolarNode objects.
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) of SolarNode objects with the following
+properties returned for each node:
 
-### List SolarNodes response example
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The node creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `name` | string | The name assigned to the node. |
+| `description` | string | The description assigned to the node. |
+| `id` | number | The unique ID assigned to the node. |
+| `idAndName` | string | A formatted string comprised of the node ID and name. Always provided, even if a name has not been assigned. |
+| `node` | object | An object with more details about the node. |
+| `node.locationId` | number | The ID of the location assigned to the node. |
+| `node.timeZone` | string | The time zone assigned to the node, e.g. `Pacific/Auckland`. |
+| `nodeLocation` | object | An object with more details about the node's assigned [location](SolarQuery-API#location-lookup-response-object). |
+| `requiresAuthorization` | boolean | `true` if the node is configured as private, requiring a token to access its data. |
+| `user` | object | An object with details on the user account that owns the node. |
+
+An example response looks like:
 
 ```json
 {
