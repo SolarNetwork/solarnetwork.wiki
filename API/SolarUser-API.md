@@ -8,6 +8,7 @@ authentication tokens.
 
 | Verb | Endpoint | Description |
 |------|----------|-------------|
+| `POST` | [`/associate.{json,xml}`](#associate-node) | Accept a SolarNode invitation and associate the node with SolarNetwork. |
 | `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
 | `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
 | `POST` | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
@@ -15,6 +16,49 @@ authentication tokens.
 | `GET` | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
 | `GET` | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
 | `POST` | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
+
+# Associate node
+
+This method is the second step in the SolarNode setup process to associate a node with
+SolarNetwork via an invitation from SolarNetwork, after the SolarIn
+[`/identity.do`](SolarIn-API#identity) method. This method can be called as `/associate.json`
+for a JSON response or `/associate.xml` for an XML response.
+
+| POST | `/associate.{json,xml}` |
+| :-- | :-- |
+| `username` | The SolarNetwork account email from the SolarNode invitation. |
+| `confirmationKey` | The confirmation key from the SolarNode invitation. |
+| `keystorePassword` | The password to use for the SolarNode certificate keystore. |
+
+## Associate node response
+
+The response contains details such as the ID assigned to the node and the node's X.509
+client certificate.
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `networkCertificateStatus` | string | Status of the X.509 client certificate; one of `Requested`, `Active`, or `Disabled`. |
+| `networkCertificateSubjectDN` | string | The X.509 client certificate subject distinguished name assigned to the node. |
+| `networkCertificate` | string | The X.509 client certificate, Base-64 encoded. |
+| `networkId` | number | The unique ID assigned to the node. |
+| `username` | string | The SolarNetwork account email from the SolarNode invitation. |
+| `confirmationKey` | string | The confirmation key from the SolarNode invitation. |
+ 
+
+An example XML response looks like:
+
+```xml
+<NetworkAssociationDetails
+  networkId="123"
+  networkCertificateStatus="Active"
+  networkCertificateSubjectDN="UID=123,O=SolarNetwork"
+  networkCertificate="DLKJDLS..."
+  username="foo@example.com"
+  confirmationKey="abc123..."
+  >
+</NetworkAssociationDetails>
+```
+
 
 # List nodes
 

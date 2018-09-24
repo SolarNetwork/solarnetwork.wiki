@@ -22,6 +22,20 @@ topics—it is up to the SolarNode receiving each instruction to determine how t
 execute the topic specified by the instruction. Here are some well known topics
 supported by standard SolarNode plugins.
 
+## RenewCertificate
+
+This instruction asks a node to install a renewed X.509 client certificate. It contains
+the following parameters:
+
+| Parameter | Description |
+| :-- | :-- |
+| `Certificate` | The PEM-encoded PKCS7 renewed certificate chain. |
+
+Because instruction parameters have a limited supported length, the instruction might
+split the certificate data into more than one `Certificate` parameter. The client must
+join all returned `Certificate` parameters together, in the order received, to 
+access the certificate data.
+
 ## SetControlParameter
 
 This instruction sets the value of a hardware control on the SolarNode to a
