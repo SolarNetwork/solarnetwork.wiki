@@ -54,8 +54,7 @@ but here's an example to provide some context:
 ```json
 {
     "syncPaths":[
-        "{sn.home}/app/boot",
-        "{sn.home}/app/core"
+        "{sn.home}/app"
     ],
     "cleanPaths":[
         "{osgi.configuration.area}/config.ini"
@@ -80,7 +79,8 @@ in the SolarNode home directory.  The objects listed in this example are:
  2. `aws-equinox-solarnode-awssdk-20171013.tgz` - AWS SDK for base framework,
     separated from #1 to keep the size of the tar archives reasonable
  3. `node-bundles-20171016.tgz` - SolarNode additional components, i.e. all
-    the plugins needed to integrate with the desired hardware components
+    the plugins needed to integrate with the desired hardware components and
+    stored in `app/main`
  4. `yasdi-i586.tgz` - compiled [YASDI][yasdi] libraries for integrating with
     SMA power inverters
  5. `common-config-ebox.tgz` - configuration files for `conf/services` that
@@ -201,8 +201,7 @@ set of additional components is available. You could create a version
 ```json
 {
     "syncPaths":[
-        "{sn.home}/app/boot",
-        "{sn.home}/app/core"
+        "{sn.home}/app"
     ],
     "cleanPaths":[
         "{osgi.configuration.area}/config.ini"
