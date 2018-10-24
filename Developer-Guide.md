@@ -4,8 +4,16 @@ This page describes how to view, modify, and contribute to the source code behin
 
 The SolarNetwork API allows external applications to be built using the SolarNetwork platform.
 
- * [API Guide](API-Developer-Guide) is a good place to start for understanding the SolarNewtork API.
- * [API SDK Docs](https://solarnetwork.github.io/developers.html) are available for the SolarNetwork API SDK.
+ * [API Guide](API-Developer-Guide) is a good place to start for understanding the 
+   SolarNewtork API.
+ * [API SDK Docs](https://solarnetwork.github.io/developers.html) are available for the 
+   SolarNetwork API SDK.
+ * [Visualization Gallery](https://data.solarnetwork.net/dev/charts/) contains example
+   visualizations of live data pulled from the SolarNetwork API.
+ * Create your own [SolarNode dashboard](https://data.solarnetwork.net/node-dashboard/) to
+   visualize your data.
+ * Use the [SolarNode Stream Viewer](https://data.solarnetwork.net/sview/sv.html?nodeId=108)
+   to view your node's most recent data quickly.
 
 # SolarNetwork Developer Guide
 
@@ -20,6 +28,7 @@ If you want to develop the SolarNetwork platform itself, there are many resource
 ## SolarNode Devices
 
  * Deploy a new SolarNode device (e.g. Raspberry Pi) [using a prebuilt image](Node-Prebuilt-Images)
+ * Customize a standard SolarNode OS image using [SolarNode Image Maker (NIM)][nim]
  * Get a SolarNode device to [join SolarNetwork](SolarNode-Associate) so it can start posting data
  * Learn to [debug SolarNode running on a device](SolarNode-Debugging)
  * Interact with the [OSGi shell](SolarNode-OSGi-Shell) to inspect OSGi services, install new plugins, and more
@@ -63,3 +72,4 @@ SolarDRAS is a centralized demand-response application where SolarNodes can part
   [push-data]: SolarNode-Pushing-Data-To-SolarNet
   [receive-instr]: SolarNode-Receive-Instructions-From-SolarNet
   [custom-webapp]: SolarNode-Webapp-Customizing
+  [nim]: https://data.solarnetwork.net/nim/
