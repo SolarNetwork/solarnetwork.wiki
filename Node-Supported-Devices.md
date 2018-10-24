@@ -36,6 +36,7 @@ to have support for.
  * Outback MX60 charge controller
  * [SMA inverter range](http://www.sma-australia.com.au/en_AU/products/solar-inverters.html)
  * [Solectria PVI-3800 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.yaskawa.pvi3800) inverters
+ * [SunSpec Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.inverter) compatible inverters
  * Xantrex inverter range, via freeware GT-View application
  
 # Electricity grid market price
