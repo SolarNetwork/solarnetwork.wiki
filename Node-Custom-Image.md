@@ -1,8 +1,15 @@
 # SolarNode Custom OS Image Guide
 
-This guide describes the typical steps necessary for customizing one of the standard SolarNode OS images. Customizing the OS image is useful when you'd like to provide default settings and plugins, for example.
+This guide describes the typical steps necessary for customizing one of the standard SolarNode OS
+images. Customizing the OS image is useful when you'd like to provide default settings and plugins,
+for example.
 
 The standard SolarNode images are available at <http://sourceforge.net/projects/solarnetwork/files/solarnode>.
+
+**Note** that the [SolarNode Image Maker (NIM)][nim] tool can help you automate this 
+process. You just need to package your configuration and other changes into `tar` archives
+and write a [guestfish][guestfish] script to apply them to one of the standard SolarNode
+images.
 
 ## Boot standard OS image
 
@@ -140,3 +147,6 @@ losetup -d /dev/loop0
 ```
 
 Now the image can be compressed and distributed.
+
+ [nim]: https://data.solarnetwork.net/nim/
+ [guestfish]: http://libguestfs.org/guestfish.1.html

@@ -233,7 +233,7 @@ send the `UpdatePlatform` instruction to the node using the SolarUser API like:
 
  [deploy-guide]: SolarNode-Deploy-Guide
  [ebox-image]: https://sourceforge.net/projects/solarnetwork/files/solarnode/ebox/
- [NIM]: https://github.com/SolarNetwork/solarnetwork-node-image-tools/tree/master/solarnode-image-maker
+ [nim]: https://data.solarnetwork.net/nim/
  [pi-image]: https://sourceforge.net/projects/solarnetwork/files/solarnode/pi/
  [queue-instr]: SolarUser-API#queue-instruction
  [s3-backup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.backup.s3/
