@@ -19,10 +19,15 @@ After installing the **librxtx-java** package, create a symlink to `/usr/share/j
 	ln -s /usr/share/java/RXTXcomm.jar \
 	/usr/lib/jvm/java-7-openjdk-i386/jre/lib/ext/RXTXcomm.jar
 	
-or for OpenJDK 8:
+or for OpenJDK 8 on i386:
 
 	ln -s /usr/share/java/RXTXcomm.jar \
 	/usr/lib/jvm/java-8-openjdk-i386/jre/lib/ext/RXTXcomm.jar
+
+or for OpenJDK 8 on armhf (Orange Pi, etc):
+
+	ln -s /usr/share/java/RXTXcomm.jar \
+	/usr/lib/jvm/java-8-openjdk-armhf/jre/lib/ext/RXTXcomm.jar
 
 or for Oracle JDK on a Rasberry Pi:
 
