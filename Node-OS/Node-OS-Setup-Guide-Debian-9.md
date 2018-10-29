@@ -122,7 +122,15 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 5. Install Java (this pulls in a whopping 250MB+ of stuff):
 
-		apt-get -t jessie-backports install --no-install-recommends openjdk-8-jre-headless
+		apt-get install openjdk-8-jre-headless
+		
+**Note** you may get an error about a missing jvm.so file when the ca-certificates package
+is configured. To work around create a symlink like this:
+
+		ln -s client /usr/lib/jvm/java-8-openjdk-armhf/jre/lib/arm/server
+		
+and then re-execute the `apt-get` command. Note the path must match the architecture for
+your system, so check that first.
 
 6. Install rsync (required for node database backups)
 
