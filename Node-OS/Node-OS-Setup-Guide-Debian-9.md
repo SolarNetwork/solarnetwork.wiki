@@ -241,6 +241,42 @@ Create unit `/lib/systemd/system/wpa_supplicant@.service` with:
 
 	[Install]
 	Alias=multi-user.target.wants/wpa_supplicant@%i.service
+	
+The next two units automate restarting the WPA supplicant service when the 
+`/etc/wpa_supplicant/wpa_supplicant-wlan0.conf` configuration file changes. 
+Create unit `/lib/systemd/system/wpa_supplicant-conf@.service` with:
+
+	[Unit]
+	Description=WPA supplicant config reloader (interface-specific version)
+	ConditionPathExists=/etc/wpa_supplicant/wpa_supplicant-%i.conf
+	Requires=sys-subsystem-net-devices-%i.device
+	After=sys-subsystem-net-devices-%i.device
+	Before=network.target
+	Wants=network.target
+
+	[Service]
+	Type=oneshot
+	ExecStart=/bin/systemctl restart wpa_supplicant@%i.service
+
+	[Install]
+	Alias=multi-user.target.wants/wpa_supplicant-conf@%i.service
+	
+Create path unit `/lib/systemd/system/wpa_supplicant-conf@.path` with:
+
+	[Unit]
+	Description=WPA supplicant configuration file (interface-specific version)
+	Requires=sys-subsystem-net-devices-%i.device
+	After=sys-subsystem-net-devices-%i.device
+	Before=network.target
+	Wants=network.target
+
+	[Path]
+	Unit=wpa_supplicant-conf@%i.service
+	PathExists=/etc/wpa_supplicant/wpa_supplicant-%i.conf
+	PathChanged=/etc/wpa_supplicant/wpa_supplicant-%i.conf
+
+	[Install]
+	Alias=multi-user.target.wants/wpa_supplicant-conf@%i.path
 
 Create [WPA configuration][wpa-conf] `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf.example` with:
 
@@ -256,10 +292,11 @@ Create [WPA configuration][wpa-conf] `/etc/wpa_supplicant/wpa_supplicant-wlan0.c
 Then,
 
 	systemctl enable systemd-networkd
-	systemctl enable wpa_supplicant\@wlan0
+	systemctl enable wpa_supplicant\@wlan0.service
+	systemctl enable wpa_supplicant-conf\@wlan0.path
 	systemctl enable systemd-resolved
 	systemctl start systemd-networkd
-	systemctl start wpa_supplicant\@wlan0
+	systemctl start wpa_supplicant-conf\@wlan0.path
 	systemctl start systemd-resolved
 
 Now map resolve.conf to `systemd-resolved`:
@@ -271,9 +308,6 @@ Finally, can remove `ifupdown`:
 
 	apt-get purge ifupdown
 
-**Note** as the WPA settings are just placeholders, after testing the setup works the service was disabled:
-
-	systemctl disable wpa_supplicant\@wlan0
 
 ## Add firewall and redirect port 80
 
