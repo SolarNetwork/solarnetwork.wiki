@@ -9,7 +9,7 @@ Armbian comes pre-configured as an OS disk image already, so our tasks mainly co
 packages not meeting our requirements and tweaking some settings a bit.
 
 _Note: Binary images for the **SolarNode Armbian OS** are also available here:
-<http://sourceforge.net/projects/solarnetwork/files/solarnode/orangepi> These are great if you are
+<https://sourceforge.net/projects/solarnetwork/files/solarnode/orange-pi/> These are great if you are
 after a quick OS setup (but they do not always contain the latest updates), if you want the latest
 and greatest you should continue reading below._
 
