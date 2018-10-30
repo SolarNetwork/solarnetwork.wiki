@@ -5,6 +5,7 @@ The fastest way to get started with a SolarNode device is to use one of the preb
 The standard SolarNode images are available for download [on SourceForge][images].
 
  * [Raspberry Pi][pi]
+ * [Orange Pi][orange-pi]
  * [eBox 3300][ebox] (or generic i386)
  * [Beagle Bone][bbone]
  * [Android Mini PC][minipc]
@@ -44,6 +45,7 @@ To continue, you will want to [associate your SolarNode with SolarNet][associate
 
   [images]: http://sourceforge.net/projects/solarnetwork/files/solarnode
   [pi]: https://sourceforge.net/projects/solarnetwork/files/solarnode/pi/
+  [orange-pi]: https://sourceforge.net/projects/solarnetwork/files/solarnode/orange-pi/
   [ebox]: https://sourceforge.net/projects/solarnetwork/files/solarnode/ebox/
   [bbone]: https://sourceforge.net/projects/solarnetwork/files/solarnode/bbone/
   [minipc]: https://sourceforge.net/projects/solarnetwork/files/solarnode/minipc/
