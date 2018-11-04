@@ -4,7 +4,7 @@ Since SolarNetwork applications are merely collections of OSGi bundles, building
 
 ## Build requirements
 
-In order to build SolarNetwork you need [Ant](http://ant.apache.org) and [Java](http://www.java.com/) (Java 6 minimum).
+In order to build SolarNetwork you need [Ant](http://ant.apache.org) and [Java](http://www.java.com/) (Java 8 minimum).
 
 ## Git repository setup
 
