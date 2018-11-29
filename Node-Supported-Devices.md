@@ -3,6 +3,8 @@ to have support for.
 
 # Multi-purpose data collection
 
+ * [Advantech ADAM 411x](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.advantech.adam)
+   — collect data from any analogue or digital sensor supported by the ADAM 4117/4118 input module
  * [Generic Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
  * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/) 
@@ -36,6 +38,7 @@ to have support for.
  * Outback MX60 charge controller
  * [SMA inverter range](http://www.sma-australia.com.au/en_AU/products/solar-inverters.html)
  * [Solectria PVI-3800 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.yaskawa.pvi3800) inverters
+ * [Solectria PVI-14-36TL series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.yaskawa.pvitl) inverters
  * [SunSpec Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.inverter) compatible inverters
  * Xantrex inverter range, via freeware GT-View application
  
