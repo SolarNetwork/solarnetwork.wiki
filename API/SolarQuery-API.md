@@ -397,7 +397,7 @@ two readings.
 
 | GET | `/api/v1/{pub,sec}/datum/reading` |
 | :-- | :-- |
-| `readingType` | The type of reading to perform. One of `NearestDifference` (find datum nearest to and not after the given start/end dates and compute the difference between them), `CalculatedAt` (derive a reading from the datum nearest before and after the given start date), or `CalcualtedAtDifference` (derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them). |
+| `readingType` | The type of reading to perform. See [below](#datum-reading-types) for possible values. |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
@@ -412,6 +412,17 @@ two readings.
 
  * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For
    example, providing `localStartDate` and `endDate` parameters is not supported.
+
+## Datum reading types
+
+The `readingType` parameter controls the type of reading you'd like to perform, and accepts the following values:
+
+| Reading Type | Description |
+| :-- | :-- |
+| `Difference` | Find datum nearest to the given start date and nearest but not after the given end date; compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query can return datum far before the given start/end dates. |
+| `NearestDifference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. |
+| `CalculatedAt` | Derive a reading from the datum nearest before and after the given start date. |
+| `CalcualtedAtDifference` | Derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them. |
 
 ## Datum reading response
 
