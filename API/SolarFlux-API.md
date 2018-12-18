@@ -6,75 +6,6 @@ You can try out the [SolarFlux Demo][solarflux-demo] app to see the datum being 
 by any of your nodes.
 
 
-# Subscribing: MQTT over WebSocket
-
-Applications wishing to subscribe to SolarFlux data can do so by using MQTT over a WebSocket
-connection. The connection details for the default SolarFlux service are:
-
-| Property | Value | Description |
-| :---     | :---  | :---        |
-| URL | wss://flux.solarnetwork.net/mqtt | The WebSocket URL to connect to. This uses TLS encryption. |
-| Client ID | _token +_ | This must _start_ with the same _token_ value used for the Username property, followed by anything. The maximum length is 40 characters. |
-| Username | _token_ | A SolarNetwork security token. |
-| Password | _signature_ | A [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
-
-
-## Client ID considerations
-
-Some consideration must be given to the Client ID used when connecting to SolarFlux, as they must be
-unique across all connections to SolarFlux. If you connect to SolarFlux with the same Client ID as
-one that is already used by another connection, the previous connection will be dropped. Often a
-randomized Client ID value is appropriate.
-
-The [SolarFlux Demo][solarflux-demo] app appends a [random UUID][uuid-v4] (to the required token
-prefix) for each connection, which is a pretty safe way to ensure no two clients use the same Client
-ID value for an application where the number of connecting clients is not limited.
-
-If you are developing an application that maintains a stable connection to SolarFlux, then it can be
-safe to append a simple static value that uniquely identifies the application to the required token
-prefix.
-
-
-## Password signature values
-
-The MQTT password is a SolarNetwork V2 signature, extended with a `Date=D` attribute. The
-request data used to sign the token request must be the following:
-
-| Property | Value | Description|
-|----------|-------|------------|
-| Verb | `GET` | The canonical request HTTP verb. |
-| Path | `/solarflux/auth` | The canonical request URI.  |
-| Host | `data.solarnetwork.net` | The signed `Host` header value. |
-| Date |  | The signed `X-SN-Date` header value. The date must also be provided in the final signature as a `Date=D` attribute. See below for more details. |
-
-Thus the canonical headers are `Host` and `X-SN-Date` and these must both be included as signed
-headers in the signature.
-
-The final signature value must include an additional `Date=D` attribute, where `D`
-is a Unix epoch value, i.e. the number of **seconds** since 1 Jan, 1970. **Note** this is
-not specified in milliseconds, as is the default in programming languages like Java and 
-JavaScript.
-
-An example MQTT password thus looks like this:
-
-```
-SNWS2 Credential=a09sjds09wu9wjsd9uy2,SignedHeaders=host;x-sn-date,Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc605e97263919,Date=1545069502
-```
-
-The signature can be shortened to include just the `Signature` and `Date` attributes, if desired. Thus the following
-MQTT password is equivalent to the previous example:
-
-```
-Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc605e97263919,Date=1545069502
-```
-
-Also note the the order of the attributes is not significant. Thus the following MQTT password is equivalent to the previous example:
-
-```
-Date=1545069502,Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc605e97263919
-```
-
-
 # Publishing: SolarNode datum
 
 SolarNode devices can post data to SolarFlux via the [SolarFlux Upload Service][solarflux-upload]
@@ -145,6 +76,75 @@ Here's an example datum message, expressed as JSON:
   "voltage": 236.9553680419922, 
   "watts": 1958
 }
+```
+
+
+# Subscribing: MQTT over WebSocket
+
+Applications wishing to subscribe to SolarFlux data can do so by using MQTT over a WebSocket
+connection. The connection details for the default SolarFlux service are:
+
+| Property | Value | Description |
+| :---     | :---  | :---        |
+| URL | wss://flux.solarnetwork.net/mqtt | The WebSocket URL to connect to. This uses TLS encryption. |
+| Client ID | _token +_ | This must _start_ with the same _token_ value used for the Username property, followed by anything. The maximum length is 40 characters. |
+| Username | _token_ | A SolarNetwork security token. |
+| Password | _signature_ | A [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
+
+
+## Client ID considerations
+
+Some consideration must be given to the Client ID used when connecting to SolarFlux, as they must be
+unique across all connections to SolarFlux. If you connect to SolarFlux with the same Client ID as
+one that is already used by another connection, the previous connection will be dropped. Often a
+randomized Client ID value is appropriate.
+
+The [SolarFlux Demo][solarflux-demo] app appends a [random UUID][uuid-v4] (to the required token
+prefix) for each connection, which is a pretty safe way to ensure no two clients use the same Client
+ID value for an application where the number of connecting clients is not limited.
+
+If you are developing an application that maintains a stable connection to SolarFlux, then it can be
+safe to append a simple static value that uniquely identifies the application to the required token
+prefix.
+
+
+## Password signature values
+
+The MQTT password is a SolarNetwork V2 signature, extended with a `Date=D` attribute. The
+request data used to sign the token request must be the following:
+
+| Property | Value | Description|
+|----------|-------|------------|
+| Verb | `GET` | The canonical request HTTP verb. |
+| Path | `/solarflux/auth` | The canonical request URI.  |
+| Host | `data.solarnetwork.net` | The signed `Host` header value. |
+| Date |  | The signed `X-SN-Date` header value. The date must also be provided in the final signature as a `Date=D` attribute. See below for more details. |
+
+Thus the canonical headers are `Host` and `X-SN-Date` and these must both be included as signed
+headers in the signature.
+
+The final signature value must include an additional `Date=D` attribute, where `D`
+is a Unix epoch value, i.e. the number of **seconds** since 1 Jan, 1970. **Note** this is
+not specified in milliseconds, as is the default in programming languages like Java and 
+JavaScript.
+
+An example MQTT password thus looks like this:
+
+```
+SNWS2 Credential=a09sjds09wu9wjsd9uy2,SignedHeaders=host;x-sn-date,Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc605e97263919,Date=1545069502
+```
+
+The signature can be shortened to include just the `Signature` and `Date` attributes, if desired. Thus the following
+MQTT password is equivalent to the previous example:
+
+```
+Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc605e97263919,Date=1545069502
+```
+
+Also note the the order of the attributes is not significant. Thus the following MQTT password is equivalent to the previous example:
+
+```
+Date=1545069502,Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc605e97263919
 ```
 
 
