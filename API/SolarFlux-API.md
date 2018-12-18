@@ -43,8 +43,8 @@ request data used to sign the token request must be the following:
 | Property | Value | Description|
 |----------|-------|------------|
 | Verb | `GET` | The canonical request HTTP verb. |
-| Path | `/solarflux/auth` | The canonical request URI. This must match the configured `solarnetwork.api.authPath` [application property](#general-properties). |
-| Host | `data.solarnetwork.net` | The signed `Host` header value. This must match the configured `solarnetwork.api.host` [application property](#general-properties). |
+| Path | `/solarflux/auth` | The canonical request URI.  |
+| Host | `data.solarnetwork.net` | The signed `Host` header value. |
 | Date |  | The signed `X-SN-Date` header value. The date must also be provided in the final signature as a `Date=D` attribute. See below for more details. |
 
 Thus the canonical headers are `Host` and `X-SN-Date` and these must both be included as signed
