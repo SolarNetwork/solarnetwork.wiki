@@ -102,6 +102,53 @@ datum is saved by SolarFlux. When an application subscribes to a topic it will i
 any retained message for that topic. In this way, SolarFlux will provide a "most recent" snapshot of
 all datum across all nodes and sources.
 
+## Datum message format
+
+The datum messages published by the [SolarFlux Upload Service][solarflux-upload] plugin are
+[CBOR][cbor] encoded indefinite-length maps. These are easily converted to JSON objects. The map
+keys are the datum property names. All datum at a minimum have the following properties:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `sourceId` | String | The SolarNetwork source ID. |
+| `created` | Number | The datum date as milliseconds since the epoch, typically the time it was captured at. |
+
+You might also see the following properties:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `_DatumType` | String | The SolarNode internal name of the primary datum type.  |
+| `_DatumTypes` | Array\<String> | An array of SolarNode internal names of all datum types the datum implements. |
+| `event.topics` | String | The event associated with the datum. Typically this will be `net/solarnetwork/node/DatumDataSource/DATUM_CAPTURED`. |
+
+Here's an example datum message, expressed as JSON:
+
+```json
+{
+  "_DatumType": "net.solarnetwork.node.domain.ACEnergyDatum", 
+  "_DatumTypes": [
+    "net.solarnetwork.node.domain.ACEnergyDatum", 
+    "net.solarnetwork.node.domain.EnergyDatum", 
+    "net.solarnetwork.node.domain.Datum", 
+    "net.solarnetwork.node.domain.GeneralDatum"
+  ], 
+  "apparentPower": 2797, 
+  "created": 1545167905344, 
+  "current": 11.800409317016602, 
+  "event.topics": "net/solarnetwork/node/DatumDataSource/DATUM_CAPTURED", 
+  "phase": "PhaseB", 
+  "phaseVoltage": 409.89337158203125, 
+  "powerFactor": 1.2999000549316406, 
+  "reactivePower": -1996, 
+  "realPower": 1958, 
+  "sourceId": "Ph2", 
+  "voltage": 236.9553680419922, 
+  "watts": 1958
+}
+```
+
+
+[cbor]: http://cbor.io/
 [mqtt]: http://mqtt.org/
 [solarflux-demo]: https://data.solarnetwork.net/dev/flux/
 [solarflux-upload]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.flux
