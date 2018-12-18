@@ -97,6 +97,10 @@ node/2/datum/0/Building1/Room1/Light1
 node/2/datum/0/Building1/Room1/Light2
 ```
 
+Messages are published with the MQTT `retained` flag set, which means the most recently published
+datum is saved by SolarFlux. When an application subscribes to a topic it will immediately receive
+any retained message for that topic. In this way, SolarFlux will provide a "most recent" snapshot of
+all datum across all nodes and sources.
 
 [mqtt]: http://mqtt.org/
 [solarflux-demo]: https://data.solarnetwork.net/dev/flux/
