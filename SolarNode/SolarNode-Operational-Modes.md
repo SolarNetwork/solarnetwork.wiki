@@ -1,0 +1,16 @@
+SolarNode supports a concept called **operational modes**. Modes are simple names like `quiet` and
+`hyper` that can be either _active_ or _inactive_. Any number of modes can be active at a given
+time. In theory both `quiet` and `hyper` could be active simultaneously. Modes can be named anything
+you like.
+
+Modes can be used by SolarNode plugins to alter the state of the node dynamically. For example a
+plugin might stop collecting data from a set of data sources if the `quiet` mode is active, or start
+collecting data at an increased frequency if `hyper` is active. Some SolarNode plugins might require
+specific names, which are described in their documentation.
+
+The SolarUser Instruction API can be used to toggle operational modes on/off. The
+[`EnableOperationalModes`][enable-instr] instruction activates modes and
+[`DisableOperationalModes`][disable-instr] deactivates them.
+
+[disable-instr]: SolarUser-API-enumerated-types#DisableOperationalModes
+[enable-instr]: SolarUser-API-enumerated-types#EnableOperationalModes

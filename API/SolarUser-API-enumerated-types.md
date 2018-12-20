@@ -22,6 +22,28 @@ topics—it is up to the SolarNode receiving each instruction to determine how t
 execute the topic specified by the instruction. Here are some well known topics
 supported by standard SolarNode plugins.
 
+## DisableOperationalModes
+
+This instructions asks a node to activate one or more [operational modes][op-modes]. This
+instruction takes the following parameters:
+
+| Parameter | Description |
+| :-- | :-- |
+| `OpMode` | An operational mode to deactivate. Any number of `OpMode` parameters can be provided to deactivate multiple modes. |
+
+
+## EnableOperationalModes
+
+This instructions asks a node to activate one or more [operational modes][op-modes]. This
+instruction takes the following parameters:
+
+This instruction takes the following parameters:
+
+| Parameter | Description |
+| :-- | :-- |
+| `OpMode` | An operational mode to activate. Any number of `OpMode` parameters can be provided to activate multiple modes. |
+
+
 ## RenewCertificate
 
 This instruction asks a node to install a renewed X.509 client certificate. It contains
@@ -109,4 +131,5 @@ of a S3 Setup package. It supports the following parameters:
 	</tr>
 </table>
 
- [s3-setup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.setup.s3
+[op-modes]: SolarNode-Operational-Modes
+[s3-setup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.setup.s3
