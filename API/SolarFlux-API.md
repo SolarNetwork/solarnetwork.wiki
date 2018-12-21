@@ -50,7 +50,6 @@ You might also see the following properties:
 |----------|------|-------------|
 | `_DatumType` | String | The SolarNode internal name of the primary datum type.  |
 | `_DatumTypes` | Array\<String> | An array of SolarNode internal names of all datum types the datum implements. |
-| `event.topics` | String | The event associated with the datum. Typically this will be `net/solarnetwork/node/DatumDataSource/DATUM_CAPTURED`. |
 
 Here's an example datum message, expressed as JSON:
 
@@ -66,7 +65,6 @@ Here's an example datum message, expressed as JSON:
   "apparentPower": 2797, 
   "created": 1545167905344, 
   "current": 11.800409317016602, 
-  "event.topics": "net/solarnetwork/node/DatumDataSource/DATUM_CAPTURED", 
   "phase": "PhaseB", 
   "phaseVoltage": 409.89337158203125, 
   "powerFactor": 1.2999000549316406, 
