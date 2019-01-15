@@ -42,6 +42,7 @@ This instruction takes the following parameters:
 | Parameter | Description |
 | :-- | :-- |
 | `OpMode` | An operational mode to activate. Any number of `OpMode` parameters can be provided to activate multiple modes. |
+| `Expiration` | An _optional_ date at which the modes should automatically be disabled, as milliseconds since the Unix epoch. If not provided the modes will remain active until deactivated via a `DisableOperationalModes` instruction. If an operational mode is already active, this value will **replace** any existing expiration date for that mode. |
 
 
 ## RenewCertificate
