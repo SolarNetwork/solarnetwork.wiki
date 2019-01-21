@@ -1,6 +1,6 @@
-# SolarNode OS Setup Guide Debian 8
+# SolarNode OS Setup Guide Debian 9
 
-This guide describes the steps I took to create a "minimal" Debian 8 based system with base SolarNode deployment. The overall goals were these:
+This guide describes the steps I took to create a "minimal" Debian 9 based system with base SolarNode deployment. The overall goals were these:
 
 1. No X window system.
 2. No development tools.
