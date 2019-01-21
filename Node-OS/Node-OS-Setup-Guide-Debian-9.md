@@ -14,23 +14,13 @@ With these goals in mind, let's dive in. You'll need a Linux-based system to wor
 
 _Note: Binary images for the **Node OS** are also available here: <http://sourceforge.net/projects/solarnetwork/files/solarnode> These are great if you are after a quick OS setup (but they do not always contain the latest updates), if you want the latest and greatest you should continue reading below._
 
-## Download Debian 8 and copy to USB stick
+## Download Debian 9 and copy to USB stick
 
-Download the Debian 8 (jessie) installer CD. This should be the **full 650MB CD**, not the netboot image, so it can install the base system without needing the network. You can get the image from
+Download the Debian 9 (stretch) installer CD. This should be the **full 650MB CD**, not the netboot image, so it can install the base system without needing the network. You can get the image from
 
 <http://www.debian.org/CD/http-ftp/#stable>
 
 Once you have the **.iso** image downloaded, copy the image to a USB stick. See <https://www.debian.org/releases/stable/i386/ch04s03.html.en> for information on copying the ISO image to a USB stick.
-
-## Boot into the Debian installer
-
-Insert the Debian installer USB stick into the USB port **on the back of the eBox** and a 2GB or larger SD card into the SD slot. You'll need a monitor and keyboard (USB or PS/2) plugged in as well, but no mouse is required. Turn the node on, and quickly press the **Delete** key to enter the BIOS setup utility.
-
-Make sure the BIOS boots from the USB stick first, under the **Boot** menu. The BIOS should list both the USB and SD disks, as **USB:** and **HDD:** options, respectively.
-
-Next go to the **Advanced > IDE Configuration** screen and make sure the **Standard IDE Compatible** setting is set to **Enabled**.
-
-Now you can exit the BIOS configuration - **F10** to save and exit - and the Debian boot menu should appear. Choose the **Expert** install mode, and let the Debian installer load.
 
 ## Debian install options
 
