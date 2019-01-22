@@ -51,10 +51,9 @@ At this point, the installer should complete. You can reboot the node, but un-pl
      		LABEL=SOLARNODE / ext4 noatime,nodiratime,errors=remount-ro 0 1
 
 2. Edit `/etc/apt/sources.list` to:
-  1. Remove the **cdrom** entry (which is really the USB stick).
-  2. Remove all **-src** sources.
-  3. Add `deb http://ftp.nz.debian.org/debian jessie-backports main` to support Java 8.
-  4. Run `apt-get update`.
+	  1. Remove the **cdrom** entry (which is really the USB stick).
+	  2. Remove all **-src** sources.
+	  3. Run `apt-get update`.
 
 3. Add **solar** user to **dialout** group, to allow use of serial ports.
 
@@ -103,8 +102,8 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 3. Configure systemd-timesyncd
 
-  1. Edit `/etc/systemd/timesyncd.conf` as needed. Defaults are probably fine.
-  2. Run `timedatectl set-ntp true`
+	  1. Edit `/etc/systemd/timesyncd.conf` as needed. Defaults are probably fine.
+	  2. Run `timedatectl set-ntp true`
 
 4. Remove nano and docs... any anything else you can, like `exim`, `gcc`, `perl`, `python`, etc.
 
@@ -114,8 +113,8 @@ Now I manually removed and added the software I deemed appropriate for the node.
 
 		apt-get install openjdk-8-jre-headless
 		
-**Note** you may get an error about a missing jvm.so file when the ca-certificates package
-is configured. To work around create a symlink like this:
+	**Note** you may get an error about a missing jvm.so file when the ca-certificates package
+	is configured. To work around create a symlink like this:
 
 		ln -s client /usr/lib/jvm/java-8-openjdk-armhf/jre/lib/arm/server
 		
