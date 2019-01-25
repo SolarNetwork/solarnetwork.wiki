@@ -1,3 +1,4 @@
+ * [SolarNetwork API access](SolarNet-API-access)
  * [SolarNetwork API authentication](SolarNet-API-authentication-scheme-V2)
  * [SolarNetwork global objects](SolarNet-API-global-objects)
  * [SolarFlux API](SolarFlux-API)
@@ -5,5 +6,6 @@
  * [SolarQuery API](SolarQuery-API)
    * [SolarQuery enumerated types](SolarQuery-API-enumerated-types)
    * [SolarQuery global objects](SolarQuery-API-global-objects)
+   * [SolarQuery caching proxy](SolarQuery-Caching-Proxy)
  * [SolarUser API](SolarUser-API)
    * [SolarUser enumerated types](SolarUser-API-enumerated-types)

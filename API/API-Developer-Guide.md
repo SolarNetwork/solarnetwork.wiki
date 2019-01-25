@@ -2,6 +2,10 @@
 
 SolarNetwork exposes some web service methods for use by developers wishing to create applications that integrate with SolarNetwork.
 
+## SolarNetwork API access
+
+For information on the URLs needed to access SolarNetwork services, see the [SolarNet API access](SolarNet-API-access) page.
+
 ## SolarNetwork API authentication
 
 Some web services require authentication. All SolarNetwork applications use the same authentication scheme, detailed on the [SolarNet API authentication](SolarNet-API-authentication-scheme) page.
