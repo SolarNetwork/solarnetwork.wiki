@@ -254,6 +254,6 @@ For example, the signing message for a request might look like:
 The final signature value is calculated as `Hex(HMAC_SHA256(signingKey,signingMessage))`, where `signingKey` is the [signing key](#signing-key) and `signingMessage` is the [signing message](#signing-message) as described previously.
 
 
-# API Sampler
+# API Explorer
 
-See http://data.solarnetwork.net/dev/api/sample.html for a jQuery client implementation of this authentication scheme designed to showcase how the API can be used.
+See http://data.solarnetwork.net/dev/api/ for a JavaScript client implementation of this authentication scheme designed to showcase how the API can be used.
