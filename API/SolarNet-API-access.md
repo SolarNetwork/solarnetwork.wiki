@@ -7,9 +7,9 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 
 | Service | URL | Description |
 |------|----------|-------------|
+| [SolarFlux][solarflux] | wss://flux.solarnetwork.net | MQTT over WebSocket access to SolarNode data. |
 | [SolarIn][solarin] | https://in.solarnetwork.net/solarin | API access for SolarNodes to post data to. |
 | [SolarIn MQTT][solarin-mqtt] | mqtts://queue.solarnetwork.net:8883 | MQTT access for SolarNode <-> SolarIn integration. |
-| [SolarFlux][solarflux] | wss://flux.solarnetwork.net | MQTT over WebSocket access to SolarNode data. |
 | [SolarQuery][solarquery] | https://data.solarnetwork.net/solarquery | API access to data posted by SolarNodes. |
 | [SolarQuery Proxy][solarquery-proxy] | https://query.solarnetwork.net/solarquery | Caching proxy API access to data posted by SolarNodes. |
 | [SolarUser][solaruser] | https://data.solarnetwork.net/solaruser | SolarNetwork [account management][solaruser-mgmt], and API access for to account management. |
