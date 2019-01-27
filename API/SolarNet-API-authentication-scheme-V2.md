@@ -2,11 +2,18 @@ SolarNet uses a custom HTTP authentication scheme respectively adapted from the 
 
 The [V1 version](SolarNet-API-authentication-scheme) is still supported, but clients should migrate to this version.
 
+
+# API Explorer
+
+See http://data.solarnetwork.net/dev/api/ for a JavaScript client implementation of this authentication scheme designed to showcase how the API can be used.
+
+
 # Request date
 
 The request *must* include a HTTP date header, either using the standard HTTP `Date` header or the custom `X-SN-Date` header. If `X-SN-Date` is provided, it will be used in preference to the `Date` header. The exact date included in HTTP header is used in the signature [message digest](#signed-header-names) and the [key used to sign the message](#signing-key) so its value must be known by the client. As many browser AJAX fameworks set the `Date` header automatically, the `X-SN-Date` can be easier to use.
 
 The value of the request date must match the current date on SolarNetwork at the time the request is made, within a small tolerance value. If the difference between the HTTP header date and the SolarNetwork system date is too large, a HTTP **401** error will be returned with a message along the lines of *date skew too large*.
+
 
 # Authorization
 
@@ -252,8 +259,3 @@ For example, the signing message for a request might look like:
 # Signature value
 
 The final signature value is calculated as `Hex(HMAC_SHA256(signingKey,signingMessage))`, where `signingKey` is the [signing key](#signing-key) and `signingMessage` is the [signing message](#signing-message) as described previously.
-
-
-# API Explorer
-
-See http://data.solarnetwork.net/dev/api/ for a JavaScript client implementation of this authentication scheme designed to showcase how the API can be used.
