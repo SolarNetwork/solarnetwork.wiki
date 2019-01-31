@@ -1,6 +1,6 @@
 The SolarUser Datum Export API provides methods to manage data export tasks. All paths are relative
 to a `/solaruser` prefix. All dates and times are represented in the Gregorian calendar system. All
-requests must provide a valid authentication token. See [SolarNet API
+requests must provide a valid user authentication token. See [SolarNet API
 authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
 tokens.
 
