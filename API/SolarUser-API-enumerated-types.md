@@ -132,5 +132,21 @@ of a S3 Setup package. It supports the following parameters:
 	</tr>
 </table>
 
+
+# Datum export task state type
+
+This enumeration defines the possible states a datum export task can be in. Each state has both a
+name and key. Some APIs use the key values. Export tasks generally start in the `Queued` state, then
+will transition to `Executing` and then finally `Completed`.
+
+| Name | Key | Description |
+| :---     | :--- | :---        |
+| `Unknown` | `u` | The state is not known. |
+| `Queued` | `q` | The export job has been queued, but not started yet.|
+| `Claimed` | `p` | The export job as been _claimed__ for execution but has not started executing yet. |
+| `Executing` | `e` | The export task is currently executing. |
+| `Completed` | `c` | The export task has completed. |
+
+
 [op-modes]: SolarNode-Operational-Modes
 [s3-setup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.setup.s3

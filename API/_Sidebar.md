@@ -8,4 +8,5 @@
    * [SolarQuery global objects](SolarQuery-API-global-objects)
    * [SolarQuery caching proxy](SolarQuery-Caching-Proxy)
  * [SolarUser API](SolarUser-API)
+   * [SolarUser datum export API](SolarUser-Datum-Export-API)
    * [SolarUser enumerated types](SolarUser-API-enumerated-types)

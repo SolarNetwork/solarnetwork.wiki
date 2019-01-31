@@ -1,5 +1,5 @@
 The SolarUser API provides methods to manipulate nodes. All paths are relative to a
-<code>/solaruser</code> prefix.All dates and times are represented in the Gregorian
+<code>/solaruser</code> prefix. All dates and times are represented in the Gregorian
 calendar system. All requests must provide a valid authentication token. See [SolarNet API
 authentication](SolarNet-API-authentication-scheme) for information on how to use
 authentication tokens.

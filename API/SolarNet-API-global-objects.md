@@ -422,3 +422,51 @@ Here are some example metadata wildcard patterns and how they would be interpret
 	</tr>
 </table>
 
+
+# Setting specifier
+
+Some SolarNetwork APIs return lists of _setting specifier_ objects, which are metadata objects that
+describe the configurable properties of a service. When calling an API method that uses such a service,
+the request can include parameters for the described settings. Applications can also use the settings
+to render a friendly UI for accessing the service.
+
+For example, imagine an API `/upload` that requires credentials to upload data somewhere. SolarNetwork
+could expose an API like `/upload/settings` that returns information about what the supported
+settings are, like this:
+
+```json
+[
+	{
+	  "type": "net.solarnetwork.settings.TextFieldSettingSpecifier",
+	  "key": "username",
+	  "defaultValue": "",
+	  "secureTextEntry": false
+	},
+	{
+	  "type": "net.solarnetwork.settings.TextFieldSettingSpecifier",
+	  "key": "password",
+	  "defaultValue": "",
+	  "secureTextEntry": true
+	}
+]
+```
+
+This result informs the caller that `username` and `password` parameters are used. Thus invoking the API might look like
+`/upload?username=foo&password=bar`.
+
+## Basic setting specifier properties
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `key` | string | The name of the configurable setting. |
+| `type` | string | The type of data entry the setting represents. |
+
+
+## Setting specifier types
+
+The supported setting types are:
+
+| Type | Description |
+| :--- | :---        |
+| `net.solarnetwork.settings.TextFieldSettingSpecifier` | A simple string setting. |
+| `net.solarnetwork.settings.ToggleSettingSpecifier` | A boolean on/off setting. |
