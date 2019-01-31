@@ -143,7 +143,7 @@ will transition to `Executing` and then finally `Completed`.
 | :---     | :--- | :---        |
 | `Unknown` | `u` | The state is not known. |
 | `Queued` | `q` | The export job has been queued, but not started yet.|
-| `Claimed` | `p` | The export job as been _claimed__ for execution but has not started executing yet. |
+| `Claimed` | `p` | The export job as been _claimed_ for execution but has not started executing yet. |
 | `Executing` | `e` | The export task is currently executing. |
 | `Completed` | `c` | The export task has completed. |
 
