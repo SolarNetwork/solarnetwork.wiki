@@ -29,7 +29,7 @@ localized message pairs are in the form `X.key` (a title) and `X.desc` (a longer
 
 ```json
 {
-  "id": "net.solarnetwork.central.datum.biz.impl.CsvDatumExportOutputFormatService",
+  "id": "net.solarnetwork.central.datum.export.standard.CsvDatumExportOutputFormatService",
   "locale": "en-NZ",
   "settingSpecifiers": [
 	{
@@ -176,7 +176,7 @@ The request must be submitted as `application/json` as a JSON task configuration
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `name` | string | A name for the export task. |
-| `dataConfiguration` | object | Configuration object that defines which data to export. |
+| `dataConfiguration` | object | [Data configuration](#ad-hoc-data-configuration) object that defines which data to export. |
 | `outputConfiguration` | object | Configuration object that defines the format to encode the data as. |
 | `destinationConfiguration` | object | Configuration object that defines where to export the data to. |
 
@@ -216,6 +216,31 @@ as CSV data with a header row, compressed using xz, to S3 at `/my-bucket/data-ex
   }
 }
 ```
+
+## Ad hoc data configuration
+
+The `dataConfiguration` request property defines which data to include in the export. It is essentially
+a search filter: any datum that matches the filter will be included in the export. It supports the 
+following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `datumFilter` | object | The filter criteria object. |
+
+The `datumFilter` object supports the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `startDate` | number | An **inclusive** starting date to use in the query, as milliseconds since the Unix epoch. |
+| `endDate` | number | An **exclusive** ending date to use in the query, as milliseconds since the Unix epoch. |
+| `aggregation` | string | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. |
+| `nodeId` | number | The ID of a single node. |
+| `nodeIds` | array | An array of node IDs. |
+| `sourceId` | string | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceIds` | array | An array of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used in any value. |
+| `combiningType` | string | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine raw results into virtual ones. Specifying a  type here requires some combintation of `nodeIdMaps` and `sourceIdMaps` parameters also be provided. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `nodeIdMaps` | array | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of each value is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `sourceIdMaps` | array | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of each value is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 
 
 ## Submit ad hoc export tasks response
