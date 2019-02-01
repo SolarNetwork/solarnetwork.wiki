@@ -138,7 +138,7 @@ An example response looks like:
         "destinationConfiguration": {
           "serviceIdentifier": "net.solarnetwork.central.datum.export.dest.s3.S3DatumExportDestinationService",
           "serviceProperties": {
-            "path": "s3-us-west-2.amazonaws.com/solarnetwork-dev-testing/data-exports",
+            "path": "s3-us-west-2.amazonaws.com/my-bucket/data-exports",
             "accessKey": "mRWO6qzn57AFfIq0Qo60zyD3",
             "secretKey": "{SSHA-256}CXZ3Rz5botMSZi4AOyKgxoJr8OoCw==",
             "filenameTemplate": "adhoc-data-export-{date}.{ext}"
@@ -177,8 +177,8 @@ The request must be submitted as `application/json` as a JSON task configuration
 | :---     | :--- | :---        |
 | `name` | string | A name for the export task. |
 | `dataConfiguration` | object | [Data configuration](#ad-hoc-data-configuration) object that defines which data to export. |
-| `outputConfiguration` | object | Configuration object that defines the format to encode the data as. |
-| `destinationConfiguration` | object | Configuration object that defines where to export the data to. |
+| `outputConfiguration` | object | [Output format configuration](#ad-hoc-output-format-configuration) object that defines the format to encode the data as. |
+| `destinationConfiguration` | object | [Destination configuration](#ad-hoc-destination-configuration) object that defines where to export the data to. |
 
 For example, the following task will export node `123`, source `/Meter/1` raw data for all of 2011 (UTC)
 as CSV data with a header row, compressed using xz, to S3 at `/my-bucket/data-exports`:
@@ -219,9 +219,9 @@ as CSV data with a header row, compressed using xz, to S3 at `/my-bucket/data-ex
 
 ## Ad hoc data configuration
 
-The `dataConfiguration` request property defines which data to include in the export. It is essentially
-a search filter: any datum that matches the filter will be included in the export. It supports the 
-following properties:
+The `dataConfiguration` request property defines which data to include in the export. It is
+essentially a search filter: any datum that matches the filter will be included in the export. It
+supports the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
@@ -242,6 +242,79 @@ The `datumFilter` object supports the following properties:
 | `nodeIdMaps` | array | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of each value is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `sourceIdMaps` | array | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of each value is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 
+An example data configuration object that includes non-aggregate data for node ID `123`, source ID
+`/Meter/1` for the year 2011 (UTC) looks like this:
+
+```json
+{
+    "datumFilter": {
+      "nodeIds": [
+        123
+      ],
+      "sourceIds": [
+        "/Meter/1"
+      ],
+      "startDate": 1293840000000,
+      "endDate": 1325376000000
+    }
+}
+```
+
+## Ad hoc output format configuration
+
+The `outputConfiguration` request property defines the format to encode the data as, and if the data should
+be compressed. The supported output formats are available via the [List output formats](#list-output-formats)
+endpoint. The supported compression types are available via the [List compression types](#list-compression-types)
+endpoint.
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `compressionTypeKey` | string | The `id` of any supported [compression type](#list-compression-types). |
+| `serviceIdentifier` | string | The `id` of any supported [output format](#list-output-formats). |
+| `serviceProperties` | object | An optional object of setting keys and associated values to apply on the selected output format. |
+
+The supported `serviceProperties` are specific to each output format. Consult the [List output formats](#list-output-formats)
+documentation for more information.
+
+An example data configuration object that exports the data in CSV form with a header row and compresses
+the result with XZ compression looks like this:
+
+```json
+{
+  "serviceIdentifier": "net.solarnetwork.central.datum.export.standard.CsvDatumExportOutputFormatService",
+  "compressionTypeKey": "x",
+  "serviceProperties": {
+    "includeHeader": true
+  }
+}
+```
+
+## Ad hoc destination configuration
+
+The `destinationConfiguration` request property defines where to export the data to. The supported
+destinations are available via the [List destinations](#list-destinations) endpoint.
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `serviceIdentifier` | string | The `id` of any supported [destination](#list-destinations). |
+| `serviceProperties` | object | An optional object of setting keys and associated values to apply on the selected destination. |
+
+The supported `serviceProperties` are specific to each destination. Consult the [List destinations](#list-destinations)
+documentation for more information.
+
+An example data configuration object that exports the data to S3 at `/my-bucket/data-exports` looks like this:
+
+```json
+{
+  "serviceIdentifier": "net.solarnetwork.central.datum.export.dest.s3.S3DatumExportDestinationService",
+  "serviceProperties": {
+    "path": "s3-us-west-2.amazonaws.com/my-bucket/data-exports",
+    "accessKey": "mRWO6qzn57AFfIq0Qo60zyD3",
+    "secretKey": "{SSHA-256}CXZ3Rz5botMSZi4AOyKgxoJr8OoCw==",
+    "filenameTemplate": "adhoc-data-export-{date}.{ext}"
+  }
+}
+```
 
 ## Submit ad hoc export tasks response
 
@@ -310,6 +383,9 @@ SolarNetwork supports the following destinations:
 | [S3](#s3-destination) | Upload the export result to any AWS S3 compatible server. |
 
 ## S3 destination
+
+| ID | `net.solarnetwork.central.datum.export.dest.s3.S3DatumExportDestinationService` |
+| :-- | :--- |
 
 The S3 destination uploads the export result to [AWS S3](https://aws.amazon.com/s3/) (or any compatible service).
 It supports the following settings:
