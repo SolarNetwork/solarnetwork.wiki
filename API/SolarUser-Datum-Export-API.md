@@ -88,11 +88,10 @@ The response contains a list of ac hoc export tasks. Tasks have the following pr
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
+| `id` | string | A unique identifier assigned by SolarNetwork. |
 | `userId` | number | The ID of the user that owns the task. |
-| `exportDate` | string | The task export date, in `YYYY-MM-dd HH:mm:ss.SSS'Z'` format, in the UTC time zone. |
 | `scheduleTypeKey` | string | Will always be the value `a` for _ad hoc_. |
 | `created` | string | The date the task was submitted, in `YYYY-MM-dd HH:mm:ss.SSS'Z'` format, in the UTC time zone. |
-| `taskId` | string | A unique identifier assigned by SolarNetwork. |
 | `config` | object | The export configuration object. |
 | `task` | object | An export task execution object. |
 
@@ -103,11 +102,10 @@ An example response looks like:
   "success": true,
   "data": [
     {
+      "id": "0968234c-0c6e-4a14-8e7b-9148f7e41080",
       "userId": 7,
-      "exportDate": "2019-01-31 21:36:33.723Z",
       "scheduleTypeKey": "a",
       "created": "2019-01-31 21:36:33.750Z",
-      "taskId": "0968234c-0c6e-4a14-8e7b-9148f7e41080",
       "config": {
         "name": "Ad hoc: 2019-01-31T21:36:33+00:00",
         "dataConfiguration": {
