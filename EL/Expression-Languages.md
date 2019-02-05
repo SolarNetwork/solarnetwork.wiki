@@ -1,0 +1,8 @@
+Some SolarNetwork services allow for _expressions_ to be defined, so custom logic can be used.
+For example, some SolarNode datum source plugins allow expressions to be configured so data properties
+can be derived from other data captured from devices. Different expression languages can be used,
+so this page describes the languages supported by SolarNetwork.
+
+# Spel - Spring Expression Language
+
+The [Spel](Spring-Expression-Language) language is the default language used in SolarNetwork.
