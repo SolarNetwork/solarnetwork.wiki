@@ -133,6 +133,14 @@ of a S3 Setup package. It supports the following parameters:
 </table>
 
 
+# Datum auxiliary type
+
+This enumeration defines the possible types for datum auxiliary records.
+
+| Name | Description |
+| :--- | :---        |
+| `Reset` | A device has been reset or replaced. This is used to transition a datum source when equipment is replaced or reset. |
+
 # Datum export task state type
 
 This enumeration defines the possible states a datum export task can be in. Each state has both a

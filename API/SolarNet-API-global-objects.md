@@ -40,7 +40,8 @@ Normally you won't have to deal with these classifications, however, as
 SolarNetwork hides them when returning datum data through the SolarQuery API.
 You might come across them in some SolarNode plugins that allow configuring
 dynamic sample properties to collect, when SolarNode can't implicitly know which
-classification to use.
+classification to use. Some APIs do, however, require fully classified sample objects,
+like those dealing with [datum auxiliary](#datum-auxiliary) objects.
 
 ## Standard property names
 
@@ -78,6 +79,52 @@ using when appropriate.
 | `temp`        | C     | `i`      | A temperature, in degrees Celsius.                                   |
 | `visibility`  | m     | `i`      | A visibility distance, in meters.                                    |
 
+
+# Datum auxiliary
+
+Datum auxiliary records represent special events that occur at a specific point in time for a
+specific node and datum source. The record contains a `final` property that holds the final data
+associated with the datum source at the event date, and a `start` property that holds the starting
+data. These records are used by some SolarQuery API methods when calculating differences in a datum
+source between two points in time.
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `nodeId` | number | The node ID. |
+| `sourceId` | string | The source ID. |
+| `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
+| `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `final` | object | A [general datum sample](#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
+| `start` | object | A [general datum sample](#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
+
+**Note** that both the `final` and `start` [general datum sample](#general-datum-sample) objects currently support only the accumulating (`a`) property set.
+
+Here's an example datum auxiliary object used for a `Reset` event, where a meter was replaced so that
+the energy reading went from `12345789` in the old meter to `123` in the new meter, expressed as JSON:
+
+```json
+{
+  "success": true,
+  "data": {
+    "created": "2019-02-06 18:35:50.943Z",
+    "nodeId": 11,
+    "sourceId": "Foo",
+    "type": "Reset",
+    "updated": "2019-02-06 18:35:51.165Z",
+    "final": {
+      "a": {
+        "wattHours": 123456789
+      }
+    },
+    "start": {
+      "a": {
+        "wattHours": 123
+      }
+    }
+  }
+}
+```
 
 # Metadata
 

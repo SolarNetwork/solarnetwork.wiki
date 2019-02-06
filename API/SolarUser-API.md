@@ -9,6 +9,10 @@ authentication tokens.
 | Verb | Endpoint | Description |
 |------|----------|-------------|
 | `POST` | [`/associate.{json,xml}`](#associate-node) | Accept a SolarNode invitation and associate the node with SolarNetwork. |
+| `GET` | [`/datum/auxiliary`](#datum-auxiliary-list) | List datum auxiliary records. |
+| `POST` | [`/datum/auxiliary`](#datum-auxiliary-store) | Add or update datum auxiliary records. |
+| `GET` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-view) | View a specific datum auxiliary record. |
+| `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
 | `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
 | `POST` | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
@@ -58,6 +62,177 @@ An example XML response looks like:
   >
 </NetworkAssociationDetails>
 ```
+
+
+# Datum auxiliary list
+
+This method returns datum auxiliary records. Datum auxiliary records represent special events that
+occur at a specific point in time for a specific node and datum source.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+| GET | `/api/v1/sec/datum/auxiliary` |
+| :-- | :-- |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `nodeId` | The ID of a single node. |
+| `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
+
+Datum auxiliary list queries support the following [sort query
+parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `node`
+ * `source`
+ * `updated`
+
+## Datum auxiliary list response
+
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
+with the following properties returned for each result datum auxiliary object:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `nodeId` | number | The node ID. |
+| `sourceId` | string | The source ID. |
+| `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
+| `localDate` | string | The creation date of the record, in a `YYYY-MM-dd` pattern in the node's local time zone. |
+| `localTime` | string | The creation time of the record, in a `HH:mm` pattern in the node's local time zone. |
+| `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `final` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
+| `start` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
+
+**Note** that the `final` general datum sample will be augmented with two tags: `final` and the
+record's `type` value. Similarly the `start` general datum sample will be augmented with two tags:
+`start` and the record's `type` value.
+
+An example response object looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 1,
+    "startingOffset": 0,
+    "returnedResultCount": 1,
+    "results": [
+      {
+        "created": "2019-02-06 18:37:28.244Z",
+        "nodeId": 11,
+        "sourceId": "Foo",
+        "type": "Reset",
+        "localDate": "2019-02-07",
+        "localTime": "07:37",
+        "updated": "2019-02-06 18:37:28.437Z",
+        "final": {
+          "a": {
+            "wattHours": 12345
+          },
+          "t": [
+            "final",
+            "Reset"
+          ]
+        },
+        "start": {
+          "a": {
+            "wattHours": 123
+          },
+          "t": [
+            "start",
+            "Reset"
+          ]
+        }
+      }
+    ]
+  }
+}
+```
+
+
+# Datum auxiliary store
+
+This method adds or updates [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary).
+Datum auxiliary records represent special events that occur at a specific point in time for a
+specific node and datum source.
+
+| POST | `/api/v1/sec/datum/auxiliary` |
+| :-- | :-- |
+
+This method accepts a `JSON` encoded [datum auxiliary
+records](SolarNet-API-global-objects#datum-auxiliary) object as the request content. It returns a
+simple `success` flag.
+
+
+# Datum auxiliary view
+
+This method retrieves a single [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary)
+based on its primary key components.
+
+| GET | `/api/v1/sec/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}` |
+| :-- | :-- |
+| `type` | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
+| `nodeId` | The node ID. |
+| `date` | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` or `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'` format in the UTC time zone. The literal `Z` suffix is optional. |
+| `sourceId` | The source ID. |
+
+This method can also be called using query parameters instead of path variables, for example
+`/datum/auxiliary?type={type}&nodeId={nodeId}&date={date}&sourceId={sourceId}`. Calling this
+method using request parameters is required if `{sourceId}` has any `/` characters in it.
+
+**Note** that the `final` general datum sample will be augmented with two tags: `final` and the
+record's `type` value. Similarly the `start` general datum sample will be augmented with two tags:
+`start` and the record's `type` value.
+
+An example response object looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "created": "2019-02-06 18:35:50.943Z",
+    "nodeId": 11,
+    "sourceId": "Foo",
+    "type": "Reset",
+    "updated": "2019-02-06 18:35:51.165Z",
+    "final": {
+      "a": {
+        "wattHours": 12345
+      },
+      "t": [
+        "final",
+        "Reset"
+      ]
+    },
+    "start": {
+      "a": {
+        "wattHours": 123
+      },
+      "t": [
+        "start",
+        "Reset"
+      ]
+    }
+  }
+}
+```
+
+
+# Datum auxiliary delete
+
+| DELETE | `/api/v1/sec/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}` |
+| :-- | :-- |
+| `type` | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
+| `nodeId` | The node ID. |
+| `date` | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` or `yyyy-MM-dd'T'HH:mm:ss.SSS'Z'` format in the UTC time zone. The literal `Z` suffix is optional. |
+| `sourceId` | The source ID. |
+
+This method can also be called using query parameters instead of path variables, for example
+`/datum/auxiliary?type={type}&nodeId={nodeId}&date={date}&sourceId={sourceId}`. Calling this
+method using request parameters is required if `{sourceId}` has any `/` characters in it.
 
 
 # List nodes
