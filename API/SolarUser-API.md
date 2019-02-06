@@ -66,8 +66,9 @@ An example XML response looks like:
 
 # Datum auxiliary list
 
-This method returns datum auxiliary records. Datum auxiliary records represent special events that
-occur at a specific point in time for a specific node and datum source.
+This method returns [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary). Datum
+auxiliary records represent special events that occur at a specific point in time for a specific
+node and datum source.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
