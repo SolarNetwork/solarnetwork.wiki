@@ -131,7 +131,7 @@ the energy reading went from `12345789` in the old meter to `123` in the new met
 It helps to think of datum auxiliary records as part of the stream of data represented by their
 associated datum source. Imagine a datum stream where a meter is replaced. There will be a gap in
 time between meter readings while the meter is removed and then replaced, and the readings drop back
-to nearly zero one readings are captured from the new meter. This scenario would like this:
+to nearly zero once readings are captured again from the new meter. This scenario would like this:
 
 | Date | Reading (wH) | Difference Prev |
 |:-----|-------------:|----------------:|
