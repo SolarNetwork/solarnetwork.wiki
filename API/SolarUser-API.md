@@ -104,6 +104,7 @@ with the following properties returned for each result datum auxiliary object:
 | `localDate` | string | The creation date of the record, in a `YYYY-MM-dd` pattern in the node's local time zone. |
 | `localTime` | string | The creation time of the record, in a `HH:mm` pattern in the node's local time zone. |
 | `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `notes` | string | A comment to include that describes the event record. |
 | `final` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
 | `start` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
 
@@ -129,6 +130,7 @@ An example response object looks like this:
         "localDate": "2019-02-07",
         "localTime": "07:37",
         "updated": "2019-02-06 18:37:28.437Z",
+        "notes": "Meter replaced.",
         "final": {
           "a": {
             "wattHours": 12345

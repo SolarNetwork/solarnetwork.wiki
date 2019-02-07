@@ -95,6 +95,7 @@ source between two points in time.
 | `sourceId` | string | The source ID. |
 | `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
 | `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `notes` | string | A comment to include that describes the event record. |
 | `final` | object | A [general datum sample](#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
 | `start` | object | A [general datum sample](#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
 
@@ -112,6 +113,7 @@ the energy reading went from `12345789` in the old meter to `123` in the new met
     "sourceId": "Foo",
     "type": "Reset",
     "updated": "2019-02-06 18:35:51.165Z",
+    "notes": "Meter replaced.",
     "final": {
       "a": {
         "wattHours": 123456789
