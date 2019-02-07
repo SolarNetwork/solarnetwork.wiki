@@ -126,6 +126,56 @@ the energy reading went from `12345789` in the old meter to `123` in the new met
 }
 ```
 
+## Datum auxiliary within datum stream
+
+It helps to think of datum auxiliary records as part of the stream of data represented by their
+associated datum source. Imagine a datum stream where a meter is replaced. There will be a gap in
+time between meter readings while the meter is removed and then replaced, and the readings drop back
+to nearly zero one readings are captured from the new meter. This scenario would like this:
+
+| Date | Reading (wH) | Difference Prev |
+|:-----|-------------:|----------------:|
+| 2014-03-01 19:53:17 | 5631504 | 0 |
+| 2014-03-01 19:53:18 | 5631518 | 14 |
+| 2014-03-01 21:02:30 | 44555 | -5586963 |
+| 2014-03-01 19:53:18 | 44567 | 12 |
+
+If we want to know the overall amount of energy reported by this meter, adding the **Difference
+Prev** column yields
+
+```
+0 + 14 - 5,586,963 + 12 = -5,586,937 wH
+```
+
+This is obviously not correct. Let's add a datum auxiliary record for the meter replacement, like
+this:
+
+| Date | Final Reading (wH) | Starting Reading (wH) |
+|:-----|-------------:|----------------:|
+| 2014-03-01 20:00:00 | 5632000 | 0 |
+
+Now we can merge that record with the original datum stream, resulting in a "split" stream:
+
+| Date | Reading (wH) | Difference Prev |
+|:-----|-------------:|----------------:|
+| 2014-03-01 19:53:17 | 5631504 | 0 |
+| 2014-03-01 19:53:18 | 5631518 | 14 |
+| 2014-03-01 20:00:00 | 5632000 | 496 |
+
+| Date | Reading (wH) | Difference Prev |
+|:-----|-------------:|----------------:|
+| 2014-03-01 20:00:00 | 0 | 0 |
+| 2014-03-01 21:02:30 | 44555 | 44555 |
+| 2014-03-01 19:53:18 | 44567 | 12 |
+
+Adding up the **Difference Prev** column of both portions of the split stream yields 
+
+```
+0 + 14 + 496 + 0 + 44,555 + 12 = 45,077 wH
+```
+
+That is a much better answer.
+
 # Metadata
 
 In SolarNetwork metadata can be associated with the following items:
