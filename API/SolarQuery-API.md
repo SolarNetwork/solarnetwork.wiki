@@ -395,6 +395,11 @@ based on just those found datum. This is akin to taking a meter reading at the s
 and end of a billing cycle, where the change for the bill is the difference between the
 two readings.
 
+This method will use any `Reset` type [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary)
+that match the given search criteria, and calculate the overall difference taking those into account.
+The [datum stream example](SolarNet-API-global-objects#datum-auxiliary-within-datum-stream) helps visualize
+how the `Reset` records are used to calculate the reading differences in the same way used by this method.
+
 | GET | `/api/v1/{pub,sec}/datum/reading` |
 | :-- | :-- |
 | `readingType` | The type of reading to perform. See [below](#datum-reading-types) for possible values. |
