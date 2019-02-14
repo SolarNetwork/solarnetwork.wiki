@@ -327,7 +327,7 @@ properties of the datum being queried.
 | :-- | :-- |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
-| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
@@ -393,7 +393,7 @@ in data if the difference in time between two raw datum is too large. This endpo
 will look for datum as close as possible to the requested dates, and then produce a result
 based on just those found datum. This is akin to taking a meter reading at the start
 and end of a billing cycle, where the change for the bill is the difference between the
-two readings.
+two readings. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info.
 
 This method will use any `Reset` type [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary)
 that match the given search criteria, and calculate the overall difference taking those into account.
@@ -407,6 +407,7 @@ how the `Reset` records are used to calculate the reading differences in the sam
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If provided, then individual aggregate results covering the time range between the start/end dates will be returned, instead of just one result for the overall range. Only `Hour`, `Day`, and `Month` values are supported. Only the `Difference` reading type is supported. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
@@ -417,6 +418,7 @@ how the `Reset` records are used to calculate the reading differences in the sam
 
  * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For
    example, providing `localStartDate` and `endDate` parameters is not supported.
+ * When `aggregation` is provided, results for the specified aggregation are returned. For example, if the date range is specified as `2000-01-01` to `2001-01-01` and `Month` aggregation is used, 12 results will be returned _per node and source combination_, one for each month. Each month's results shows the reading values for just that month.
 
 ## Datum reading types
 
