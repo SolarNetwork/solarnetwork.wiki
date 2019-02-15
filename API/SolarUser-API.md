@@ -673,7 +673,7 @@ The response contains no data.
 
 # Get node metadata
 
-This endpoint works like the [SolarQuery Get node metadata](SolarQuery#get-node-metadata)
+This endpoint works like the [SolarQuery Get node metadata](SolarQuery-API#get-node-metadata)
 endpoint, and returns the metadata for a single node.
 
 <table>
