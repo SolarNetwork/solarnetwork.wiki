@@ -82,7 +82,8 @@ using when appropriate.
 | `dew`         | C     | `i`      | A dew point, in degrees Celsius.                                     |
 | `humidity`    | %     | `i`      | A relative humidity as an integer percentage (0 - 100).              |
 | `irradiance`  | W/m^2 | `i`      | Solar irradiance, in watt per meter squared.                         |
-| `sky`         | m     | `s`      | A textual description of the sky conditions, e.g. "clear", "cloudy". |
+| `sky`         |       | `s`      | A textual description of the sky conditions, e.g. "clear", "cloudy". |
+| `skies`       |       | `s`      | A bitmask of [standardized sky condition](#standard-sky-conditions) codes. |
 | `temp`        | C     | `i`      | A temperature, in degrees Celsius.                                   |
 | `visibility`  | m     | `i`      | A visibility distance, in meters.                                    |
 
@@ -103,6 +104,33 @@ devices being monitored by nodes:
 | `Disabled` | `6` | A disabled state. |
 | `Recovery` | `7` | A recovery state. |
 | `Override` | `8` | An overridden state. |
+
+
+# Standard sky conditions
+
+The following values represent a standarized set of sky conditions:
+
+| Name               | Code | Description |
+|:-------------------|-----:|:------------|
+| `Clear`            |  `1` | Clear sky. |
+| `ScatteredClouds`  |  `2` | Scattered/few clouds.  |
+| `Cloudy`           |  `3` | Mostly cloudy. |
+| `Fog`              |  `4` | Fog.  |
+| `Drizzle`          |  `5` | Drizzle/light rain. |
+| `ScatteredShowers` |  `6` | Very occasional/light rain. |
+| `Showers`          |  `7` | Occasional/light rain |
+| `Rain`             |  `8` | Mostly rain. |
+| `Hail`             |  `9` | Hail. |
+| `ScatteredSnow`    | `10` | Occasional/light snow. |
+| `Snow`             | `11` | Mostly snow. |
+| `Storm`            | `12` | Storm. |
+| `SevereStorm`      | `13` | Servere storm. |
+| `Thunder`          | `14` | Thunder/lightning storm. |
+| `Windy`            | `15` | Windy. |
+| `Hazy`             | `16` | Hazy. |
+| `Tornado`          | `17` | Tornado. |
+| `Hurricane`        | `18` | Hurricane. |
+| `Dusty`            | `19` | Dust/sand storm. |
 
 
 # Datum auxiliary
