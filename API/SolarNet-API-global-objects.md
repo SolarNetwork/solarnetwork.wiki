@@ -49,6 +49,13 @@ Although SolarNetwork allows for arbitrary property names in the datum samples
 it collects, there are several standard property names that you should consider
 using when appropriate.
 
+### Standard general properties
+
+| Property               | Units | Classif. | Description |
+|------------------------|-------|----------|-------------|
+| `opState`              |       | `s`      | A standardized [device operating state](#standard-device-operating-states) code. |
+| `opStates`             |       | `s`      | A bitmask of hardware-specific operating state code values. |
+
 ### Standard energy properties
 
 | Property               | Units | Classif. | Description                                                                                                      |
@@ -78,6 +85,24 @@ using when appropriate.
 | `sky`         | m     | `s`      | A textual description of the sky conditions, e.g. "clear", "cloudy". |
 | `temp`        | C     | `i`      | A temperature, in degrees Celsius.                                   |
 | `visibility`  | m     | `i`      | A visibility distance, in meters.                                    |
+
+
+# Standard device operating states
+
+The following values represent a standarized set of operating states for devices, typically
+devices being monitored by nodes:
+
+| Name | Code | Description |
+|------|------|-------------|
+| `Unknown`  | `0` | An unknown state. |
+| `Normal`   | `1` | Normal operating state. |
+| `Starting` | `2` | A startup/initializing state.  |
+| `Standby`  | `3` | A standby/low power state. |
+| `Shutdown` | `4` | A shutdown/off state.  |
+| `Fault`    | `5` | A faulty state. |
+| `Disabled` | `6` | A disabled state. |
+| `Recovery` | `7` | A recovery state. |
+| `Override` | `8` | An overridden state. |
 
 
 # Datum auxiliary
