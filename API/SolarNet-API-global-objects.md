@@ -188,7 +188,7 @@ associated datum source. Imagine a datum stream where a meter is replaced. There
 time between meter readings while the meter is removed and then replaced, and the readings drop back
 to nearly zero once readings are captured again from the new meter. This scenario would like this:
 
-| Date | Reading (wH) | Difference Prev |
+| Date | Reading (Wh) | Difference Prev |
 |:-----|-------------:|----------------:|
 | 2014-03-01 19:53:17 | 5631504 | 0 |
 | 2014-03-01 19:53:18 | 5631518 | 14 |
@@ -199,25 +199,25 @@ If we want to know the overall amount of energy reported by this meter, adding t
 Prev** column yields
 
 ```
-0 + 14 - 5,586,963 + 12 = -5,586,937 wH
+0 + 14 - 5,586,963 + 12 = -5,586,937 Wh
 ```
 
 This is obviously not correct. Let's add a datum auxiliary record for the meter replacement, like
 this:
 
-| Date | Final Reading (wH) | Starting Reading (wH) |
+| Date | Final Reading (Wh) | Starting Reading (Wh) |
 |:-----|-------------:|----------------:|
 | 2014-03-01 20:00:00 | 5632000 | 0 |
 
 Now we can merge that record with the original datum stream, resulting in a "split" stream:
 
-| Date | Reading (wH) | Difference Prev |
+| Date | Reading (Wh) | Difference Prev |
 |:-----|-------------:|----------------:|
 | 2014-03-01 19:53:17 | 5631504 | 0 |
 | 2014-03-01 19:53:18 | 5631518 | 14 |
 | 2014-03-01 20:00:00 | 5632000 | 496 |
 
-| Date | Reading (wH) | Difference Prev |
+| Date | Reading (Wh) | Difference Prev |
 |:-----|-------------:|----------------:|
 | 2014-03-01 20:00:00 | 0 | 0 |
 | 2014-03-01 21:02:30 | 44555 | 44555 |
@@ -226,7 +226,7 @@ Now we can merge that record with the original datum stream, resulting in a "spl
 Adding up the **Difference Prev** column of both portions of the split stream yields 
 
 ```
-0 + 14 + 496 + 0 + 44,555 + 12 = 45,077 wH
+0 + 14 + 496 + 0 + 44,555 + 12 = 45,077 Wh
 ```
 
 That is a much better answer.
