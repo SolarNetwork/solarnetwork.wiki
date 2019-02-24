@@ -42,7 +42,7 @@ required:
 |----------|------|-------------|
 | `sourceId` | String | The SolarNetwork source ID. |
 | `created` | Number | The datum date as milliseconds since the epoch, typically the time it was captured at. |
-| `samples` | Map | A [General Datum Sample](SolarNet-API-global-objects#General Datum Sample), including classifications. |
+| `samples` | Map | A [General Datum Sample](SolarNet-API-global-objects#general-datum-sample), including classifications. |
 
 Here's an example datum message, expressed as JSON:
 
