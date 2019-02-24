@@ -15,7 +15,7 @@ authentication. Here are the required MQTT connection properties:
 | Password | - | No password is used. |
 
 
-# Publishing: SolarNode datum
+# Datum messages
 
 Datum are posted via a MQTT topic that includes the node ID, according to this pattern:
 
@@ -40,8 +40,8 @@ required:
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `sourceId` | String | The SolarNetwork source ID. |
 | `created` | Number | The datum date as milliseconds since the epoch, typically the time it was captured at. |
+| `sourceId` | String | The SolarNetwork source ID. |
 | `samples` | Map | A [General Datum Sample](SolarNet-API-global-objects#general-datum-sample), including classifications. |
 
 Here's an example datum message, expressed as JSON:
@@ -65,6 +65,47 @@ Here's an example datum message, expressed as JSON:
       "wattHours": 2739874987928
     }
   }
+}
+```
+
+# Instruction acknowledgement messages
+
+Instruction acknowledgement messages are posted via a MQTT topic that includes the node ID, using this pattern:
+
+```
+node/N/instr
+```
+
+In that pattern, `N` is a _node ID_, which must match the value provided via the X.509 client
+certificate and MQTT Client ID.
+
+Example topics look like:
+
+```
+node/1/instr
+node/2/instr
+```
+
+## Instruction acknowledgement message format
+
+The instruction acknowledgement messages must be [CBOR][cbor] encoded indefinite-length maps. The following properties are
+required:
+
+| Property | Type | Description |
+|----------|------|-------------|
+| `__type__` | String | Must be the literal string `InstructionStatus`. |
+| `created` | Number | The datum date as milliseconds since the epoch, typically the time it was captured at. |
+| `instructionId` | Number | The instruction ID the node is posting acknowledgement to. |
+| `status` | String | An [instruction status](SolarUser-API-enumerated-types#node-instruction-state-type) value. |
+
+Here's an example instruction acknowledgement message, expressed as JSON:
+
+```json
+{
+  "__type__": "InstructionStatus",
+  "created": 1410064399000,
+  "instructionId": 34982379, 
+  "status": "Completed"
 }
 ```
 
