@@ -4,6 +4,7 @@
  * [SolarNetwork aggregation](SolarNet-aggregation)
  * [SolarFlux API](SolarFlux-API)
  * [SolarIn API](SolarIn-API)
+   * [SolarIn MQTT](SolarIn-MQTT)
  * [SolarQuery API](SolarQuery-API)
    * [SolarQuery enumerated types](SolarQuery-API-enumerated-types)
    * [SolarQuery global objects](SolarQuery-API-global-objects)

@@ -17,7 +17,7 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 
 [snf]: https://solarnetwork.org.nz/
 [solarin]: SolarIn-API
-[solarin-mqtt]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.mqtt
+[solarin-mqtt]: SolarIn-MQTT
 [solarflux]: SolarFlux-API
 [solarquery]: SolarQuery-API
 [solarquery-proxy]: SolarQuery-Caching-Proxy
