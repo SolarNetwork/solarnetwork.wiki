@@ -169,6 +169,10 @@ This method accepts a `JSON` encoded [datum auxiliary
 records](SolarNet-API-global-objects#datum-auxiliary) object as the request content. It returns a
 simple `success` flag.
 
+All datum auxiliary properties are mandatory except for `notes`. The `created`, `nodeId`, and
+`sourceId` properties uniquely identify the record, and any existing record based on those primary
+key values will be updated with the values provided on the request.
+
 
 # Datum auxiliary view
 
