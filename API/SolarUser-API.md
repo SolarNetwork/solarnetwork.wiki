@@ -166,7 +166,7 @@ specific node and datum source.
 | :-- | :-- |
 
 This method accepts a `JSON` encoded [datum auxiliary
-records](SolarNet-API-global-objects#datum-auxiliary) object as the request content. It returns a
+record](SolarNet-API-global-objects#datum-auxiliary) object as the request content. It returns a
 simple `success` flag.
 
 All datum auxiliary properties are mandatory except for `notes`. The `created`, `nodeId`, and
