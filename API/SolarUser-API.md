@@ -14,6 +14,8 @@ authentication tokens.
 | `GET` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-view) | View a specific datum auxiliary record. |
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
+| `GET` | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
+| `GET` | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
 | `POST` | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `GET` | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
@@ -63,6 +65,82 @@ An example XML response looks like:
 </NetworkAssociationDetails>
 ```
 
+
+
+# Create node certificate
+
+This method is for manually creating a new SolarNode certificate, without going through the normal
+invitation/association process. This is useful for integrating custom data collection applications with
+SolarNetwork that want to be able to post data, and thus require a certificate.
+
+| POST | `/api/v1/sec/nodes/create-cert` |
+| :-- | :-- |
+| `timeZone` |  A full time zone ID for the location of the node, e.g. `Pacific/Auckland`. |
+| `country` | A 2-character country code for the location of the node, e.g. `NZ`. |
+| `keystorePassword` | A password to use for the certificate private key. |
+
+## Create node certificate response
+
+The response will include details on the new node, most importantly its new unique ID. This ID can
+then be used to download the node's certificate using the [certificate download](#node-certificate-download)
+method.
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "created": "2019-02-27 18:34:16.550Z",
+    "requiresAuthorization": false,
+    "user": {
+      "id": 147,
+      "created": "2016-07-21 02:42:52.673Z",
+      "name": "Matt",
+      "email": "example@localhost",
+      "enabled": true,
+      "locationId": 11536819
+    },
+    "node": {
+      "id": 177,
+      "created": "2015-05-06 02:22:09.866Z",
+      "locationId": 11532079,
+      "timeZone": "Pacific/Auckland"
+    },
+    "certificate": {
+      "created": "2019-02-27 18:34:16.913Z",
+      "status": "v",
+      "requestId": "1a61eeda1a4ae637234adc0774904766",
+      "nodeId": 177,
+      "userId": 147
+    },
+    "userId": 147,
+    "nodeLocation": {
+      "id": 11532079,
+      "created": "2013-05-29 22:41:15.266Z",
+      "country": "NZ",
+      "timeZoneId": "Pacific/Auckland"
+    },
+    "idAndName": "177"
+  }
+}
+```
+
+# Node certificate download
+
+This method will return a [PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) keystore with a node's private key and signed certificate.
+The keystore is encrypted with the certificate password used when the node was created. SolarNetwork does not retain this password,
+so it is up to users/client applications to provide it when needed.
+
+| GET | `/api/v1/sec/nodes/cert/{nodeId}` |
+| :-- | :-- |
+| `nodeId` | The ID of the node to download the certificate of. |
+
+The response will include a `Content-Disposition` header with a suggested filename for the keystore, for example:
+
+```
+attachment; filename=solarnode-177.p12
+```
 
 # Datum auxiliary list
 
