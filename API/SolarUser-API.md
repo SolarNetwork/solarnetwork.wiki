@@ -186,6 +186,7 @@ with the following properties returned for each result datum auxiliary object:
 | `notes` | string | A comment to include that describes the event record. |
 | `final` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
 | `start` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
+| `meta`  | object | A [metadata](SolarNet-API-global-objects#metadata) object for client application use. |
 
 **Note** that the `final` general datum sample will be augmented with two tags: `final` and the
 record's `type` value. Similarly the `start` general datum sample will be augmented with two tags:
@@ -227,6 +228,11 @@ An example response object looks like this:
             "start",
             "Reset"
           ]
+        },
+        "meta": {
+          "m": {
+            "foo": "bar"
+          }
         }
       }
     ]
