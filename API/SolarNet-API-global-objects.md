@@ -2,6 +2,18 @@
 
 This page documents objects used throughout the SolarQuery, SolarIn, and SolarUser APIs.
 
+| Object | Description |
+|:-------|:------------|
+| [General datum sample](#general-datum-sample) | The basic time-stamped data structure collected by SolarNetwork. |
+| [Device operating states](#standard-device-operating-states) | Standarized device operating state enumeration. |
+| [Sky conditions](#standard-sky-conditions) | Standarized atmospheric sky conditions enumeration. |
+| [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
+| [Metadata](#metadata) | Common metadata structure associated with users, nodes, and data streams. |
+| [Metadata filter](#metadata-filter) | Common metadata search filter syntax. |
+| [Security policy](#security-policy) | Rules and constraints for security tokens. |
+| [Setting specifier](#setting-specifier) | API for UI metadata. |
+
+
 # General Datum Sample
 
 SolarNodes collect _timestamped datum samples_ and upload them to SolarNetwork. A datum sample
@@ -143,7 +155,7 @@ source between two points in time.
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
-| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. **Note** that when posting this value it must be specified as a **millisecond epoch** number value. |
 | `nodeId` | number | The node ID. |
 | `sourceId` | string | The source ID. |
 | `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
@@ -151,6 +163,7 @@ source between two points in time.
 | `notes` | string | A comment to include that describes the event record. |
 | `final` | object | A [general datum sample](#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
 | `start` | object | A [general datum sample](#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
+| `meta`  | object | An optional [metadata](#metadata) object for client application use. |
 
 **Note** that both the `final` and `start` [general datum sample](#general-datum-sample) objects currently support only the accumulating (`a`) property set.
 
@@ -175,6 +188,11 @@ the energy reading went from `12345789` in the old meter to `123` in the new met
     "start": {
       "a": {
         "wattHours": 123
+      }
+    },
+    "meta": {
+      "m": {
+        "foo": "bar"
       }
     }
   }
@@ -238,30 +256,20 @@ In SolarNetwork metadata can be associated with the following items:
  * users
  * nodes
  * node datum sources
+ * node datum auxiliary
 
 Metadata objects share a common structure across all these items:
 
-<table>
-	<tr>
-		<th><code>m</code></th>
-		<td>object</td>
-		<td>An arbitrary tree data structure. Traditionally this was meant to be used as a single-level key/value pair style object.</td>
-	</tr>
-	<tr>
-		<th><code>pm</code></th>
-		<td>object</td>
-		<td>An arbitrary tree of trees data structure. Traditionally this was meant to be used as a true multi-level tree of key/value pairs and values.</td>
-	</tr>
-	<tr>
-		<th><code>t</code></th>
-		<td>array of strings</td>
-		<td>An array of strings to be treated as a set of <em>tags</em>. Duplicate values are discarded.</td>
-	</tr>
-</table>
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `m`      | object | An arbitrary object data structure. Traditionally this was meant to be used as a single-level key/value pair style object. |
+| `pm`     | object | An arbitrary object of objects data structure. Traditionally this was meant to be used as a true multi-level tree of key/value pairs and values. |
+| `t`      | array | An array of strings to be treated as a set of _tags_. Duplicate values are discarded. |
 
-For each associated object type, typically unique ID, creation date, and modification date properties are also available. For example a _node_ metadata object includes a <code>nodeId</code> property.
+For each associated object type, typically unique ID, creation date, and modification date
+properties are also available. For example a _node_ metadata object includes a `nodeId` property.
 
-## Example
+## Metadata example
 
 Here's an example metadata object, expressed as JSON:
 
