@@ -11,6 +11,7 @@ authentication tokens.
 | `POST` | [`/associate.{json,xml}`](#associate-node) | Accept a SolarNode invitation and associate the node with SolarNetwork. |
 | `GET` | [`/datum/auxiliary`](#datum-auxiliary-list) | List datum auxiliary records. |
 | `POST` | [`/datum/auxiliary`](#datum-auxiliary-store) | Add or update datum auxiliary records. |
+| `POST` | [`/datum/auxiliary/move`](#datum-auxiliary-move) | Update and move an existing datum auxiliary record. |
 | `GET` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-view) | View a specific datum auxiliary record. |
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
@@ -251,6 +252,64 @@ All datum auxiliary properties are mandatory except for `notes`. The `type`, `no
 and `sourceId` properties uniquely identify the record, and any existing record based on those
 primary key values will be updated with the values provided on the request.
 
+**Note** that the `created` property must be specified as a **millisecond epoch** value.
+
+
+# Datum auxiliary move
+
+This method moves a record from one primary key to another, updating the other properties at the
+same time.
+
+| POST | `/api/v1/sec/datum/auxiliary/move` |
+| :-- | :-- |
+| `from` | Datum auxiliary primary key object to move, with `created`, `nodeId`, `sourceId`, and `type` properties. |
+| `to` | A full [datum auxiliary record](SolarNet-API-global-objects#datum-auxiliary), including the new primary key properties. |
+
+
+This method accepts a `JSON` encoded object with `from` and `to` objects representing the existing primary key
+to move and the new primary key and data to store.
+
+**Note** that the `created` properties in the `from` and `to` objects must be specified as
+**millisecond epoch** values.
+
+An example request body looks like this:
+
+```json
+{
+  "from": {
+    "created": 1393657200000,
+    "nodeId": "11",
+    "sourceId": "Main",
+    "type": "Reset"
+  },
+  "to": {
+    "created": 1551310811948,
+    "nodeId": "11",
+    "sourceId": "Foo",
+    "type": "Reset",
+    "final": {
+      "a": {
+        "wattHours": 12345
+      }
+    },
+    "start": {
+      "a": {
+        "wattHours": "123"
+      }
+    }
+  }
+}
+```
+
+The method returns a boolean `true` if a matching record was found and updated, or `false` if the `from`
+key was not found. An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": true
+}
+```
 
 # Datum auxiliary view
 
