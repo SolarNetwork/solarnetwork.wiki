@@ -4,20 +4,55 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 
 | Object | Description |
 |:-------|:------------|
-| [General datum sample](#general-datum-sample) | The basic time-stamped data structure collected by SolarNetwork. |
+| [Datum](#datum) | The fundamental time-stamped data structure collected by SolarNetwork. |
+| [Datum samples](#datum-samples) | The measurement fact data structure collected by SolarNetwork. |
+| [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
 | [Device operating states](#standard-device-operating-states) | Standarized device operating state enumeration. |
 | [Sky conditions](#standard-sky-conditions) | Standarized atmospheric sky conditions enumeration. |
-| [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
 | [Metadata](#metadata) | Common metadata structure associated with users, nodes, and data streams. |
 | [Metadata filter](#metadata-filter) | Common metadata search filter syntax. |
 | [Security policy](#security-policy) | Rules and constraints for security tokens. |
+| [Wildcard patterns](#wildcard-patterns) | Wildcard syntax used in security policies and various queries. |
 | [Setting specifier](#setting-specifier) | API for UI metadata. |
 
 
-# General Datum Sample
+# Datum
 
-SolarNodes collect _timestamped datum samples_ and upload them to SolarNetwork. A datum sample
-is a collection of named properties, for example:
+The _datum_ is the fundamental _time-stamped_ data structure collected by SolarNodes and stored in SolarNetwork.
+It has a flexible structure with the following core properties:
+
+| Property    | Type   | Description |
+|:------------|:-------|:------------|
+| `nodeId`    | number | A unique ID assigned to nodes by SolarNetwork. |
+| `sourceId`  | string | A node-unique identifier that defines a single stream of data from a specific source, up to 64 characters long. |
+| `created`   | date   | A time stamp of when the datum was collected, or the date the datum is associated with. |
+| `samples`   | [datum samples](#datum-samples) | The measurements. |
+
+A datum is uniquely identified by the three combined properties (`nodeId`, `sourceId`, `created`).
+
+## Datum source IDs
+
+Source IDs are arbitrary strings used to distinguish different sources of data within a single node.
+For example, a node might collect data from an energy meter on source ID `Meter` and a solar
+inverter on `Solar`. SolarNetwork does not place any restrictions on source ID values, other than a
+64-character limit. However, there is are some conventions used within SolarNetwork that are useful
+to follow, especially for larger deployment of nodes with many source IDs:
+
+ * Use as short as possible IDs, for example `Meter1` is better than `Schneider ION6200 Meter - Main Building`.
+ * Use a path-like structure to encode a logical hierarchy, in least specific to most specific
+   order. For example `/S1/B1/M1` could imply the first meter in the first building on the first site.
+ * Avoid using [wildcard](#wildcard-patterns) special characters.
+
+The path-like structure becomes useful in places where [wildcard patterns](#wildcard-patterns) are
+used, like [security policies](#security-policy) or [datum queries](SolarQuery-API#datum-list). It is 
+generally worthwhile to spend some time planning on a source ID scheme to use when starting a new 
+project with SolarNetwork.
+
+
+# Datum samples
+
+The [datum](#datum) object contains a _datum samples_ structure within it that holds the measurements
+obtained for a datum. A datum sample is a collection of named properties, for example:
 
 ```json
 {
@@ -161,11 +196,11 @@ source between two points in time.
 | `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
 | `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
 | `notes` | string | A comment to include that describes the event record. |
-| `final` | object | A [general datum sample](#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
-| `start` | object | A [general datum sample](#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
+| `final` | object | A [general datum sample](#datum-samples) representing the final data associated with the datum immediately before the `created` date. |
+| `start` | object | A [general datum sample](#datum-samples) representing the starting data associated with the datum at the `created` date. |
 | `meta`  | object | An optional [metadata](#metadata) object for client application use. |
 
-**Note** that both the `final` and `start` [general datum sample](#general-datum-sample) objects currently support only the accumulating (`a`) property set.
+**Note** that both the `final` and `start` [general datum sample](#datum-samples) objects currently support only the accumulating (`a`) property set.
 
 Here's an example datum auxiliary object used for a `Reset` event, where a meter was replaced so that
 the energy reading went from `12345789` in the old meter to `123` in the new meter, expressed as JSON:
@@ -475,28 +510,23 @@ Security policy objects can be associated with security tokens. A policy object 
 	</tr>
 </table>
 
-## Wildcard patterns
+# Wildcard patterns
 
-For policy items that support wildcard patterns, the property the pattern is compared to is treated like a URL path, using `/` as path delimiters. The text between the path delimiters are called _path segments_. The following special characters can be used in wildcard patterns:
+Wildcard patterns are used in places like security policies, metadata queries, and datum queries.
+The values a wildcard pattern is compared to are treated like URL paths, using `/` as path
+delimiters. The text between the path delimiters are called _path segments_. The following special
+characters can be used in wildcard patterns:
 
-<table>
-	<tr>
-		<th><code>?</code></th>
-		<td>Match a single character in a path segment.</td>
-	</tr>
-	<tr>
-		<th><code>*</code></th>
-		<td>Match zero or more characters in a single path segment.</td>
-	</tr>
-	<tr>
-		<th><code>**</code></th>
-		<td>Match zero or more path segments.</td>
-	</tr>
-</table>
+| Special | Description |
+|:--------|:------------|
+| `?`     | Match a single character in a path segment. |
+| `*`     | Match zero or more characters in a single path segment. |
+| `**`    | Match zero or more path segments. |
 
-### Example wildcard patterns
+## Wildcard pattern examples
 
-Here are some example source ID wildcard patterns and how they would be interpreted, using the following source IDs:
+Here are some example source ID wildcard patterns and how they would be interpreted, using the
+following source IDs:
 
  * `/power`
  * `/power/meter`
@@ -511,30 +541,16 @@ Here are some example source ID wildcard patterns and how they would be interpre
  * `/basement/tvroom/heater`
  * `/ground/dining/lights`
 
-<table>
-	<tr>
-		<th><code>/power/**</code></th>
-		<td>Would match <code>/power</code>, <code>/power/meter</code>, and <code>/power/meter/1</code>.</td>
-	</tr>
-	<tr>
-		<th><code>/power/*</code></th>
-		<td>Would match <code>/power/meter</code>.</td>
-	</tr>
-	<tr>
-		<th><code>/**/1</code></th>
-		<td>Would match <code>/power/meter/1</code> and <code>/switch/1</code>.</td>
-	</tr>
-	<tr>
-		<th><code>/**/lights</code></th>
-		<td>Would match <code>/basement/bedroom/lights</code>, <code>/basement/tvroom/lights</code>, and <code>/ground/dining/lights</code>.</td>
-	</tr>
-	<tr>
-		<th><code>/basement/**/lights</code></th>
-		<td>Would match <code>/basement/bedroom/lights</code>, <code>/basement/tvroom/lights</code>.</td>
-	</tr>
-</table>
+| Pattern               | Matches |
+|:----------------------|:--------|
+| `/power/**`           | `/power`, `/power/meter`, and `/power/meter/1` |
+| `/power/*`            | `/power/meter` |
+| `/**/1`               | `/power/meter/1` and `/switch/1` |
+| `/**/lights`          | `/basement/bedroom/lights`, `/basement/tvroom/lights`, and `/ground/dining/lights` |
+| `/basement/**/lights` | `/basement/bedroom/lights`, `/basement/tvroom/lights` |
 
-Here are some example metadata wildcard patterns and how they would be interpreted, using the following metadata object:
+Here are some example metadata wildcard patterns and how they would be interpreted, using the
+following metadata object:
 
 ```json
 {
@@ -563,24 +579,12 @@ Here are some example metadata wildcard patterns and how they would be interpret
 }
 ```
 
-<table>
-	<tr>
-		<th><code>/m/*</code></th>
-		<td>Would match <code>/m/building</code>, and <code>/m/room</code>.</td>
-	</tr>
-	<tr>
-		<th><code>/**</code></th>
-		<td>Would match all the metadata.</td>
-	</tr>
-	<tr>
-		<th><code>/pm/hours/*</code></th>
-		<td>Would match <code>/pm/hours/M-F</code> and <code>/pm/hours/Sa-Su</code>.</td>
-	</tr>
-	<tr>
-		<th><code>/**/building/**</code></th>
-		<td>Would match <code>/m/building</code>, <code>/pm/building/floors</code>, and <code>/pm/building/employees</code>.</td>
-	</tr>
-</table>
+| Pattern           | Matches |
+|:------------------|:--------|
+| `/m/*`            | `/m/building`, and `/m/room` |
+| `/**`             | everything |
+| `/pm/hours/*`     | `/pm/hours/M-F` and `/pm/hours/Sa-Su` |
+| `/**/building/**` | `/m/building`, `/pm/building/floors`, and `/pm/building/employees` |
 
 
 # Setting specifier

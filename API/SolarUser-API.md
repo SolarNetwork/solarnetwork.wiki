@@ -184,8 +184,8 @@ with the following properties returned for each result datum auxiliary object:
 | `localTime` | string | The creation time of the record, in a `HH:mm` pattern in the node's local time zone. |
 | `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
 | `notes` | string | A comment to include that describes the event record. |
-| `final` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the final data associated with the datum immediately before the `created` date. |
-| `start` | object | A [general datum sample](SolarNet-API-global-objects#general-datum-sample) representing the starting data associated with the datum at the `created` date. |
+| `final` | object | A [general datum sample](SolarNet-API-global-objects#datum-samples) representing the final data associated with the datum immediately before the `created` date. |
+| `start` | object | A [general datum sample](SolarNet-API-global-objects#datum-samples) representing the starting data associated with the datum at the `created` date. |
 | `meta`  | object | A [metadata](SolarNet-API-global-objects#metadata) object for client application use. |
 
 **Note** that the `final` general datum sample will be augmented with two tags: `final` and the

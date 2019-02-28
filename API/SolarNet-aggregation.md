@@ -5,7 +5,7 @@ SolarNet performs that aggregation.
 # Instantaneous vs. accumulating vs. status properties
 
 SolarNode datum are collected as [general datum
-sample](SolarNet-API-global-objects#general-datum-sample) objects, which have their properties
+sample](SolarNet-API-global-objects#datum-samples) objects, which have their properties
 grouped into these classifications:
 
 | Classification | Description | Example |
