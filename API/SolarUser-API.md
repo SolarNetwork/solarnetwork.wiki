@@ -258,7 +258,8 @@ All datum auxiliary properties are mandatory except for `notes`. The `type`, `no
 and `sourceId` properties uniquely identify the record, and any existing record based on those
 primary key values will be updated with the values provided on the request.
 
-**Note** that the `created` property must be specified as a **millisecond epoch** value.
+**Note** that the `created` property may be specified as a **millisecond epoch** value or using 
+a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone, where the final `Z` may be omitted.
 
 
 # Datum auxiliary move

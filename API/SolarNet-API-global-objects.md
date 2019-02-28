@@ -190,7 +190,7 @@ source between two points in time.
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
-| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. **Note** that when posting this value it must be specified as a **millisecond epoch** number value. |
+| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. **Note** that when posting this value may also be specified as a **millisecond epoch** number value. |
 | `nodeId` | number | The node ID. |
 | `sourceId` | string | The source ID. |
 | `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
