@@ -1,6 +1,6 @@
-# Debian 8 SolarNode SolarSSH setup
+# Debian SolarNode SolarSSH setup
 
-This guide describes how to manually add SolarSSH support to a Debian 8 based
+This guide describes how to manually add SolarSSH support to a Debian 8+ based
 SolarNode. This can be useful for updating older nodes that didn't have SolarSSH
 support already configured.
 
@@ -71,6 +71,19 @@ should look similar to this when complete:
 		/sbin/reboot, \
 		/bin/systemctl start solarssh@*, \
 		/bin/systemctl stop solarssh@*
+
+## Cleanup systemd timer
+
+Abandoned SolarSSH sessions can be automatically discarded via a systemd timer and associated
+service. Install the [`solarssh-cleaner.service`][cleaner-service] and
+[`solarssh-cleaner.timer`][cleaner-timer] units into `/lib/systemd/system`. Then enable the timer:
+
+	sudo cp solarssh-cleaner.service /lib/systemd/system/
+	sudo cp solarssh-cleaner.timer /lib/systemd/system/
+	sudo chmod 644 /lib/systemd/system/solarssh-cleaner.*
+	sudo systemctl daemon-reload
+	sudo systemctl enable solarssh-cleaner.timer
+	sudo systemctl start solarssh-cleaner.timer
 
 ## Establish trust with the SolarSSH server identity
 
@@ -148,3 +161,5 @@ that node.
  [node-framework]: https://sourceforge.net/projects/solarnetwork/files/node-framework/
  [ssh-plugin-dl]: https://data.solarnetwork.net/obr/solarnetwork/net/solarnetwork/node/net.solarnetwork.node.system.ssh/
  [solarssh-web]: https://data.solarnetwork.net/solarssh/?nodeId=123
+ [cleaner-service]: https://github.com/SolarNetwork/solarnetwork-build/blob/develop/solarnode-deploy/equinox/base/bin/solarssh-cleaner.service
+ [cleaner-timer]: https://github.com/SolarNetwork/solarnetwork-build/blob/develop/solarnode-deploy/equinox/base/bin/solarssh-cleaner.timer
