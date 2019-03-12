@@ -113,8 +113,10 @@ using when appropriate.
 | `dcVoltage`            | V     | `i`      | A DC electric potential reading, in volts.                                                                       |
 | `effectivePowerFactor` | VA    | `i`      | An effective power factor reading.                                                                               |
 | `frequency`            | Hz    | `i`      | An AC frequency, in hertz.                                                                                       |
+| `lineVoltage`          | V     | `i`      | An AC phase electric potential reading, between two phases, in volts.                                            |
+| `neutralCurrent`       | A     | `i`      | A neutral current reading, in amperes.                                                                           |
 | `phase`                |       | `s`      | An AC phase value, one of: PhaseA, PhaseB, PhaseC, Total.                                                        |
-| `phaseVoltage`         |       | `i`      | An AC phase electric potential reading, between two phases or between one phase and neutral, in volts.           |
+| `phaseVoltage`         |       | `i`      | An AC phase electric potential reading, one phase and neutral, in volts.                                         |
 | `powerFactor`          |       | `i`      | A power factor reading.                                                                                          |
 | `reactivePower`        | var   | `i`      | A reactive power reading, in reactive volt-amperes.                                                              |
 | `voltage`              | V     | `i`      | An electric potential reading, in volts.                                                                         |
