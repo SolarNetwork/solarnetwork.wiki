@@ -43,7 +43,7 @@ The following table describes some terms used throughout this document.
 		</tr>
 		<tr>
 			<td><code>UriEncode()</code></td>
-			<td>An encoding function that accepts a UTF-8 string argument and returns a copy where all characters other than A-Z, a-z, 0-9, <code>_</code>, <code>-</code>, <code>~</code>, and <code>.</code> are replaced by <code>%X</code>, where <code>X</code> is the hexidecimal number of the character's code point (see <a href="http://tools.ietf.org/html/rfc3986">RFC 3986</a>). For example, <code>UriEncode("Hello, world.")</code> results in <code>Hello%2C%20world.</code> <b>Note</b> these rules are stricter than what JavaScript's <code>encodeURIComponent()</code> method performs. See the <a href="https://github.com/SolarNetwork/sn-api-core-js/blob/cc12ba93eec84882042986c398bd5dd3f7abcfd7/src/net/authV2.js#L627-L633"><code>_encodeURIComponent()</code> example JavaScript function</a> that performs the required encoding.</td>
+			<td>An encoding function that accepts a UTF-8 string argument and returns a copy where all characters other than A-Z, a-z, 0-9, <code>_</code>, <code>-</code>, <code>~</code>, and <code>.</code> are replaced by <code>%X</code>, where <code>X</code> is the <b>upper case</b> hexidecimal number of the character's code point (see <a href="http://tools.ietf.org/html/rfc3986">RFC 3986</a>). For example, <code>UriEncode("Hello, world.")</code> results in <code>Hello%2C%20world.</code> <b>Note</b> these rules are stricter than what JavaScript's <code>encodeURIComponent()</code> method performs. See the <a href="https://github.com/SolarNetwork/sn-api-core-js/blob/cc12ba93eec84882042986c398bd5dd3f7abcfd7/src/net/authV2.js#L627-L633"><code>_encodeURIComponent()</code> example JavaScript function</a> that performs the required encoding.</td>
 		</tr>
 		<tr>
 			<td><code>Trim()</code></td>
@@ -51,7 +51,7 @@ The following table describes some terms used throughout this document.
 		</tr>
 		<tr>
 			<td><code>Hex()</code></td>
-			<td>A function that accepts an arbitrary array of bytes and returns an ASCII-encoded string where all bytes have been treated as unsigned values (0-255) and converted to hexidecimal string values (<code>00</code> - <code>FF</code>).</td>
+			<td>A function that accepts an arbitrary array of bytes and returns an ASCII-encoded string where all bytes have been treated as unsigned values (0-255) and converted to <b>lower case</b> hexidecimal string values (<code>00</code> - <code>ff</code>).</td>
 		</tr>
 		<tr>
 			<td><code>SHA256()</code></td>
