@@ -14,6 +14,7 @@ authentication tokens.
 | `POST` | [`/datum/auxiliary/move`](#datum-auxiliary-move) | Update and move an existing datum auxiliary record. |
 | `GET` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-view) | View a specific datum auxiliary record. |
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
+| `POST` | [`/datum/maint/agg/mark-stale`](#datum-maintenance-aggregates-mark-stale) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
 | `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
 | `GET` | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET` | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
@@ -384,6 +385,28 @@ An example response object looks like this:
 This method can also be called using query parameters instead of path variables, for example
 `/datum/auxiliary?type={type}&nodeId={nodeId}&date={date}&sourceId={sourceId}`. Calling this
 method using request parameters is required if `{sourceId}` has any `/` characters in it.
+
+
+# Datum maintenance aggregates mark stale
+
+This method will cause a range of aggregate datum data to be re-computed. Normally calling this method
+is not necessary, as SolarNetwork keeps aggregate datum data up-to-date automatically. In rare situations
+the aggregate data might become out-of-sync with the raw datum data. If that happens, this method should
+be used to cause the aggregate data to be re-computed.
+
+| POST | `/api/v1/sec/datum/maint/agg/mark-stale` |
+| :-- | :-- |
+| `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `nodeId` | The ID of a single node to use in the criteria. |
+| `nodeIds` | A comma-delimited list of node IDs to use in the criteria. This parameter may be also provided multiple times. |
+| `sourceId` | The ID of a single source to use in the criteria. |
+| `sourceIds` | A comma-delimited list of source IDs to use in the criteria. This parameter may also be provided multiple times. |
+| `startDate` | An **inclusive** starting date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+
+The node, source, and date range parameters must all be provided. Once invoked, SolarNetwork will re-compute
+the aggregate data matching the criteria at some point in the future. The amount of time it takes to completely
+re-compute the aggregate data depends on the amount of data matching the given criteria. Generally speaking,
+the larger the date range or more node/source IDs provided, the longer it will take.
 
 
 # List nodes
