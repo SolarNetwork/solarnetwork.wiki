@@ -6,24 +6,25 @@ authentication tokens.
 
 # Endpoints
 
-| Verb | Endpoint | Description |
-|------|----------|-------------|
-| `POST` | [`/associate.{json,xml}`](#associate-node) | Accept a SolarNode invitation and associate the node with SolarNetwork. |
-| `GET` | [`/datum/auxiliary`](#datum-auxiliary-list) | List datum auxiliary records. |
-| `POST` | [`/datum/auxiliary`](#datum-auxiliary-store) | Add or update datum auxiliary records. |
-| `POST` | [`/datum/auxiliary/move`](#datum-auxiliary-move) | Update and move an existing datum auxiliary record. |
-| `GET` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-view) | View a specific datum auxiliary record. |
+| Verb     | Endpoint | Description |
+|----------|----------|-------------|
+| `POST`   | [`/associate.{json,xml}`](#associate-node) | Accept a SolarNode invitation and associate the node with SolarNetwork. |
+| `GET`    | [`/datum/auxiliary`](#datum-auxiliary-list) | List datum auxiliary records. |
+| `POST`   | [`/datum/auxiliary`](#datum-auxiliary-store) | Add or update datum auxiliary records. |
+| `POST`   | [`/datum/auxiliary/move`](#datum-auxiliary-move) | Update and move an existing datum auxiliary record. |
+| `GET`    | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-view) | View a specific datum auxiliary record. |
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
-| `POST` | [`/datum/maint/agg/mark-stale`](#datum-maintenance-aggregates-mark-stale) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
-| `GET` | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
-| `GET` | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
-| `GET` | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
-| `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
-| `POST` | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
-| `GET` | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
-| `GET` | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
-| `GET` | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
-| `POST` | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
+| `GET`    | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-list) | List stale aggregate datum records. |
+| `POST`   | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-mark) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
+| `GET`    | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
+| `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
+| `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
+| `GET`    | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
+| `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
+| `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
+| `GET`    | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
+| `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
+| `POST`   | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
 
 # Associate node
 
@@ -387,19 +388,87 @@ This method can also be called using query parameters instead of path variables,
 method using request parameters is required if `{sourceId}` has any `/` characters in it.
 
 
-# Datum maintenance aggregates mark stale
+# Datum maintenance aggregates stale list
+
+This method returns stale aggregate datum records. These records represent "stale" aggregate datum periods. SolarNetwork
+automatically re-computes the aggregates represented by these records.
+
+| GET | `/api/v1/sec/datum/maint/agg/stale` |
+| :-- | :-- |
+| `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `nodeId` | The ID of a single node to use in the criteria. |
+| `nodeIds` | A comma-delimited list of node IDs to use in the criteria. This parameter may be also provided multiple times. |
+| `sourceId` | The ID of a single source to use in the criteria. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceIds` | A comma-delimited list of source IDs to use in the criteria. This parameter may also be provided multiple times. |
+| `startDate` | An **inclusive** starting date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `type` | The type of stale aggregate. One of `h`, `d`, or `m`, representing hour, day, and month aggregation levels. |
+
+A node ID parameter must all be provided at a minimum. This method supports [paged query
+parameters](SolarQuery-API-global-objects#paged-query-parameters). This method support the following
+[sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created` - the stale datum creation date
+ * `kind` - the stale aggregation kind: one of `h`, `d`, or `m`, representing hour, day, and month aggregation levels
+ * `node`
+ * `source`
+ * `start` - the stale datum aggregation date
+
+## Datum maintenance aggregates stale list response
+
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
+with the following properties returned for each result stale datum:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The stale datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `kind` | string | The aggregation kind: one of `h`, `d`, or `m`, representing hour, day, and month aggregation levels. |
+| `nodeId` | number | The node ID. |
+| `sourceId` | string | The source ID. |
+| `startDate` | string | The stale datum date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. This is the starting date of the period represented by `kind`. The period has an implicit end date of `startDate + kind`. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 2,
+    "startingOffset": 0,
+    "returnedResultCount": 2,
+    "results": [
+      {
+        "nodeId": 11,
+        "sourceId": "Main",
+        "startDate": "2019-04-10 12:00:00.000Z",
+        "kind": "d",
+        "created": "2019-04-11 02:46:15.176Z"
+      },
+      {
+        "nodeId": 11,
+        "sourceId": "Main",
+        "startDate": "2019-03-31 11:00:00.000Z",
+        "kind": "m",
+        "created": "2019-04-11 02:45:30.580Z"
+      }
+    ]
+  }
+}
+```
+
+
+# Datum maintenance aggregates stale mark
 
 This method will cause a range of aggregate datum data to be re-computed. Normally calling this method
 is not necessary, as SolarNetwork keeps aggregate datum data up-to-date automatically. In rare situations
 the aggregate data might become out-of-sync with the raw datum data. If that happens, this method should
 be used to cause the aggregate data to be re-computed.
 
-| POST | `/api/v1/sec/datum/maint/agg/mark-stale` |
+| POST | `/api/v1/sec/datum/maint/agg/stale` |
 | :-- | :-- |
 | `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `nodeId` | The ID of a single node to use in the criteria. |
 | `nodeIds` | A comma-delimited list of node IDs to use in the criteria. This parameter may be also provided multiple times. |
-| `sourceId` | The ID of a single source to use in the criteria. |
+| `sourceId` | The ID of a single source to use in the criteria. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
 | `sourceIds` | A comma-delimited list of source IDs to use in the criteria. This parameter may also be provided multiple times. |
 | `startDate` | An **inclusive** starting date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 
