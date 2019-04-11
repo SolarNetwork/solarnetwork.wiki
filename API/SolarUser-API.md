@@ -412,6 +412,8 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters). This method s
  * `node`
  * `source`
  * `start` - the stale datum aggregation date
+ 
+ The default sort order is *kind, node, source, start* all in ascending order.
 
 ## Datum maintenance aggregates stale list response
 
