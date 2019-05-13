@@ -1,7 +1,6 @@
 # Using YASDI in SolarNode
 
-SolarNode can make use of the SMA
-[YASDI](http://www.sma.de/en/products/monitoring-systems/yasdi.html) framework
+SolarNode can make use of the SMA [YASDI][YASDI] framework
 to communicate with SMA inverters. SolarNode provides a yasdi4j bundle
 (`net.solarnetwork.external.yasdi4j`) which uses JNI to access the yasdi dynamic
 library.
@@ -66,3 +65,41 @@ of `tmpfs` add an entry to `/etc/fstab` like this:
 	tmpfs     /run/shm  tmpfs     rw,nosuid,nodev,exec,relatime,size=50%    0    0
 
 The only difference here is the addition of the `exec` mount option.
+
+# Building yasdi
+
+On the Pi SolarNode, the following software must be installed to build yasdi:
+
+```sh
+$ sudo apt-get install gcc g++ libc-dev cmake make
+```
+
+Download the [YASDI][YASDI] source, and save to a suitable location. It is distributed as a zip 
+archive, e.g. `yasdi-1.8.1build9-src.zip`. Then
+
+```sh
+$ mkdir yasdi
+$ cd yasdi
+$ unzip ../yasdi-1.8.1build9-src.zip
+$ cd projects/generic-cmake
+$ mkdir build
+$ cd build
+$ cmake .. -DCMAKE_INSTALL_PREFIX:PATH=/usr
+$ make && make DESTDIR=$PWD/local install
+```
+
+## Package with `fpm`
+
+```sh
+$ fpm -s dir -t deb -m 'packaging@solarnetwork.org.nz' --vendor 'SolarNetwork Foundation' \
+	-n libyasdi -v 1.8.1-Build9 --description 'Shared libraries for SMA yasdi' \
+	--url https://www.sma.de/en/products/monitoring-control/yasdi.html -f -C local --deb-activate noawait \
+	usr/lib
+
+$ fpm -s dir -t deb -m 'packaging@solarnetwork.org.nz' --vendor 'SolarNetwork Foundation' \
+	-n yasdishell -v 1.8.1-Build9 --description 'Interactive shell for SMA inverters using libyasdi' \
+	--url https://www.sma.de/en/products/monitoring-control/yasdi.html -f -C local -d 'libyasdi (>= 1.8.1)' \
+	usr/bin
+```
+
+[YASDI]: https://www.sma.de/en/products/monitoring-control/yasdi.html
