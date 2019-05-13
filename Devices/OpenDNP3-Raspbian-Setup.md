@@ -24,6 +24,12 @@ environments have 1.0 available (`libssl1.0-dev` and `libssl1.0.2`, respectively
 $ sudo apt-get install git gcc g++ libc-dev cmake make patch libssl1.0.2 libssl1.0-dev maven
 ```
 
+**Note** on other Debian 9 systems, the `openjdk-8-jdk` package should be installed as well:
+
+```sh
+$ sudo apt-get install openjdk-8-jdk
+```
+
 ## Checkout source, switch to release tag
 
 Currently the stable release of OpenDNP3 is version **2.2.0**, so we'll use that:
@@ -42,8 +48,51 @@ First build the C++ libraries:
 $ mkdir -p build/linux-armhf
 $ cd build/linux-armhf
 $ cmake ../.. -DDNP3_JAVA=ON -DDNP3_TLS=ON -DDNP3_DECODER=ON \
-	-DJAVA_HOME=/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt -DCMAKE_INSTALL_PREFIX=/home/solar
+	-DJAVA_HOME=/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt \
+	-DCMAKE_INSTALL_PREFIX:PATH=/usr
+
+$ make && make DESTDIR=$PWD/local install
+[  6%] Built target openpal
+[ 12%] Built target asiopal
+[ 59%] Built target opendnp3
+[ 60%] Built target dnp3decode
+[ 67%] Built target asiodnp3
+[100%] Built target opendnp3java
+Install the project...
 ```
+
+## Package for S3 Setup
+
+Create a tarball for deploying with S3 Setup onto other nodes into the `~solar/lib` directory:
+
+```sh
+$ tar czf opendnp3-debian9-armhf-2.2.0.tgz -C local/usr lib
+```
+
+## Debian packaging
+
+Use `fpm` to package the library. To install `fpm`:
+
+```sh
+$ sudo apt-get install ruby ruby-dev build-essential
+$ sudo gem install --no-ri --no-rdoc fpm
+```
+
+To package:
+
+```sh
+$ fpm -s dir -t deb -m 'packaging@solarnetwork.org.nz' --vendor 'SolarNetwork Foundation' \
+	-n opendnp3 -v 2.2.0 --description 'Shared libraries for OpenDNP3' \
+	--url https://github.com/automatak/dnp3 -f -C local -d 'libssl1.0.2' --deb-activate noawait \
+	usr/lib
+
+$ fpm -s dir -t deb -m 'packaging@solarnetwork.org.nz' --vendor 'SolarNetwork Foundation' \
+	-n opendnp3-dev -v 2.2.0 --description 'Development headers for OpenDNP3' \
+	--url https://github.com/automatak/dnp3 -f -C local -d 'libssl1.0-dev' \
+	usr/include
+```
+
+## Build Java bindings
 
 Then build the Java bindings.
 
@@ -64,37 +113,11 @@ The files are built to `~solar/.m2/repository/com/automatak/dnp3/opendnp3-bindin
 the `opendnp3-bindings-2.2.0.jar` file is necessary. It does not natively support OSGi, however,
 so it has been wrapped into the [net.solarnetwork.external.opendnp3-bindings][sn-jbindings] bundle.
 
-## Install
-
-The following will installed the build libraries into `~solar/lib` and the header files (which we
-are not using) into `~solar/include`.
-
-```
-$ make install
-
-solar@solarnode:~/src/dnp3/build/linux-armhf$ make install
-[  6%] Built target openpal
-[ 12%] Built target asiopal
-[ 59%] Built target opendnp3
-[ 60%] Built target dnp3decode
-[ 67%] Built target asiodnp3
-[100%] Built target opendnp3java
-Install the project...
-```
-
-## Package for S3 Setup
-
-Now we create a tarball for deploying with S3 Setup onto other nodes:
-
-```sh
-$ cd ~
-$ tar czf opendnp3-debian9-armhf-2.2.0.tgz lib/libasio* lib/libdnp3* lib/libopendnp3* lib/libopenpal*
-```
-
 ## Runtime
 
 The OpenDNP3 libraries must be copied into the `~solar/lib` directory for any node wishing to use
-this software. Copy the tarball created previously to those nodes, SSH to that node as the `solar`
+this software, or have them installed into the normal OS library location like `/usr/lib`. 
+Copy the tarball created previously to those nodes, SSH to that node as the `solar`
 user, and extract it. Then make sure the `libssl1.0.2` package is installed:
 
 ```sh
