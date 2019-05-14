@@ -134,6 +134,14 @@ previously started via the <code>StartRemoteSsh</code> instruction. It contains
 the same parameters as <code>StartRemoteSsh</code>, so the connection can be
 uniquely identified by the parameters.
 
+## SystemReboot
+
+This instruction requests the node to reboot the device SolarNode is running on.
+
+## SystemRestart
+
+This instruction requests the node to restart the SolarNode service.
+
 ## UpdatePlatform
 
 This instruction is supported by the [S3 Setup][s3-setup] SolarNode plugin, and can
@@ -147,6 +155,18 @@ of a S3 Setup package. It supports the following parameters:
 		package should be installed.</td>
 	</tr>
 </table>
+
+## UpdateSetting
+
+This instruction requests the node to update a configurable runtime setting value. If the setting
+does not exist, it should be added.
+
+| Parameter | Description |
+| :-- | :-- |
+| `key` | The setting key to update. |
+| `type` | The optional setting type to update. |
+| `value` | The setting value. |
+| `flags` | The optional setting flags, as a bitmask. |
 
 
 # Datum auxiliary type
