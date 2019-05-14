@@ -78,6 +78,22 @@ parameters:
 	</tr>
 </table>
 
+## SetOperatingState
+
+This instruction requests the node to update the [operating state](SolarNet-API-global-objects#standard-device-operating-states)
+of a device. For example this can be used to turn a device on or off.
+
+| Parameter | Description |
+| :-- | :-- |
+| _control ID_ | The parameter name is the ID of the control to set the operating state on. Typically this is the same as the _source ID_ if a device. The value should be a valid device [operating state](SolarNet-API-global-objects#standard-device-operating-states) **code** or **name**. |
+
+For example, to set the state of `/power/inverter/1` to `Shutdown` (off), you'd include these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `/power/inverter/1` |
+| `parameters[0].value` | `Shutdown` |
+
 ## StartRemoteSsh
 
 This instruction requests the node to establish a SSH connection to a specific
