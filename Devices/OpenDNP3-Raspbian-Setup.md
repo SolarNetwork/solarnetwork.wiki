@@ -69,29 +69,6 @@ Create a tarball for deploying with S3 Setup onto other nodes into the `~solar/l
 $ tar czf opendnp3-debian9-armhf-2.2.0.tgz -C local/usr lib
 ```
 
-## Debian packaging
-
-Use `fpm` to package the library. To install `fpm`:
-
-```sh
-$ sudo apt-get install ruby ruby-dev build-essential
-$ sudo gem install --no-ri --no-rdoc fpm
-```
-
-To package:
-
-```sh
-$ fpm -s dir -t deb -m 'packaging@solarnetwork.org.nz' --vendor 'SolarNetwork Foundation' \
-	-n opendnp3 -v 2.2.0 --description 'Shared libraries for OpenDNP3' \
-	--url https://github.com/automatak/dnp3 -f -C local -d 'libssl1.0.2' --deb-activate noawait \
-	usr/lib
-
-$ fpm -s dir -t deb -m 'packaging@solarnetwork.org.nz' --vendor 'SolarNetwork Foundation' \
-	-n opendnp3-dev -v 2.2.0 --description 'Development headers for OpenDNP3' \
-	--url https://github.com/automatak/dnp3 -f -C local -d 'libssl1.0-dev' \
-	usr/include
-```
-
 ## Build Java bindings
 
 Then build the Java bindings.
@@ -115,8 +92,8 @@ so it has been wrapped into the [net.solarnetwork.external.opendnp3-bindings][sn
 
 ## Runtime
 
-The OpenDNP3 libraries must be copied into the `~solar/lib` directory for any node wishing to use
-this software, or have them installed into the normal OS library location like `/usr/lib`. 
+The OpenDNP3 libraries must be available to SolarNode. They can be copied into the `~solar/lib`
+directory, or have them installed into a standard OS library location like `/usr/lib`. 
 Copy the tarball created previously to those nodes, SSH to that node as the `solar`
 user, and extract it. Then make sure the `libssl1.0.2` package is installed:
 
@@ -137,3 +114,4 @@ The rule can be applied without restating via `sudo iptables-restore /etc/iptabl
 
 [opendnp3]: https://github.com/automatak/dnp3
 [sn-jbindings]: https://github.com/SolarNetwork/solarnetwork-external/tree/develop/net.solarnetwork.external.opendnp3-bindings
+[pkg-scripts]: https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/develop/packages/opendnp3/debian
