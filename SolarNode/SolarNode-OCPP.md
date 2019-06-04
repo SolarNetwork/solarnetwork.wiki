@@ -20,12 +20,11 @@ for the SolarNode to operate as an OCCP charging station.
 
 ## Software setup
 
-There are many SolarNode plugins that implement parts of the OCPP system. These
-are all named under the `net.solarnetwork.node.ocpp` namespace in the [SolarNode
-repository][sn-repo], such as the [core OCPP plugin][ocpp-plugin]. The OCPP v1.5
-SOAP binding is implemented in [its own plugin][ocpp-v15-soap-plugin]. A [RFID
-plugin][rfid-plugin] supports scanning the RFID cards via a [helper
-daemon][rfid-server].
+There are many SolarNode plugins that implement parts of the OCPP system. These are all named under
+the `net.solarnetwork.node.ocpp` namespace in the [SolarNode OCPP repository][sn-repo-ocpp], such as
+the [core OCPP plugin][ocpp-plugin]. The OCPP v1.5 SOAP binding is implemented in [its own
+plugin][ocpp-v15-soap-plugin]. A [RFID plugin][rfid-plugin] supports scanning the RFID cards via a
+[helper daemon][rfid-server].
 
 ## Charge box identity
 
@@ -172,14 +171,14 @@ scheme is provided by SolarNetwork. This handler can also be integrated into
 Java-based OCPP servers, such as [this example][steve-auth-handler] in the open
 source SteVe OCPP server.
 
-  [oca]: http://www.openchargealliance.org/
-  [ocpp-v15]: http://www.openchargealliance.org/protocols/ocpp/ocpp-15/
-  [sn-repo]: https://github.com/SolarNetwork/solarnetwork-node
-  [ocpp-plugin]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.ocpp
-  [ocpp-v15-soap-plugin]: https://github.com/SolarNetwork/solarnetwork-external/tree/master/net.solarnetwork.ocpp.client
-  [rfid-plugin]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid
-  [rfid-server]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid/def/rfid-reader
-  [soap-wsa-from-handler]: https://github.com/SolarNetwork/solarnetwork-external/blob/master/net.solarnetwork.ocpp.client/src/ocpp/v15/support/WSAddressingFromHandler.java
-  [soap-auth-handler]: https://github.com/SolarNetwork/solarnetwork-external/blob/master/net.solarnetwork.ocpp.client/src/ocpp/v15/support/HMACHandler.java
-  [steve-auth-handler]: https://github.com/SolarNetwork/steve/blob/hmac-sig/src/main/java/de/rwth/idsg/steve/config/OcppConfiguration.java#L76
-  [dom-normalize]: https://www.w3.org/2003/01/dom2-javadoc/org/w3c/dom/Node.html#normalize__
+[oca]: http://www.openchargealliance.org/
+[ocpp-v15]: http://www.openchargealliance.org/protocols/ocpp/ocpp-15/
+[sn-repo-ocpp]: https://github.com/SolarNetwork/solarnetwork-node-ocpp
+[ocpp-plugin]: https://github.com/SolarNetwork/solarnetwork-node-ocpp/tree/master/net.solarnetwork.node.ocpp
+[ocpp-v15-soap-plugin]: https://github.com/SolarNetwork/solarnetwork-external/tree/master/net.solarnetwork.ocpp.client
+[rfid-plugin]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid
+[rfid-server]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid/def/rfid-reader
+[soap-wsa-from-handler]: https://github.com/SolarNetwork/solarnetwork-external/blob/master/net.solarnetwork.ocpp.client/src/ocpp/v15/support/WSAddressingFromHandler.java
+[soap-auth-handler]: https://github.com/SolarNetwork/solarnetwork-external/blob/master/net.solarnetwork.ocpp.client/src/ocpp/v15/support/HMACHandler.java
+[steve-auth-handler]: https://github.com/SolarNetwork/steve/blob/hmac-sig/src/main/java/de/rwth/idsg/steve/config/OcppConfiguration.java#L76
+[dom-normalize]: https://www.w3.org/2003/01/dom2-javadoc/org/w3c/dom/Node.html#normalize__
