@@ -21,6 +21,7 @@ authentication tokens.
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `GET`    | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
+| `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
 | `GET`    | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
 | `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
@@ -558,68 +559,35 @@ An example response looks like:
 
 # Queue instruction
 
-This method queues an instruction for a SolarNode to execute at some point in
-the future.
+This method queues an instruction for a SolarNode to execute at some point in the future.
 
-See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type)
-for possible state types.
+See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for
+possible state types.
 
-## Queue instruction request
+| POST | `/api/v1/sec/instr/add/{topic}` |
+| :-- | :-- |
+| `topic` | The instruction to enqueue. This can be provided via a path parameter or as a query parameter. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
+| `nodeId` | The ID of a single node to pass the instruction to. |
+| `nodeIds` | A comma-delimited list of node IDs to pass the instruction do. This takes precedence over the `nodeId` parameter. This parameter may be also provided multiple times. **Note** that there will be one instruction queued for _each_ ID provided. |
+| `parameters[].name` | An indexed instruction parameter name, which is paired with a `parameters[].value` with the same index. Indices start at `0` and any number of `name` + `value` pairs may be included. For example the first parameter name would be written as `parameters[0].name`. |
+| `parameters[].value` | An indexed instruction parameter value, which must be paired with a `parameters[].name` with the same index. For example the first parameter value would be written as `parameters[0].value`. |
 
-<table>
-	<tr>
-		<th>POST</th>
-		<td>/api/v1/sec/instr/add</td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of the SolarNode to issue the instruction to.</td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A comma-delimited list of SolarNode IDs to issue the instruction to;
-		takes precedence over the <code>nodeId</code> parameter. <b>Note</b> that there
-		will be one instruction queued for <em>each</em> ID provided.</td>
-	</tr>
-	<tr>
-		<th><code>topic</code></th>
-		<td>The instruction to enqueue. See <a href="SolarUser-API-enumerated-types#node-instruction-topics">Node
-		instruction topics</a> for more information.</td>
-	</tr>
-	<tr>
-		<th><code>parameters[].name</code></th>
-		<td>An indexed named instruction parameter name, which must be paired with a <code>parameters[].value</code>
-		with the same index. Indices start at <code>0</code> and any number of <code>name</code> + <code>value</code>
-		pairs may be included. For example the first parameter name would be written as <code>parameters[0].name</code>.</td>
-	</tr>
-	<tr>
-		<th><code>parameters[].value</code></th>
-		<td>In indexed named instruction parameter value, which must be paired with a <code>parameters[].name</code>
-		with the same index. For example the first parameter value would be written as <code>parameters[0].value</code>.</td>
-	</tr>
-</table>
 
-### Queue instruction example requests
-
-Enqueue a `SetControlParameter` instruction for a single node `123` to set the
-value of control `/switch/1` to `1`:
+For example, to enqueue a `SetControlParameter` instruction for node `123` to set the value of control `/switch/1` to `1`:
 
 	/solaruser/api/v1/sec/instr/add?nodeId=123&topic=SetControlParameter&parameters%5B0%5D.name=/switch/1&parameters%5B0%5D.value=1
 
-Enqueue an `UpdatePlatform` instruction for a nodes `123` and `234` to update to platform version `000009`:
+To enqueue an `UpdatePlatform` instruction for nodes `123` and `234` to update to platform version `000009`:
 
 	/solaruser/api/v1/sec/instr/add?nodeIds=123,234&topic=UpdatePlatform&parameters%5B0%5D.name=Version&parameters%5B0%5D.value=000009
 
 ## Queue instruction response
 
-The response contains either a single instruction object, as detailed in [View
-instruction response object](#view-instruction-response) if the `nodeId`
-request parameter is used, or an array of instruction objects if the `nodeIds`
-request parameter is used.
+The response contains either a single instruction object—as detailed in [View instruction response
+object](#view-instruction-response)—if the `nodeId` request parameter is used, or an array of
+instruction objects if the `nodeIds` request parameter is used.
 
-### Queue instruction response examples
-
-Enqueue a single instruction (via a `nodeId` request parameter):
+For example, when the `nodeId` request parameter is used:
 
 ```json
 {
@@ -641,7 +609,7 @@ Enqueue a single instruction (via a `nodeId` request parameter):
 }
 ```
 
-Enqueue multiple instructions (via the `nodeIds` request parameter):
+When the `nodeIds` request parameter is used:
 
 ```json
 {
