@@ -1,4 +1,4 @@
-# Setting up OpenDNP3 on Raspbian (Debian 9)
+# Setting up OpenDNP3 on Raspbian
 
 This guide outlines how we setup [OpenDNP3][opendnp3] for use on Raspbian based SolarNodes.
 Currently Debian packages for OpenDNP3 are not available, so it needed to be compiled from source.
@@ -15,7 +15,11 @@ we'll be compiling directly on the node and this is a lot slower on the older Pi
 
 On the Pi SolarNode, the following software must be installed to build OpenDNP3:
 
-**Note** that the current official release, **2.2.0** will not compile with OpenSSL **1.1**. See
+```sh
+$ sudo apt-get install git gcc g++ libc-dev cmake make patch libssl1.1 libssl-dev maven
+```
+
+**Note** that the **2.2.0** release will not compile with OpenSSL **1.1**. See
 [#227](https://github.com/automatak/dnp3/issues/227) (but it does with 1.0). Both 1.0 and 1.1 are
 available in Debian 9, so it's just a matter of making sure both the compilation and runtime
 environments have 1.0 available (`libssl1.0-dev` and `libssl1.0.2`, respectively).
@@ -24,7 +28,8 @@ environments have 1.0 available (`libssl1.0-dev` and `libssl1.0.2`, respectively
 $ sudo apt-get install git gcc g++ libc-dev cmake make patch libssl1.0.2 libssl1.0-dev maven
 ```
 
-**Note** on other Debian 9 systems, the `openjdk-8-jdk` package should be installed as well:
+**Note** on other Debian systems, the `openjdk-8-jdk` (Debian 8) or `openjdk-11-jdk` (Debian 10)
+package should be installed as well:
 
 ```sh
 $ sudo apt-get install openjdk-8-jdk
@@ -35,8 +40,9 @@ $ sudo apt-get install openjdk-8-jdk
 Currently the stable release of OpenDNP3 is version **2.2.0**, so we'll use that:
 
 ```sh
-$ git clone --recursive https://github.com/automatak/dnp3.git
-$ cd dnp3
+$ git clone https://github.com/dnp3/opendnp3.git
+$ cd opendnp3
+$ git submodule update --init
 $ git checkout 2.2.0
 ```
 
@@ -45,8 +51,8 @@ $ git checkout 2.2.0
 First build the C++ libraries:
 
 ```sh
-$ mkdir -p build/linux-armhf
-$ cd build/linux-armhf
+$ mkdir -p build/native
+$ cd build/native
 $ cmake ../.. -DDNP3_JAVA=ON -DDNP3_TLS=ON -DDNP3_DECODER=ON \
 	-DJAVA_HOME=/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt \
 	-DCMAKE_INSTALL_PREFIX:PATH=/usr
@@ -59,6 +65,20 @@ $ make && make DESTDIR=$PWD/local install
 [ 67%] Built target asiodnp3
 [100%] Built target opendnp3java
 Install the project...
+```
+
+**Note** on other Debian systems, the `cmake` command would look more like:
+
+```sh
+# Debian 9
+cmake ../.. -DDNP3_JAVA=ON -DDNP3_TLS=ON -DDNP3_DECODER=ON \
+	-DJAVA_HOME=/usr/lib/jvm/java-8-openjdk-i386 \
+	-DCMAKE_INSTALL_PREFIX:PATH=/usr
+
+# or, Debian 10
+cmake ../.. -DDNP3_JAVA=ON -DDNP3_TLS=ON -DDNP3_DECODER=ON \
+	-DJAVA_HOME=/usr/lib/jvm/java-11-openjdk-i386 \
+	-DCMAKE_INSTALL_PREFIX:PATH=/usr
 ```
 
 ## Package for S3 Setup
@@ -83,10 +103,16 @@ $ cd ../../java
 
 # Manually fix IndexQualifierMode.java here if building 2.3.0-M01...
 
+# Manually fix the package version, if needed
+$ mvn versions:set -DnewVersion=2.3.2
+
+# May need to set JAVA_HOME
+$ export JAVA_HOME=/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt 
+
 $ mvn install
 ```
 
-The files are built to `~solar/.m2/repository/com/automatak/dnp3/opendnp3-bindings`. For SolarNode,
+The files are built to `~/.m2/repository/com/automatak/dnp3/opendnp3-bindings`. For SolarNode,
 the `opendnp3-bindings-2.2.0.jar` file is necessary. It does not natively support OSGi, however,
 so it has been wrapped into the [net.solarnetwork.external.opendnp3-bindings][sn-jbindings] bundle.
 
