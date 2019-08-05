@@ -31,7 +31,7 @@ instruction takes the following parameters:
 | :-- | :-- |
 | `OpMode` | An operational mode to deactivate. Any number of `OpMode` parameters can be provided to deactivate multiple modes. |
 
-For example, to disable an `inverters-off` mode, you'd include these parameters:
+For example, to disable an `inverters-off` mode, you would include these parameters:
 
 | Parameter | Value |
 | :-- | :-- |
@@ -57,7 +57,8 @@ midnight UTC, you would include these parameters:
 | :-- | :-- |
 | `parameters[0].name` | `OpMode` |
 | `parameters[0].value` | `inverters-off` |
-| `Expiration` | `1564617600000` |
+| `parameters[1].name` | `Expiration` |
+| `parameters[1].value` | `1564617600000` |
 
 ## RenewCertificate
 
