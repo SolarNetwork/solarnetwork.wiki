@@ -31,6 +31,12 @@ instruction takes the following parameters:
 | :-- | :-- |
 | `OpMode` | An operational mode to deactivate. Any number of `OpMode` parameters can be provided to deactivate multiple modes. |
 
+For example, to disable an `inverters-off` mode, you'd include these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `OpMode` |
+| `parameters[0].value` | `inverters-off` |
 
 ## EnableOperationalModes
 
@@ -44,6 +50,14 @@ This instruction takes the following parameters:
 | `OpMode` | An operational mode to activate. Any number of `OpMode` parameters can be provided to activate multiple modes. |
 | `Expiration` | An _optional_ date at which the modes should automatically be disabled, as milliseconds since the Unix epoch. If not provided the modes will remain active until deactivated via a `DisableOperationalModes` instruction. If an operational mode is already active, this value will **replace** any existing expiration date for that mode. |
 
+For example, to enable an `inverters-off` mode that automatically expires on August 1, 2019 at
+midnight UTC, you would include these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `OpMode` |
+| `parameters[0].value` | `inverters-off` |
+| `Expiration` | `1564617600000` |
 
 ## RenewCertificate
 
@@ -67,16 +81,10 @@ control name to manipulate and the *value* is the value to set the control to.
 For example, to set the `/power/switch/1` control to `1` you would include these
 parameters:
 
-<table>
-	<tr>
-		<th><code>parameters[0].name</code>
-		<td>/power/switch/1</td>
-	</tr>
-	<tr>
-		<th><code>parameters[0].value</code>
-		<td>1</td>
-	</tr>
-</table>
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `/power/switch/1` |
+| `parameters[0].value` | `1` |
 
 ## SetOperatingState
 
