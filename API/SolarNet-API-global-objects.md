@@ -381,8 +381,8 @@ The supported logic operators are:
 
 The _key path_ of each component in a metadata filter is a URL-like path starting at the root of the
 metadata object. Path separators represent descending into nested objects. A leading `/` is assumed,
-and can be omitted if desired. Using the example metadata object above, here are key key paths
-available:
+and can be omitted if desired. Using the [example metadata](#metadata-example) object above, here
+are key key paths available:
 
 | Key path            | Value |
 |:--------------------|:------|
@@ -403,7 +403,7 @@ matching.
 
 A special `**` path segment may be used in a key path, which represents 0 or more segments of any
 name. The last path segment may be specified as `*` which represents any property name. Here are
-some examples of wildcards using the same metadata example:
+some examples of wildcards using the same [example metadata](#metadata-example):
 
 | Key path         | Matching paths |
 |:-----------------|:---------------|
