@@ -179,7 +179,7 @@ When searching with a `metadataFilter` and multiple node IDs are found, **or**
 ```
 
 A **wildcard** pattern can be used to search for source IDs matching a [wildcard
-pattern](SolarNet-API-global-objects#metadata-filter). For example a URL like this would
+pattern](SolarNet-API-global-objects#wildcard-patterns). For example a URL like this would
 restrict the results to just those starting with `/power`:
 
 ```
@@ -232,8 +232,8 @@ then all node IDs owned by the issuer of the data token are returned.
 **Notes:**
 
  * Archived node IDs are not returned in the results.
- * This endpoint is similar to the [SolarUser /nodes](SolarUser-API#list-solarnodes)
-endpoint, but works with data security tokens.
+ * This endpoint is similar to the [SolarUser /nodes](SolarUser-API#list-nodes) endpoint, but works
+   with data security tokens.
 
 | GET | `/api/v1/sec/nodes` |
 | :-- | :--- |
