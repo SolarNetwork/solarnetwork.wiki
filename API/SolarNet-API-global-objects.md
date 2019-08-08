@@ -374,7 +374,7 @@ The supported logic operators are:
 | Operator | Description |
 |:---------|:------------|
 | `&`      | Logical "and" |
-| `|`      | Logical "or" |
+| `\|`      | Logical "or" |
 | `!`      | Logical negation, or "not" |
 
 ## Metadata filter key paths
