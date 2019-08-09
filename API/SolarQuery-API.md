@@ -43,8 +43,8 @@ associated **Accept** header values, are:
 | `GET` | [`/location/datum/meta/{locationId}`](#list-location-datum-metadata) | Get all location datum metadata for a location. |
 | `GET` | [`/location/datum/meta/{locationId}/{sourceId}`](#get-location-datum-metadata) | Get location datum metadata for a location and source. |
 | `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
-| `GET` | [`/nodes/meta`](#list-node-metadata) | Get metadata for one or more nodes. |
-| `GET` | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get metadata for a single node. |
+| `GET` | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
+| `GET` | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a single node. |
 | `GET` | [`/range/interval`](#reportable-interval) | Get the available date range for data sets. |
 | `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
 | `GET` | [`/users/meta/{userId}`](#get-user-metadata) | Get metadata for a single user. |
@@ -985,134 +985,135 @@ This endpoint allows deleting entire node datum metadata documents.
 | `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
-# Node metadata
+# Node metadata list
 
-Node [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a
-specific node ID and **no** source ID. It may be queried using the following endpoints.
-All returned metadata objects will include a `nodeId` property for the ID of the node the
-metadata is associated with.
+Node [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a specific node ID
+and **no** source ID. All returned metadata objects will include a `nodeId` property for the ID of
+the node the metadata is associated with.
 
-## List node metadata
-
-This endpoint returns node metadata for one or more nodes.
+This method returns node metadata for one or more nodes. This method supports [paged query
+parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
 | GET | `/api/v1/{pub,sec}/nodes/meta` |
 | :-- | :--- |
 | `nodeIds` | A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned. |
+| `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
 
-### List node metadata example response
+Node metadata list queries support the following [sort query
+parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `node`
+ * `updated`
+
+## Node metadata list response
 
 ```json
 {
-	"success": true,
-	"data": {
-	"results": [
-		{
-			"nodeId": 1,
-			"created": "2016-11-11 08:06:10.866Z",
-			"updated": "2016-11-13 21:40:08.015Z",
-			"m": {
-				"a": "1",
-				"b": "2"
-			},
-			"pm": {
-				"A": {
-					"a": "3",
-					"b": "4"
-				}
-			},
-			"t": [
-				"test",
-				"fun"
-			]
-		}
-	],
-	"totalResults": 1,
-	"startingOffset": 0,
-	"returnedResultCount": 1
-	}
+  "success": true,
+  "data": {
+  "results": [
+    {
+      "nodeId": 1,
+      "created": "2016-11-11 08:06:10.866Z",
+      "updated": "2016-11-13 21:40:08.015Z",
+      "m": {
+        "a": "1",
+        "b": "2"
+      },
+      "pm": {
+        "A": {
+          "a": "3",
+          "b": "4"
+        }
+      },
+      "t": [
+        "test",
+        "fun"
+      ]
+    }
+  ],
+  "totalResults": 1,
+  "startingOffset": 0,
+  "returnedResultCount": 1
+  }
 }
 ```
 
 
-## Get node metadata
+# Node metadata view
 
 This endpoint returns node metadata for a specific node.
 
 | GET | `/api/v1/{pub,sec}/nodes/meta/{nodeId}` |
 | :-- | :--- |
-| `nodeId` | The node IDs to get metadata for. |
+| `nodeId` | The node ID to get metadata for. |
 
-### Get node metadata example response
+## Node metadata view response
 
 ```json
 {
-	"success": true,
-	"data": {
-		"nodeId": 1,
-		"created": "2016-11-11 08:06:10.866Z",
-		"updated": "2016-11-13 21:40:08.015Z",
-		"m": {
-			"a": "1",
-			"b": "2"
-		},
-		"pm": {
-			"A": {
-				"a": "3",
-				"b": "4"
-			}
-		},
-		"t": [
-			"test",
-			"fun"
-		]
-	}
+  "success": true,
+  "data": {
+    "nodeId": 1,
+    "created": "2016-11-11 08:06:10.866Z",
+    "updated": "2016-11-13 21:40:08.015Z",
+    "m": {
+      "a": "1",
+      "b": "2"
+    },
+    "pm": {
+      "A": {
+        "a": "3",
+        "b": "4"
+      }
+    },
+    "t": [
+      "test",
+      "fun"
+    ]
+  }
 }
 ```
 
 
-# User metadata
+# User metadata view
 
-User [metadata](SolarNet-API-global-objects#metadata) may be queried using the
-following endpoints. All returned metadata objects will include a `userId`
-property for the ID of the user the metadata is associated with.
+User [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a SolarNetwork
+user account. All returned metadata objects will include a `userId` property for the ID of the user
+the metadata is associated with.
 
-**Note** that by default user metadata is not accessible. It can only be
-accessed with an appropriate user security token or a data security token with a
-`userMetadataPaths` [security
+**Note** that by default user metadata is not accessible. It can only be accessed with an
+appropriate user security token or a data security token with a `userMetadataPaths` [security
 policy](SolarNet-API-global-objects#security-policy) specified.
-
-## Get user metadata
 
 This endpoint returns a single user metadata.
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/sec/users/meta/{userId}</code></td>
-	</tr>
-</table>
+| GET | `/api/v1/{pub,sec}/users/meta/{userId}` |
+| :-- | :--- |
+| `userId` | The user ID to get metadata for. |
 
-### Get user metadata example response
+
+## User metadata view response
 
 ```json
 {
-	"success": true,
-	"data": {
-		"userId": 2,
-		"created": "2016-11-11 08:06:10.866Z",
-		"updated": "2016-11-13 21:40:08.015Z",
-		"m": {
-			"a": "6",
-			"b": "7"
-		},
-		"pm": {
-			"A": {
-				"a": "8",
-				"b": "9"
-			}
-		}
-	}
+  "success": true,
+  "data": {
+    "userId": 2,
+    "created": "2016-11-11 08:06:10.866Z",
+    "updated": "2016-11-13 21:40:08.015Z",
+    "m": {
+      "a": "6",
+      "b": "7"
+    },
+    "pm": {
+      "A": {
+        "a": "8",
+        "b": "9"
+      }
+    }
+  }
 }
 ```
 

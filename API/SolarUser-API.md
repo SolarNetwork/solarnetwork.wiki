@@ -19,7 +19,8 @@ authentication tokens.
 | `GET`    | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
-| `GET`    | [`/nodes/meta/{nodeId}`](#get-node-metadata) | Get the metadata associated with a specific node. |
+| `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
+| `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a single node. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
@@ -881,14 +882,13 @@ state types.
 The response contains no data.
 
 
-# Get node metadata
+# Node metadata list
 
-This endpoint works like the [SolarQuery Get node metadata](SolarQuery-API#get-node-metadata)
+This endpoint works like the [SolarQuery /nodes/meta](SolarQuery-API#node-metadata-list)
+endpoint, and returns the metadata for one or more nodes.
+
+
+# Node metadata view
+
+This endpoint works like the [SolarQuery /nodes/meta/{nodeId}](SolarQuery-API#node-metadata-view)
 endpoint, and returns the metadata for a single node.
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td>/api/v1/sec/nodes/meta/<code>{nodeId}</code></td>
-	</tr>
-</table>
