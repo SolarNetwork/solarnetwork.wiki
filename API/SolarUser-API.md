@@ -676,50 +676,16 @@ The response contains either a single instruction object (if the `id` request
 parameter is used) or an array of instruction objects (if the `ids` request
 parameter is used). Each instruction object contains the following properties:
 
-<table>
-	<tr>
-		<th>id</th>
-		<td>number</td>
-		<td>A unique ID assigned to the instruction.</td>
-	</tr>
-	<tr>
-		<th>created</th>
-		<td>string</td>
-		<td>The date the instruction was created, in <code>YYYY-MM-dd HH:mm:ss.SSSZ</code> format in GMT.</td>
-	</tr>
-	<tr>
-		<th>nodeId</th>
-		<td>number</td>
-		<td>The node ID the instruction applies to.</td>
-	</tr>
-	<tr>
-		<th>topic</th>
-		<td>string</td>
-		<td>The requested instruction topic.</td>
-	</tr>
-	<tr>
-		<th>instructionDate</th>
-		<td>string</td>
-		<td>The date of the instruction, in <code>YYYY-MM-dd HH:mm:ss.SSSZ</code> format in GMT.</td>
-	</tr>
-	<tr>
-		<th>state</th>
-		<td>string</td>
-		<td>The instruction state value.</td>
-	</tr>
-	<tr>
-		<th>parameters</th>
-		<td>array</td>
-		<td>An array of parameter objects, which all have <code>name</code> and <code>value</code> string properties.</td>
-	</tr>
-	<tr>
-		<th>resultParameters</th>
-		<td>object</td>
-		<td>Holds parameters reported back by the node that executed the instruction. It is a JSON object with arbitrary
-		string keys and associated values. Two standard keys are <code>code</code> to represent an error state and
-		<code>message</code> to represent a message, such as an error message.</td>
-	</tr>
-</table>
+| Property           | Type   | Description |
+|:-------------------|:-------|:------------|
+| `id`               | number | A unique ID assigned to the instruction. |
+| `created`          | string | The date the instruction was created, in `YYYY-MM-dd HH:mm:ss.SSSZ` format in GMT. |
+| `nodeId`           | number | The node ID the instruction applies to. |
+| `topic`            | string | The requested instruction topic. |
+| `instructionDate`  | string | The date of the instruction, in `YYYY-MM-dd HH:mm:ss.SSSZ` format in GMT. |
+| `state`            | string | The [instruction state](SolarUser-API#node-instruction-state-type) value. |
+| `parameters`       | array  | An array of parameter objects, which all have `name` and `value` string properties. |
+| `resultParameters` | object | Holds parameters reported back by the node that executed the instruction. It is a JSON object with arbitrary string keys and associated values. Two standard keys are `code` to represent an error state and `message` to represent a message, such as an error message. |
 
 ### View instruction response example
 

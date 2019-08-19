@@ -8,6 +8,7 @@ these states over time as they are transmitted to the node, executed on the
 node, and finally reported as `Completed` or `Declined`.
 
   * `Unknown`
+  * `Queuing` - The instruction is being queued, but not acknowledged by the node yet.
   * `Queued` - The instruction has been queued, but not acknowledged by the node yet.
   * `Received` - The instruction has been acknowledged, but has not been examined at yet.
   * `Executing` - The instruction has been acknowledged and is being executed currently.
