@@ -683,7 +683,7 @@ parameter is used). Each instruction object contains the following properties:
 | `nodeId`           | number | The node ID the instruction applies to. |
 | `topic`            | string | The requested instruction topic. |
 | `instructionDate`  | string | The date of the instruction, in `YYYY-MM-dd HH:mm:ss.SSSZ` format in GMT. |
-| `state`            | string | The [instruction state](SolarUser-API#node-instruction-state-type) value. |
+| `state`            | string | The [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type) value. |
 | `parameters`       | array  | An array of parameter objects, which all have `name` and `value` string properties. |
 | `resultParameters` | object | Holds parameters reported back by the node that executed the instruction. It is a JSON object with arbitrary string keys and associated values. Two standard keys are `code` to represent an error state and `message` to represent a message, such as an error message. |
 
