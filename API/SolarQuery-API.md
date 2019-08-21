@@ -426,8 +426,9 @@ The `readingType` parameter controls the type of reading you'd like to perform, 
 
 | Reading Type | Description |
 | :-- | :-- |
-| `Difference` | Find datum nearest to the given start date and nearest but not after the given end date; compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query can return datum far before the given start/end dates. |
-| `NearestDifference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. |
+| `Difference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query can return datum far before the given start/end dates. |
+| `DifferenceWithin` | Find datum nearest to _and within_ the given start/end dates and compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query will never return datum before the given start, or after the given end, dates. |
+| `NearestDifference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. Similar to the `Difference` type but the `tolerance` parameter is used to constrain the amount of distance in time from the start/end dates the query will consider. |
 | `CalculatedAt` | Derive a reading from the datum nearest before and after the given start date. |
 | `CalcualtedAtDifference` | Derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them. |
 
