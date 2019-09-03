@@ -108,7 +108,7 @@ For example, to set the state of `/power/inverter/1` to `Shutdown` (off), you'd 
 
 This instruction requests the node to reduce the power of a device managed by a specific control by
 a specific amount. The actual meaning of _reduce_ is flexible, in that in some systems a "reduction"
-can be achieved via the extra _supply__ of the requested power.
+can be achieved via the extra _supply_ of the requested power.
 
 | Parameter | Description |
 | :-- | :-- |
