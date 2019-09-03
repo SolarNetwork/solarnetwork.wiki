@@ -104,6 +104,24 @@ For example, to set the state of `/power/inverter/1` to `Shutdown` (off), you'd 
 | `parameters[0].name` | `/power/inverter/1` |
 | `parameters[0].value` | `Shutdown` |
 
+## ShedLoad
+
+This instruction requests the node to reduce the power of a device managed by a specific control by
+a specific amount. The actual meaning of _reduce_ is flexible, in that in some systems a "reduction"
+can be achieved via the extra _supply__ of the requested power.
+
+| Parameter | Description |
+| :-- | :-- |
+| _control ID_ | The parameter name is the ID of the control to handle the instruction. The value should be the number of **watts** to reduce the power by. |
+
+For example, to shed **1 kW** from the `/power/1` control, you'd include these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `/power/1` |
+| `parameters[0].value` | `1000` |
+
+
 ## StartRemoteSsh
 
 This instruction requests the node to establish a SSH connection to a specific
