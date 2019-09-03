@@ -112,7 +112,7 @@ can be achieved via the extra _supply_ of the requested power.
 
 | Parameter | Description |
 | :-- | :-- |
-| _control ID_ | The parameter name is the ID of the control to handle the instruction. The value should be the number of **watts** to reduce the power by. |
+| _control ID_ | The parameter name is the ID of the control to handle the instruction. The value should be the number of **watts** to reduce the power by. If a value of `0` is requested, then stop actively managing the load. |
 
 For example, to shed **1 kW** from the `/power/1` control, you'd include these parameters:
 
