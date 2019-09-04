@@ -16,17 +16,25 @@ authentication tokens.
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET`    | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-list) | List stale aggregate datum records. |
 | `POST`   | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-mark) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
-| `GET`    | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
-| `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
-| `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
-| `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
-| `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a single node. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
 | `GET`    | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
 | `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
 | `POST`   | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
+| `GET`    | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
+| `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
+| `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
+| `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
+| `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a specific node. |
+| `POST`   | [`/nodes/meta`](#node-metadata-add) | Add metadata to a node. |
+| `PUT`    | [`/nodes/meta`](#node-metadata-store) | Store metadata on a node. |
+| `DELETE` | [`/nodes/meta`](#node-metadata-delete) | Remove metadata from a node. |
+| `GET`    | [`/users/meta`](#user-metadata-view) | Get metadata for the active user. |
+| `POST`   | [`/users/meta`](#user-metadata-add) | Add metadata to the active user. |
+| `PUT`    | [`/users/meta`](#user-metadata-store) | Store metadata on the active user. |
+| `DELETE` | [`/users/meta`](#user-metadata-delete) | Remove metadata from the active user. |
+
 
 # Associate node
 
@@ -848,13 +856,162 @@ state types.
 The response contains no data.
 
 
-# Node metadata list
+# Node metadata
 
-This endpoint works like the [SolarQuery /nodes/meta](SolarQuery-API#node-metadata-list)
-endpoint, and returns the metadata for one or more nodes.
+Node [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a specific
+SolarNode. It may be managed using the following endpoints. All returned metadata objects
+will include `nodeId` property for the ID of the node the metadata is associated with.
+
+## Node metadata list
+
+This method returns node metadata for one or more nodes. This method supports [paged query
+parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+| GET | `/api/v1/{pub,sec}/nodes/meta` |
+| :-- | :--- |
+| `nodeIds` | A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned. |
+| `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
+
+Node metadata list queries support the following [sort query
+parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `node`
+ * `updated`
+
+## Node metadata view
+
+This endpoint returns the node metadata for a specific node.
+
+| GET | `/api/v1/sec/nodes/meta/{nodeId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to get metadata for. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "created": "2017-02-27 04:41:17.510Z",
+        "updated": "2017-02-27 05:01:32.198Z",
+        "nodeId": 123,
+        "m": {
+          "num": 12
+        },
+        "pm": {
+          "room": {
+            "foo": "bar"
+          }
+        },
+        "t": [
+          "green",
+          "yellow"
+        ],
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  },
+}
+```
+
+## Node metadata add
+
+This endpoint allows updating the active user's metadata by adding new values (or replacing existing
+values). The request body should be a metadata document with values you want to merge into any
+existing values. If no metadata exists, it will be created.
+
+| POST | `/api/v1/sec/nodes/meta` |
+| :-- | :--- |
+
+## Node metadata store
+
+This endpoint allows storing a complete user metadata document for the active user, replacing any
+existing metadata for the given node and source ID. The request body should be the complete metadata
+document to store.
+
+| PUT | `/api/v1/sec/nodes/meta` |
+| :-- | :--- |
+
+## Node metadata delete
+
+This endpoint allows deleting the entire user metadata document for the active user.
+
+| DELETE | `/api/v1/sec/nodes/meta` |
+| :-- | :--- |
 
 
-# Node metadata view
+# User metadata
 
-This endpoint works like the [SolarQuery /nodes/meta/{nodeId}](SolarQuery-API#node-metadata-view)
-endpoint, and returns the metadata for a single node.
+User [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a specific
+SolarNetwork account. It may be managed using the following endpoints. All returned metadata objects
+will include `userId` property for the ID of the user the metadata is associated with.
+
+## User metadata view
+
+This endpoint returns the user metadata for the active user.
+
+| GET | `/api/v1/sec/users/meta` |
+| :-- | :--- |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "created": "2017-02-27 04:41:17.510Z",
+        "updated": "2017-02-27 05:01:32.198Z",
+        "userId": 123,
+        "m": {
+          "num": 12
+        },
+        "pm": {
+          "room": {
+            "foo": "bar"
+          }
+        },
+        "t": [
+          "green",
+          "yellow"
+        ],
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  },
+}
+```
+
+## User metadata add
+
+This endpoint allows updating the active user's metadata by adding new values (or replacing existing
+values). The request body should be a metadata document with values you want to merge into any
+existing values. If no metadata exists, it will be created.
+
+| POST | `/api/v1/sec/users/meta` |
+| :-- | :--- |
+
+## User metadata store
+
+This endpoint allows storing a complete user metadata document for the active user, replacing any
+existing metadata for the given node and source ID. The request body should be the complete metadata
+document to store.
+
+| PUT | `/api/v1/sec/users/meta` |
+| :-- | :--- |
+
+## User metadata delete
+
+This endpoint allows deleting the entire user metadata document for the active user.
+
+| DELETE | `/api/v1/sec/users/meta` |
+| :-- | :--- |
+
