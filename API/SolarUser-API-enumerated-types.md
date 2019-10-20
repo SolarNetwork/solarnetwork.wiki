@@ -121,6 +121,24 @@ For example, to shed **1 kW** from the `/power/1` control, you'd include these p
 | `parameters[0].name` | `/power/1` |
 | `parameters[0].value` | `1000` |
 
+## Signal
+
+This instruction provides a way to send a named signal to a specific control. Signal names are 
+defined by the control that supports this instruction. At a minimum the following parameters are
+expected:
+
+| Parameter | Description |
+| :-- | :-- |
+| _control ID_ | The parameter name is the ID of the control to signal. Typically this is the same as the _source ID_ if a device. The value should be a the name of the signal to invoke. |
+
+Individual signals are free to define additional parameter values to go along with the instruction.
+Consult the documentation for the control that supports this instruction for more information. For
+example, to request an image capture from the `/camera/1` control, you might include these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `/camera/1` |
+| `parameters[0].value` | `snapshot` |
 
 ## StartRemoteSsh
 
