@@ -20,6 +20,7 @@ The following packages are available in SolarNodeOS:
 | [sn-nftables](#sn-nftables) | Firewall management service using `nftables`. [:link:](https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/nftables/debian) |
 | [sn-osstat](#sn-osstat) | SolarNode OS statistics support. [:link:](https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/osstat/debian) |
 | [sn-pi](#sn-pi) | Raspberry Pi support. [:link:](https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/pi/debian) |
+| [sn-rfid-reader-tools](#sn-rfid-reader-tools) | RFID reader support. [:link:](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid/def/rfid-reader) |
 | [sn-rxtx](#sn-rxtx) | SolarNode Java serial port support. [:link:](https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/rxtx/debian) |
 | [sn-solarpkg](#sn-solarpkg) | SolarNode package management support. [:link:](https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/solarpkg/debian) |
 | [sn-solarssh](#sn-solarssh) | SolarSSH support (remote management). [:link:](https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/solarssh/debian) |
@@ -102,6 +103,14 @@ temperature can be collected.
 Third, it configures some `udev` rules in `/etc/modprobe.d` and `sysctl` configuration in `/etc/sysctl.d` that have been adapted from Raspbian but don't require pulling in all the various
 package dependencies the Raspbian versions require.
 
+## sn-rfid-reader-tools
+
+Provides the `sn-rfid-reader` and `sn-rfid-server` tools, and a `sn-rfid-server@` service to
+manage a `sn-rfid-server` daemon per connected RFID reader. These tools are used by the 
+[RFID Reader][hw.rfid] SolarNode plugin to integrate with RFID readers. Note that this package does
+not install the `udev` rules shown at that link: appropriate rules should be installed manually 
+based on your specific needs.
+
 ## sn-rxtx
 
 This package manages a symbolic link in the JRE `lib/ext` directory to the `RXTXcomm.jar` file
@@ -182,6 +191,7 @@ Provides a Debian package of the [yasdi][yasdi-home] shell for interacting with 
 including a `libyasdi` package that provides the shared YASDI communication library.
 
 [debian]: https://www.debian.org/
+[hw.rfid]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid/def/rfid-reader
 [os.stats]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.os.stat
 [solarssh]: https://github.com/SolarNetwork/solarnetwork-mysolarnode/tree/master/solarssh
 [system.ssh]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.system.ssh
