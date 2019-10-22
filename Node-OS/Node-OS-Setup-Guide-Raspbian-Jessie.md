@@ -1,5 +1,9 @@
 # Upgrade Raspbian to Debian 8 (Jessie)
 
+> :warning: **WARNING:** this is a very old guide, meant for advanced developers. If you are
+  looking to get started with a SolarNode device, there are [pre-built OS images](Node-Prebuilt-Images)
+  for many popular devices.
+
 This guide describes the steps I took to upgrade a Debian 7 based Raspbian image
 to Debian 8 for SolarNodes.
 

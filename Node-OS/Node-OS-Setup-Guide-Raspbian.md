@@ -1,5 +1,9 @@
 # SolarNode OS Setup Guide - Raspbian
 
+> :warning: **WARNING:** this is a very old guide, meant for advanced developers. If you are
+  looking to get started with a SolarNode device, there are [pre-built OS images](Node-Prebuilt-Images)
+  for many popular devices.
+
 This guide describes the steps I took to create a "minimal" Raspbian based system on a Raspberry Pi computer. The steps are very similar to what is described in the [SolarNode OS Setup Guide for Debian 9](Node-OS-Setup-Guide-Debian-9). This guide just documents the Raspberry Pi specific differences from that guide.
 
 Raspbian comes pre-configured as an OS disk image already, so our tasks mainly consist of removing packages not meeting our requirements and tweaking some settings a bit.

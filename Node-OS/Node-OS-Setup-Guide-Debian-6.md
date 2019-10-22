@@ -1,5 +1,9 @@
 # Node OS Setup Guide Debian 6
 
+> :warning: **WARNING:** this is a very old guide, meant for advanced developers. If you are
+  looking to get started with a SolarNode device, there are [pre-built OS images](Node-Prebuilt-Images)
+  for many popular devices.
+
 This guide describes the steps I took to create a "minimal" Debian 6 based system with base SolarNode deployment configured on an eBox 3300 (NorhTec JrMX) computer. The overall goals were these:
 
 1. No X window system.
