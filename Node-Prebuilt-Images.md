@@ -14,6 +14,10 @@ The standard SolarNode images are available for download [on SourceForge][images
 
 The images files are compressed using `xz`. This is available on most U*nx systems. The `dd` tool can copy the uncompressed image data to a SD card.
 
+> :warning: **NOTE:** the OS images have a minimum size included in their file name (often 1GB)
+  however it is generally helpful to use a larger SD card to give SolarNode more room to handle
+  updates over time.
+
 ## Insert SD card
 
 Insert the SD card into your computer. If your computer does not have an SD card reader, then use something like a USB SD card adapter. Once inserted, find the OS device name for the card. For example on Linux it might be `/dev/sdb`. If your OS automatically mounts any existing partition(s) from the card, **unmount the partition(s)** because the copy process will be writing over them. For example:
@@ -32,6 +36,17 @@ $ sync
 ```
 
 Substitute `solarnode-XYZ.img.xz` for the actual name of the image file you have, of course.
+
+# Allow SolarNode to make use of whole SD card
+
+If you followed this guide's recommendation of using a larger SD card than minimally required by
+the OS image, you can have SolarNode automatically expand its file system to make full use of the
+extra space. Mount your newly-created SD card on your computer and create an empty 
+`/boot/sn-expandfs` file. In the case of Raspberry Pi images, the `boot` filesystem will mount 
+automatically on most computers so you can easily create this file. Once created, eject/unmount the SD card and continue.
+
+> :warning: **NOTE:** the `/boot/sn-expandfs` support outlined here was added to the _SolarNodeOS_
+  style images (those whose image name starts with `solarnodeos-`).
 
 # Boot SolarNode
 
