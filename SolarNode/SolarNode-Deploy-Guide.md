@@ -1,6 +1,12 @@
 # Deploying the SolarNode application
 
-This guide assumes you have a device and OS ready to run the SolarNode application. See [Node OS Setup Guide Debian 8](Node-OS-Setup-Guide-Debian-8) as an example.
+> :warning: **Note:** this is an old guide, and most users should refer to the 
+> [SolarNodeOS](SolarNodeOS) page for more relevant information, where installing the
+> [solarnode-base](SolarNodeOS#solarnode-base) package is all you need to do to deploy the
+> SolarNode application.
+
+This guide assumes you have a device and OS ready to run the SolarNode application. See [Node OS
+Setup Guide Debian 8](Node-OS-Setup-Guide-Debian-8) as an example.
 
 ## Download SolarNode base system
 
