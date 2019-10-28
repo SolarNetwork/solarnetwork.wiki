@@ -67,9 +67,16 @@ defined on the source, but it will limit the _upload_ of datum to at most the ra
 filter. This can be useful if other plugins _on the node__ still require access to the
 higher-frequency data but you only require a lower-frequency rate saved to SolarNetwork.
 
+# Configure an expiration policy
+
+All datum posted to SolarNetwork stay and accumulate in SolarNetwork, which incurs a storage cost.
+On SolarNetwork you can configure [expiration policies][solaruser-expire] to delete old datum. This
+will keep a limit on the overall storage costs.
+
 [solarin-http]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarIn-API#bulk-upload-json-datum
 [solarin-mqtt]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarIn-MQTT
 [solarnode-datum-prop-filter]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.samplefilter#datum-property-filter
 [solarnode-datum-throttle]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.samplefilter#datum-throttle-filter
 [solarnode-sample-filter]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.samplefilter
 [solarnode-solarin-mqtt]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.upload.mqtt
+[solaruser-expire]: https://data.solarnetwork.net/solaruser/u/sec/expire
