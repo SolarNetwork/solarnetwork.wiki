@@ -9,16 +9,23 @@ by any of your nodes.
 # Publishing: SolarNode datum
 
 SolarNode devices can post data to SolarFlux via the [SolarFlux Upload Service][solarflux-upload]
-plugin. That plugin posts every datum captured by other plugins up to SolarFlux, using MQTT
-topics named with the node ID and datum source ID, according to this pattern:
+plugin.
+
+Messages are published with the MQTT `retained` flag set, which means the most recently published
+datum is saved by SolarFlux. When an application subscribes to a topic it will immediately receive
+any retained message for that topic. In this way, SolarFlux will provide a "most recent" snapshot of
+all datum across all nodes and sources.
+
+That plugin posts every datum captured by other plugins up to SolarFlux, using MQTT topics named
+with the node ID and datum source ID, according to this pattern:
 
 ```
-node/N/datum/0/S
+node/N/datum/A/S
 ```
 
-In that pattern, `N` is a _node ID_ and `S` is a _source ID_. The `0` in the topic represents the _raw_
-aggregation level that SolarNode posts these datum messages at. 
-**Note** that any leading `/` in a source ID is stripped from the topic name.
+In this pattern `N` is a _node ID_ , `A` is an aggregate key, and `S` is a _source ID_. SolarNode
+datum are always published with a `0` aggregate key which represents the _raw_ (or no) aggregation
+level. **Note** that any leading `/` in a source ID is stripped from the topic name.
 
 Example topics look like:
 
@@ -28,27 +35,22 @@ node/2/datum/0/Building1/Room1/Light1
 node/2/datum/0/Building1/Room1/Light2
 ```
 
-Messages are published with the MQTT `retained` flag set, which means the most recently published
-datum is saved by SolarFlux. When an application subscribes to a topic it will immediately receive
-any retained message for that topic. In this way, SolarFlux will provide a "most recent" snapshot of
-all datum across all nodes and sources.
-
 ## Datum message format
 
 The datum messages published by the [SolarFlux Upload Service][solarflux-upload] plugin are
 [CBOR][cbor] encoded indefinite-length maps. These are easily converted to JSON objects. The map
-keys are the datum property names. All datum at a minimum have the following properties:
+keys are the datum property names. All datum have the following properties at a minimum:
 
-| Property | Type | Description |
-|----------|------|-------------|
+| Property   | Type | Description |
+|:-----------|:-----|:------------|
 | `sourceId` | String | The SolarNetwork source ID. |
-| `created` | Number | The datum date as milliseconds since the epoch, typically the time it was captured at. |
+| `created`  | Number | The datum date as milliseconds since the epoch, typically the time it was captured at. |
 
 You might also see the following properties:
 
-| Property | Type | Description |
-|----------|------|-------------|
-| `_DatumType` | String | The SolarNode internal name of the primary datum type.  |
+| Property      | Type | Description |
+|:--------------|:-----|:------------|
+| `_DatumType`  | String | The SolarNode internal name of the primary datum type.  |
 | `_DatumTypes` | Array\<String> | An array of SolarNode internal names of all datum types the datum implements. |
 
 Here's an example datum message, expressed as JSON:
@@ -76,6 +78,72 @@ Here's an example datum message, expressed as JSON:
 }
 ```
 
+
+# Publishing: SolarNet aggregate datum
+
+SolarNetwork automatically publishes aggregate datum to SolarFlux, regardless if SolarNodes are
+publishing raw datum to SolarFlux. SolarNetwork continuously computes and updates the aggregate
+data and publishes those updates to SolarFlux.
+
+Messages are published with the MQTT `retained` flag set, which means the most recently published
+datum is saved by SolarFlux. When an application subscribes to a topic it will immediately receive
+any retained message for that topic. In this way, SolarFlux will provide a "most recent" snapshot of
+all aggregate datum across all nodes and sources.
+
+The MQTT topics used follow the same pattern as outlined previously:
+
+```
+node/N/datum/A/S
+```
+
+In this pattern `N` is a _node ID_ , `A` is an aggregate key, and `S` is a _source ID_. **Note**
+that any leading `/` in a source ID is stripped from the topic name. The aggregate key values
+supported by SolarFlux are:
+
+| Aggregate | Topic Key | Description |
+|:----------|:----------|:------------|
+| Hour      | `h`       | The current hour. |
+| Day       | `d`       | The current day, in the time zone of the node the topic is for. |
+| Month     | `M`       | The current month, in the time zone of the node the topic is for. |
+
+Example topics look like:
+
+```
+node/1/datum/h/Meter
+node/2/datum/d/Building1/Room1/Light1
+node/2/datum/M/Building1/Room1/Light2
+```
+
+The messages are CBOR encoded objects in the same form as outlined for the raw datum messages 
+previously. They might contain additional aggregate properties derived from the raw data, as 
+calculated by SolarNetwork.
+
+All aggregate datum have the following properties at a minimum:
+
+| Property    | Type   | Description |
+|:------------|:-------|:------------|
+| `nodeId`    | Number | The node ID. |
+| `sourceId`  | String | The datum source ID. |
+| `created`   | Number | The aggregate datum date as milliseconds since the epoch. |
+| `localDate` | String | The aggregate datum date as `yyyy-MM-dd` format in the time zone of the node. |
+| `localTime` | String | The aggregate datum time as `HH:mm` format in the time zone of the node. |
+
+Here's an example aggregate datum message, expressed as JSON:
+
+```json
+{
+  "created": 1573023600000,
+  "nodeId": 108,
+  "sourceId": "DB",
+  "localDate": "2019-11-06",
+  "localTime": "20:00",
+  "watts": 2097.409,
+  "watts_max": 3776,
+  "watts_min": 1118,
+  "wattHours": 2005.855,
+  "wattHoursReverse": 0
+}
+```
 
 # Subscribing: MQTT over WebSocket
 
