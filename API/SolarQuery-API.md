@@ -269,12 +269,17 @@ nodes.
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may also be provided multiple times. |
 | `sourceId` | The ID of a single source. A single [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict source IDs to only those that match the pattern. |
 | `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) which will return the most recent aggregate datum for the given level, instead of the raw datum. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
 
 **Notes:**
 
  * Multiple node IDs (via the `nodeIds` parameter) cannot be combined with source IDs (
    via either the `sourceId` or `sourceIDs` parameters). If any source ID is provided,
    only the _first_ node ID will be used.
+ * Supported `aggregation` values are limited to:
+   * `Hour`
+   * `Day`
+   * `Month`
 
 ## Most recent datum response
 
