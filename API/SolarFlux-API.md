@@ -145,17 +145,35 @@ Here's an example aggregate datum message, expressed as JSON:
 }
 ```
 
-# Subscribing: MQTT over WebSocket
+# Subscribing
 
-Applications wishing to subscribe to SolarFlux data can do so by using MQTT over a WebSocket
-connection. The connection details for the default SolarFlux service are:
+Applications wishing to subscribe to SolarFlux data can do so by using MQTT, directly or via a 
+WebSocket connection.
+
+## Subscribing: MQTT
+
+For applications that can access MQTT directly, the connection details for the default SolarFlux
+service are as follows:
+
+| Property | Value | Description |
+| :---     | :---  | :---        |
+| URL | mqtts://fluxion.solarnetwork.net:8885 | The MQTT URL to connect to. This uses TLS encryption. |
+| Client ID | _token +_ | This must _start_ with the same _token_ value used for the Username property, followed by anything. The maximum length is 40 characters. |
+| Username | _token_ | A SolarNetwork security token. |
+| Password | _signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
+
+
+## Subscribing: MQTT over WebSocket
+
+For applications such as web apps that cannot access MQTT directly, MQTT via a WebSocket connection
+can be used. The connection details for the default SolarFlux service are:
 
 | Property | Value | Description |
 | :---     | :---  | :---        |
 | URL | wss://flux.solarnetwork.net/mqtt | The WebSocket URL to connect to. This uses TLS encryption. |
 | Client ID | _token +_ | This must _start_ with the same _token_ value used for the Username property, followed by anything. The maximum length is 40 characters. |
 | Username | _token_ | A SolarNetwork security token. |
-| Password | _signature_ | A [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
+| Password | _signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
 
 
 ## Client ID considerations
@@ -176,8 +194,11 @@ prefix.
 
 ## Password signature values
 
-The MQTT password is a SolarNetwork V2 signature, extended with a `Date=D` attribute. The
-request data used to sign the token request must be the following:
+Using token signature passwords can be advantageous for applications that aren't allowed access to a
+token secret directly. In this situation, some external mechanism must be provided that can give the
+application either a token signing key for the application to generate the signature with, or the
+actual signature value. The password signature is a SolarNetwork V2 signature, extended with a
+`Date=D` attribute. The request data used to sign the token request must be the following:
 
 | Property | Value | Description|
 |----------|-------|------------|
