@@ -160,7 +160,7 @@ service are as follows:
 | URL | mqtts://fluxion.solarnetwork.net:8885 | The MQTT URL to connect to. This uses TLS encryption. |
 | Client ID | _token +_ | This must _start_ with the same _token_ value used for the Username property, followed by anything. The maximum length is 40 characters. |
 | Username | _token_ | A SolarNetwork security token. |
-| Password | _signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
+| Password | _secret or signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
 
 
 ## Subscribing: MQTT over WebSocket
@@ -173,7 +173,7 @@ can be used. The connection details for the default SolarFlux service are:
 | URL | wss://flux.solarnetwork.net/mqtt | The WebSocket URL to connect to. This uses TLS encryption. |
 | Client ID | _token +_ | This must _start_ with the same _token_ value used for the Username property, followed by anything. The maximum length is 40 characters. |
 | Username | _token_ | A SolarNetwork security token. |
-| Password | _signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
+| Password | _secret or signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
 
 
 ## Client ID considerations
