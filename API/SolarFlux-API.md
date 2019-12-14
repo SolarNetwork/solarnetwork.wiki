@@ -163,6 +163,39 @@ service are as follows:
 | Password | _secret or signature_ | A SolarNetwork security token or a [SolarNetwork V2][sn-auth-v2] signature derived from the _token_ and its associated secret, extended with a `Date=D` attribute. |
 
 
+## Example subscribe script
+
+Here's an example shell script that uses [`mosquitto_sub`][mosquitto_sub] to subscribe to SolarFlux,
+[`xxd`][xxd] to decode the payload from hex, and [`cbor2json.rb`][cbor-diag] to decode the CBOR
+into JSON, sort of like `tail -f` for SolarFlux:
+
+```sh
+#!/bin/sh
+
+mosquitto_sub -V mqttv31 --cafile /usr/local/etc/openssl/cert.pem \
+	-h fluxion.solarnetwork.net -p 8885 -q 0 \
+	-i '<<security token>>_<<random suffix>>' \
+	-u '<<security token>>' \
+	-P '<<token secret>>' \
+	-F '%t %x' \
+	-t 'node/+/datum/0/#' | (
+	while read -r LINE; do
+		echo "$(date)" $(echo "$LINE" |cut -d' ' -f1) $(echo "$LINE" |cut -d' ' -f2 |xxd -r -p |cbor2json.rb)
+  	done;
+)
+```
+
+Replace `<<security token>>` and `<<random suffix>>` and `<<token secret>>` with valid credentials.
+Example output looks like:
+
+```
+Sat 14 Dec 2019 16:54:16 NZDT user/1/node/2/datum/0/Main { "sourceId": "Main", "phase": "Total", 
+  "reactivePower": -289, "created": 1576295598681, "apparentPower": 590, 
+  "frequency": 49.967018127441406, "voltage": 238.205810546875, "current": 2.476088285446167, 
+  "effectivePowerFactor": -0.8716593384742737, "watts": 515, "realPower": 515, 
+  "wattHours": 34688636, "wattHoursReverse": 0, "powerFactor": 1.1283409595489502 }
+```
+
 ## Subscribing: MQTT over WebSocket
 
 For applications such as web apps that cannot access MQTT directly, MQTT via a WebSocket connection
@@ -236,8 +269,11 @@ Date=1545069502,Signature=4d56e33d69300c163f414ee688e9771eabce45d5a425e480a8cc60
 
 
 [cbor]: http://cbor.io/
+[cbor-diag]: https://github.com/cabo/cbor-diag
+[mosquitto_sub]: https://mosquitto.org/man/mosquitto_sub-1.html
 [mqtt]: http://mqtt.org/
 [solarflux-demo]: https://data.solarnetwork.net/dev/flux/
 [solarflux-upload]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.flux
 [sn-auth-v2]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-authentication-scheme-V2
 [uuid-v4]: https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_(random)
+[xxd]: https://manpages.debian.org/buster/xxd/xxd.1.en.html
