@@ -124,7 +124,7 @@ configured:
 | Setting               | Value |
 |:----------------------|:------|
 | Control ID            | `/camera/1` — the control ID to refer to this component by, set to any sensible value. |
-| Motion URL            | `http://localhost:8180` — the URL of the motion web control service. |
+| Motion URL            | `http://localhost:8180` — the URL of the motion webcontrol service. |
 | Media Path            | `/var/lib/motion` — as configured in motion. |
 | Media Filter          | `.+\.jpg` — to identify non-snapshot images, as configured in motion. |
 | Snapshot Media Filter | `.+-snapshot\.jpg` — to identify snapshot images, as configured in motion. |
