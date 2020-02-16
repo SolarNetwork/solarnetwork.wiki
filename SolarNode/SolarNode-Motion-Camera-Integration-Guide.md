@@ -31,9 +31,9 @@ default location for captured media is `/var/lib/motion`.
 
 Also consider that the SolarNode application will need to be able to access the media files
 captured, so will need to have the right file system permissions. In Debian systems, motion runs as
-the `motion` user in the `adm` group. In SolarNodeOS, the `sn-motion` package can be installed
-which will automatically add the `solar` user to the `adm` group, as well as install a helpful
-periodic job to delete old media files so they don't accumulate forever. Install that like:
+the `motion` user in the `adm` group. In SolarNodeOS, the [`sn-motion`][sn-motion] package can be
+installed which will automatically add the `solar` user to the `adm` group, as well as install a
+helpful periodic job to delete old media files so they don't accumulate forever. Install that like:
 
 ```sh
 sudo apt-get install sn-motion
@@ -166,5 +166,6 @@ your SolarNode deployment.
 [s3]: https://aws.amazon.com/s3/
 [signal-instr]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarUser-API-enumerated-types#signal
 [sn-camera-ctrl]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.camera.motion
+[sn-motion]: https://github.com/SolarNetworkFoundation/solarnetwork-ops/tree/master/packages/motion/debian
 [sn-s3-storage]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.s3
 [sn-store-upload]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.resource
