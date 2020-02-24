@@ -5,14 +5,16 @@ to have support for.
 
  * [Advantech ADAM 411x](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.advantech.adam)
    — collect data from any analogue or digital sensor supported by the ADAM 4117/4118 input module
- * [Generic Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
+ * [CAN Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.canbus)
+   — collect data from CAN Bus devices (such as vehicles) 
+ * [Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
  * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/) 
    — collect data from devices connected to a Loxone miniserver
  * [OS statistics](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat)
    — collect operating statistics like CPU/RAM/disk utilization
 
-# Electricity consumption
+# Electricity monintoring
 
  * Owl CM160 wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * [Carrel-Electrade watt meters](https://www.carrel-electrade.co.nz/metering.htm)
@@ -59,11 +61,22 @@ to have support for.
  * [Automation Direct ClickPLC](http://www.automationdirect.com/clickplcs/)
  * [LATA switch](http://sourceforge.net/projects/lata/)
    — toggle switches on/off
+ * [LC Tech Relay](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.lctech.relay)
+   — toggle a relay open/closed
  * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/)
    — set Loxone control values
  * [Modbus control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.modbus)
    — set arbitrary Modbus register string/number values
  * [Modbus switch](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.modbus.toggle)
    — toggle a Modbus _coil_ type register on/off
+ * [Motion camera detection](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.camera.motion)
+   — detect motion from a video camera as image snapshots, and take snapshots on demand
  * [SMA Power Control Module](http://www.sma-australia.com.au/en_AU/products/accessories.html)
    — control the maximum power output of SMA inverters
+ * [Stabiliti 30C Power Control System](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.stabiliti30c)
+   — collect metering data and perform on-demand load management (such as load shedding)
+
+# GPS
+
+ * [GPSd](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.gps.gpsd)
+   — collect GPS telemetry data
