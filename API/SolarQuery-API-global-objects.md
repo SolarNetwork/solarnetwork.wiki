@@ -98,7 +98,7 @@ which might return results like this:
 Virtual IDs provide a way to let SolarQuery sum them for you, by mapping the three source IDs into a single
 virtual ID `PV`. To do this, you would provide query parameters like this (in addition to those shown before):
 
-	?combiningType=Sum&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3
+	?combiningType=Sum&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3&withoutTotalResultsCount=true
 
 This query will return a single result for those three real source IDs, like this:
 
@@ -129,7 +129,7 @@ that returned results like this:
 These can be combined into a single `-100` virtual ID with query parameters like this (in addition
 to those shown before):
 
-	?combiningType=Sum&nodeIdMaps=-100:123,345
+	?combiningType=Sum&nodeIdMaps=-100:123,345&withoutTotalResultsCount=true
 
 that returned results like this:
 
@@ -144,7 +144,7 @@ that returned results like this:
 Both node IDs and source IDs can be combined at once, so for example you could combine all
 results into a single virtual source ID `PV` and node ID `-100` with query parameters like:
 
-	?combiningType=Sum&nodeIdMaps=-100:123,345&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3
+	?combiningType=Sum&nodeIdMaps=-100:123,345&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3&withoutTotalResultsCount=true
 
 which would result in:
 
@@ -157,5 +157,5 @@ which would result in:
 You can even provide multiple virtual ID mappings, for example to return virtual node IDs
 `-100` and `-200` and virtual source IDs `PV` and `LOAD` you might have these query parameters:
 
-	?combiningType=Sum&nodeIdMaps=-100:123,345&nodeIdMaps=-200:456,678&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3&sourceIdMaps=LOAD:/meter/1,/meter/2
+	?combiningType=Sum&nodeIdMaps=-100:123,345&nodeIdMaps=-200:456,678&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3&sourceIdMaps=LOAD:/meter/1,/meter/2&withoutTotalResultsCount=true
 
