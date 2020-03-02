@@ -10,8 +10,12 @@ tokens.
 |:---------|:---------|:------------|
 | `POST`   | [`/user/ocpp/authorizations`](#authorizations-save) | Create or update authorizations. |
 | `GET`    | [`/user/ocpp/authorizations`](#authorizations-list) | List authorizations. |
+| `GET`    | [`/user/ocpp/authorizations/{id}`](#authorizations-view) | Get a specific authorization. |
+| `DELETE` | [`/user/ocpp/authorizations/{id}`](#authorizations-delete) | Delete an authorization. |
 | `POST`   | [`/user/ocpp/chargers`](#chargers-save) | Create or update chargers. |
 | `GET`    | [`/user/ocpp/chargers`](#chargers-list) | List chargers. |
+| `GET`    | [`/user/ocpp/chargers/{id}`](#chargers-view) | Get a specific charger. |
+| `DELETE` | [`/user/ocpp/chargers/{id}`](#chargers-delete) | Delete a charger. |
 | `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
 | `GET`    | [`/user/ocpp/credentials`](#credentials-list) | List charger credentials. |
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
@@ -117,6 +121,35 @@ An example response looks like:
   ]
 }
 ```
+
+
+# Authorizations view
+
+Get a specific authorization entity previously submitted via the [Authorizations
+save](#authorizations-save) endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/authorizations/{id}` |
+| :-- | :--- |
+| `id` | The unique ID of the authorization entity to get. |
+
+## Authorizations view response
+
+The response will be an authorizations entity object. See the [list
+response](#authorizations-list-response) for more details.
+
+
+# Authorizations delete
+
+Delete a specific authorizations entity previously submitted via the [Authorizations
+save](#authorizations-save) endpoint.
+
+| DELETE | `/api/v1/sec/user/ocpp/authorizations/{id}` |
+| :-- | :--- |
+| `id` | The unique ID of the authorization entity to delete. |
+
+## Authorizations delete response
+
+The response will be a empty.
 
 
 # Chargers save
@@ -268,6 +301,34 @@ An example response looks like:
   ]
 }
 ```
+
+
+# Chargers view
+
+Get a specific charger entity previously submitted via the [Chargers save](#chargers-save) endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/chargers/{id}` |
+| :-- | :--- |
+| `id` | The unique ID of the charger entity to get. |
+
+## Chargers view response
+
+The response will be an charger entity object. See the [list response](#chargers-list-response) for
+more details.
+
+
+# Chargers delete
+
+Delete a specific charger entity previously submitted via the [Chargers save](#chargers-save)
+endpoint.
+
+| DELETE | `/api/v1/sec/user/ocpp/chargers/{id}` |
+| :-- | :--- |
+| `id` | The unique ID of the charger entity to delete. |
+
+## Chargers delete response
+
+The response will be a empty.
 
 
 # Credentials save
