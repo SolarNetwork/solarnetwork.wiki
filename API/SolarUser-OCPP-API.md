@@ -16,6 +16,8 @@ tokens.
 | `GET`    | [`/user/ocpp/chargers`](#chargers-list) | List chargers. |
 | `GET`    | [`/user/ocpp/chargers/{id}`](#chargers-view) | Get a specific charger. |
 | `DELETE` | [`/user/ocpp/chargers/{id}`](#chargers-delete) | Delete a charger. |
+| `POST`   | [`/user/ocpp/connectors`](#connectors-save) | Create or update connectors. |
+| `GET`    | [`/user/ocpp/connectors`](#connectors-list) | List connectors. |
 | `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
 | `GET`    | [`/user/ocpp/credentials`](#credentials-list) | List charger credentials. |
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
@@ -104,7 +106,7 @@ An example response looks like:
     {
       "id": 1,
       "created": "2020-02-27T21:32:21.559037Z",
-      "userId": 147,
+      "userId": 1,
       "token": "test",
       "enabled": true,
       "expired": false
@@ -112,7 +114,7 @@ An example response looks like:
     {
       "id": 4,
       "created": "2020-03-01T20:52:08.236365Z",
-      "userId": 147,
+      "userId": 1,
       "token": "tt",
       "enabled": false,
       "expired": true,
@@ -156,8 +158,8 @@ The response will be a empty.
 
 Create or update a charger entity. A charger represents a physical device someone connects to
 another device, such as an electric vehicle, to recharge. A charger can offer one or more
-_connectors_, which are individual connections between the charger and the device being charged,
-such as a cable attached to the charger that plugs into an electric vehicle.
+[connectors](#connectors-save), which are individual connections between the charger and the device
+being charged, such as a cable attached to the charger that plugs into an electric vehicle.
 
 For a charger to be used with SolarNetwork, it must be associated with a SolarNode. Any number of
 chargers can be associated with a node. Once a charger entity has been created in SolarNetwork and
@@ -165,6 +167,8 @@ its [registration status](#chargers-registration-status-type) set to `Accepted` 
 be configured to use OCPP to integrate with SolarNetwork. The metering data published by the charger
 (via OCPP) will be turned into datum streams associated with the SolarNode configured for that
 charger.
+
+In SolarNetwork the term _charge point_ and _charger_ are used interchangeably.
 
 Use the [Chargers list](#chargers-list) endpoint to view all saved chargers.
 
@@ -329,6 +333,159 @@ endpoint.
 ## Chargers delete response
 
 The response will be a empty.
+
+
+# Connectors save
+
+Create or update a connector entity. A connector represents a physical connection on a charger that
+connect the charger to devices to charge, such as a cable attached to the connector that plugs into
+an electric vehicle.
+
+Connectors are always associated with a charger. They have an indexed ID value that starts at `1`
+and increases by one for each additional connector on the same charger. In some situations a
+connector ID of `0` is used to represent all connectors on a charger.
+
+Use the [Connectors list](#connectors-list) endpoint to view all saved connectors.
+
+| POST | `/api/v1/sec/user/ocpp/connectors` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `chargePointId` | number | The ID of the charger associated with the connector. |
+| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `info` | object | Detailed information about the connector. |
+| `info.status` | string | A [Charge Point Status](#connectors-charge-point-status-type) value. |
+| `info.errorCode` | string | An optional [Charge Point Error Code](#connectors-charge-point-error-code-type) value. |
+| `info.info` | string | Optional general information about the connector, up to 50 characters long. |
+| `info.timestamp` | string | The last modified date of the connector information, in ISO 8601 timestamp format in the UTC time zone. |
+| `info.vendorId` | string | Optional vendor-specific identity information, up to 255 characters long. |
+| `info.vendorErrorCode` | string | Optional vendor-specific error code information, up to 50 characters long. |
+
+For example:
+
+```json
+{
+  "chargePointId": 2,
+  "connectorId": 1,
+  "userId": 1,
+  "info": {
+    "status": "Available",
+    "errorCode": "NoError"
+  }
+}
+```
+
+## Connectors Charge Point Status type
+
+Connectors have a status that specifies if a connector is available for use, in use, or disabled.
+
+| Value | Description |
+|:------|:------------|
+| `Unknown` | The status is not known. |
+| `Available` | The connector is available for a new user. |
+| `Faulted` | The charge point or connector has reported an error and is not available for use. |
+| `Unavailable` | The connector is unavailable as the result of a `ChangeAvailability` command or an event upon which the charger transitions to unavailable at its discretion. |
+| `Reserved` | The connector is reserved as a result of a `ReserveNow` command. |
+| `Preparing` | When a connector becomes no longer available for a new user but there is no ongoing charge session (yet). Typically a connector is in this state when a user presents a tag, inserts a cable or a vehicle occupies the parking bay. |
+| `Charging` | The connector is attached to device and allowing the device to charge. |
+| `SuspendedEV` | A device (e.g. electric vehicle) is connected to the connector and the connector is offering energy but the device is not taking any energy. |
+| `SuspendedEVSE` | A device (e.g. electric vehicle) is connected to the connector but the connector is not offering energy to the device, e.g. due to a smart charging restriction, local supply power constraints, or as the result of `StartTransaction` command indicating that charging is not allowed. |
+| `Finishing` | When a charge session has stopped at a connector, but the connector is not yet available for a new user, e.g. the cable has not been removed. |
+
+## Connectors Charge Point Error Code type
+
+Connectors have an error code that specifies the general state of the connector.
+
+| Value | Description |
+|:------|:------------|
+| `Unknown` | The status is not known. |
+| `ConnectorLockFailure` | Failure to lock or unlock the connector. |
+| `HighTemperature` | Temperature inside the charger is too high. |
+| `NoError` | No error to report. |
+| `PowerMeterFailure` | Failure to read electrical/energy/power meter. |
+| `PowerSwitchFailure` | Failure to control power switch. |
+| `ReaderFailure` | Failure with authorization token reader, e.g. RFID reader. |
+| `ResetFailure` | Unable to perform a reset. |
+| `GroundFailure` | Ground fault circuit interrupter has been activated. |
+| `OverCurrentFailure` | Over current protection device has tripped. |
+| `UnderVoltage` | Voltage has dropped below an acceptable level. |
+| `WeakSignal` | Wireless communication device reports a weak signal. |
+| `OtherError` | Other type of error. More information might be available in the connector's `vendorErrorCode` property. |
+| `EVCommunicationError` | Communication failure with the vehicle, might be Mode 3 or other communication protocol problem. |
+| `InternalError` | Error in internal hardware or software component. |
+| `LocalListConflict` | The authorization information received from SolarNetwork is in conflict with the charger's local authorization list. |
+| `OverVoltage` | Voltage has risen above an acceptable level. |
+
+## Connectors save response
+
+The response will be a connector entity object. See the [list response](#connectors-list-response)
+for more details.
+
+
+# Connectors list
+
+List the available connectors previously submitted via the [Connectors save](#authorizations-save)
+endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/connectors` |
+| :-- | :--- |
+
+## Connectors list response
+
+The response contains a list of connector entities. Connectors have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `chargePointId` | number | The ID of the charger associated with the connector. |
+| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `info` | object | Detailed information about the connector. |
+| `info.status` | string | A [Charge Point Status](#connectors-charge-point-status-type) value. |
+| `info.errorCode` | string | An optional [Charge Point Error Code](#connectors-charge-point-error-code-type) value. |
+| `info.info` | string | Optional general information about the connector, up to 50 characters long. |
+| `info.timestamp` | string | The last modified date of the connector information, in ISO 8601 timestamp format in the UTC time zone. |
+| `info.vendorId` | string | Optional vendor-specific identity information, up to 255 characters long. |
+| `info.vendorErrorCode` | string | Optional vendor-specific error code information, up to 50 characters long. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "chargePointId": 2,
+      "connectorId": 1,
+      "userId": 1,
+      "created": "2020-03-02T23:02:42.244548Z",
+      "info": {
+        "connectorId": 1,
+        "timestamp": "2020-03-02T23:02:42.244548Z",
+        "status": "Available",
+        "errorCode": "NoError"
+      }
+    },
+    {
+      "chargePointId": 2,
+      "connectorId": 2,
+      "userId": 1,
+      "created": "2020-03-02T23:09:45.658396Z",
+      "info": {
+        "connectorId": 2,
+        "timestamp": "2020-03-02T23:09:45.658396Z",
+        "status": "Unavailable",
+        "errorCode": "EVCommunicationError"
+      }
+    }
+  ]
+}
+```
 
 
 # Credentials save
