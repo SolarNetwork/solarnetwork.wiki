@@ -1,0 +1,418 @@
+The SolarUser OCPP API provides methods to manage OCPP entities within SolarNetwork. All paths are relative
+to a `/solaruser` prefix. All dates and times are represented in the Gregorian calendar system. All
+requests must provide a valid user authentication token. See [SolarNet API
+authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
+tokens.
+
+# Endpoints
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `POST`   | [`/user/ocpp/authorizations`](#authorizations-save) | Create or update authorizations. |
+| `GET`    | [`/user/ocpp/authorizations`](#authorizations-list) | List authorizations. |
+| `POST`   | [`/user/ocpp/chargers`](#chargers-save) | Create or update chargers. |
+| `GET`    | [`/user/ocpp/chargers`](#chargers-list) | List chargers. |
+| `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
+| `GET`    | [`/user/ocpp/credentials`](#credentials-list) | List charger credentials. |
+| `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
+| `DELETE` | [`/user/ocpp/credentials/{id}`](#credentials-delete) | Delete a charger credential. |
+| `GET`    | [`/user/ocpp/credentials?username={username}`](#credentials-get-by-username) | Get a charger credential by its username. |
+
+
+# Date formatting
+
+For endpoints that return timestamp values (full date and time) the timestamps will be rendered as
+string values using the ISO 8601 timestamp format `YYYY-MM-dd'T'HH:mm:ss.SSSSSS'Z'` in the UTC time
+zone, for example `2020-03-01T10:30:49.346827Z`. The fractional second can contain up to 6 digits
+for nanosecond level precision, and will only display up to the precision set in the timestamp. That
+means the fractional seconds might not appear if the timestamp has no fractional seconds.
+
+For endpoints that accept timestamp values, the same ISO 8601 timestamp format is required, however
+the fractional seconds may be omitted. For example `2020-03-01T10:30:49Z` is a valid value.
+
+# Authorizations save
+
+Create or update an authorization entity. An authorization represents an identifier presented by
+someone wishing to use a charger. Often these identifiers come from things like RFID cards. Use the
+[Authorizations list](#authorizations-list) endpoint to view all saved authorizations.
+
+| POST | `/api/v1/sec/user/ocpp/authorizations` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | string | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `token` | string | The authorization token value, up to 20 characters long. This value must be unique amongst all other token values owned by the same user. |
+| `enabled` | boolean | `true` if the authorization can be used for charge sessions, `false` otherwise. |
+| `expiryDate` | string | An optional expiration date after which the authorization cannot be used for charge sessions, in ISO 8601 timestamp format in the UTC time zone. If not present then the authorization never expires. |
+
+For example:
+
+```json
+{
+  "id": 4,
+  "userId": 1,
+  "token": "tt",
+  "enabled": false,
+  "expiryDate": "2020-03-01T00:00:00Z"
+}
+```
+
+## Authorizations save response
+
+The response will be an authorization entity object. If a new entity was created then its assigned
+`id` property will be provided. See the [list response](#authorizations-list-response) for more
+details.
+
+
+# Authorizations list
+
+List the available authorizations previously submitted via the [Authorizations
+save](#authorizations-save) endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/authorizations` |
+| :-- | :--- |
+
+## Authorizations list response
+
+The response contains a list of authorization entities. Authorizations have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | number | A unique identifier assigned by SolarNetwork. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `token` | string | The authorization token value, up to 20 ASCII characters long. Must be unique amongst all other token values owned by the same user. |
+| `enabled` | boolean | `true` if the authorization can be used for charge sessions, `false` otherwise. |
+| `expired` | boolean | `true` if the authorization has an `expiryDate` value in the past, `false` otherwise. |
+| `expiryDate` | string | An optional expiration date after which the authorization cannot be used for charge sessions, in ISO 8601 timestamp format in the UTC time zone. If not present then the authorization never expires. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "created": "2020-02-27T21:32:21.559037Z",
+      "userId": 147,
+      "token": "test",
+      "enabled": true,
+      "expired": false
+    },
+    {
+      "id": 4,
+      "created": "2020-03-01T20:52:08.236365Z",
+      "userId": 147,
+      "token": "tt",
+      "enabled": false,
+      "expired": true,
+      "expiryDate": "2020-03-01T00:00:00Z"
+    }
+  ]
+}
+```
+
+
+# Chargers save
+
+Create or update a charger entity. A charger represents a physical device someone connects to
+another device, such as an electric vehicle, to recharge. A charger can offer one or more
+_connectors_, which are individual connections between the charger and the device being charged,
+such as a cable attached to the charger that plugs into an electric vehicle.
+
+For a charger to be used with SolarNetwork, it must be associated with a SolarNode. Any number of
+chargers can be associated with a node. Once a charger entity has been created in SolarNetwork and
+its [registration status](#chargers-registration-status-type) set to `Accepted` then the charger can
+be configured to use OCPP to integrate with SolarNetwork. The metering data published by the charger
+(via OCPP) will be turned into datum streams associated with the SolarNode configured for that
+charger.
+
+Use the [Chargers list](#chargers-list) endpoint to view all saved chargers.
+
+| POST | `/api/v1/sec/user/ocpp/chargers` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | number | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `nodeId` | number | The ID of the SolarNode associated with the charger. |
+| `enabled` | boolean | `true` if the charger can be used for charge sessions, `false` otherwise. |
+| `registrationStatus` | string | A [Registration Status](#chargers-registration-status-type) value. Only chargers with an `Accepted` registration status may be used for charging. |
+| `connectorCount` | number | The number of charging connectors available in the charger. |
+| `info` | object | Detailed information about the charger. |
+| `info.id` | string | A unique identifier for the charger, up to 48 characters long. This value must be unique amongst all other chargers owned by the same user. |
+| `info.chargePointVendor` | string | The vendor of the charger, up to 20 characters long. |
+| `info.chargePointModel` | string | The model of the charger, up to 20 characters long. |
+| `info.chargePointSerialNumber` | string | The optional serial number of the charger, up to 25 characters long. |
+| `info.chargeBoxSerialNumber` | string | The optional serial number of the charge box, up to 25 characters long. |
+| `info.firmwareVersion` | string | The optional firmware of the charger, up to 50 characters long. |
+| `info.iccid` | string | The optional ICCID of the charger, up to 20 characters long. |
+| `info.imsi` | string | The optional IMSI of the charger, up to 20 characters long. |
+| `info.meterType` | string | The optional meter type of the charger, up to 25 characters long. |
+| `info.meterSerialNumber` | string | The optional meter serial number of the charger, up to 25 characters long. |
+
+For example:
+
+```json
+{
+  "userId": 1,
+  "nodeId": 1,
+  "enabled": true,
+  "registrationStatus": "Pending",
+  "connectorCount": 2,
+  "info": {
+    "chargePointModel": "SolarNode",
+    "id": "CP0001",
+    "chargePointVendor": "SolarNetwork",
+    "chargePointSerialNumber": "ABC123XYZ"
+  }
+}
+```
+
+## Chargers Registration Status type
+
+Chargers have a registration status that specifies if a charger has been approved for use with 
+SolarNetwork.
+
+| Value | Description |
+|:------|:------------|
+| `Unknown` | The registration status is not known. |
+| `Pending` | The registration has been submitted but is not yet approved. |
+| `Accepted` | The registration has been submitted and accepted, so the charger may be used. |
+| `Rejected` | The registration has been submitted but rejected, so the charger may not be used. |
+
+## Chargers save response
+
+The response will be a charger entity object. If a new entity was created then its assigned `id`
+property will be provided. See the [list response](#chargers-list-response) for more details.
+
+
+# Chargers list
+
+List the available chargers previously submitted via the [Chargers save](#authorizations-save) endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/chargers` |
+| :-- | :--- |
+
+## Chargers list response
+
+The response contains a list of charger entities. Chargers have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | number | A unique identifier assigned by SolarNetwork. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `nodeId` | number | The ID of the SolarNode associated with the charger. |
+| `enabled` | boolean | `true` if the charger can be used for charge sessions, `false` otherwise. |
+| `registrationStatus` | string | A [Registration Status](#chargers-registration-status-type) value. Only chargers with an `Accepted` registration status may be used for charging. |
+| `connectorCount` | number | The number of charging connectors available in the charger. |
+| `info` | object | Detailed information about the charger. |
+| `info.id` | string | A unique identifier for the charger, up to 48 characters long. This value must be unique amongst all other chargers owned by the same user. |
+| `info.chargePointVendor` | string | The vendor of the charger, up to 20 characters long. |
+| `info.chargePointModel` | string | The model of the charger, up to 20 characters long. |
+| `info.chargePointSerialNumber` | string | The optional serial number of the charger, up to 25 characters long. |
+| `info.chargeBoxSerialNumber` | string | The optional serial number of the charge box, up to 25 characters long. |
+| `info.firmwareVersion` | string | The optional firmware of the charger, up to 50 characters long. |
+| `info.iccid` | string | The optional ICCID of the charger, up to 20 characters long. |
+| `info.imsi` | string | The optional IMSI of the charger, up to 20 characters long. |
+| `info.meterType` | string | The optional meter type of the charger, up to 25 characters long. |
+| `info.meterSerialNumber` | string | The optional meter serial number of the charger, up to 25 characters long. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "created": "2020-02-26T23:48:04.263066Z",
+      "userId": 1,
+      "nodeId": 1,
+      "enabled": true,
+      "registrationStatus": "Accepted",
+      "connectorCount": 2,
+      "info": {
+        "id": "CP0001",
+        "chargePointVendor": "SolarNetwork",
+        "chargePointModel": "SolarNode",
+        "chargePointSerialNumber": "ABC123XYZ"
+      }
+    },
+    {
+      "id": 2,
+      "created": "2020-03-01T19:47:37.905822Z",
+      "userId": 1,
+      "nodeId": 1,
+      "enabled": true,
+      "registrationStatus": "Accepted",
+      "connectorCount": 1,
+      "info": {
+        "id": "CP0002",
+        "chargePointVendor": "SolarNetwork",
+        "chargePointModel": "SolarNode",
+        "chargePointSerialNumber": "ABC234XYZ"
+      }
+    }
+  ]
+}
+```
+
+
+# Credentials save
+
+Create or update a charger credential entity. A charger credential represents the username and
+password required for chargers to connect to SolarNetwork via OCPP. Use the [Credentials
+list](#credentials-list) endpoint to view all saved credentials.
+
+| POST | `/api/v1/sec/user/ocpp/credentials` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | string | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `username` | string | The username, up to 64 characters long. This value must be **globally unique** within SolarNetwork. |
+| `password` | string | The password, or omit to have a random password generated by SolarNetwork. If SolarNetwork generates the password, it will be returned in the response to the save request. |
+| `allowedChargePoints` | array | An optional array of charge point identifiers allowed to use these credentials. If not specified then _any_ charger owned by the credential's user is allowed to use these credentials. |
+
+> :warning: **WARNING:** SolarNetwork only saves a cryptographically hashed copy of the credential
+  password. Once the password has been saved in SolarNetwork, it will not be possible to get the
+  original password out of SolarNetwork again.
+
+For example, to create a new credentials entity with a randomly generated password, a request like:
+
+```json
+{
+  "userId": 1,
+  "username": "supercharger123"
+}
+```
+
+would return a response with the generated password, like:
+
+```json
+{
+  "id": 8,
+  "created": "2020-03-02T00:11:08.983295Z",
+  "userId": 1,
+  "username": "supercharger123",
+  "password": "abc123def456hij789"
+}
+```
+
+To create a new credentials entity with a provided password, a request like:
+
+```json
+{
+  "userId": 1,
+  "username": "supercharger123",
+  "password": "secret"
+}
+```
+
+would return a response **without** the password (because you provided it on the request), like:
+
+```json
+{
+  "id": 8,
+  "created": "2020-03-02T00:11:08.983295Z",
+  "userId": 1,
+  "username": "supercharger123"
+}
+```
+
+## Credentials save response
+
+The response will be a credentials entity object. If a new entity was created then its assigned
+`id` property will be provided. See the [list response](#credentials-list-response) for more
+details.
+
+
+# Credentials list
+
+List the available credentials previously submitted via the [Credentials save](#credentials-save)
+endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/credentials` |
+| :-- | :--- |
+
+## Credentials list response
+
+The response contains a list of charger credential entities. Credentials have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | number | A unique identifier assigned by SolarNetwork. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `username` | string | The authorization token value, up to 20 ASCII characters long. Must be unique amongst all other token values owned by the same user. |
+| `allowedChargePoints` | array | An optional array of charge point identifiers allowed to use these credentials. If not specified then _any_ charger can use these credentials. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 1,
+      "created": "2020-02-26T07:18:03.713232Z",
+      "userId": 1,
+      "username": "foobar",
+      "allowedChargePoints": [
+        "CP0001"
+      ]
+    },
+    {
+      "id": 2,
+      "created": "2020-03-01T19:37:26.398956Z",
+      "userId": 1,
+      "username": "bimbam"
+    }
+  ]
+}
+```
+
+
+# Credentials view
+
+Get a specific charger credentials entity previously submitted via the [Credentials
+save](#credentials-save) endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/credentials/{id}` |
+| :-- | :--- |
+| `id` | The unique ID of the charger credential entity to get. |
+
+## Credentials view response
+
+The response will be a charger credentials entity object. See the [list
+response](#credentials-list-response) for more details.
+
+
+# Credentials delete
+
+Delete a specific charger credentials entity previously submitted via the [Credentials
+save](#credentials-save) endpoint.
+
+| DELETE | `/api/v1/sec/user/ocpp/credentials/{id}` |
+| :-- | :--- |
+| `id` | The unique ID of the charger credential entity to delete. |
+
+## Credentials delete response
+
+The response will be a empty.
