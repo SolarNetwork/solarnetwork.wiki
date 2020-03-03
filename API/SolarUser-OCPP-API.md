@@ -16,6 +16,10 @@ tokens.
 | `GET`    | [`/user/ocpp/chargers`](#chargers-list) | List chargers. |
 | `GET`    | [`/user/ocpp/chargers/{id}`](#chargers-view) | Get a specific charger. |
 | `DELETE` | [`/user/ocpp/chargers/{id}`](#chargers-delete) | Delete a charger. |
+| `POST`   | [`/user/ocpp/chargers/settings`](#charger-settings-save) | Create or update charger settings. |
+| `GET`    | [`/user/ocpp/chargers/settings`](#charger-settings-list) | List charger settings. |
+| `GET`    | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-view) | Get a specific charger's settings. |
+| `DELETE` | [`/user/ocpp/chargers/{id}/settings`](#charger-settingss-delete) | Delete a charger's settings. |
 | `POST`   | [`/user/ocpp/connectors`](#connectors-save) | Create or update connectors. |
 | `GET`    | [`/user/ocpp/connectors`](#connectors-list) | List connectors. |
 | `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
@@ -23,6 +27,9 @@ tokens.
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
 | `DELETE` | [`/user/ocpp/credentials/{id}`](#credentials-delete) | Delete a charger credential. |
 | `GET`    | [`/user/ocpp/credentials?username={username}`](#credentials-get-by-username) | Get a charger credential by its username. |
+| `POST`   | [`/user/ocpp/settings`](#settings-save) | Create or update account settings. |
+| `GET`    | [`/user/ocpp/settings`](#settings-view) | View account settings. |
+| `DELETE` | [`/user/ocpp/settings`](#settings-delete) | Delete account settings. |
 
 
 # Date formatting
@@ -335,6 +342,138 @@ endpoint.
 The response will be a empty.
 
 
+# Charger settings save
+
+Create or update SolarNetwork charger-specific settings. Each charger can have a single settings
+entity, which provides charger-level settings that override the account-wide [settings](#settings-save).
+
+Use the [Charger settings list](#charger-settings-list) endpoint to view the saved charger settings.
+
+| POST | `/api/v1/sec/user/ocpp/chargers/settings` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `chargePointId` | number | The ID of the charger associated with the settings. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `publishToSolarIn` | boolean | `true` to publish datum for this charger to SolarIn. |
+| `publishToSolarFlux` | boolean | `true` to publish datum for this charger to SolarFlux. |
+| `sourceIdTemplate` | string | The default charger source ID template to use if one is not defined in a charger settings entity for a given charger. |
+
+For example:
+
+```json
+{
+  "chargePointId": 2,
+  "userId": 1,
+  "publishToSolarIn": true,
+  "publishToSolarFlux": true,
+  "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+}
+```
+
+If a setting is not defined for a charger (or an account setting default), the settings used by
+SolarNetwork are:
+
+| Setting | Default value |
+|:--------|:--------------|
+| `publishToSolarIn` | `true` |
+| `publishToSolarFlux` | `true` |
+| `sourceIdTemplate` | `/ocpp/{chargePointId}/{connectorId}/{location}` |
+
+
+## Charger settings save response
+
+The response will be a charger settings entity object. See the [view
+response](#charger-settings-view-response) for more details.
+
+
+# Charger settings list
+
+List the available charger settings previously submitted via the [Charger settings save](#charger-settings-save)
+endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/chargers/settings` |
+| :-- | :--- |
+
+## Charger settings list response
+
+The response contains a list of charger settings entities. See the [view
+response](#charger-settings-view-response) for more details. For example:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "chargePointId": 2,
+      "userId": 1,
+      "created": "2020-03-03T03:17:42.221539Z",
+      "publishToSolarIn": true,
+      "publishToSolarFlux": true,
+      "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+    }
+  ]
+}
+```
+
+
+# Charger settings view
+
+View the charger settings for a specific charger previously submitted via the [Charger settings
+save](#charger-settings-save) endpoint.
+
+| GET | `/api/v1/sec/user/ocpp/chargers/{chargePointId}/settings` |
+| :-- | :--- |
+| `chargePointId` | number | The ID of the charger to get the settings for. |
+
+## Charger settings view response
+
+A charger setting contains the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `chargePointId` | number | The ID of the charger associated with the settings. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `publishToSolarIn` | boolean | `true` to publish datum for this charger to SolarIn. |
+| `publishToSolarFlux` | boolean | `true` to publish datum for this charger to SolarFlux. |
+| `sourceIdTemplate` | string | The default charger source ID template to use if one is not defined in a charger settings entity for a given charger. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "chargePointId": 2,
+    "userId": 1,
+    "created": "2020-03-03T03:17:42.221539Z",
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true,
+    "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+  }
+}
+```
+
+
+# Charger settings delete
+
+Delete a charger settings entity previously submitted via the [save](#charger-settings-save)
+endpoint.
+
+| DELETE | `/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
+| :-- | :--- |
+| `chargePointId` | number | The ID of the charger to get the settings for. |
+
+## Charger settings delete response
+
+The response will be a empty.
+
+
 # Connectors save
 
 Create or update a connector entity. A connector represents a physical connection on a charger that
@@ -343,7 +482,9 @@ an electric vehicle.
 
 Connectors are always associated with a charger. They have an indexed ID value that starts at `1`
 and increases by one for each additional connector on the same charger. In some situations a
-connector ID of `0` is used to represent all connectors on a charger.
+connector ID of `0` is used to represent all connectors on a charger. **Connector entities will be
+automatically created** when OCPP status messages are received from connected chargers, so
+invoking this endpoint is generally not necessary.
 
 Use the [Connectors list](#connectors-list) endpoint to view all saved connectors.
 
@@ -429,7 +570,7 @@ for more details.
 
 # Connectors list
 
-List the available connectors previously submitted via the [Connectors save](#authorizations-save)
+List the available connectors previously submitted via the [Connectors save](#connectors-save)
 endpoint.
 
 | GET | `/api/v1/sec/user/ocpp/connectors` |
@@ -632,5 +773,84 @@ save](#credentials-save) endpoint.
 | `id` | The unique ID of the charger credential entity to delete. |
 
 ## Credentials delete response
+
+The response will be a empty.
+
+
+# Settings save
+
+Create or update SolarNetwork account-wide OCPP settings. Each account can have a single settings
+entity, which provides account-level settings and defaults for [charger
+settings](#charger-settings-save).
+
+Use the [Settings view](#settings-view) endpoint to view the saved settings.
+
+| POST | `/api/v1/sec/user/ocpp/settings` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `userId` | number | The ID of the user that owns the entity. |
+| `sourceIdTemplate` | string | The default charger source ID template to use if one is not defined in a charger settings entity for a given charger. |
+
+For example:
+
+```json
+{
+  "userId": 1,
+  "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+}
+```
+
+## Settings save response
+
+The response will be a settings entity object. See the [view response](#settings-view-response)
+for more details.
+
+
+# Settings view
+
+View the SolarNetwork account-wide OCPP settings.
+
+| GET | `/api/v1/sec/user/ocpp/settings` |
+| :-- | :--- |
+
+## Settings view response
+
+The response contains a settings entity. Settings have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `userId` | number | The ID of the user that owns the entity. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `username` | string | The authorization token value, up to 20 ASCII characters long. Must be unique amongst all other token values owned by the same user. |
+| `sourceIdTemplate` | string | The default charger source ID template to use if one is not defined in a charger settings entity for a given charger. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 1,
+    "created": "2020-03-03T03:31:39.778707Z",
+    "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+  }
+}
+```
+
+
+# Settings delete
+
+Delete the account settings entity previously submitted via the [Settings save](#settings-save)
+endpoint.
+
+| DELETE | `/api/v1/sec/user/ocpp/settings` |
+| :-- | :--- |
+
+## Settings delete response
 
 The response will be a empty.
