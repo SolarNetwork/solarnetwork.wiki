@@ -19,7 +19,7 @@ tokens.
 | `POST`   | [`/user/ocpp/chargers/settings`](#charger-settings-save) | Create or update charger settings. |
 | `GET`    | [`/user/ocpp/chargers/settings`](#charger-settings-list) | List charger settings. |
 | `GET`    | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-view) | Get a specific charger's settings. |
-| `DELETE` | [`/user/ocpp/chargers/{id}/settings`](#charger-settingss-delete) | Delete a charger's settings. |
+| `DELETE` | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-delete) | Delete a charger's settings. |
 | `POST`   | [`/user/ocpp/connectors`](#connectors-save) | Create or update connectors. |
 | `GET`    | [`/user/ocpp/connectors`](#connectors-list) | List connectors. |
 | `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
@@ -428,7 +428,7 @@ save](#charger-settings-save) endpoint.
 
 | GET | `/api/v1/sec/user/ocpp/chargers/{chargePointId}/settings` |
 | :-- | :--- |
-| `chargePointId` | number | The ID of the charger to get the settings for. |
+| `chargePointId` | The ID of the charger to get the settings for. |
 
 ## Charger settings view response
 
@@ -467,7 +467,7 @@ endpoint.
 
 | DELETE | `/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
 | :-- | :--- |
-| `chargePointId` | number | The ID of the charger to get the settings for. |
+| `chargePointId` | The ID of the charger to get the settings for. |
 
 ## Charger settings delete response
 
@@ -712,15 +712,8 @@ endpoint.
 
 ## Credentials list response
 
-The response contains a list of charger credential entities. Credentials have the following properties:
-
-| Property | Type | Description |
-| :---     | :--- | :---        |
-| `id` | number | A unique identifier assigned by SolarNetwork. |
-| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
-| `userId` | number | The ID of the user that owns the entity. |
-| `username` | string | The authorization token value, up to 20 ASCII characters long. Must be unique amongst all other token values owned by the same user. |
-| `allowedChargePoints` | array | An optional array of charge point identifiers allowed to use these credentials. If not specified then _any_ charger can use these credentials. |
+The response will be a list of charger credentials. See the [view
+response](#credentials-view-response) for more details.
 
 An example response looks like:
 
@@ -759,8 +752,32 @@ save](#credentials-save) endpoint.
 
 ## Credentials view response
 
-The response will be a charger credentials entity object. See the [list
-response](#credentials-list-response) for more details.
+Credentials have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | number | A unique identifier assigned by SolarNetwork. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `username` | string | The authorization token value, up to 20 ASCII characters long. Must be unique amongst all other token values owned by the same user. |
+| `allowedChargePoints` | array | An optional array of charge point identifiers allowed to use these credentials. If not specified then _any_ charger can use these credentials. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "created": "2020-02-26T07:18:03.713232Z",
+    "userId": 1,
+    "username": "foobar",
+    "allowedChargePoints": [
+      "CP0001"
+    ]
+  }
+}
+```
 
 
 # Credentials delete
@@ -775,6 +792,37 @@ save](#credentials-save) endpoint.
 ## Credentials delete response
 
 The response will be a empty.
+
+
+# Credentials get by username
+
+Get a charger credentials by its username instead of its ID.
+
+| GET | `/api/v1/sec/user/ocpp/credentials?username={username}` |
+| :-- | :--- |
+| `username` | The username of the charger credential entity to get. |
+
+## Credentials get by username response
+
+The response will be a charger credentials entity. See the [view
+response](#credentials-view-response) for more details.
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "created": "2020-02-26T07:18:03.713232Z",
+    "userId": 1,
+    "username": "foobar",
+    "allowedChargePoints": [
+      "CP0001"
+    ]
+  }
+}
+```
 
 
 # Settings save
