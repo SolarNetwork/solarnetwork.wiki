@@ -842,6 +842,8 @@ properties:
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `userId` | number | The ID of the user that owns the entity. |
+| `publishToSolarIn` | boolean | `true` to publish datum for chargers to SolarIn unless overridden in a charger setting. |
+| `publishToSolarFlux` | boolean | `true` to publish datum for chargers to SolarFlux unless overridden in a charger setting. |
 | `sourceIdTemplate` | string | The default charger source ID template to use if one is not defined in a charger settings entity for a given charger. |
 
 For example:
@@ -849,6 +851,8 @@ For example:
 ```json
 {
   "userId": 1,
+  "publishToSolarIn": true,
+  "publishToSolarFlux": true,
   "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
 }
 ```
@@ -874,7 +878,8 @@ The response contains a settings entity. Settings have the following properties:
 | :---     | :--- | :---        |
 | `userId` | number | The ID of the user that owns the entity. |
 | `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
-| `username` | string | The authorization token value, up to 20 ASCII characters long. Must be unique amongst all other token values owned by the same user. |
+| `publishToSolarIn` | boolean | `true` to publish datum for chargers to SolarIn unless overridden in a charger setting. |
+| `publishToSolarFlux` | boolean | `true` to publish datum for chargers to SolarFlux unless overridden in a charger setting. |
 | `sourceIdTemplate` | string | The default charger source ID template to use if one is not defined in a charger settings entity for a given charger. |
 
 An example response looks like:
@@ -885,6 +890,8 @@ An example response looks like:
   "data": {
     "userId": 1,
     "created": "2020-03-03T03:31:39.778707Z",
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true,
     "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
   }
 }
