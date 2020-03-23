@@ -57,7 +57,7 @@ properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
-| `id` | string | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
+| `id` | number | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
 | `userId` | number | The ID of the user that owns the entity. |
 | `token` | string | The authorization token value, up to 20 characters long. This value must be unique amongst all other token values owned by the same user. |
 | `enabled` | boolean | `true` if the authorization can be used for charge sessions, `false` otherwise. |

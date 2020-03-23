@@ -1,10 +1,48 @@
-This page lists the enumerated types used throughout the SolarUser OCPP API.
+SolarNetwork provides an OCPP 1.6J service that OCPP compliant chargers can be configured to communicate
+with. This OCPP integration provides the following features:
 
-# OCPP measurand datum properties
+ * Chargers are associated with SolarNode IDs, which must be owned by your SolarNetwork account. A
+   SolarNode need not be physically deployed to work with OCPP; you can create a certificate-only 
+   SolarNode in SolarNetwork and use the ID for OCPP. Any number of chargers can be associated with
+   a single SolarNode.
+ * The [SolarUser OCPP API](SolarUser-OCPP-API) provides an API so you can manage the credentials
+   and other settings required for chargers to connect to SolarNetwork.
+ * Charge session (transaction) data is translated into time-series [datum 
+   streams](#charge-session-datum-stream), using the node ID associated with the charger and a 
+   source ID that you configure in your [account-wide OCPP 
+   settings](SolarUser-OCPP-API#settings-save) or [charger-specific 
+   settings](SolarUser-OCPP-API#charger-settings-save).
 
-SolarNetwork turns OCPP meter readings into datum streams. The OCPP Measurand values reported by
-chargers are translated into datum properties and normailzed into standard units, as outlined in
-the following table.
+# Charger connection
+
+To connect a charger to SolarNetwork using OCPP, the following settings must be used:
+
+| Setting | Value | Description |
+|:--------|:------|:------------|
+| URL     | https://in.solarnetwork.net/ocpp/ocpp/j/v16 | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](#chargers-save). |
+| Auth type | Basic | HTTP basic authentication is required. |
+| Username |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
+| Password |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
+
+# Charge session datum stream
+
+SolarNetwork turns OCPP meter readings associated with charging sessions (transactions) into datum
+streams. Each datum will contain the following properties:
+
+| Datum Property | Classif. | Description |
+|:---------------|:---------|:------------|
+| `nodeId`       |          | The node ID configured on the [charger entity](SolarUser-OCPP-API#chargers-save). |
+| `sourceId`     |          | The source ID derived from the [charger-specific settings](SolarUser-OCPP-API#charger-settings-save), or if not defined the [account-wide settings](SolarUser-OCPP-API#settings-save). |
+| `created`      |          | The date associated with this measurement, in ISO 8601 timestamp format in the UTC time zone. |
+| `sessionId`    | `s`      | The OCPP unique charge session (transaction) ID. |
+| `duration`     | `s`      | The difference between the `created` of this datum and the start of the charging session, in seconds. |
+| `endDate`      | `s`      | The end date of the charge session (if ended), in ISO 8601 timestamp format in the UTC time zone. |
+| `endReason`    | `s`      | The [session end reason](OCPP-enumerated-types#charge-session-end-reason) (if ended). |
+| `endToken`     | `s`      | The authorization token used to end the charge session (if ended). |
+| `token`        | `s`      | The authorization token used to start the charge session. |
+
+In addition, the OCPP _Measurand_ values reported by chargers are translated into datum properties
+and normalized into standard units, as outlined in the following table.
 
 | Measurand | Datum Property | Units | Classif. | Description |
 |:----------|:---------------|:------|:---------|:------------|
