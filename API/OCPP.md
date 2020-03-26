@@ -19,7 +19,7 @@ To connect a charger to SolarNetwork using OCPP, the following settings must be 
 
 | Setting | Value | Description |
 |:--------|:------|:------------|
-| URL     | https://in.solarnetwork.net/ocpp/ocpp/j/v16 | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](SolarUser-OCPP-API#chargers-save). |
+| URL     | https://in.solarnetwork.net/ocpp/j/v16 | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](SolarUser-OCPP-API#chargers-save). |
 | Auth type | Basic | HTTP basic authentication is required. |
 | Username |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
 | Password |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
