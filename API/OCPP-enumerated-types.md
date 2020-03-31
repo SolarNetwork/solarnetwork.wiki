@@ -19,3 +19,33 @@ are listed here:
 | `SoftReset` | A soft reset command was received. |
 | `Unknown` | Unknown reason. |
 | `UnlockCommand` | An unlock connector command was received. |
+
+# Measurement location
+
+The metering data captured by chargers includes a location qualifier that specifies where the
+measurement was captured from:
+
+| Value | Description |
+|:------|:------------|
+| `Body` | Measurement inside body of Charge Point (e.g. Temperature). |
+| `Cable` | Measurement taken from cable between EV and Charge Point. |
+| `EV` | Measurement taken by EV. |
+| `Inlet` | Measurement at network (“grid”) inlet connection. |
+| `Outlet` | Measurement at a Connector. This is the default value if no location is specified. |
+
+# Phase
+
+For AC metering data captured by chargers includes a phase qualifier:
+
+| Value | Description |
+|:------|:------------|
+| `L1` | Measured on L1. |
+| `L2` | Measured on L2. |
+| `L3` | Measured on L3. |
+| `N`  | Measured on Neutral. |
+| `L1N` | Measured on L1 with respect to Neutral conductor. |
+| `L2N` | Measured on L2 with respect to Neutral conductor. |
+| `L3N` | Measured on L3 with respect to Neutral conductor. |
+| `L1L2` | Measured between L1 and L2. |
+| `L2L3` | Measured between L2 and L3. |
+| `L3L1` | Measured between L3 and L1. |

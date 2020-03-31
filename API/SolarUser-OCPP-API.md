@@ -4,6 +4,9 @@ requests must provide a valid user authentication token. See [SolarNet API
 authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
 tokens.
 
+See the [SolarUser OCPP API - Instructions](SolarUser-OCPP-API-instructions) document for details
+on sending OCPP messages to chargers.
+
 # Endpoints
 
 | Verb     | Endpoint | Description |
@@ -371,7 +374,7 @@ For example:
   "userId": 1,
   "publishToSolarIn": true,
   "publishToSolarFlux": true,
-  "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+  "sourceIdTemplate": "/ocpp/{chargerIdentity}/{connectorId}/{location}"
 }
 ```
 
@@ -382,8 +385,11 @@ SolarNetwork are:
 |:--------|:--------------|
 | `publishToSolarIn` | `true` |
 | `publishToSolarFlux` | `true` |
-| `sourceIdTemplate` | `/ocpp/{chargePointId}/{connectorId}/{location}` |
+| `sourceIdTemplate` | `/ocpp/{chargerIdentity}/{connectorId}/{location}` |
 
+## Charger settings source ID template
+
+This is the same template as specified in [account settings](#settings-source-id-template).
 
 ## Charger settings save response
 
@@ -414,7 +420,7 @@ response](#charger-settings-view-response) for more details. For example:
       "created": "2020-03-03T03:17:42.221539Z",
       "publishToSolarIn": true,
       "publishToSolarFlux": true,
-      "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+      "sourceIdTemplate": "/ocpp/{chargerIdentity}/{connectorId}/{location}"
     }
   ]
 }
@@ -426,7 +432,7 @@ response](#charger-settings-view-response) for more details. For example:
 View the charger settings for a specific charger previously submitted via the [Charger settings
 save](#charger-settings-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/chargers/{chargePointId}/settings` |
+| GET | `/api/v1/sec/user/ocpp/chargers/{chargerIdentity}/settings` |
 | :-- | :--- |
 | `chargePointId` | The ID of the charger to get the settings for. |
 
@@ -454,7 +460,7 @@ An example response looks like:
     "created": "2020-03-03T03:17:42.221539Z",
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
-    "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+    "sourceIdTemplate": "/ocpp/{chargerIdentity}/{connectorId}/{location}"
   }
 }
 ```
@@ -465,7 +471,7 @@ An example response looks like:
 Delete a charger settings entity previously submitted via the [save](#charger-settings-save)
 endpoint.
 
-| DELETE | `/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
+| DELETE | `/api/v1/sec/user/ocpp/settings/{chargerIdentity}/settings` |
 | :-- | :--- |
 | `chargePointId` | The ID of the charger to get the settings for. |
 
@@ -853,9 +859,22 @@ For example:
   "userId": 1,
   "publishToSolarIn": true,
   "publishToSolarFlux": true,
-  "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+  "sourceIdTemplate": "/ocpp/{chargerIdentity}/{connectorId}/{location}"
 }
 ```
+
+## Settings source ID template
+
+The `sourceIdTemplate` accepts template parameters in the form `{parameterName}` which are replaced
+by the value of the named parameter at runtime. The following parameters are supported:
+
+| Parameter         | Description |
+|:------------------|:------------|
+| `chargePointId`   | The unique ID of the [charger entity](#chargers-save). |
+| `chargerIdentity` | The `info.id` charger identity value of the [charger entity](#chargers-save). |
+| `connectorId`     | The connector ID value of the [connector entity](#connectors-save). |
+| `location`        | The [measurement location](OCPP-enumerated-types#measurement-location). |
+| `phase`           | The [AC phase](OCPP-enumerated-types#phase). |
 
 ## Settings save response
 
@@ -892,7 +911,7 @@ An example response looks like:
     "created": "2020-03-03T03:31:39.778707Z",
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
-    "sourceIdTemplate": "/ocpp/{chargePointId}/{connectorId}/{location}"
+    "sourceIdTemplate": "/ocpp/{chargerIdentity}/{connectorId}/{location}"
   }
 }
 ```

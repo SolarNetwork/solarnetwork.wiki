@@ -571,7 +571,9 @@ An example response looks like:
 This method queues an instruction for a SolarNode to execute at some point in the future.
 
 See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for
-possible state types.
+possible state types. This request can handle either `application/x-www-form-urlencoded` or 
+`application/json` content, but their syntax is slightly different. For `application/x-www-form-urlencoded`
+the parameters are:
 
 | POST | `/api/v1/sec/instr/add/{topic}` |
 | :-- | :-- |
@@ -581,14 +583,36 @@ possible state types.
 | `parameters[].name` | An indexed instruction parameter name, which is paired with a `parameters[].value` with the same index. Indices start at `0` and any number of `name` + `value` pairs may be included. For example the first parameter name would be written as `parameters[0].name`. |
 | `parameters[].value` | An indexed instruction parameter value, which must be paired with a `parameters[].name` with the same index. For example the first parameter value would be written as `parameters[0].value`. |
 
+For `application/json` the request must be a JSON object with the following properties:
 
-For example, to enqueue a `SetControlParameter` instruction for node `123` to set the value of control `/switch/1` to `1`:
+| POST | `/api/v1/sec/instr/add/{topic}` |
+| :-- | :-- |
+| `topic` | The instruction to enqueue. This can be provided via a path parameter or as a propery. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
+| `nodeId` | The `Number` ID of a single node to pass the instruction to. |
+| `parameters` | A JSON `Array` of parameter objects. Must not be mixed with the `params` JSON object property. |
+| `parameters.name` | The `String` parameter name. |
+| `parameters.value` | The `String` parameter value. |
+| `params` | A JSON object of parameter key/value `String` pairs. Must not be mixed with the `parameters` JSON array property. |
+
+
+For example, to enqueue a `SetControlParameter` instruction for node `123` to set the value of
+control `/switch/1` to `1`:
 
 	/solaruser/api/v1/sec/instr/add?nodeId=123&topic=SetControlParameter&parameters%5B0%5D.name=/switch/1&parameters%5B0%5D.value=1
 
-To enqueue an `UpdatePlatform` instruction for nodes `123` and `234` to update to platform version `000009`:
+Or, as JSON:
+
+```json
+{"nodeId":123, "topic":"SetControlParameter","params":{"/switch/1":"1"}}
+```
+
+To enqueue an `UpdatePlatform` instruction for nodes `123` and `234` to update to platform version 
+`000009`:
 
 	/solaruser/api/v1/sec/instr/add?nodeIds=123,234&topic=UpdatePlatform&parameters%5B0%5D.name=Version&parameters%5B0%5D.value=000009
+	
+Note that the JSON form cannot be used when `nodeIds` is specified (it can only be used for a single
+`nodeId` value).
 
 ## Queue instruction response
 
