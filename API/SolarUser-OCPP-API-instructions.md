@@ -13,7 +13,8 @@ For OCPP 1.6, the instruction topic must be `OCPP_v16`, e.g. the endpoint to use
 | `nodeId` | number | The node ID the charger is associated with. |
 | `params` | object | The message parameters object. **Note** that all values must be provided as strings. |
 | `params.action` | string | The OCPP v1.6 message name. The supported values are outlined later in this document.  |
-| `params.chargerIdentifier` | string | The `info.id` charger identity value of the [charger entity](SolarUser-OCPP-API#chargers-save) to send the message to. |
+| `params.chargePointId` | string | The `id` of the [charger entity](SolarUser-OCPP-API#chargers-save) to send the message to. Either this **or** `params.chargerIdentifier` should be provided. |
+| `params.chargerIdentifier` | string | The `info.id` charger identity value of the [charger entity](SolarUser-OCPP-API#chargers-save) to send the message to. Either this **or** `params.chargePointId` should be provided. |
 
 Each supported OCPP v1.6 message requires a specific `params.action` value and often additional
 parameters, which are outlined next. The additional parameters follow the OCPP v1.6 JSON property
