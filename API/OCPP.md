@@ -69,3 +69,36 @@ and normalized into standard units, as outlined in the following table.
 | Temperature | `temp` | C | `i` | Temperature reading inside Charge Point. |
 | Voltage | `voltage` | V | `i` | Instantaneous AC RMS supply voltage. |
 
+
+# Charge connector status datum stream
+
+SolarNetwork turns OCPP charger connector status updates into datum streams. Each datum will contain the following properties:
+
+| Datum Property    | Classif. | Description |
+|:------------------|:---------|:------------|
+| `nodeId`          |          | The node ID configured on the [charger entity](SolarUser-OCPP-API#chargers-save). |
+| `sourceId`        |          | The source ID derived from the [charger-specific settings](SolarUser-OCPP-API#charger-settings-save), or if not defined the [account-wide settings](SolarUser-OCPP-API#settings-save), with `/status` appended. |
+| `created`         |          | The date associated with the status update, in ISO 8601 timestamp format in the UTC time zone. |
+| `status`          | `s`      | The [connector status](OCPP-enumerated-types#connector-status). |
+| `info`            | `s`      | Optional free format information related to the status. |
+| `errorCode`       | `s`      | The [connector error code](OCPP-enumerated-types#connector-error-code) (if not `NoError`). |
+| `vendorId`        | `s`      | A charger vendor-specific identifier. |
+| `vendorErrorCode` | `s`      | A charger vendor-specific error code. |
+
+:warning: **NOTE:** the [source ID template](SolarUser-OCPP-API#settings-source-id-template) will 
+**not** be provided with `location` or `phase` parameters for this datum stream. Any resulting 
+empty path segments will be removed from the resolved source ID value. For example, given the 
+default source ID template `/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}`, a 
+`chargerIdentifier` of `CP001`, and a `connectorId` of `1` the resolved source ID would be
+`/ocpp/cp/CP001/1/status`.
+
+An example connector status datum looks like this:
+
+```json
+{
+  "nodeId":        1,
+  "sourceId":      "/ocpp/cp/CP001/1/status",
+  "created":       "2020-04-01T12:00:00.000Z",
+  "status":        "Charging"
+}
+```

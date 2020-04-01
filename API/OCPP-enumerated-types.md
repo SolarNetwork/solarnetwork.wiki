@@ -20,6 +20,50 @@ are listed here:
 | `Unknown` | Unknown reason. |
 | `UnlockCommand` | An unlock connector command was received. |
 
+
+# Connector error code
+
+Chargers report an error code value for connectors, which can be one of the following:
+
+| Value | Description |
+|:------|:------------|
+| `ConnectorLockFailure` | Failure to lock or unlock the connector. |
+| `EVCommunicationError` | Communication failure with the vehicle, might be Mode 3 or other communication protocol problem. |
+| `GroundFailure` | Ground fault circuit interrupter has been activated. |
+| `HighTemperature` | Temperature inside Charge Point is too high. |
+| `InternalError` | Error in internal hard- or software component. |
+| `LocalListConflict` | The authorization information received from the Central System is in conflict with the charger- local authorization list. |
+| `Mode3Error` | EV communication error, replaced by `EVCommunicationError` in later OCPP specifications. |
+| `NoError` | No error to report. |
+| `OtherError` | Other type of error. |
+| `OverCurrentFailure` | Over current protection device has tripped. |
+| `OverVoltage` | Voltage has risen above an acceptable level. |
+| `PowerMeterFailure` | Failure to read electrical/energy/power meter. |
+| `PowerSwitchFailure` | Failure to control power switch. |
+| `ReaderFailure` | Failure with idTag reader. |
+| `ResetFailure` | Unable to perform a reset. |
+| `UnderVoltage` | Voltage has dropped below an acceptable level. |
+| `WeakSignal` | Wireless communication device reports a weak signal. |
+
+
+# Connector status
+
+Chargers report a status value for connectors, which can be one of the following:
+
+| Value | Description |
+|:------|:------------|
+| `Available` | The connector is available for a new user. |
+| `Occupied` | Replaced by `Charging` in later OCPP specifications. |
+| `Faulted` | When a Charge Point or connector has reported an error and is not available for energy delivery. |
+| `Unavailable` | When a connector becomes unavailable as the result of a `ChangeAvailability` action or an event upon which the Charge Point transitions to unavailable at its discretion. |
+| `Reserved` |  When a connector becomes reserved as a result of a `ReserveNow` action. |
+| `Preparing` | When a connector becomes no longer available for a new user but there is no ongoing charging session (yet). Typically a connector is in this state when a user presents an authorization (e.g. RFID card), inserts a cable or a vehicle occupies the parking bay. |
+| `Charging` | When the contactor of a connector closes, allowing the vehicle to charge. |
+| `SuspendedEV` | When the EV is connected to the charger and the charger is offering energy but the EV is not taking any energy. |
+| `SuspendedEVSE` | When the EV is connected to the charger but the charger is not offering energy to the EV, e.g. due to a smart charging restriction, local supply power constraints, or as the result of `StartTransaction` action indicating that charging is not allowed. |
+| `Finishing` | When a charging session has stopped, but the connector is not yet available for a new user, e.g. the cable has not been removed or the vehicle has not left the parking bay. |
+
+
 # Measurement location
 
 The metering data captured by chargers includes a location qualifier that specifies where the
