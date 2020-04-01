@@ -34,7 +34,7 @@ streams. Each datum will contain the following properties:
 | `nodeId`       |          | The node ID configured on the [charger entity](SolarUser-OCPP-API#chargers-save). |
 | `sourceId`     |          | The source ID derived from the [charger-specific settings](SolarUser-OCPP-API#charger-settings-save), or if not defined the [account-wide settings](SolarUser-OCPP-API#settings-save). |
 | `created`      |          | The date associated with this measurement, in ISO 8601 timestamp format in the UTC time zone. |
-| `sessionId`    | `s`      | The OCPP unique charge session (transaction) ID. |
+| `sessionId`    | `s`      | A unique charge session (transaction) ID. |
 | `duration`     | `s`      | The difference between the `created` of this datum and the start of the charging session, in seconds. |
 | `endDate`      | `s`      | The end date of the charge session (if ended), in ISO 8601 timestamp format in the UTC time zone. |
 | `endReason`    | `s`      | The [session end reason](OCPP-enumerated-types#charge-session-end-reason) (if ended). |
@@ -79,11 +79,12 @@ SolarNetwork turns OCPP charger connector status updates into datum streams. Eac
 | `nodeId`          |          | The node ID configured on the [charger entity](SolarUser-OCPP-API#chargers-save). |
 | `sourceId`        |          | The source ID derived from the [charger-specific settings](SolarUser-OCPP-API#charger-settings-save), or if not defined the [account-wide settings](SolarUser-OCPP-API#settings-save), with `/status` appended. |
 | `created`         |          | The date associated with the status update, in ISO 8601 timestamp format in the UTC time zone. |
-| `status`          | `s`      | The [connector status](OCPP-enumerated-types#connector-status). |
-| `info`            | `s`      | Optional free format information related to the status. |
 | `errorCode`       | `s`      | The [connector error code](OCPP-enumerated-types#connector-error-code) (if not `NoError`). |
-| `vendorId`        | `s`      | A charger vendor-specific identifier. |
+| `info`            | `s`      | Optional free format information related to the status. |
+| `sessionId`       | `s`      | A unique charge session (transaction) ID for an **active** session, if there is one. |
+| `status`          | `s`      | The [connector status](OCPP-enumerated-types#connector-status). |
 | `vendorErrorCode` | `s`      | A charger vendor-specific error code. |
+| `vendorId`        | `s`      | A charger vendor-specific identifier. |
 
 :warning: **NOTE:** the [source ID template](SolarUser-OCPP-API#settings-source-id-template) will 
 **not** be provided with `location` or `phase` parameters for this datum stream. Any resulting 
@@ -99,6 +100,7 @@ An example connector status datum looks like this:
   "nodeId":        1,
   "sourceId":      "/ocpp/cp/CP001/1/status",
   "created":       "2020-04-01T12:00:00.000Z",
-  "status":        "Charging"
+  "status":        "Charging",
+  "sessionId":     "17a8cc98-43fa-4233-ac1e-037f6667c163"
 }
 ```
