@@ -77,7 +77,7 @@ authHeader = "Authorization: SolarNetworkWS " +token + ":" + hash;
 
 # API Sampler
 
-See http://data.solarnetwork.net/dev/api/sample.html for a jQuery client implementation of the SolarNetworkWS authentication scheme designed to showcase how the API can be used.
+See https://go.solarnetwork.net/dev/api/ for a jQuery client implementation of the SolarNetworkWS authentication scheme designed to showcase how the API can be used.
 
 # Sample code
 

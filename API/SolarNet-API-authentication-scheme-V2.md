@@ -5,7 +5,7 @@ The [V1 version](SolarNet-API-authentication-scheme) is still supported, but cli
 
 # API Explorer
 
-See http://data.solarnetwork.net/dev/api/ for a JavaScript client implementation of this authentication scheme designed to showcase how the API can be used.
+See https://go.solarnetwork.net/dev/api/ for a JavaScript client implementation of this authentication scheme designed to showcase how the API can be used.
 
 
 # Request date

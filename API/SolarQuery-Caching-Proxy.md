@@ -12,7 +12,7 @@ This caches content for at most 10 minutes.
 A shorter-lived cache service is also available at https://query.solarnetwork.net/1m.
 This caches content for at most 1 minute.
 
-You can try out the caching proxy service on the [API Explorer](https://data.solarnetwork.net/dev/api/).
+You can try out the caching proxy service on the [API Explorer](https://go.solarnetwork.net/dev/api/).
 Just fill in the proxy URL in the _Proxy_ field.
 
 ## Notes
