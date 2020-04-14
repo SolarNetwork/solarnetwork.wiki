@@ -157,7 +157,7 @@ S3 and a new datum generated, just like any other image created by motion.
 That's all for this guide. We hope it was helpful for integrating security camera footage into
 your SolarNode deployment.
 
-[api-explorer]: https://data.solarnetwork.net/dev/api/
+[api-explorer]: https://go.solarnetwork.net/dev/api/
 [datum-list]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarQuery-API#datum-list
 [datum-mr]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarQuery-API#most-recent-datum
 [motion]: https://motion-project.github.io/
