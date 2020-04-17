@@ -24,6 +24,9 @@ To connect a charger to SolarNetwork using OCPP, the following settings must be 
 | Username  |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
 | Password  |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
 
+This connection configuration matches the _TLS with Basic Authentication Profile - 2_ security 
+profile as defined in section 2.4 of the OCPP 1.6 Security specification.
+
 # Charge session datum stream
 
 SolarNetwork turns OCPP meter readings associated with charging sessions (transactions) into datum
