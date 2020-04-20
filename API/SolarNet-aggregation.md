@@ -84,6 +84,50 @@ look like this:
 | 2000-01-01 00:00 | 35.83 | 48 | |
 
 
+# List partial aggregation
+
+The [`/datum/list`](SolarQuery-API#datum-list) endpoint supports including _partial_ aggregated
+results for time ranges that do not align with the requested aggregation level. This feature only
+works _in conjunction with_ aggregate queries, so the `aggregation` and `partialAggregation` query
+parameters must be _both_ provided.
+
+> :warning: **NOTE:** the start/end date ranges will be **implicitly treated as node-local dates**,
+  that is without any time zone component.
+
+An example scenario where this can be used is when you want to query for *monthly* results between
+two mid-month dates, like *15 Jan 2020 - 15 Mar 2020*. By specifying the query parameters like this:
+
+```
+startDate=2020-01-15&endDate=2020-03-15&aggregation=Month&partialAggregation=Day
+```
+
+The results will include 3 result time ranges:
+
+| Result # | Start Date   | End Date     |
+|:---------|:-------------|:-------------|
+| 1        | `2020-01-15` | `2020-01-31` |
+| 2        | `2020-02-01` | `2020-02-29` |
+| 3        | `2020-03-01` | `2020-03-14` |
+
+If the `partialAggregation` parameter had **not** been provided, the results would include only 
+_full month_ results like this:
+
+| Result # | Start Date   | End Date     |
+|:---------|:-------------|:-------------|
+| 1        | `2020-02-01` | `2020-02-29` |
+| 2        | `2020-03-01` | `2020-03-31` |
+
+Both the `aggregation` and `partialAggregation` parameters accept [aggregation
+type](SolarQuery-API-enumerated-types#aggregation-types) values, but `partialAggregation` must be a
+**smaller** aggregate (shorter time range) than the `aggregation` value, and only `Month`, `Day`,
+and `Hour` values are supported, as outlined here:
+
+| Aggregation | Supported Partial Aggregations |
+|:------------|:-------------------------------|
+| `Month`     | `Day`, `Hour`                  |
+| `Day`       | `Hour`                         |
+
+
 # Reading aggregation
 
 The [`/datum/reading`](SolarQuery-API#datum-reading) method can be used to query the  difference of
