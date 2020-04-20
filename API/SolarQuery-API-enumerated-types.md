@@ -39,6 +39,7 @@ Normalized set of weather conditions.
   * `SeasonalDayOfWeek`
   * `Week`
   * `Month`
+  * `Year`
   * `RunningTotal`
 
 For the `HourOfDay` type, the timestamps in returned objects will not have any
