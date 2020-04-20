@@ -7,10 +7,10 @@ provide is your name, email, and password. Once registered you can [log in to So
 
 # Add a SolarNode
 
-To add a SolarNode device to your account, you must generate an invitation on the [My Nodes][my-nodes]
-page. You can then copy the invitation code and [paste it into the SolarNode setup screen][associte]
-to associate the node with your account. Once associated, any data the node collects will be 
-accessible via the [SolarNetwork API][api].
+To add a SolarNode device to your account, you must generate an invitation on the [My
+Nodes][my-nodes] page. You can then copy the invitation code and [paste it into the SolarNode setup
+screen][associate] to associate the node with your account. Once associated, any data the node
+collects will be accessible via the [SolarNetwork API][api].
 
 
 [api]: API-Developer-Guide
