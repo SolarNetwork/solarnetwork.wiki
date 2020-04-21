@@ -1,5 +1,5 @@
 The SolarUser OCPP API supports sending OCPP messages to connected chargers via the 
-[SolarUser /instr/add](SolarUser-API##queue-instruction) instruction API. This document details
+[SolarUser /instr/add](SolarUser-API#queue-instruction) instruction API. This document details
 which instructions are supported.
 
 # OCPP v1.6
