@@ -12,4 +12,4 @@ If you are a user with questions, comments or feedback on the SolarNetwork platf
 * Submit [bug reports][bugs] and new feature suggestions
 
   [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
-  [bugs]: https://data.solarnetwork.net/jira
+  [bugs]: https://dev.solarnetwork.net/jira
