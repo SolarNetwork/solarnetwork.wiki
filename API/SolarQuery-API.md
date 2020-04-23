@@ -1,13 +1,9 @@
-The SolarQuery API provides methods to query the data collected by SolarNodes.
-All paths are relative to a <code>/solarquery</code> prefix. All dates and times
-are represented in the Gregorian calendar system. API methods are usually
-offered under both <code>/pub</code> and <code>/sec</code> paths, the former is
-for SolarNodes which publicly share their data, and the later is for SolarNodes
-that require a secure authentication token to access their data. When you see a
-path like <code>/api/v1/{pub,sec}</code> that should use **either**
-<code>/pub</code> or <code>/sec</code> for the URL. See [SolarNet API
-authentication](SolarNet-API-authentication-scheme-V2) for information on how to
-use <code>/sec</code> paths.
+The SolarQuery API provides methods to query the data collected by SolarNodes. All dates and times
+are represented in the Gregorian calendar system. API methods are usually offered under both `/pub`
+and `/sec` paths, the former is for SolarNodes which publicly share their data, and the later is for
+SolarNodes that require a secure authentication token to access their data. When you see a path like
+`/api/v1/{pub,sec}` that should use **either** `/pub` or `/sec` for the URL. See [SolarNet API
+authentication](SolarNet-API-authentication-scheme-V2) for information on how to use `/sec` paths.
 
 Some [legacy API endpoints](SolarQuery-API-legacy) are still available, but should
 be transitioned to the supported methods outlined here.
@@ -61,7 +57,7 @@ information on tokens.
 
 **Note** that only tokens that specifically allow refreshing will work.
 
-| GET | `/api/v1/sec/auth-tokens/refresh/v2` |
+| GET | `/solarquery/api/v1/sec/auth-tokens/refresh/v2` |
 | :-- | :--- |
 | `date` | The desired signing date to use, using the syntax `YYYY-MM-DD`. The UTC time zone is assumed. Typically the current date will be used, which will result in the maximum allowable time before the signing key expires. Use a date in the past if a shorter time span is desired. |
 
@@ -87,7 +83,7 @@ An example response looks like:
 
 This method returns information about the span of time data is available for a particular node.
 
-| GET | `/api/v1/{pub,sec}/range/interval` |
+| GET | `/solarquery/api/v1/{pub,sec}/range/interval` |
 | :-- | :--- |
 | `nodeId` | The node ID to get the interval for. |
 | `sourceId` | An optional source ID value to limit the result to. If not provided the returned interval represents all available node data. |
@@ -129,7 +125,7 @@ An example response looks like:
 This method returns the available *source ID* values for a given node, or all *source ID* values matching
 a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
 
-| GET | `/api/v1/{pub,sec}/range/sources` |
+| GET | `/solarquery/api/v1/{pub,sec}/range/sources` |
 | :-- | :--- |
 | `nodeId` | The node ID to get the sources for. |
 | `nodeIds` | A comma-delimited list of node IDs, or multiple parameters, to get the sources for. |
@@ -235,7 +231,7 @@ then all node IDs owned by the issuer of the data token are returned.
  * This endpoint is similar to the [SolarUser /nodes](SolarUser-API#list-nodes) endpoint, but works
    with data security tokens.
 
-| GET | `/api/v1/sec/nodes` |
+| GET | `/solarquery/api/v1/sec/nodes` |
 | :-- | :--- |
 | `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
 
@@ -263,7 +259,7 @@ An example response looks like:
 This method returns the most recently posted datum, by source, for a given node or set of
 nodes.
 
-| GET | `/api/v1/{pub,sec}/datum/mostRecent` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/mostRecent` |
 | :-- | :-- |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may also be provided multiple times. |
@@ -329,7 +325,7 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition,
 each datum type supports filtering and sorting the results based on the
 properties of the datum being queried.
 
-| GET | `/api/v1/{pub,sec}/datum/list` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/list` |
 | :-- | :-- |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
@@ -407,7 +403,7 @@ that match the given search criteria, and calculate the overall difference takin
 The [datum stream example](SolarNet-API-global-objects#datum-auxiliary-within-datum-stream) helps visualize
 how the `Reset` records are used to calculate the reading differences in the same way used by this method.
 
-| GET | `/api/v1/{pub,sec}/datum/reading` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/reading` |
 | :-- | :-- |
 | `readingType` | The type of reading to perform. See [below](#datum-reading-types) for possible values. |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
@@ -777,7 +773,7 @@ used, and multiple parameters are logically `AND`-ed together.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/api/v1/{pub,sec}/location/meta` |
+| GET | `/solarquery/api/v1/{pub,sec}/location/meta` |
 | :-- | :--- |
 | `query` | An optional general text-based query to search for. |
 | `sourceId` | The ID of a single source to restrict the results to. |
@@ -852,7 +848,7 @@ An example response looks like this:
 This endpoint returns a list of metadata for all location datum sources of a specific
 location.
 
-| GET | `/api/v1/{pub,sec}/location/datum/meta/{locationId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/location/datum/meta/{locationId}` |
 | :-- | :--- |
 | `locationId` | The location ID to get metadata for. |
 
@@ -861,7 +857,7 @@ location.
 
 This endpoint returns the location datum metadata for a specific location and source.
 
-| GET | `/api/v1/{pub,sec}/location/datum/meta/{locationId}/{sourceId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/location/datum/meta/{locationId}/{sourceId}` |
 | :-- | :--- |
 | `locationId` | The location ID to get metadata for. |
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `location/datum/meta/123?sourceId=Foo`. |
@@ -878,7 +874,7 @@ of the node and source the metadata is associated with.
 
 This endpoint returns a list of metadata for all node datum sources.
 
-| GET | `/api/v1/{pub,sec}/datum/meta/{nodeId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 
@@ -919,7 +915,7 @@ This endpoint returns a list of metadata for all node datum sources.
 
 This endpoint returns the node datum metadata for a specific node and source.
 
-| GET | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -965,7 +961,7 @@ This endpoint allows updating existing node datum metadata by adding new values
 with values you want to merge into any existing values. If no metadata exists,
 it will be created.
 
-| POST | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| POST | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to update metadata for. |
 | `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -977,7 +973,7 @@ This endpoint allows storing complete node datum metadata documents, replacing
 any existing metadata for the given node and source ID. The request body should
 be the complete metadata document to store.
 
-| PUT | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| PUT | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to store metadata for. |
 | `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -987,7 +983,7 @@ be the complete metadata document to store.
 
 This endpoint allows deleting entire node datum metadata documents.
 
-| DELETE | `/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| DELETE | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to delete metadata for. |
 | `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -1002,7 +998,7 @@ the node the metadata is associated with.
 This method returns node metadata for one or more nodes. This method supports [paged query
 parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/api/v1/{pub,sec}/nodes/meta` |
+| GET | `/solarquery/api/v1/{pub,sec}/nodes/meta` |
 | :-- | :--- |
 | `nodeIds` | A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned. |
 | `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
@@ -1053,7 +1049,7 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
 This endpoint returns node metadata for a specific node.
 
-| GET | `/api/v1/{pub,sec}/nodes/meta/{nodeId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/nodes/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 
@@ -1097,7 +1093,7 @@ policy](SolarNet-API-global-objects#security-policy) specified.
 
 This endpoint returns a single user metadata.
 
-| GET | `/api/v1/{pub,sec}/users/meta/{userId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/users/meta/{userId}` |
 | :-- | :--- |
 | `userId` | The user ID to get metadata for. |
 

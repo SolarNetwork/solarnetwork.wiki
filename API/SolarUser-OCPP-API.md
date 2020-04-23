@@ -1,8 +1,7 @@
-The SolarUser OCPP API provides methods to manage OCPP entities within SolarNetwork. All paths are relative
-to a `/solaruser` prefix. All dates and times are represented in the Gregorian calendar system. All
-requests must provide a valid user authentication token. See [SolarNet API
-authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
-tokens.
+The SolarUser OCPP API provides methods to manage OCPP entities within SolarNetwork. All dates and
+times are represented in the Gregorian calendar system. All requests must provide a valid user
+authentication token. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for
+information on how to use authentication tokens.
 
 See the [SolarUser OCPP API - Instructions](SolarUser-OCPP-API-instructions) document for details
 on sending OCPP messages to chargers.
@@ -52,7 +51,7 @@ Create or update an authorization entity. An authorization represents an identif
 someone wishing to use a charger. Often these identifiers come from things like RFID cards. Use the
 [Authorizations list](#authorizations-list) endpoint to view all saved authorizations.
 
-| POST | `/api/v1/sec/user/ocpp/authorizations` |
+| POST | `/solaruser/api/v1/sec/user/ocpp/authorizations` |
 | :-- | :--- |
 
 The request must be submitted as `application/json` with a JSON object with the following
@@ -90,7 +89,7 @@ details.
 List the available authorizations previously submitted via the [Authorizations
 save](#authorizations-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/authorizations` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/authorizations` |
 | :-- | :--- |
 
 ## Authorizations list response
@@ -140,7 +139,7 @@ An example response looks like:
 Get a specific authorization entity previously submitted via the [Authorizations
 save](#authorizations-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/authorizations/{id}` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/authorizations/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the authorization entity to get. |
 
@@ -155,7 +154,7 @@ response](#authorizations-list-response) for more details.
 Delete a specific authorizations entity previously submitted via the [Authorizations
 save](#authorizations-save) endpoint.
 
-| DELETE | `/api/v1/sec/user/ocpp/authorizations/{id}` |
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/authorizations/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the authorization entity to delete. |
 
@@ -182,7 +181,7 @@ In SolarNetwork the term _charge point_ and _charger_ are used interchangeably.
 
 Use the [Chargers list](#chargers-list) endpoint to view all saved chargers.
 
-| POST | `/api/v1/sec/user/ocpp/chargers` |
+| POST | `/solaruser/api/v1/sec/user/ocpp/chargers` |
 | :-- | :--- |
 
 The request must be submitted as `application/json` with a JSON object with the following
@@ -248,7 +247,7 @@ property will be provided. See the [list response](#chargers-list-response) for 
 
 List the available chargers previously submitted via the [Chargers save](#authorizations-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/chargers` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers` |
 | :-- | :--- |
 
 ## Chargers list response
@@ -321,7 +320,7 @@ An example response looks like:
 
 Get a specific charger entity previously submitted via the [Chargers save](#chargers-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/chargers/{id}` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the charger entity to get. |
 
@@ -336,7 +335,7 @@ more details.
 Delete a specific charger entity previously submitted via the [Chargers save](#chargers-save)
 endpoint.
 
-| DELETE | `/api/v1/sec/user/ocpp/chargers/{id}` |
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/chargers/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the charger entity to delete. |
 
@@ -352,7 +351,7 @@ entity, which provides charger-level settings that override the account-wide [se
 
 Use the [Charger settings list](#charger-settings-list) endpoint to view the saved charger settings.
 
-| POST | `/api/v1/sec/user/ocpp/chargers/settings` |
+| POST | `/solaruser/api/v1/sec/user/ocpp/chargers/settings` |
 | :-- | :--- |
 
 The request must be submitted as `application/json` with a JSON object with the following
@@ -402,7 +401,7 @@ response](#charger-settings-view-response) for more details.
 List the available charger settings previously submitted via the [Charger settings save](#charger-settings-save)
 endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/chargers/settings` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers/settings` |
 | :-- | :--- |
 
 ## Charger settings list response
@@ -432,7 +431,7 @@ response](#charger-settings-view-response) for more details. For example:
 View the charger settings for a specific charger previously submitted via the [Charger settings
 save](#charger-settings-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/chargers/{chargePointId}/settings` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers/{chargePointId}/settings` |
 | :-- | :--- |
 | `chargePointId` | The ID of the charger to get the settings for. |
 
@@ -471,7 +470,7 @@ An example response looks like:
 Delete a charger settings entity previously submitted via the [save](#charger-settings-save)
 endpoint.
 
-| DELETE | `/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
 | :-- | :--- |
 | `chargePointId` | The ID of the charger to get the settings for. |
 
@@ -494,7 +493,7 @@ invoking this endpoint is generally not necessary.
 
 Use the [Connectors list](#connectors-list) endpoint to view all saved connectors.
 
-| POST | `/api/v1/sec/user/ocpp/connectors` |
+| POST | `/solaruser/api/v1/sec/user/ocpp/connectors` |
 | :-- | :--- |
 
 The request must be submitted as `application/json` with a JSON object with the following
@@ -579,7 +578,7 @@ for more details.
 List the available connectors previously submitted via the [Connectors save](#connectors-save)
 endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/connectors` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/connectors` |
 | :-- | :--- |
 
 ## Connectors list response
@@ -641,7 +640,7 @@ Create or update a charger credential entity. A charger credential represents th
 password required for chargers to connect to SolarNetwork via OCPP. Use the [Credentials
 list](#credentials-list) endpoint to view all saved credentials.
 
-| POST | `/api/v1/sec/user/ocpp/credentials` |
+| POST | `/solaruser/api/v1/sec/user/ocpp/credentials` |
 | :-- | :--- |
 
 The request must be submitted as `application/json` with a JSON object with the following
@@ -713,7 +712,7 @@ details.
 List the available credentials previously submitted via the [Credentials save](#credentials-save)
 endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/credentials` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/credentials` |
 | :-- | :--- |
 
 ## Credentials list response
@@ -752,7 +751,7 @@ An example response looks like:
 Get a specific charger credentials entity previously submitted via the [Credentials
 save](#credentials-save) endpoint.
 
-| GET | `/api/v1/sec/user/ocpp/credentials/{id}` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/credentials/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the charger credential entity to get. |
 
@@ -791,7 +790,7 @@ An example response looks like:
 Delete a specific charger credentials entity previously submitted via the [Credentials
 save](#credentials-save) endpoint.
 
-| DELETE | `/api/v1/sec/user/ocpp/credentials/{id}` |
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/credentials/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the charger credential entity to delete. |
 
@@ -804,7 +803,7 @@ The response will be a empty.
 
 Get a charger credentials by its username instead of its ID.
 
-| GET | `/api/v1/sec/user/ocpp/credentials?username={username}` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/credentials?username={username}` |
 | :-- | :--- |
 | `username` | The username of the charger credential entity to get. |
 
@@ -839,7 +838,7 @@ settings](#charger-settings-save).
 
 Use the [Settings view](#settings-view) endpoint to view the saved settings.
 
-| POST | `/api/v1/sec/user/ocpp/settings` |
+| POST | `/solaruser/api/v1/sec/user/ocpp/settings` |
 | :-- | :--- |
 
 The request must be submitted as `application/json` with a JSON object with the following
@@ -886,7 +885,7 @@ for more details.
 
 View the SolarNetwork account-wide OCPP settings.
 
-| GET | `/api/v1/sec/user/ocpp/settings` |
+| GET | `/solaruser/api/v1/sec/user/ocpp/settings` |
 | :-- | :--- |
 
 ## Settings view response
@@ -922,7 +921,7 @@ An example response looks like:
 Delete the account settings entity previously submitted via the [Settings save](#settings-save)
 endpoint.
 
-| DELETE | `/api/v1/sec/user/ocpp/settings` |
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/settings` |
 | :-- | :--- |
 
 ## Settings delete response

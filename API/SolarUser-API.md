@@ -1,8 +1,7 @@
-The SolarUser API provides methods to manipulate nodes. All paths are relative to a
-<code>/solaruser</code> prefix. All dates and times are represented in the Gregorian
-calendar system. All requests must provide a valid authentication token. See [SolarNet API
-authentication](SolarNet-API-authentication-scheme) for information on how to use
-authentication tokens.
+The SolarUser API provides methods to manipulate nodes. All dates and times are represented in the
+Gregorian calendar system. All requests must provide a valid authentication token. See [SolarNet API
+authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
+tokens.
 
 # Endpoints
 
@@ -86,7 +85,7 @@ This method is for manually creating a new SolarNode certificate, without going 
 invitation/association process. This is useful for integrating custom data collection applications with
 SolarNetwork that want to be able to post data, and thus require a certificate.
 
-| POST | `/api/v1/sec/nodes/create-cert` |
+| POST | `/solaruser/api/v1/sec/nodes/create-cert` |
 | :-- | :-- |
 | `timeZone` |  A full time zone ID for the location of the node, e.g. `Pacific/Auckland`. |
 | `country` | A 2-character country code for the location of the node, e.g. `NZ`. |
@@ -145,7 +144,7 @@ This method will return a [PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) keyst
 The keystore is encrypted with the certificate password used when the node was created. SolarNetwork does not retain this password,
 so it is up to users/client applications to provide it when needed.
 
-| GET | `/api/v1/sec/nodes/cert/{nodeId}` |
+| GET | `/solaruser/api/v1/sec/nodes/cert/{nodeId}` |
 | :-- | :-- |
 | `nodeId` | The ID of the node to download the certificate of. |
 
@@ -163,7 +162,7 @@ node and datum source.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/api/v1/sec/datum/auxiliary` |
+| GET | `/solaruser/api/v1/sec/datum/auxiliary` |
 | :-- | :-- |
 | `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
@@ -259,7 +258,7 @@ This method adds or updates [datum auxiliary records](SolarNet-API-global-object
 Datum auxiliary records represent special events that occur at a specific point in time for a
 specific node and datum source.
 
-| POST | `/api/v1/sec/datum/auxiliary` |
+| POST | `/solaruser/api/v1/sec/datum/auxiliary` |
 | :-- | :-- |
 
 This method accepts a `JSON` encoded [datum auxiliary
@@ -279,7 +278,7 @@ a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone, where the final `Z`
 This method moves a record from one primary key to another, updating the other properties at the
 same time.
 
-| POST | `/api/v1/sec/datum/auxiliary/move` |
+| POST | `/solaruser/api/v1/sec/datum/auxiliary/move` |
 | :-- | :-- |
 | `from` | Datum auxiliary primary key object to move, with `created`, `nodeId`, `sourceId`, and `type` properties. |
 | `to` | A full [datum auxiliary record](SolarNet-API-global-objects#datum-auxiliary), including the new primary key properties. |
@@ -335,7 +334,7 @@ key was not found. An example response looks like:
 This method retrieves a single [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary)
 based on its primary key components.
 
-| GET | `/api/v1/sec/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}` |
+| GET | `/solaruser/api/v1/sec/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}` |
 | :-- | :-- |
 | `type` | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
 | `nodeId` | The node ID. |
@@ -386,7 +385,7 @@ An example response object looks like this:
 
 # Datum auxiliary delete
 
-| DELETE | `/api/v1/sec/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}` |
+| DELETE | `/solaruser/api/v1/sec/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}` |
 | :-- | :-- |
 | `type` | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
 | `nodeId` | The node ID. |
@@ -403,7 +402,7 @@ method using request parameters is required if `{sourceId}` has any `/` characte
 This method returns stale aggregate datum records. These records represent "stale" aggregate datum periods. SolarNetwork
 automatically re-computes the aggregates represented by these records.
 
-| GET | `/api/v1/sec/datum/maint/agg/stale` |
+| GET | `/solaruser/api/v1/sec/datum/maint/agg/stale` |
 | :-- | :-- |
 | `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `nodeId` | The ID of a single node to use in the criteria. |
@@ -475,7 +474,7 @@ is not necessary, as SolarNetwork keeps aggregate datum data up-to-date automati
 the aggregate data might become out-of-sync with the raw datum data. If that happens, this method should
 be used to cause the aggregate data to be re-computed.
 
-| POST | `/api/v1/sec/datum/maint/agg/stale` |
+| POST | `/solaruser/api/v1/sec/datum/maint/agg/stale` |
 | :-- | :-- |
 | `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `nodeId` | The ID of a single node to use in the criteria. |
@@ -499,7 +498,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 **Note** this endpoint is similar to the [SolarQuery /nodes](SolarQuery-API#reportable-nodes)
 endpoint, but requires a user security token.
 
-| GET | `/api/v1/sec/nodes` |
+| GET | `/solaruser/api/v1/sec/nodes` |
 | :-- | :-- |
 
 
@@ -575,7 +574,7 @@ possible state types. This request can handle either `application/x-www-form-url
 `application/json` content, but their syntax is slightly different. For `application/x-www-form-urlencoded`
 the parameters are:
 
-| POST | `/api/v1/sec/instr/add/{topic}` |
+| POST | `/solaruser/api/v1/sec/instr/add/{topic}` |
 | :-- | :-- |
 | `topic` | The instruction to enqueue. This can be provided via a path parameter or as a query parameter. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
 | `nodeId` | The ID of a single node to pass the instruction to. |
@@ -585,7 +584,7 @@ the parameters are:
 
 For `application/json` the request must be a JSON object with the following properties:
 
-| POST | `/api/v1/sec/instr/add/{topic}` |
+| POST | `/solaruser/api/v1/sec/instr/add/{topic}` |
 | :-- | :-- |
 | `topic` | The instruction to enqueue. This can be provided via a path parameter or as a propery. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
 | `nodeId` | The `Number` ID of a single node to pass the instruction to. |
@@ -891,7 +890,7 @@ will include `nodeId` property for the ID of the node the metadata is associated
 This method returns node metadata for one or more nodes. This method supports [paged query
 parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/api/v1/{pub,sec}/nodes/meta` |
+| GET | `/solaruser/api/v1/{pub,sec}/nodes/meta` |
 | :-- | :--- |
 | `nodeIds` | A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned. |
 | `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
@@ -907,7 +906,7 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
 This endpoint returns the node metadata for a specific node.
 
-| GET | `/api/v1/sec/nodes/meta/{nodeId}` |
+| GET | `/solaruser/api/v1/sec/nodes/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 
@@ -949,7 +948,7 @@ This endpoint allows updating the active user's metadata by adding new values (o
 values). The request body should be a metadata document with values you want to merge into any
 existing values. If no metadata exists, it will be created.
 
-| POST | `/api/v1/sec/nodes/meta` |
+| POST | `/solaruser/api/v1/sec/nodes/meta` |
 | :-- | :--- |
 
 ## Node metadata store
@@ -958,14 +957,14 @@ This endpoint allows storing a complete user metadata document for the active us
 existing metadata for the given node and source ID. The request body should be the complete metadata
 document to store.
 
-| PUT | `/api/v1/sec/nodes/meta` |
+| PUT | `/solaruser/api/v1/sec/nodes/meta` |
 | :-- | :--- |
 
 ## Node metadata delete
 
 This endpoint allows deleting the entire user metadata document for the active user.
 
-| DELETE | `/api/v1/sec/nodes/meta` |
+| DELETE | `/solaruser/api/v1/sec/nodes/meta` |
 | :-- | :--- |
 
 
@@ -979,7 +978,7 @@ will include `userId` property for the ID of the user the metadata is associated
 
 This endpoint returns the user metadata for the active user.
 
-| GET | `/api/v1/sec/users/meta` |
+| GET | `/solaruser/api/v1/sec/users/meta` |
 | :-- | :--- |
 
 An example response looks like this:
@@ -1020,7 +1019,7 @@ This endpoint allows updating the active user's metadata by adding new values (o
 values). The request body should be a metadata document with values you want to merge into any
 existing values. If no metadata exists, it will be created.
 
-| POST | `/api/v1/sec/users/meta` |
+| POST | `/solaruser/api/v1/sec/users/meta` |
 | :-- | :--- |
 
 ## User metadata store
@@ -1029,13 +1028,13 @@ This endpoint allows storing a complete user metadata document for the active us
 existing metadata for the given node and source ID. The request body should be the complete metadata
 document to store.
 
-| PUT | `/api/v1/sec/users/meta` |
+| PUT | `/solaruser/api/v1/sec/users/meta` |
 | :-- | :--- |
 
 ## User metadata delete
 
 This endpoint allows deleting the entire user metadata document for the active user.
 
-| DELETE | `/api/v1/sec/users/meta` |
+| DELETE | `/solaruser/api/v1/sec/users/meta` |
 | :-- | :--- |
 
