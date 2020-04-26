@@ -186,7 +186,7 @@ If the HTTP request includes body content then a `Digest` or `Content-MD5` heade
 
 Another example, for a request including body content and the additional `Digest` header, would result in a signed header names string of:
 
-	digest;host;x-sn-date
+	content-type;digest;host;x-sn-date
 
 ## Host header proxy support
 
