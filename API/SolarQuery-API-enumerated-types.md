@@ -26,7 +26,6 @@ Normalized set of weather conditions.
 
 # Aggregation types
 
-  * `Minute`
   * `FiveMinute`
   * `TenMinute`
   * `FifteenMinute`
