@@ -75,4 +75,7 @@ This type represents the aggregation style to perform on the combined values. If
 not specified and not otherwise noted, the `Sum` type is assumed.
 
  * `Average`
+ * `Difference`
  * `Sum`
+
+> :warning: **Note** that for the `Difference` type the order of the combined values is significant.

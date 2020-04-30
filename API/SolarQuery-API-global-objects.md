@@ -159,3 +159,17 @@ You can even provide multiple virtual ID mappings, for example to return virtual
 
 	?combiningType=Sum&nodeIdMaps=-100:123,345&nodeIdMaps=-200:456,678&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3&sourceIdMaps=LOAD:/meter/1,/meter/2&withoutTotalResultsCount=true
 
+## Virtual ID combining types
+
+The `combiningType` query parameter defines the operation performed to combine individual results
+into combined results. See the supported [combining types](SolarQuery-API-enumerated-types#combining-types)
+for reference.
+
+Some combining types might be sensitive to the order the individual results are
+combined in. For example, the `Difference` type performs a subtraction operation, so the order is
+significant. The order is defined by the order of the real IDs defined in each `nodeIdMaps` and `sourceIdMaps` parameter value.
+For example, for these query parameters:
+
+	?combiningType=Difference&sourceIdMaps=SelfUse:PvGeneration,GridExport&withoutTotalResultsCount=true
+	
+defines a subtraction operation like `SelfUse = PvGeneration - GridExport`.
