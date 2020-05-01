@@ -75,10 +75,11 @@ An example URL query string to sort by creation in descending order:
 
 # Virtual ID queries
 
-Virtual ID queries are queries where real node or source ID values are combined into results using a virtual ID.
-Imagine you had several PV inverters on a large solar array, each reporting their energy output on source IDs
-`/pv/1`, `/pv/2`, and `/pv/3`. You'd like to know the _total_ energy output of all these inverters together.
-You could query for all 3 source IDs and then add up the results yourself, like this (date parameters omitted):
+Virtual ID queries are queries where real node or source ID values are combined into results using a
+virtual ID. Imagine you had several PV inverters on a large solar array, each reporting their energy
+output on source IDs `/pv/1`, `/pv/2`, and `/pv/3`. You'd like to know the _total_ energy output of
+all these inverters together. You could query for all 3 source IDs and then add up the results
+yourself, like this (**date parameters omitted**):
 
 	?nodeId=123&sourceIds=/pv/1,/pv/2,/pv/3&aggregation=Hour
 
@@ -95,8 +96,9 @@ which might return results like this:
 ]
 ````
 
-Virtual IDs provide a way to let SolarQuery sum them for you, by mapping the three source IDs into a single
-virtual ID `PV`. To do this, you would provide query parameters like this (in addition to those shown before):
+Virtual IDs provide a way to let SolarQuery sum them for you, by mapping the three source IDs into a
+single virtual ID `PV`. To do this, you would provide query parameters like this (**in addition to
+those shown before**):
 
 	?combiningType=Sum&sourceIdMaps=PV:/pv/1,/pv/2,/pv/3&withoutTotalResultsCount=true
 
@@ -109,7 +111,8 @@ This query will return a single result for those three real source IDs, like thi
 ]
 ````
 
-Node IDs can also be combined into virtual IDs. Imagine a query like this (date parameters omitted):
+Node IDs can also be combined into virtual IDs. Imagine a query like this (**date parameters
+omitted**):
 
 	?nodeIds=123,345&sourceIds=/pv/1,/pv/2,/pv/3&aggregation=Hour
 
@@ -165,10 +168,10 @@ The `combiningType` query parameter defines the operation performed to combine i
 into combined results. See the supported [combining types](SolarQuery-API-enumerated-types#combining-types)
 for reference.
 
-Some combining types might be sensitive to the order the individual results are
-combined in. For example, the `Difference` type performs a subtraction operation, so the order is
-significant. The order is defined by the order of the real IDs defined in each `nodeIdMaps` and `sourceIdMaps` parameter value.
-For example, for these query parameters:
+Some combining types might be sensitive to the order the individual results are combined in. For
+example, the `Difference` type performs a subtraction operation, so the order is significant. The
+order is defined by the order of the real IDs defined in each `nodeIdMaps` and `sourceIdMaps`
+parameter value. For example, for these query parameters:
 
 	?combiningType=Difference&sourceIdMaps=SelfUse:PvGeneration,GridExport&withoutTotalResultsCount=true
 	
