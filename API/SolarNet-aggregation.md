@@ -117,6 +117,8 @@ _full month_ results like this:
 | 1        | `2020-02-01` | `2020-02-29` |
 | 2        | `2020-03-01` | `2020-03-31` |
 
+## Supported partial aggregation types
+
 Both the `aggregation` and `partialAggregation` parameters accept [aggregation
 type](SolarQuery-API-enumerated-types#aggregation-types) values, but `partialAggregation` must be a
 **smaller** aggregate (shorter time range) than the `aggregation` value, and only `Month`, `Day`,
@@ -124,6 +126,7 @@ and `Hour` values are supported, as outlined here:
 
 | Aggregation | Supported Partial Aggregations |
 |:------------|:-------------------------------|
+| `Year`      | `Month`, `Day`                 |
 | `Month`     | `Day`, `Hour`                  |
 | `Day`       | `Hour`                         |
 
