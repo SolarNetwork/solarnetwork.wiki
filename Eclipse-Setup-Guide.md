@@ -39,8 +39,8 @@ enter/confirm a passphrase. Do not forget your passphrase as you'll need it late
 
 The SolarNetwork platform is broken up into multiple Git repositories. You will need to clone a few
 of them to work on _any_ SolarNetwork application. You can clone a Git repository by going to
-**Window > Open Perspective > Git Repository Exploring** (you may need to choose **Open Perspective
-> Other...** if Git does not appear there).
+**Window > Open Perspective > Git Repository Exploring** (you may need to choose **Open 
+Perspective > Other...** if Git does not appear there).
 
 You can only clone one repository at a time. These instructions will detail cloning just the first
 one, then you must repeat the steps for the others. The list of repositories you must clone is:
