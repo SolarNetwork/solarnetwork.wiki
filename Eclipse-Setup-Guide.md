@@ -8,56 +8,69 @@ Download a recent version of the Eclipse IDE from <http://www.eclipse.org/downlo
 
 Most likely you will want to start with a new workspace for SolarNetwork development. When you launch Eclipse it might ask you for a workspace location, at which time you can point it at a new directory, or once Eclipse is running you can choose **File > Switch Workspace > Other...** to create a new one.
 
-## Eclipse Git support (older versions of Eclipse only)
+## Eclipse Git support
 
 Older versions of Eclipse (before Eclipse Mars) did not come with Git support by default. If you are using an older version, once you have Eclipse installed and running you'll need to install support for Git, via the **EGit** plug-in. Navigate to **Help > Eclipse Marketplace** and search for _egit_. Install the **EGit - Git Team Provider** plug-in.
 
 ![](images/eclipse-egit-install.png)
 
-## Eclipse OSGi enterprise support (optional)
+## Git LFS support
 
-Another optional, but useful set of plug-ins for SolarNetwork development in Eclipse are from [Project Libra][eclipse-libra]. Navigate to **Help > Install New Software...**, select the project release update site URL in the **Work with** menu (for example `http://download.eclipse.org/releases/oxygen` if you're using Eclipse Oxygen) and look under **Web, XML, Java EE and OSGi Enterprise Development** for these plug-ins:
-
- * OSGi Bundle Facet
- * OSGi Frarmework Editor
- * OSGi Framework Launchers
-
-![](images/eclipse-libra-install.png)
-
-## Eclipse Spring support (optional)
-
-Another optional, but useful plug-in for SolarNetwork development in Eclipse is the [Spring IDE][4]. Navigate to **Help > Eclipse Marketplace** and search for _spring_, and then install the **Spring IDE** plug-in.
-
-![](images/eclipse-springide-install.png)
+You'll need to install [Git LFS](https://git-lfs.github.com/) (large file support) as well. You can
+install the **Java implementation of Git - optional LFS support** plug-in to support LFS within
+Eclipse. You might also want to make sure to have LFS installed in your operating system if you want
+to be able to use `git` from your command line. On macOS this can be done via Homebrew via `brew
+install git-lfs`. On Linux most distributions provide a `git-lfs` package you can install.
 
 # SSH setup
 
-This guide will describe using SSH to access the Git repositories (it is possible to use HTTPS, however this guide will not discuss that). You'll need to make sure you have your SSH keys set up properly. On GitHub, make sure your public SSH key (`~/.ssh/id_rsa.pub` usually) has been uploaded in your GitHub account.
+This guide will describe using SSH to access the Git repositories (it is possible to use HTTPS,
+however this guide will not discuss that). You'll need to make sure you have your SSH keys set up
+properly. On GitHub, make sure your public SSH key (`~/.ssh/id_rsa.pub` usually) has been uploaded
+in your GitHub account.
 
-If `~/.ssh/id_rsa.pub` SSH key doesn't yet exist you can generate via Eclipse in **Preferences > General > Network Connections > SSH2 > Key management**. Click on **Generate RSA Key** and enter/confirm a passphrase. Do not forget
- your passphrase as you'll need it later.
+If `~/.ssh/id_rsa.pub` SSH key doesn't yet exist you can generate via Eclipse in **Preferences >
+General > Network Connections > SSH2 > Key management**. Click on **Generate RSA Key** and
+enter/confirm a passphrase. Do not forget your passphrase as you'll need it later.
 
 ![](images/eclipse-ssh-keygen.png)
 
 # Clone Git repositories
 
-The SolarNetwork platform is broken up into multiple Git repositories. You will need to clone a few of them to work on _any_ SolarNetwork application. You can clone a Git repository by going to **Window > Open Perspective > Git Repository Exploring** (you may need to choose **Open Perspective > Other...** if Git does not appear there).
+The SolarNetwork platform is broken up into multiple Git repositories. You will need to clone a few
+of them to work on _any_ SolarNetwork application. You can clone a Git repository by going to
+**Window > Open Perspective > Git Repository Exploring** (you may need to choose **Open Perspective
+> Other...** if Git does not appear there).
 
-You can only clone one repository at a time. These instructions will detail cloning just the first one, then you must repeat the steps for the others. The list of repositories you must clone is:
+You can only clone one repository at a time. These instructions will detail cloning just the first
+one, then you must repeat the steps for the others. The list of repositories you must clone is:
 
 1. git@github.com:SolarNetwork/solarnetwork-build.git
 2. git@github.com:SolarNetwork/solarnetwork-common.git
 3. git@github.com:SolarNetwork/solarnetwork-external.git
 
-In the Git Repositories view, click on the **Clone a Git repository** icon, then fill in the desired repository URI and choose **ssh** from the protocol.
+In the Git Repositories view, click on the **Clone a Git repository** icon, then fill in the desired
+repository URI and choose `ssh` from the protocol.
 
 ![](images/eclipse-clone-repo-info.png)
 
-Click the **Next** button and after a moment the **Branch Selection** screen will appear. The **master** branch should already be selected for you. Click the **Next** button to show the _Local Destination_ screen. Choose a directory to clone the repository into. Although you may not need to check out every project in the repository to work on SolarNode development, at this point it will be easiest to just check out everything listed by selecting the **Import all existing projects after clone finishes** checkbox.
+Click the **Next** button and after a moment the **Branch Selection** screen will appear. The
+`master` branch should already be selected for you. SolarNetwork follows the
+[Gitflow](https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow) model of
+branching, so you should also select the `develop` branch.
+
+Click the **Next** button to show the _Local Destination_ screen. Choose a directory to clone the
+repository into. Select `develop` for the **Initial branch**. Although you may not need to check out
+every project in the repository to work on SolarNode development, at this point it will be easiest
+to just check out everything listed by selecting the **Import all existing projects after clone
+finishes** checkbox.
 
 ![](images/eclipse-clone-repo-dest.png)
 
-Click the **Finish** button to check out the projects. It will take several more minutes for the projects to check out. After the check out completes, you can return to the Java, JEE, or Plug-In perspective in Eclipse and you will see the bundle projects, which should look similar to the following:
+Click the **Finish** button to check out the projects. It will take several more minutes for the
+projects to check out. After the check out completes, you can return to the Java, JEE, or Plug-In
+perspective in Eclipse and you will see the bundle projects, which should look similar to the
+following:
 
 ![][11]
 
