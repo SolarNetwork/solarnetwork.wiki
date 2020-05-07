@@ -42,7 +42,7 @@ If you are not interested in a particular feature, you can streamline your Eclip
 workspace by closing the projects you don't need (right-click and choose **Close
 Project**).
 
-# Runtime configuration
+## Runtime configuration
 
 Import the  
 **/solarnetwork-build/solarnetwork-osgi-target/defs/launch-confs/SolarNetwork-node.launch** 
@@ -65,17 +65,34 @@ filter field to easily show only the test bundles, and then you can disable each
 
 ![Disabling test bundles from launch configuration](images/eclipse/eclipse-run-conf-bundles-no-test.png)
 
-## Unit test logging
+# Unit test logging
 
 For unit tests, a different log configuration from the platform runtime is used. In the
 **net.solarnetwork.node.test** project, **copy** the `environment/example/*.properties` files into
 `environment/local`. You can then edit the ones in `local` as needed, as they are ignored by Git.
 
-## Running or debugging the SolarNode application
+# Running or debugging the SolarNode application
 
-See the [Debugging SolarNetwork with Eclipse][6] page for information on running
-SolarNetwork applications within Eclipse. You don't need to run the SolarNet application
-if you run the `.mock` versions of plug-ins like `net.solarnetwork.node.upload.mock`.
+See the [Debugging SolarNetwork with Eclipse][6] page for information on running SolarNetwork
+applications within Eclipse. You don't need to run the SolarNet application if you **include** the
+`net.solarnetwork.node.setup.developer` and `net.solarnetwork.node.upload.mock` bundles in your
+launch configuration and **omit** the other `net.solarnetwork.node.setup.upload.*` bundles. Once you
+launch the platform, SolarNode will be available at http://localhost:8080:
+
+![SolarNode welcome screen](images/solarnode/solarnode-welcome.png)
+
+When using the `net.solarnetwork.node.setup.developer` bundle, the login credentials are
+
+| Username | Password |
+|:---------|:---------|
+| `-11`    | `solar`  |
+
+![SolarNode developer login screen](images/solarnode/solarnode-login-developer.png)
+
+After logging in, you should see all available configurable bundles show up on the **Settings** tab:
+
+![SolarNode settings screen](images/solarnode/solarnode-settings.png)
+
 
   [1]: http://www.eclipse.org/
   [2]: Eclipse-Setup-Guide
