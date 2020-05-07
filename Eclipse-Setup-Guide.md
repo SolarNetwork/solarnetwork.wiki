@@ -174,7 +174,7 @@ should look something like
 	-Dsn.home=${workspace_loc:solarnetwork-osgi-target}
 	-Dderby.system.home=${workspace_loc:solarnetwork-osgi-target}/var/db
 	-Djava.util.logging.config.file=config/jre-logging.properties
-	-Dosgi.java.profile=file:config/java6-server.profile
+	-Dosgi.java.profile=file:config/java8-server.profile
 	-Dorg.apache.felix.eventadmin.Timeout=120000
 	-Dfelix.fileinstall.dir=configurations/services
 	-Dfelix.fileinstall.filter=.*\.cfg
