@@ -229,10 +229,6 @@ You can then modify the root-level file, which is ignored by Git. Consult the [l
 documentation for help on configuring logging. The example file will log everything to the Eclipse
 console.
 
-For unit tests, a different log configuration is used. In the **net.solarnetwork.node.test**
-project, **copy** the `environment/example/*.properties` files into `environment/local`. You can
-then edit the ones in `local` as needed, as they are ignored by Git.
-
 # Phew, you made it!
 
 Now that you've got Eclipse set up, you'll want to consult the setup guides for specific

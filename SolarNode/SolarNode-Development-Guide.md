@@ -72,6 +72,12 @@ modify it as desired.
 
 ![][5]
 
+## Unit test logging
+
+For unit tests, a different log configuration from the platform runtime is used. In the
+**net.solarnetwork.node.test** project, **copy** the `environment/example/*.properties` files into
+`environment/local`. You can then edit the ones in `local` as needed, as they are ignored by Git.
+
 ## Running or debugging the SolarNode application
 
 See the [Debugging SolarNetwork with Eclipse][6] page for information on running
