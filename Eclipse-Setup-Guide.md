@@ -188,6 +188,22 @@ Next, click on the **Settings** tag and change the JRE to use the **Execution en
 
 ![][19]
 
+## Disabling test bundles
+
+Most SolarNetwork bundles have an associated unit test fragment bundle whose name ends with 
+`.test`. For example the `net.solarnetwork.common.web` bundle has an associated 
+`net.solarnetwork.common.web.test` unit test bundle. These unit test bundles can really slow down
+the launching of the SolarNetwork platform in Eclipse, so it is a good idea to disable them so 
+they are not included at runtime.
+
+You can disable test bundles on the **Bundles** tab of the launch configuration. Type `test` in the
+filter field to easily show only the test bundles, and then you can disable each of them, like this:
+
+![Disabling test bundles from launch configuration](images/eclipse/eclipse-run-conf-bundles-no-test.png)
+
+If you import more projects in the future (like SolarNode) then you'll want to revisit these
+settings again, and disable any new `.test` bundles from the runtime configuration.
+
 You can now click the **Close** button to dismiss the runtime configuration dialog.
 
 # Eclipse code templates and formatter
