@@ -128,12 +128,6 @@ have Eclipse re-compile those projects again. Sometimes Eclipse incorrectly repo
 cleaning those projects will resolve the errors. You will find references to this situation on the
 web called _"the Eclipse dance."_
 
-Click on the **Environment** tab at the bottom, then under the **Arguments** section select **VM**.
-Select this entire block of text and copy it, as you'll need to paste this into the runtime
-configuration, discussed later in the next section.
-
-![][14]
-
 # Configure OSGi Runtime
 
 In order to run the SolarNetwork platform within Eclipse, you must configure the OSGi runtime
@@ -163,23 +157,6 @@ start up correctly. Modify the start levels of the bundles to the following:
 | `org.eclipse.gemini.web.extender` | **5** |
 
 ![][18]
-
-Next, click on the **Arguments** tab and change the **Working directory** to **Other** and specify
-`${workspace_loc:solarnetwork-osgi-target}` as the path. In the **VM arguments** section, paste in
-the arguments you copied from the target platform configuration in the previous section, which
-should look something like
-
-	-Dsn.home=${workspace_loc:solarnetwork-osgi-target}
-	-Dderby.system.home=${workspace_loc:solarnetwork-osgi-target}/var/db
-	-Djava.util.logging.config.file=config/jre-logging.properties
-	-Dosgi.java.profile=file:config/java8-server.profile
-	-Dorg.apache.felix.eventadmin.Timeout=120000
-	-Dfelix.fileinstall.dir=configurations/services
-	-Dfelix.fileinstall.filter=.*\.cfg
-	-Dfelix.fileinstall.noInitialDelay=true
-	-Declipse.ignoreApp=true
-	-Dosgi.noShutdown=true
-	-Dxml.catalog.files=${workspace_loc:solarnetwork-osgi-lib}/xml-catalog/catalog.xml
 
 Next, click on the **Settings** tag and change the JRE to use the **Execution environment** value of
 **JavaSE-1.8**.
