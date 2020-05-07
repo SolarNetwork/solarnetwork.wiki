@@ -10,7 +10,7 @@ configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundle
 is not actually required, the remainder of this guide will describe setting up Eclipse for
 viewing and running the code for development purposes.
 
-## Eclipse Setup
+# Eclipse Setup
 
 If you haven't already set up your SolarNetwork development environment, go through the
 [Eclipse Setup Guide][2] first, and then return here.
@@ -44,33 +44,28 @@ If you are not interested in a particular feature, you can streamline your Eclip
 workspace by closing the projects you don't need (right-click and choose **Close
 Project**).
 
-## Configuring plug-in properties
+# Runtime configuration
 
-Some plug-ins expose properties that can be configured to suit different operating
-environments. These plug-ins will always provide default values for the configurable
-properties, so you only need to create custom properties files if the default values do
-not match your local environment.
+Import the  
+**/solarnetwork-build/solarnetwork-osgi-target/defs/launch-confs/SolarNetwork-node.launch** 
+launch configuration via _File > Import > Run/Debug > Launch Configurations_. After you import this,
+go to _Run > Debug configurations…_ and you should see a **SolarNetwork-node**
+configuration.
 
-The plug-in properties are configured via Java Properties files located in the
-**/solarnetwork-osgi-target/configurations/services** directory. If a plug-in project
-exposes configurable properties, it will have an example properties file in the
-**example/configuration** directory within that project. These files will have particular
-names which _must not be changed_ because the plug-in will look for its properties file
-based on the pre-defined name. To customize the properties for a plug-in, **copy** the
-desired `example/configuration/*.properties` file into
-`/solarnetwork-osgi-target/configurations/services`, rename it to have a `.cfg`
-extensions, and then modify the copied file as necessary. The example files will contain
-all available configurable properties, along with documentation on each property.
+![SolarNode launch configuration](images/eclipse/eclipse-launch-config-node.png)
 
-For example, the `net.solarnetwork.node.dao.jdbc` project exposes some configurable
-properties as detailed in
-`example/configuration/net.solarnetwork.node.dao.jdbc.properties`. This plug-in configures
-the JDBC connection used by the SolarNode for persisting data. If you want to customize
-the JDBC connection in any way, copy this file to
-`/solarnetwork-osgi-target/configurations/services/net.solarnetwork.node.dao.jdbc.cfg` and
-modify it as desired.
+## Disabling test bundles
 
-![][5]
+Most SolarNetwork bundles have an associated unit test fragment bundle whose name ends with 
+`.test`. For example the `net.solarnetwork.common.web` bundle has an associated 
+`net.solarnetwork.common.web.test` unit test bundle. These unit test bundles can really slow down
+the launching of the SolarNetwork platform in Eclipse, so it is a good idea to disable them so 
+they are not included at runtime.
+
+You can disable test bundles on the **Bundles** tab of the launch configuration. Type `test` in the
+filter field to easily show only the test bundles, and then you can disable each of them, like this:
+
+![Disabling test bundles from launch configuration](images/eclipse/eclipse-run-conf-bundles-no-test.png)
 
 ## Unit test logging
 
@@ -87,5 +82,4 @@ if you run the `.mock` versions of plug-ins like `net.solarnetwork.node.upload.m
   [1]: http://www.eclipse.org/
   [2]: Eclipse-Setup-Guide
   [3]: SolarNodeDevGuideOsgiLocalEnvironment
-  [5]: images/example-configuration-properties.png
   [6]: Debugging-In-Eclipse

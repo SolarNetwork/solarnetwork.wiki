@@ -128,59 +128,6 @@ have Eclipse re-compile those projects again. Sometimes Eclipse incorrectly repo
 cleaning those projects will resolve the errors. You will find references to this situation on the
 web called _"the Eclipse dance."_
 
-# Configure OSGi Runtime
-
-In order to run the SolarNetwork platform within Eclipse, you must configure the OSGi runtime
-environment. First, create the directory `/solarnetwork-osgi-target/config`. Then copy all the files
-from `/solarnetwork-osgi-target/example/config` into that directory.
-
-![][15]
-
-Next, go to **Run > Run Configurations...** and right-click on the **OSGi Framework** option and
-select **New**.
-
-![][16]
-
-Specify **SolarNetwork** as the runtime name.
-
-![][17]
-
-Next, you must change some of the start levels for a handful of bundles, to ensure the platform can
-start up correctly. Modify the start levels of the bundles to the following:
-
-| Plugin | Start Level |
-|------------|---------|
-| `org.apache.felix.eventadmin` | 1 |
-| `org.apache.felix.fileinstall` | **2** |
-| `org.apache.servicemix.bundles.derby` | 1 |
-| `org.eclipse.equinox.cm` | 1 |
-| `org.eclipse.gemini.web.extender` | **5** |
-
-![][18]
-
-Next, click on the **Settings** tag and change the JRE to use the **Execution environment** value of
-**JavaSE-1.8**.
-
-![][19]
-
-## Disabling test bundles
-
-Most SolarNetwork bundles have an associated unit test fragment bundle whose name ends with 
-`.test`. For example the `net.solarnetwork.common.web` bundle has an associated 
-`net.solarnetwork.common.web.test` unit test bundle. These unit test bundles can really slow down
-the launching of the SolarNetwork platform in Eclipse, so it is a good idea to disable them so 
-they are not included at runtime.
-
-You can disable test bundles on the **Bundles** tab of the launch configuration. Type `test` in the
-filter field to easily show only the test bundles, and then you can disable each of them, like this:
-
-![Disabling test bundles from launch configuration](images/eclipse/eclipse-run-conf-bundles-no-test.png)
-
-If you import more projects in the future (like SolarNode) then you'll want to revisit these
-settings again, and disable any new `.test` bundles from the runtime configuration.
-
-You can now click the **Close** button to dismiss the runtime configuration dialog.
-
 # Eclipse code templates and formatter
 
 If you will be developing code to contribute to the SolarNetwork project, you should also import the
@@ -220,9 +167,42 @@ You can then modify the root-level file, which is ignored by Git. Consult the [l
 documentation for help on configuring logging. The example file will log everything to the Eclipse
 console.
 
+# Configure runtime environment
+
+In order to run the SolarNetwork platform within Eclipse, you must configure the OSGi runtime
+environment. First, create the directory `/solarnetwork-osgi-target/config`. Then copy all the files
+from `/solarnetwork-osgi-target/example/config` into that directory.
+
+![OSGi runtime environment configuration directory](images/eclipse/eclipse-pde-target-env.png)
+
+## Configuring plug-in properties
+
+Some plug-ins expose properties that can be configured to suit different operating environments.
+These plug-ins will always provide default values for the configurable properties, so you only need
+to create custom properties files if the default values do not match your local environment.
+
+The plug-in properties are configured via Java Properties files located in the
+**/solarnetwork-osgi-target/configurations/services** directory. If a plug-in project exposes
+configurable properties, it will have an example properties file in the **example/configuration**
+directory within that project. These files will have particular names which _must not be changed_
+because the plug-in will look for its properties file based on the pre-defined name. To customize
+the properties for a plug-in, **copy** the desired `example/configuration/*.properties` file into
+`/solarnetwork-osgi-target/configurations/services`, rename them to have a `.cfg` extension, and
+then modify the copied file as necessary. The example files will contain all available configurable
+properties, along with documentation on each property.
+
+For example, the `net.solarnetwork.node.dao.jdbc` project exposes some configurable properties as
+detailed in `example/configuration/net.solarnetwork.node.dao.jdbc.properties`. This plug-in
+configures the JDBC connection used by the SolarNode for persisting data. If you want to customize
+the JDBC connection in any way, copy this file to
+`/solarnetwork-osgi-target/configurations/services/net.solarnetwork.node.dao.jdbc.cfg` and modify it
+as desired.
+
+![Plug-in custom configuration](images/example-configuration-properties.png)
+
 # Phew, you made it!
 
-Now that you've got Eclipse set up, you'll want to consult the setup guides for specific
+Now that you've got a basic Eclipse set up, you'll want to consult the setup guides for specific
 SolartNetwork applications to get started working on what you're interested in:
 
   1. For **SolarNode** development: go to the [SolarNode Development Guide][21]
