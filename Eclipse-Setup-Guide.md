@@ -200,6 +200,14 @@ as desired.
 
 ![Plug-in custom configuration](images/example-configuration-properties.png)
 
+# XML catalog
+
+You can configure an XML Catalog to help speed up XML validation within Eclipse. In the Eclipse
+preferences, navigate to _XML > XML Catalog_. Click on **Add...** and then **Next Catalog**. Fill
+in `solarnetwork-osgi-lib/xml-catalog/catalog.xml` for the location and click **OK**.
+
+![XML Catalog configuration](images/eclipse/eclipse-xml-catalog-configuration.png)
+
 # Phew, you made it!
 
 Now that you've got a basic Eclipse set up, you'll want to consult the setup guides for specific
