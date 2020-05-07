@@ -30,7 +30,7 @@ Guide][2], which also describes in more detail how to clone repositories in Ecli
 
 The SolarNode code is divided into many small plug-in projects which follow a Java package-like
 naming convention using periods between domain names, like `net.solarnetwork.node.datum`.
-All SolarNode-specific projects start with `new.solarnetwork.node` followed by a **feature
+All SolarNode-specific projects start with `net.solarnetwork.node` followed by a **feature
 name** and then optionally followed by other implementation specific names. Examples of
 features are: 
 
