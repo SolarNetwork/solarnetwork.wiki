@@ -101,8 +101,6 @@ The list of repositories you must clone is:
  1. git@github.com:SolarNetwork/solarnetwork-common.git
  2. git@github.com:SolarNetwork/solarnetwork-external.git
 
-ollowing:
-
 ![][11]
 
 **Note** that Eclipse will report errors in most projects, which we will fix in the next step.
