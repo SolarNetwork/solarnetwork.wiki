@@ -252,7 +252,7 @@ SolartNetwork applications to get started working on what you're interested in:
   [16]: images/osgi-runtime-new.png
   [17]: images/osgi-runtime-name.png
   [18]: images/osgi-runtime-startlevels.png
-  [19]: images/osgi-runtime-jre.png
+  [19]: images/eclipse/eclipse-run-conf-exec-env.png
   [20]: images/import-code-templates.png
   [21]: SolarNode-Development-Guide
   [22]: SolarNet-Development-Guide
