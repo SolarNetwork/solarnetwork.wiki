@@ -1,10 +1,8 @@
-# Debugging SolarNetwork with Eclipse
-
 This guide details some general points about developing with the SolarNode code within the SolarNode
 Eclipse development environment. It assumes you have set up your Eclipse workspace as described on
 [Eclipse IDE Setup Guide][1].
 
-## Running or debugging
+# Running or debugging
 
 To run or debug the application after setting up the run configuration, simply use the _Run > Run
 Configurations..._ menu, select the desired configuration under the **OSGi Framework** section, and
@@ -21,7 +19,7 @@ assuming all went well you should lines similar to the following in the Console:
 And after this various SolarNetwork jobs might start running, logging their own messages to the
 console.
 
-## Interacting with OSGi
+# Interacting with OSGi
 
 You can interact with OSGi using standard OSGi commands on the console. If you don't see the
 **osgi>** prompt, click on the conolse and hit the **enter** key.
@@ -31,7 +29,7 @@ You can interact with OSGi using standard OSGi commands on the console. If you d
 You can issue any standard OSGi command supported by Equinox, such as **ss** for a listing of
 installed bundles or **refresh** to reload an active bundle.
 
-## Shutting down OSGi
+# Shutting down OSGi
 
 Usually it is OK to simply stop the Java process in Eclipse. To cleanly shut down the OSGi framework
 once launched, use the Console to issue the **shutdown** command, followed by the **exit** command. 

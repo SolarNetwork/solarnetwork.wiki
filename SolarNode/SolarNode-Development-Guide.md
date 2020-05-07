@@ -1,5 +1,3 @@
-# SolarNode Development Guide
-
 This guide explains how to setup a development environment for contributing or modifying
 the SolarNode application code.
 
