@@ -65,7 +65,24 @@ import all existing projects, we will import only a subset of projects laster on
 
 ![](images/eclipse/eclipse-clone-repo-dest.png)
 
-Click the **Finish** button to clone the repo. 
+Click the **Finish** button to clone the repo.
+
+## Gitflow configuration
+
+If you want to configure Gitflow integration into git, the `.git/config` settings should look like
+this:
+
+```
+[gitflow "branch"]
+	master = master
+	develop = develop
+[gitflow "prefix"]
+	feature = feature/
+	release = release/
+	hotfix = hotfix/
+	support = support/
+	versiontag =
+```
 
 ## Import projects from solarnetwork-build
 
