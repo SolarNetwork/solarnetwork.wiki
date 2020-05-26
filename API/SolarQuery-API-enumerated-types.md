@@ -41,11 +41,12 @@ Normalized set of weather conditions.
   * `Year`
   * `RunningTotal`
 
-For the `HourOfDay` type, the timestamps in returned objects will not have any
-meaning other than providing the associated _hour of the day_ the result represents
-(using a Gregorian calendar). For the `SeasonalHourOfDay` type, the timestamps in
-returned objects will be further qualified with a _month_ representing the start of a
-season, with seasons defined as:
+## Hour of day
+
+For the `HourOfDay` type, the timestamps in returned objects will not have any meaning other than
+providing the associated _hour of the day_ the result represents (using a Gregorian calendar). For
+the `SeasonalHourOfDay` type, the timestamps in returned objects will be further qualified with a
+_month_ representing the start of a season, with seasons defined as:
 
  1. **Dec**, Jan, Feb: northern hemisphere winter, southern summer
  2. **Mar**, Apr, May: northern hemisphere spring, southern autumn
@@ -54,18 +55,16 @@ season, with seasons defined as:
 
 ## Day of week
 
-For the `DayOfWeek` type, the dates in returned objects will not have any meaning
-other than providing the associated _day of the week_ the result represents (using a
-Gregorian calendar). For the `SeasonalDayOfWeek` type, the dates in returned objects
-will be further qualified with a _month_ representing the start of a season, with
-seasons as defined previously.
+For the `DayOfWeek` type, the dates in returned objects will not have any meaning other than
+providing the associated _day of the week_ the result represents (using a Gregorian calendar). For
+the `SeasonalDayOfWeek` type, the dates in returned objects will be further qualified with a _month_
+representing the start of a season, with seasons as defined previously.
 
 ## Running total
 
-For the `RunningTotal` time, a single row will be returned with an aggregate of
-all data up to the specified end date. At least one source ID must be provided.
-A start date is not supported. If no end date is specified, the current time is used.
-The timestamps returned reflect the end date used.
+For the `RunningTotal` time, a single row will be returned with an aggregate of all data up to the
+specified end date. At least one source ID must be provided. A start date is not supported. If no
+end date is specified, the current time is used. The timestamps returned reflect the end date used.
 
 
 # Combining types
