@@ -550,9 +550,37 @@ The supported setting types are:
 
 | Type | Description |
 | :--- | :---        |
-| `net.solarnetwork.settings.TextFieldSettingSpecifier` | A simple string setting. |
-| `net.solarnetwork.settings.ToggleSettingSpecifier` | A boolean on/off setting. |
+| [`net.solarnetwork.settings.TextFieldSettingSpecifier`](#setting-specifier---textfield) | A simple string setting. |
+| [`net.solarnetwork.settings.ToggleSettingSpecifier`](#setting-specifier---toggle) | A boolean on/off setting. |
 
+### Setting specifier - TextField
+
+The `TextField` setting specifier is designed for text and password form elements.
+
+| Property          | Type    | Description |
+|:------------------|:--------|:------------|
+| `secureTextEntry` | boolean | Toggle _secure setting_ mode. See notes below. |
+
+When the `secureTextEntry` property is `true` the setting is treated as a _secure setting_ and a
+password form element should be used when rendering the setting into a UI form. API endpoints that
+return secure setting property values will only return a cryptographic digest of the actual value.
+When posting a form that includes a secure setting, the setting value can be omitted, left blank, or
+left as its original digest value to leave the property value unchanged; otherwise the setting value
+will be updated to whatever is submitted.
+
+### Setting specifier - Toggle
+
+The `Toggle` setting specifier is designed for on/off or yes/no type form elements.
+
+| Property     | Type    | Description |
+|:-------------|:--------|:------------|
+| `trueValue`  | boolean,number,string | The value that should be used to represent a _true_ or _enabled_ setting value. |
+| `falseValue` | boolean,number,string | The value that should be used to represent a _false_ or _disabled_ setting value. |
+
+The `trueValue` and `falseValue` properties are often literal boolean `true` and `false` values.
+However that might be specified as numbers (e.g. `1` and `0`) or strings (e.g. `"yes"` and `"no"`).
+When posting toggle setting values with a form submission, the values specified in the setting 
+must be used.
 
 ## Localized setting specifiers
 

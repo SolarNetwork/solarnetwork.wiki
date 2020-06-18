@@ -86,15 +86,31 @@ The following hook services are available on SolarNetwork.
 | :-- | :--- |
 
 The SQS hook service publishes events as JSON objects to an [AWS SQS](https://aws.amazon.com/sqs/)
-queue. The queue must exist already for SolarNetwork to be able to publish events to it.
+queue. The queue must exist already for SolarNetwork to be able to publish events to it. The
+service supports the following [settings](SolarNet-API-global-objects#setting-specifier):
 
-| Setting     | Type | Description |
-|:------------|:-----|:------------|
+| Setting     | Type   | Description |
+|:------------|:-------|:------------|
 | `region`    | string | The AWS region name the queue exists in. For example `ap-southeast-2`. |
 | `queueName` | string | The name of the SQS queue to publish events to. |
 | `accessKey` | string | The AWS access key to use for posting the events. |
 | `secretKey` | string | The AWS secret key to use for posting the events. |
 
+> :warning: **NOTE:** the `secretKey` property is a [secure setting](SolarNet-API-global-objects#setting-specifier---textfield)
+  and will be shown in API results as a digest value. When posting values you can omit this property
+  to leave the value unchanged.
+  
+Here's an example `serviceProperties` object for the SQS hook service that could be used when
+[posting a hook configuration](#node-hook-save):
+
+```json
+{
+  "region"    : "us-west-2",
+  "queueName" : "node-event-dest-test",
+  "accessKey" : "AAAAAAA555555555FFFF",
+  "secretKey" : "super.secret.key.here"
+}
+```
 
 # Endpoints
 
