@@ -8,7 +8,7 @@ Events define what data is available to be used by hooks. Events all include a `
 defines a unique category for the event. This category determines the type of event and what other
 properties will be available.
 
-## Hook invokation consideration
+## Hook invocation consideration
 
 SolarNetwork does not make any guarantees as to _when_ a hook service will be invoked after a given
 event has been generated, other than "**eventually**". In practice hooks will be invoked as quickly as
