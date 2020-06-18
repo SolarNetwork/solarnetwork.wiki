@@ -552,3 +552,43 @@ The supported setting types are:
 | :--- | :---        |
 | `net.solarnetwork.settings.TextFieldSettingSpecifier` | A simple string setting. |
 | `net.solarnetwork.settings.ToggleSettingSpecifier` | A boolean on/off setting. |
+
+
+## Localized setting specifiers
+
+Some responses include a `localizedInfoMessages` response object that provides localized
+descriptions of setting specifiers or service descriptions. The locale of the response is determined
+by the `Accept-Language` HTTP header passed on the request. If not provided, the default locale of
+the SolarNetwork service will be used, which is `en` (English).
+
+The `localizedInfoMessages` objects contains pairs of localized messages for each setting specifier
+`key` value returned in the same response. The localized message pairs are in the form `X.key` (a
+title) and `X.desc` (a longer description) where `X` is a setting specifier key. For example, a
+response might look like:
+
+```json
+{
+  "id": "net.solarnetwork.central.datum.export.standard.CsvDatumExportOutputFormatService",
+  "locale": "en-NZ",
+  "settingSpecifiers": [
+	{
+	  "key": "includeHeader",
+	  "defaultValue": true,
+	  "trueValue": true,
+	  "falseValue": false,
+	  "transient": false,
+	  "type": "net.solarnetwork.settings.ToggleSettingSpecifier"
+	}
+  ],
+  "localizedDescription": "Export data in comma separated values (spreadsheet) format.",
+  "localizedInfoMessages": {
+	"includeHeader.key": "Include Header",
+	"includeHeader.desc": "Toggle the inclusion of a CSV header row."
+  },
+  "localizedName": "CSV"
+}
+```
+
+A single `includeHeader` setting is defined for this service. The `localizedInfoMessages` object
+thus defines the title for that setting via `includeHeader.key` (_Include Header_) and a description
+via `includeHeader.desc` (_Toggle the inclusion of a CSV header row._).
