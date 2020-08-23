@@ -82,6 +82,32 @@ be prompted for the SolarNode OS user's password. Here's an example screen shot:
 
 ![SolarSSH Direct Terminal](images/solarssh/solarssh-direct-example.png)
 
+## Shell shortcut function
+
+If you find yourself using SolarSSH connections frequently, a handy `bash` or `zsh` shell function
+can help make the connection process easier to remember. Here's an example that give you a 
+`solarssh` command that accepts a SolarNode ID argument, followed by any optional SSH arguments:
+
+```sh
+function solarssh () {
+  local node_id="$1"
+  if [ -z "$node_id" ]; then
+    echo 'Must provide node ID , e.g. 123'
+  else
+    shift
+    echo "Enter SN token secret when first prompted for password. Enter node $node_id password second."
+    ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+      -J "$node_id"'SN_TOKEN_HERE@ssh.solarnetwork.net:9022' $@ solar@solarnode-$node_id
+  fi
+}
+```
+
+Just replace `SN_TOKEN_HERE` with a user security token. After integrating this into your shell's configuration (e.g. `~/.bashrc` or `~/.zshrc`) then you
+could connect to node `123` like:
+
+```sh
+solarssh 123
+```
 
 [solarssh-web-terminal]: https://go.solarnetwork.net/solarssh/
 [ssh-jump]: https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Proxies_and_Jump_Hosts#Passing_Through_One_or_More_Gateways_Using_ProxyJump
