@@ -74,7 +74,7 @@ ssh -J 'NODE:TOKEN@ssh.solarnetwork.net:9022' solar@solarnode-NODE
 
 > :warning: **WARNING:** SolarNetwork security tokens often contain characters that must be
 > escaped with a `\` character for your shell to interpret them correctly. For example, a token
-> like `9gPa9S;Ux1X3kK)YN6&g` might need to have the `')&` characters escaped like 
+> like `9gPa9S;Ux1X3kK)YN6&g` might need to have the `;)&` characters escaped like 
 > `9gPa9S\;Ux1X3kK\)YN6\&g`.
 
 You will be first prompted to enter a password, which must be the token secret. You might then
