@@ -14,6 +14,8 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 | [SolarIn MQTT][solarin-mqtt] | mqtts://queue.solarnetwork.net:8883 | MQTT access for SolarNode <-> SolarIn integration. |
 | [SolarQuery][solarquery] | https://data.solarnetwork.net/solarquery | API access to data posted by SolarNodes. |
 | [SolarQuery Proxy][solarquery-proxy] | https://query.solarnetwork.net/solarquery | Caching proxy API access to data posted by SolarNodes. |
+| [SolarSSH Direct][solarssh-direct] | ssh.solarnetwork.net:9022 | Direct SSH access to SolarSSH. |
+| [SolarSSH Websocket][solarssh-web] | https://ssh.solarnetwork.net:8022 | Websocket access to SolarSSH. |
 | [SolarUser][solaruser] | https://data.solarnetwork.net/solaruser | SolarNetwork [account management][solaruser-mgmt], and API access for to account management. |
 
 
@@ -23,5 +25,7 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 [solarflux]: SolarFlux-API
 [solarquery]: SolarQuery-API
 [solarquery-proxy]: SolarQuery-Caching-Proxy
+[solarssh-direct]: SolarSSH-Guide#direct-connection
+[solarssh-web]: SolarSSH-Guide#websocket-connection
 [solaruser]: SolarUser-API
 [solaruser-mgmt]: https://data.solarnetwork.net/solaruser/
