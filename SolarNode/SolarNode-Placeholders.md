@@ -63,12 +63,12 @@ For example, to set the `floor` placeholder to `2` on node 123, you could make a
 
 ```json
 {
-  "nodeId":123,
-  "topic":"UpdateSetting",
+  "nodeId": 123,
+  "topic":  "UpdateSetting",
   "params":{
-    "key":"placeholder",
-    "type":"floor",
-    "value":"2"
+    "key":   "placeholder",
+    "type":  "floor",
+    "value": "2"
   }
 }
 ```
