@@ -613,6 +613,29 @@ To enqueue an `UpdatePlatform` instruction for nodes `123` and `234` to update t
 Note that the JSON form cannot be used when `nodeIds` is specified (it can only be used for a single
 `nodeId` value).
 
+Here's an example of setting a single setting value, as JSON:
+
+```json
+{"nodeId":123, "topic":"UpdateSetting","params":{
+  "key":"placeholder",
+  "type":"me",
+  "value":"booyah"
+}}
+```
+
+Here's an example of setting multiple setting values, as JSON:
+
+```json
+{"nodeId":123, "topic":"UpdateSetting","parameters":[
+  {"name":"key","value":"placeholder"},
+  {"name":"type","value":"me"},
+  {"name":"value","value":"RockinIt"},
+  {"name":"key","value":"placeholder"},
+  {"name":"type","value":"you"},
+  {"name":"value","value":"AwesomeSauce"}
+]}
+```
+
 ## Queue instruction response
 
 The response contains either a single instruction object—as detailed in [View instruction response

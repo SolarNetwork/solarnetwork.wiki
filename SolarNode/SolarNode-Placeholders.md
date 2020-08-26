@@ -58,8 +58,8 @@ values as needed. The `type` value is the placeholder name and the `value` the p
 value. Placeholders defined this way have priority over any similarly-named placeholders 
 defined statically.
 
-For example, to set the `floor` placeholder to `2` on node 123, you could make a `POST` request to `/solaruser/api/v1/sec/instr/add/UpdateSetting`
-with the following JSON body:
+For example, to set the `floor` placeholder to `2` on node 123, you could make a `POST` request to
+`/solaruser/api/v1/sec/instr/add/UpdateSetting` with the following JSON body:
 
 ```json
 {
@@ -71,4 +71,18 @@ with the following JSON body:
     "value":"2"
   }
 }
+```
+
+Multiple settings can be updated as well, using a different syntax. Here's a request that sets
+both `floor` to `2` and `room` to `MEET`:
+
+```json
+{"nodeId":123, "topic":"UpdateSetting","parameters":[
+  {"name":"key",   "value":"placeholder"},
+  {"name":"type",  "value":"floor"},
+  {"name":"value", "value":"2"},
+  {"name":"key",   "value":"placeholder"},
+  {"name":"type",  "value":"room"},
+  {"name":"value", "value":"MEET"}
+]}
 ```

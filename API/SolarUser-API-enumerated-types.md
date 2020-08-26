@@ -214,6 +214,32 @@ does not exist, it should be added.
 | `value` | The setting value. |
 | `flags` | The optional setting flags, as a bitmask. |
 
+Multiple settings can be set as long as there are an equal number of `key`/`type`/`value`
+parameters. They will be formed into individual settings by parameter order. For example
+a request with the following parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name`  | `key` |
+| `parameters[0].value` | `k1` |
+| `parameters[1].name`  | `type` |
+| `parameters[1].value` | `t1` |
+| `parameters[2].name`  | `value` |
+| `parameters[2].value` | `v1` |
+| `parameters[3].name`  | `key` |
+| `parameters[3].value` | `k2` |
+| `parameters[4].name`  | `type` |
+| `parameters[4].value` | `t2` |
+| `parameters[5].name`  | `value` |
+| `parameters[5].value` | `v2` |
+
+would logically define two settings like:
+
+| Key | Type | Value |
+|:----|:-----|:------|
+| k1  | t1   | v1    |
+| k2  | t2   | v2    |
+
 
 # Datum auxiliary type
 
