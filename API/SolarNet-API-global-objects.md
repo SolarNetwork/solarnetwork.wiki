@@ -128,9 +128,11 @@ using when appropriate.
 | Property      | Units | Classif. | Description                                                          |
 |---------------|-------|----------|----------------------------------------------------------------------|
 | `atm`         | Pa    | `i`      | Atmospheric pressure, in pascals                                     |
+| `co2`         | PPM   | `i`      | CO2 level, in parts per million.                                     |
 | `dew`         | C     | `i`      | A dew point, in degrees Celsius.                                     |
 | `humidity`    | %     | `i`      | A relative humidity as an integer percentage (0 - 100).              |
 | `irradiance`  | W/m^2 | `i`      | Solar irradiance, in watt per meter squared.                         |
+| `lux`         | lx    | `i`      | Luminous flux per meter squared (light intensity).                   |
 | `sky`         |       | `s`      | A textual description of the sky conditions, e.g. "clear", "cloudy". |
 | `skies`       |       | `s`      | A bitmask of [standardized sky condition](#standard-sky-conditions) codes. |
 | `temp`        | C     | `i`      | A temperature, in degrees Celsius.                                   |
