@@ -22,6 +22,7 @@ to have support for.
  * [Deson Electric](http://www.desongroup.com/) / [Eastron Group](http://www.eastrongroup.com/) SDM 120/220/630 series Wh meters
  * [eGauge](https://www.egauge.net/) energy meters
  * [Electro Industries/GaugeTech Shark 100 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.eig.shark100) energy meter
+ * [Elkor WattsOn](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.elkor.wattson) energy meter
  * [Hsiang Cheng](http://www.hc.com.tw/) EM 5610/5630 series Wh meters
  * Schneider Electric 
    [iEM3255 series](https://www.schneider-electric.com/en/product/A9MEM3255/), 
@@ -33,7 +34,8 @@ to have support for.
 
 # Solar photovoltaic electricity generation
 
- * [Advanced Energy 250TX series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ae.ae250tx) inverters
+ * Advanced Energy [250TX series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ae.ae250tx) 
+   and [500NX series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ae.ae500nx) inverters
  * [CanadianSolar 50KTL-CT series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.csi.ktl) inverters
  * [Enasolar inverter range](http://www.enasolar.net/products)
  * Morningstar TS-45 charge controller
@@ -43,7 +45,12 @@ to have support for.
  * [Solectria PVI-14-36TL series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.yaskawa.pvitl) inverters
  * [SunSpec Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.inverter) compatible inverters
  * Xantrex inverter range, via freeware GT-View application
- 
+
+# Environment sensors
+
+ * [AMS TSL2591](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ams.tsl2591) light sensor
+ * [GSS CozIR](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.gss.cozir) CO<sub>2</sub>, temperature, and humidity sensor
+
 # Electricity grid market price
 
  * New Zealand Wholesale Information Trading System
