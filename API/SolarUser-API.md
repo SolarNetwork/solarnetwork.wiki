@@ -707,7 +707,7 @@ When the `nodeIds` request parameter is used:
 
 Obtain details on either a single instruction or list of instructions by their unique IDs.
 
-| POST | `/solaruser/api/v1/sec/instr/view` |
+| GET | `/solaruser/api/v1/sec/instr/view` |
 | :-- | :-- |
 | `id` | The ID of the instruction to view. |
 | `ids` | A comma-delimited list of instruction IDs to view; takes precedence over the `id` parameter. |
