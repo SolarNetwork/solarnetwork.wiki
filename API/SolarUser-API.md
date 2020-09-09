@@ -42,7 +42,7 @@ SolarNetwork via an invitation from SolarNetwork, after the SolarIn
 [`/identity.do`](SolarIn-API#identity) method. This method can be called as `/associate.json`
 for a JSON response or `/associate.xml` for an XML response.
 
-| POST | `/associate.{json,xml}` |
+| POST | `/solaruser/associate.{json,xml}` |
 | :-- | :-- |
 | `username` | The SolarNetwork account email from the SolarNode invitation. |
 | `confirmationKey` | The confirmation key from the SolarNode invitation. |
@@ -707,22 +707,10 @@ When the `nodeIds` request parameter is used:
 
 Obtain details on either a single instruction or list of instructions by their unique IDs.
 
-## View instruction request
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td>/api/v1/sec/instr/view</td>
-	</tr>
-	<tr>
-		<th><code>id</code></th>
-		<td>The ID of the instruction to view.</td>
-	</tr>
-	<tr>
-		<th><code>ids</code></th>
-		<td>A comma-delimited list of instruction IDs to view; takes precedence over the <code>id</code> parameter.</td>
-	</tr>
-</table>
+| POST | `/solaruser/api/v1/sec/instr/view` |
+| :-- | :-- |
+| `id` | The ID of the instruction to view. |
+| `ids` | A comma-delimited list of instruction IDs to view; takes precedence over the `id` parameter. |
 
 ## View instruction response
 
@@ -741,7 +729,7 @@ parameter is used). Each instruction object contains the following properties:
 | `parameters`       | array  | An array of parameter objects, which all have `name` and `value` string properties. |
 | `resultParameters` | object | Holds parameters reported back by the node that executed the instruction. It is a JSON object with arbitrary string keys and associated values. Two standard keys are `code` to represent an error state and `message` to represent a message, such as an error message. |
 
-### View instruction response example
+For example:
 
 ```json
 {
@@ -775,30 +763,17 @@ parameter is used). Each instruction object contains the following properties:
 Obtain a list of *active* instructions, that is instructions that are in the `Queued` state,
 for one or more nodes.
 
-## View active instructions request
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td>/api/v1/sec/instr/viewActive</td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of the SolarNode to view the active (queued) instructions for.</td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A comma-delimited list of SolarNode IDs to view the instructions for;
-		takes precedence over the <code>nodeId</code> parameter.</td>
-	</tr>
-</table>
+| GET | `/solaruser/api/v1/sec/instr/viewActive` |
+| :-- | :-- |
+| `nodeId` | The ID of the SolarNode to view the active (queued) instructions for. |
+| `nodeIds` | A comma-delimited list of SolarNode IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
 
 ## View active instructions response
 
 The response contains an array of instruction objects, as detailed in [View
 instruction response object](#view-instruction-response).
 
-### View active instructions response example
+For example:
 
 ```json
 {
@@ -845,23 +820,10 @@ instruction state
 type](SolarUser-API-enumerated-types#node-instruction-state-type) for an
 explanation of the state types.
 
-## View pending instructions request
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td>/api/v1/sec/instr/viewPending</td>
-	</tr>
-	<tr>
-		<th><code>nodeId</code></th>
-		<td>The ID of the SolarNode to view the pending (unfinished) instructions for.</td>
-	</tr>
-	<tr>
-		<th><code>nodeIds</code></th>
-		<td>A comma-delimited list of SolarNode IDs to view the instructions for;
-		takes precedence over the <code>nodeId</code> parameter.</td>
-	</tr>
-</table>
+| GET | `/solaruser/api/v1/sec/instr/viewPending` |
+| :-- | :-- |
+| `nodeId` | The ID of the SolarNode to view the pending (unfinished) instructions for. |
+| `nodeIds` | A comma-delimited list of SolarNode IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
 
 ## View pending instructions response
 
@@ -876,26 +838,11 @@ Change the state of an instruction. See [Node instruction state
 type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible
 state types.
 
-## Update instruction state request
-
-<table>
-	<tr>
-		<th>POST</th>
-		<td>/api/v1/sec/instr/updateState</td>
-	</tr>
-	<tr>
-		<th><code>id</code></th>
-		<td>The ID of the instruction to view.</td>
-	</tr>
-	<tr>
-		<th><code>ids</code></th>
-		<td>A comma-delimited list of instruction IDs to view; takes precedence over the <code>id</code> parameter.</td>
-	</tr>
-	<tr>
-		<th><code>state</code></th>
-		<td>The instruction state to set the instruction to.</td>
-	</tr>
-</table>
+| POST | `/solaruser/api/v1/sec/instr/updateState` |
+| :-- | :-- |
+| `id` | The ID of the instruction to view. |
+| `ids` | A comma-delimited list of instruction IDs to update; takes precedence over the `id` parameter. |
+| `state` | The instruction state to set the instruction to. |
 
 ## Update instruction state response
 
