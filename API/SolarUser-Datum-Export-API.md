@@ -59,7 +59,7 @@ via `includeHeader.desc` (_Toggle the inclusion of a CSV header row._).
 
 List the available ad hoc export tasks previously submitted via a `POST` to this same URL.
 
-| GET | `/api/v1/sec/user/export/adhoc` |
+| GET | `/solaruser/api/v1/sec/user/export/adhoc` |
 | :-- | :--- |
 | `states` | An optional comma-delimited list of [task state key](SolarUser-API-enumerated-types#datum-export-task-state-type) values. If not provided all states are returned. |
 | `success` | An optional `true` or `false` to only include tasks with a matching success value. If not provided all success values are returned. |
@@ -67,19 +67,19 @@ List the available ad hoc export tasks previously submitted via a `POST` to this
 For example, to find all _pending_ tasks you'd call this API like:
 
 ```
-/api/v1/sec/user/export/adhoc?states=q,p,e
+/solaruser/api/v1/sec/user/export/adhoc?states=q,p,e
 ```
 
 To find all _failed_ tasks you'd call this API like:
 
 ```
-/api/v1/sec/user/export/adhoc?states=c&success=false
+/solaruser/api/v1/sec/user/export/adhoc?states=c&success=false
 ```
 
 To find all _completed_ tasks (both successful and failed) you'd call this API like:
 
 ```
-/api/v1/sec/user/export/adhoc?states=c
+/solaruser/api/v1/sec/user/export/adhoc?states=c
 ```
 
 ## List ad hoc export tasks response
@@ -168,6 +168,9 @@ An example response looks like:
 Submit an ad hoc export task configuration for asynchronous execution. Once submitted, the export task
 will be executed at some point in the future. Use the [list](#list-ad-hoc-export-tasks) endpoint to check
 on the status of each task.
+
+| POST | `/solaruser/api/v1/sec/user/export/adhoc` |
+| :-- | :--- |
 
 The request must be submitted as `application/json` as a JSON task configuration object with the following properties:
 
@@ -322,7 +325,7 @@ The response will be a task object. See the [list response](#list-ad-hoc-export-
 
 This method will list the compression types supported by the SolarNetwork datum export service.
 
-| GET | `/api/v1/sec/user/export/services/compression` |
+| GET | `/solaruser/api/v1/sec/user/export/services/compression` |
 | :-- | :--- |
 
 ## List compression types response
@@ -371,7 +374,7 @@ An example response looks like:
 
 This method will list the destinations supported by the SolarNetwork datum export service.
 
-| GET | `/api/v1/sec/user/export/services/destination` |
+| GET | `/solaruser/api/v1/sec/user/export/services/destination` |
 | :-- | :--- |
 
 SolarNetwork supports the following destinations:
@@ -470,7 +473,7 @@ An example response looks like:
 This method will list the output formats supported by the SolarNetwork datum export service. Output formats
 determine what the exported data will be encoded as.
 
-| GET | `/api/v1/sec/user/export/services/output` |
+| GET | `/solaruser/api/v1/sec/user/export/services/output` |
 | :-- | :--- |
 
 SolarNetwork supports the following output formats:
