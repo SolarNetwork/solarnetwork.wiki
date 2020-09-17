@@ -9,6 +9,8 @@ to have support for.
    — collect data from CAN Bus devices (such as vehicles) 
  * [Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
+ * [M-Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus)
+   — collect data from any M-Bus compatible device, both wired or wireless (via M-Bus wireless transceiver)
  * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/) 
    — collect data from devices connected to a Loxone miniserver
  * [OS statistics](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat)
@@ -41,6 +43,8 @@ to have support for.
  * Morningstar TS-45 charge controller
  * Outback MX60 charge controller
  * [SMA inverter range](http://www.sma-australia.com.au/en_AU/products/solar-inverters.html)
+ * [SMA WebBox](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sma.webbox)
+   — collect data from SMA inverters and sensor devices connected to a WebBox
  * [Solectria PVI-3800 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.yaskawa.pvi3800) inverters
  * [Solectria PVI-14-36TL series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.yaskawa.pvitl) inverters
  * [SunSpec Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.inverter) compatible inverters
@@ -50,7 +54,9 @@ to have support for.
 
  * [AMS TSL2591](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ams.tsl2591) light sensor
  * [GSS CozIR](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.gss.cozir) CO<sub>2</sub>, temperature, and humidity sensor
-
+ * [SMA Sunny Sensorbox](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sma.webbox)
+   — via an SMA WebBox
+ 
 # Electricity grid market price
 
  * New Zealand Wholesale Information Trading System
