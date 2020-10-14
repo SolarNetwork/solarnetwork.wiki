@@ -192,20 +192,20 @@ properties:
 | `id` | number | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
 | `userId` | number | The ID of the user that owns the entity. |
 | `nodeId` | number | The ID of the SolarNode associated with the charger. |
-| `enabled` | boolean | `true` if the charger can be used for charge sessions, `false` otherwise. |
+| `enabled` | boolean | **Optional** `true` if the charger can be used for charge sessions, `false` otherwise. Defaults to `false` if not provided. |
 | `registrationStatus` | string | A [Registration Status](#chargers-registration-status-type) value. Only chargers with an `Accepted` registration status may be used for charging. |
 | `connectorCount` | number | The number of charging connectors available in the charger. |
 | `info` | object | Detailed information about the charger. |
 | `info.id` | string | A unique identifier for the charger, up to 48 characters long. This value must be unique amongst all other chargers owned by the same user. |
 | `info.chargePointVendor` | string | The vendor of the charger, up to 20 characters long. |
 | `info.chargePointModel` | string | The model of the charger, up to 20 characters long. |
-| `info.chargePointSerialNumber` | string | The optional serial number of the charger, up to 25 characters long. |
-| `info.chargeBoxSerialNumber` | string | The optional serial number of the charge box, up to 25 characters long. |
-| `info.firmwareVersion` | string | The optional firmware of the charger, up to 50 characters long. |
-| `info.iccid` | string | The optional ICCID of the charger, up to 20 characters long. |
-| `info.imsi` | string | The optional IMSI of the charger, up to 20 characters long. |
-| `info.meterType` | string | The optional meter type of the charger, up to 25 characters long. |
-| `info.meterSerialNumber` | string | The optional meter serial number of the charger, up to 25 characters long. |
+| `info.chargePointSerialNumber` | string | The **optional** serial number of the charger, up to 25 characters long. |
+| `info.chargeBoxSerialNumber` | string | The **optional** serial number of the charge box, up to 25 characters long. |
+| `info.firmwareVersion` | string | The **optional** firmware of the charger, up to 50 characters long. |
+| `info.iccid` | string | The **optional** ICCID of the charger, up to 20 characters long. |
+| `info.imsi` | string | The **optional** IMSI of the charger, up to 20 characters long. |
+| `info.meterType` | string | The **optional** meter type of the charger, up to 25 characters long. |
+| `info.meterSerialNumber` | string | The **optional** meter serial number of the charger, up to 25 characters long. |
 
 For example:
 
