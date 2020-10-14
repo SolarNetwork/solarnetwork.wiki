@@ -333,7 +333,7 @@ more details.
 # Chargers delete
 
 Delete a specific charger entity previously submitted via the [Chargers save](#chargers-save)
-endpoint. Any associated [connectors](#connectors-save) and [settings](#charger-settings-delete) 
+endpoint. Any associated [connectors](#connectors-save) and [settings](#charger-settings-save) 
 will automatically deleted as well.
 
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/chargers/{id}` |
@@ -349,6 +349,8 @@ The response will be a empty.
 
 Create or update SolarNetwork charger-specific settings. Each charger can have a single settings
 entity, which provides charger-level settings that override the account-wide [settings](#settings-save).
+Charger setting entities will be **automatically deleted** when their associated charger is
+[deleted](#chargers-delete).
 
 Use the [Charger settings list](#charger-settings-list) endpoint to view the saved charger settings.
 
