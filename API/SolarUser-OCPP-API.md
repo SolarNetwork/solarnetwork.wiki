@@ -333,7 +333,7 @@ more details.
 # Chargers delete
 
 Delete a specific charger entity previously submitted via the [Chargers save](#chargers-save)
-endpoint.
+endpoint. Any [associated connectors](#connectors-save) will automatically deleted as well.
 
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/chargers/{id}` |
 | :-- | :--- |
@@ -489,7 +489,8 @@ Connectors are always associated with a charger. They have an indexed ID value t
 and increases by one for each additional connector on the same charger. In some situations a
 connector ID of `0` is used to represent all connectors on a charger. **Connector entities will be
 automatically created** when OCPP status messages are received from connected chargers, so
-invoking this endpoint is generally not necessary.
+invoking this endpoint is generally not necessary. Connector entities will be **automatically
+deleted** when their associated charger is [deleted](#chargers-delete).
 
 Use the [Connectors list](#connectors-list) endpoint to view all saved connectors.
 
