@@ -474,7 +474,7 @@ Delete a charger settings entity previously submitted via the [save](#charger-se
 endpoint. Charger setting entities will be **automatically deleted** when their associated charger
 is [deleted](#chargers-delete).
 
-| DELETE | `/solaruser/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/chargers/{chargePointId}/settings` |
 | :-- | :--- |
 | `chargePointId` | The ID of the charger to get the settings for. |
 
