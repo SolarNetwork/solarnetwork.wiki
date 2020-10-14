@@ -333,7 +333,8 @@ more details.
 # Chargers delete
 
 Delete a specific charger entity previously submitted via the [Chargers save](#chargers-save)
-endpoint. Any [associated connectors](#connectors-save) will automatically deleted as well.
+endpoint. Any associated [connectors](#connectors-save) and [settings](#charger-settings-delete) 
+will automatically deleted as well.
 
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/chargers/{id}` |
 | :-- | :--- |
@@ -468,7 +469,8 @@ An example response looks like:
 # Charger settings delete
 
 Delete a charger settings entity previously submitted via the [save](#charger-settings-save)
-endpoint.
+endpoint. Charger setting entities will be **automatically deleted** when their associated charger
+is [deleted](#chargers-delete).
 
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/settings/{chargePointId}/settings` |
 | :-- | :--- |
