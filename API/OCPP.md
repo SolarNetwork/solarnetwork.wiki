@@ -112,12 +112,11 @@ SolarNetwork turns OCPP charger connector status updates into datum streams. Eac
 | `vendorErrorCode` | `s`      | A charger vendor-specific error code. |
 | `vendorId`        | `s`      | A charger vendor-specific identifier. |
 
-:warning: **NOTE:** the [source ID template](SolarUser-OCPP-API#settings-source-id-template) will 
-**not** be provided with `location` or `phase` parameters for this datum stream. Any resulting 
-empty path segments will be removed from the resolved source ID value. For example, given the 
-default source ID template `/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}`, a 
-`chargerIdentifier` of `CP001`, and a `connectorId` of `1` the resolved source ID would be
-`/ocpp/cp/CP001/1/status`.
+:warning: **NOTE:** the [source ID template](SolarUser-OCPP-API#settings-source-id-template) will
+**not** be provided with `location` parameter for this datum stream. Any resulting empty path
+segments will be removed from the resolved source ID value. For example, given the default source ID
+template `/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}`, a `chargerIdentifier` of `CP001`,
+and a `connectorId` of `1` the resolved source ID would be `/ocpp/cp/CP001/1/status`.
 
 An example connector status datum looks like this:
 
