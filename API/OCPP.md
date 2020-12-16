@@ -72,6 +72,29 @@ and normalized into standard units, as outlined in the following table.
 | Temperature | `temp` | C | `i` | Temperature reading inside Charge Point. |
 | Voltage | `voltage` | V | `i` | Instantaneous AC RMS supply voltage. |
 
+## Datum stream phase property names
+
+If the OCPP Measurand values reported by chargers include a [Phase](OCPP-enumerated-types#phase)
+property, the datum property names will include a _phase suffix_ according to this table:
+
+| OCPP Phase  | Datum Property Suffix |
+|:------------|:----------------------|
+| `N`         | `_n`  |
+| `L1`, `L1N` | `_a`  |
+| `L2`, `L2N` | `_b`  |
+| `L2`, `L2N` | `_c`  |
+| `L1L2`      | `_ab` |
+| `L2L3`      | `_bc` |
+| `L3L1`      | `_ca` |
+
+Here are some examples:
+
+| Measurand | Phase | Datum Property |
+|:----------|:------|:---------------|
+| Current.Import                | L3   | `current_c` |
+| Energy.Active.Import.Register | L1   | `wattHours_a` |
+| Voltage                       | L1N  | `voltage_a` |
+| Voltage                       | L1L2 | `voltage_ab` |
 
 # Charge connector status datum stream
 
