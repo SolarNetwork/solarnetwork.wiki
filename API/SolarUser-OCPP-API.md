@@ -878,7 +878,6 @@ by the value of the named parameter at runtime. The following parameters are sup
 | `chargerIdentifier` | The `info.id` charger identity value of the [charger entity](#chargers-save). |
 | `connectorId`       | The connector ID value of the [connector entity](#connectors-save). |
 | `location`          | The [measurement location](OCPP-enumerated-types#measurement-location). |
-| `phase`             | The [AC phase](OCPP-enumerated-types#phase). |
 
 ## Settings save response
 
