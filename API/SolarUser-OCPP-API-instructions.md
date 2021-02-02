@@ -129,7 +129,7 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
 {
   "nodeId": "1",
   "params": {
-    "action": "ChangeAvailability",
+    "action": "SetChargingProfile",
     "chargerIdentifier": "CP0001",
     "msg": "{\"connectorId\":1,\"csChargingProfiles\":{\"chargingProfileId\":1,\"stackLevel\":0,\"chargingProfilePurpose\":\"ChargePointMaxProfile\":,\"chargingProfileKind\":\"ChargePointMaxProfile\",\"chargingSchedule":}}"
   }
