@@ -123,7 +123,9 @@ The following additional `params` values are defined for this action:
 | `connectorId` | The connector to which the charging profile applies. If `0`, the message contains an overall limit for the Charge Point. |
 | `csChargingProfiles` | A [`ChargingProfile`](#chargingprofile-object) object. |
 
-An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
+An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this (**note** that
+the `msg` value is wrapped across multiple lines for legibility; a real request would not be
+wrapped):
 
 ```json
 {
@@ -131,7 +133,11 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
   "params": {
     "action": "SetChargingProfile",
     "chargerIdentifier": "CP0001",
-    "msg": "{\"connectorId\":1,\"csChargingProfiles\":{\"chargingProfileId\":1,\"stackLevel\":0,\"chargingProfilePurpose\":\"ChargePointMaxProfile\":,\"chargingProfileKind\":\"ChargePointMaxProfile\",\"chargingSchedule":}}"
+    "msg": "{\"connectorId\":1,\"csChargingProfiles\":{\"chargingProfileId\":1,
+    		\"stackLevel\":0,\"chargingProfilePurpose\":\"ChargePointMaxProfile\",
+    		\"chargingProfileKind\":\"ChargePointMaxProfile\",
+    		\"chargingSchedule\":{\"chargingRateUnit\":\"W\",\"chargingSchedulePeriod\":[
+    		{\"startPeriod\":0,\"limit\":5000},{\"startPeriod\":43200,\"limit\":2000}]}}}"
   }
 }
 ```
