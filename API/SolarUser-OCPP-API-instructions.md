@@ -1,6 +1,12 @@
 The SolarUser OCPP API supports sending OCPP messages to connected chargers via the 
-[SolarUser /instr/add](SolarUser-API#queue-instruction) instruction API. This document details
-which instructions are supported.
+[SolarUser /instr/add](SolarUser-API#queue-instruction) instruction API. All standard OCPP messages
+that can be initiated by an OCPP Central System are supported. This document has documentation on
+the most common messages for convenience.
+
+Any OCPP response message sent by a charger back to SolarNetwork will be stored with the
+SolarNetwork instruction itself in the `resultParameters` property. You can use the [SolarUser
+/instr/view](SolarUser-API#view-instruction) API to see the instruction status and result, when it
+becomes available.
 
 # OCPP v1.6
 
@@ -15,7 +21,7 @@ For OCPP 1.6, the instruction topic must be `OCPP_v16`, e.g. the endpoint to use
 | `params.action` | string | The OCPP v1.6 message name. The supported values are outlined later in this document.  |
 | `params.chargePointId` | string | The `id` of the [charger entity](SolarUser-OCPP-API#chargers-save) to send the message to. Either this **or** `params.chargerIdentifier` should be provided. |
 | `params.chargerIdentifier` | string | The `info.id` charger identity value of the [charger entity](SolarUser-OCPP-API#chargers-save) to send the message to. Either this **or** `params.chargePointId` should be provided. |
-| `params.msg` | string | The OCPP 1.6 action message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters, each as most 256 characters long. If not provided, then other instruction parameter names will be used for OCPP message property values. |
+| `params.msg` | string | The OCPP 1.6 action message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each as most 256 characters long. If not provided, then other instruction parameter names will be used for OCPP message property values. |
 
 Each supported OCPP v1.6 message requires a specific `params.action` value and often additional
 parameters. The additional parameters can be provided either via the `params.msg` value, as a full
@@ -84,6 +90,15 @@ The `RecurrencyKindType` enumeration contains the following values:
 
 This section outlines the OCPP v1.6 messages most relevant to SolarNetwork.
 
+| Action  | Description |
+|:--------|:------------|
+| [`ChangeAvailability`](#changeavailability) | Toggle a charge point connector on/off. |
+| [`RemoteStartTransaction`](#remotestarttransaction) | Initiate a charging session remotely. |
+| [`RemoteStopTransaction`](#remotestoptransaction) | Stop a charging session remotely. |
+| [`SetChargingProfile`](#setchargingprofile) | Set a charge point's charging profile. |
+| [`TriggerMessage`](#triggermessage) | Request a charge point to send a specific message back to SolarNetwork. |
+
+
 ## ChangeAvailability
 
 The `ChangeAvailabilty` action provides a way to toggle a charge point connector on/off. See section
@@ -110,9 +125,64 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
 }
 ```
 
+
+## RemoteStartTransaction
+
+The `RemoteStartTransaction` action provides a way to initiate a charging session remotely. See
+section 5.11 of the OCPP 1.6 specification for more information.
+
+The following additional `params` values are defined for this action:
+
+| Property | Description |
+|:---------|:------------|
+| `action` | `RemoteStartTransaction` |
+| `connectorId` | The connector to which the charging profile applies. If `0`, the message contains an overall limit for the Charge Point. |
+| `idTag` | The identifier that Charge Point must use to start a transaction. |
+| `chargingProfile` | Optional. A [`ChargingProfile`](#chargingprofile-object) object to be used by the Charge Point for the requested transaction. The `chargingProfilePurpose` MUST be set to `TxProfile`. |
+
+An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
+
+```json
+{
+  "nodeId": "1",
+  "params": {
+    "action": "RemoteStartTransaction",
+    "chargerIdentifier": "CP0001",
+    "msg": "{\"connectorId\":1,\"idTag\":\"AF013D4AFD\"}"
+  }
+}
+```
+
+
+## RemoteStopTransaction
+
+The `RemoteStopTransaction` action provides a way to stop a charging session remotely. See
+section 5.12 of the OCPP 1.6 specification for more information.
+
+The following additional `params` values are defined for this action:
+
+| Property | Description |
+|:---------|:------------|
+| `action` | `RemoteStopTransaction` |
+| `transactionId` | The identifier of the transaction which Charge Point is requested to stop. |
+
+An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
+
+```json
+{
+  "nodeId": "1",
+  "params": {
+    "action": "RemoteStopTransaction",
+    "chargerIdentifier": "CP0001",
+    "msg": "{\"transactionId\":12345}"
+  }
+}
+```
+
+
 ## SetChargingProfile
 
-The `SetChargingProfile` action provides a way to set the charge point charging profile.  See 
+The `SetChargingProfile` action provides a way to set a charge point's charging profile.  See 
 section 5.16 of the OCPP 1.6 specification for more information.
 
 The following additional `params` values are defined for this action:
@@ -209,4 +279,50 @@ A `ChargingSchedulePeriod` object contains the following properties:
 | `startPeriod`  | integer | Start of the period, in seconds from the start of schedule. This value also defines the stop time of the previous period. |
 | `limit`        | decimal | Charging rate limit during the schedule period, in the applicable `chargingRateUnit`, for example in Amperes or Watts. Accepts at most one digit fraction (e.g. 8.1). |
 | `numberPhases` | integer | _Optional._ The number of phases that can be used for charging. If a number of phases is needed, numberPhases=3 will be assumed unless another number is given. |
+
+
+## TriggerMessage
+
+The `TriggerMessage` action provides a way request a charge point to send a specific message back
+to SolarNetwork.  See section 5.17 of the OCPP 1.6 specification for more information.
+
+The following additional `params` values are defined for this action:
+
+| Property | Description |
+|:---------|:------------|
+| `action` | `TriggerMessage` |
+| `requestedMessage` | A [`MessageTrigger`](#messagetrigger-enumeration) value. |
+| `connectorId` | Optional. Only filled in when request applies to a specific connector. |
+
+An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this (**note** that
+the `msg` value is wrapped across multiple lines for legibility; a real request would not be
+wrapped):
+
+```json
+{
+  "nodeId": "1",
+  "params": {
+    "action": "SetChargingProfile",
+    "chargerIdentifier": "CP0001",
+    "msg": "{\"connectorId\":1,\"csChargingProfiles\":{\"chargingProfileId\":1,
+    		\"stackLevel\":0,\"chargingProfilePurpose\":\"ChargePointMaxProfile\",
+    		\"chargingProfileKind\":\"ChargePointMaxProfile\",
+    		\"chargingSchedule\":{\"chargingRateUnit\":\"W\",\"chargingSchedulePeriod\":[
+    		{\"startPeriod\":0,\"limit\":5000},{\"startPeriod\":43200,\"limit\":2000}]}}}"
+  }
+}
+```
+
+### MessageTrigger enumeration
+
+The `MessageTrigger` enumeration contains the following values:
+
+| Value | Description |
+|:------|:------------|
+| `BootNotification`  | To trigger a `BootNotification` request. |
+| `DiagnosticsStatusNotification` | To trigger a `DiagnosticsStatusNotification` request. |
+| `FirmwareStatusNotification`  | To trigger a `FirmwareStatusNotification` request. |
+| `Heartbeat`  | To trigger a `Heartbeat` request. |
+| `MeterValues`  | To trigger a `MeterValues` request. |
+| `StatusNotification`  | To trigger a `StatusNotification` request. |
 
