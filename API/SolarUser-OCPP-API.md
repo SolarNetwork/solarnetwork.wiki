@@ -24,6 +24,8 @@ on sending OCPP messages to chargers.
 | `DELETE` | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-delete) | Delete a charger's settings. |
 | `POST`   | [`/user/ocpp/connectors`](#connectors-save) | Create or update connectors. |
 | `GET`    | [`/user/ocpp/connectors`](#connectors-list) | List connectors. |
+| `GET`    | [`/user/ocpp/connectors/{chargePointId}/{connectorId}`](#connectors-view) | Get a specific connector. |
+| `DELETE` | [`/user/ocpp/connectors/{chargePointId}/{connectorId}`](#connectors-delete) | Delete a specific connector. |
 | `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
 | `GET`    | [`/user/ocpp/credentials`](#credentials-list) | List charger credentials. |
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
@@ -588,21 +590,8 @@ endpoint.
 
 ## Connectors list response
 
-The response contains a list of connector entities. Connectors have the following properties:
-
-| Property | Type | Description |
-| :---     | :--- | :---        |
-| `chargePointId` | number | The ID of the charger associated with the connector. |
-| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
-| `userId` | number | The ID of the user that owns the entity. |
-| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
-| `info` | object | Detailed information about the connector. |
-| `info.status` | string | A [Charge Point Status](#connectors-charge-point-status-type) value. |
-| `info.errorCode` | string | An optional [Charge Point Error Code](#connectors-charge-point-error-code-type) value. |
-| `info.info` | string | Optional general information about the connector, up to 50 characters long. |
-| `info.timestamp` | string | The last modified date of the connector information, in ISO 8601 timestamp format in the UTC time zone. |
-| `info.vendorId` | string | Optional vendor-specific identity information, up to 255 characters long. |
-| `info.vendorErrorCode` | string | Optional vendor-specific error code information, up to 50 characters long. |
+The response contains a list of connector entities. See the [Connectors view response](#connectors-view-response)
+section for details.
 
 An example response looks like:
 
@@ -637,6 +626,66 @@ An example response looks like:
   ]
 }
 ```
+
+
+# Connectors view
+
+View a specific connector entity previously submitted via the [Connectors save](#connectors-save)
+endpoint.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}/{connectorId}` |
+| :-- | :--- |
+| `chargePointId` | number | The ID of the charger associated with the connector. |
+| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+
+## Connectors view response
+
+The response contains a connector entity. Connector entities have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `chargePointId` | number | The ID of the charger associated with the connector. |
+| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+| `userId` | number | The ID of the user that owns the entity. |
+| `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `info` | object | Detailed information about the connector. |
+| `info.status` | string | A [Charge Point Status](#connectors-charge-point-status-type) value. |
+| `info.errorCode` | string | An optional [Charge Point Error Code](#connectors-charge-point-error-code-type) value. |
+| `info.info` | string | Optional general information about the connector, up to 50 characters long. |
+| `info.timestamp` | string | The last modified date of the connector information, in ISO 8601 timestamp format in the UTC time zone. |
+| `info.vendorId` | string | Optional vendor-specific identity information, up to 255 characters long. |
+| `info.vendorErrorCode` | string | Optional vendor-specific error code information, up to 50 characters long. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "chargePointId": 2,
+    "connectorId": 1,
+    "userId": 1,
+    "created": "2020-03-02T23:02:42.244548Z",
+    "info": {
+      "connectorId": 1,
+      "timestamp": "2020-03-02T23:02:42.244548Z",
+      "status": "Available",
+      "errorCode": "NoError"
+    }
+  }
+}
+```
+
+
+# Connectors delete
+
+Delete a specific connector entity previously submitted via the [Connectors save](#connectors-save)
+endpoint.
+
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}/{connectorId}` |
+| :-- | :--- |
+| `chargePointId` | number | The ID of the charger associated with the connector. |
+| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
 
 
 # Credentials save
@@ -798,10 +847,6 @@ save](#credentials-save) endpoint.
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/credentials/{id}` |
 | :-- | :--- |
 | `id` | The unique ID of the charger credential entity to delete. |
-
-## Credentials delete response
-
-The response will be a empty.
 
 
 # Credentials get by username
