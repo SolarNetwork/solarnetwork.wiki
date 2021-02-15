@@ -622,7 +622,8 @@ the node, which will contain the renewed certificate for SolarNode to install.
 
 # Node datum metadata view
 
-This endpoint returns the node datum metadata for a specific node and source.
+This endpoint returns the node datum [metadata](SolarNet-API-global-objects#metadata) for a specific
+node and source.
 
 | GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
@@ -665,9 +666,10 @@ This endpoint returns the node datum metadata for a specific node and source.
 
 # Node datum metadata add
 
-This endpoint allows updating existing node datum metadata by adding new values (or replacing
-existing values). The request body should be a JSON metadata document with values you want to merge
-into any existing values. If no metadata exists, it will be created.
+This endpoint allows updating existing node datum [metadata](SolarNet-API-global-objects#metadata)
+by adding new values (or replacing existing values). The request body should be a JSON metadata
+document with values you want to merge into any existing values. If no metadata exists, it will be
+created.
 
 | POST | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
