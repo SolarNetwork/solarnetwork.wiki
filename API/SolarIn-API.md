@@ -625,7 +625,7 @@ the node, which will contain the renewed certificate for SolarNode to install.
 This endpoint returns the node datum [metadata](SolarNet-API-global-objects#metadata) for a specific
 node and source.
 
-| GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| GET | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -671,7 +671,7 @@ by adding new values (or replacing existing values). The request body should be 
 document with values you want to merge into any existing values. If no metadata exists, it will be
 created.
 
-| POST | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| POST | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to update metadata for. |
 | `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
