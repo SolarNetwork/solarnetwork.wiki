@@ -17,6 +17,8 @@ be transitioned to the supported methods outlined here.
 | `GET` | [`/priceLocationLookup.do`](#price-location-lookup) | Lookup the location ID of a price location based on search criteria. |
 | `GET` | [`/weatherLocationLookup.do`](#weather-location-lookup) | Lookup the location ID of a weather location based on search criteria. |
 | `POST` | [`/api/v1/sec/cert/renew`](#renew-node-certificate) | Renew a node's X.509 client certificate.
+| `GET` | [`/api/v1/sec/datum/meta/{nodeId}`](#node-datum-metadata-view) | Get metadata for a node datum source. |
+| `POST` | [`/api/v1/sec/datum/meta/{nodeId}`](#node-datum-metadata-add) | Add metadata to a node datum source. |
 
 # Bulk upload JSON datum
 
@@ -616,3 +618,58 @@ the node, which will contain the renewed certificate for SolarNode to install.
 | :-- | :-- |
 | `password` | The PKCS12 certificate keystore password. |
 | `keystore` | A PKCS12 keystore with the nodes active private key and signed certificate. This must be Base64 encoded when using a normal form post, or just the raw data when using a multipart request. |
+
+
+# Node datum metadata view
+
+This endpoint returns the node datum metadata for a specific node and source.
+
+| GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to get metadata for. |
+| `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+## Node datum metadata view example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "created": "2017-02-27 04:41:17.510Z",
+        "updated": "2017-02-27 05:01:32.198Z",
+        "nodeId": 250,
+        "sourceId": "MockMeterA",
+        "m": {
+          "num": 12
+        },
+        "pm": {
+          "room": {
+            "foo": "bar"
+          }
+        },
+        "t": [
+          "green",
+          "yellow"
+        ],
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  },
+}
+```
+
+
+# Node datum metadata add
+
+This endpoint allows updating existing node datum metadata by adding new values (or replacing
+existing values). The request body should be a JSON metadata document with values you want to merge
+into any existing values. If no metadata exists, it will be created.
+
+| POST | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to update metadata for. |
+| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
