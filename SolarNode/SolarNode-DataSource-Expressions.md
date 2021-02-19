@@ -53,7 +53,7 @@ Then here are some example [SpEL][spel] expressions and the results they would p
 |:-----------|:-------|:--------|
 | `datum.s['status]` | `Ok` | Returns the `state` status property directly, which is `Ok`. |
 | `props['status']` | `Ok` | Same result as `datum.s['status']` but using the short-cut `props` accessor. |
-| `props['amps'] * props['volts']` | `1008.0` | Returns the result of multiplying the `amps` and `volts` properties together. |
+| `props['amps'] * props['volts']` | `1008.0` | Returns the result of multiplying the `amps` and `volts` properties together: `4.2 × 240.0 = 1008.0`. |
 
 
 [expressions]: Expression-Languages
