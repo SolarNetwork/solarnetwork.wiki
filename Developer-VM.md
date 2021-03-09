@@ -210,9 +210,11 @@ projects into Eclipse.
 ![][img-import-team-project-set-file]
 
 Once the import completes, you should have all the SolarNetwork projects available in your Eclipse
-workspace. Eclipse will compile all projects, which can take a couple of minutes. You may see some
-projects reporting compile errors when it completes the first time. If that is the case, often
-selecting **Project > Clean... > Clean all projects** can sort things out.
+workspace. Eclipse will compile all projects, which can take a couple of minutes.
+
+> :warning: **Note** you may see some projects reporting compile errors when importing the projects
+> the first time. If that is the case, often selecting **Project > Clean... > Clean all projects**
+> can sort things out.
 
 ## Run SolarNetwork platform for the first time
 
