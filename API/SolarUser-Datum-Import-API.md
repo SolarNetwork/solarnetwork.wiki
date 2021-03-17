@@ -230,6 +230,8 @@ View details on a previously submitted import task.
 
 ## Import task view response
 
+The response is an import task status object, with the following properties:
+
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `jobId` | string | A unique identifier assigned by SolarNetwork. |
