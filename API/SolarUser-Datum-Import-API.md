@@ -131,7 +131,8 @@ specifies the import task configuration.
 
 The `stage` property allows you to upload the data set without actually trying to import the data.
 You can call the [preview](#import-task-preview) endpoint to see if the data will be parsed 
-correctly, and then [confirm or cancel](#import-task-confirm) the task execution.
+correctly, and then [confirm](#import-task-confirm) or [cancel](#import-task-delete) the task
+execution.
 
 The `batchSize` controls how many datum are imported per transaction. If any error occurs during the
 import process, the datum imported within the current transaction will be discarded. Or put another
