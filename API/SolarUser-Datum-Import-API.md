@@ -127,7 +127,7 @@ specifies the import task configuration.
 | `name`               | string  | A descriptive name for the import task. |
 | `stage`              | boolean | `true` to stage the data so it can be [previewed](#import-task-preview) for errors, `false` to immediately queue the task for execution. |
 | `batchSize`          | integer | An optional transactional batch size. Values between 1,000 - 10,000 are good candidates. |
-| `inputConfiguration` | object  | [Input format configuration](#input-format-configuration) object that defines the format to dencode the data as. |
+| `inputConfiguration` | object  | [Input format configuration](#input-format-configuration) object that defines the format to decode the data as. |
 
 The `stage` property allows you to upload the data set without actually trying to import the data.
 You can call the [preview](#import-task-preview) endpoint to see if the data will be parsed 
