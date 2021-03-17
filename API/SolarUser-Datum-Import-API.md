@@ -1,0 +1,451 @@
+The SolarUser Datum Import API provides methods to manage importing datum in bulk to SolarNetwork.
+The API is designed around _import tasks_ where the following steps are taken:
+
+ 1. [Upload](#import-task-submit) the bulk data.
+ 2. Optionally [preview](#import-task-preview) how SolarNetwork will parse the data into datum
+    objects, then [confirm](#import-task-confirm) the job.
+ 3. [Check](#import-task-view) the import task status to wait for SolarNetwork to complete the
+    import process.
+
+All paths are relative to a `/solaruser` prefix. All dates and times are represented in the
+Gregorian calendar system. All requests must provide a valid user authentication token. See
+[SolarNet API authentication](SolarNet-API-authentication-scheme) for information on how to use
+authentication tokens.
+
+# Endpoints
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `POST`   | [`/user/import/jobs`](#import-task-submit) | Submit an import task request. |
+| `GET`    | [`/user/import/jobs`](#import-task-list) | List previously submitted import tasks with their processing status. |
+| `GET`    | [`/user/import/jobs/{jobId}`](#import-task-view) | View a previously submitted import task with its processing status. |
+| `DELETE` | [`/user/import/jobs/{jobId}`](#import-task-delete) | Cancel a previously submitted import task. |
+| `POST`   | [`/user/import/jobs/{jobId}`](#import-task-update) | Update a previously submitted import task configuration. |
+| `GET`    | [`/user/import/jobs/{jobId}/preview`](#import-task-preview) | Preview a staged import task request. |
+| `POST`   | [`/user/import/jobs/{jobId}/confirm`](#import-task-confirm) | Confirm a staged import task request. |
+| `GET`    | [`/user/import/services/input`](#imput-format-list) | List the available import input format types. |
+
+
+# Localized responses
+
+Many endpoints return localized messages. The locale of the response is determined by the `Accept-Language`
+HTTP header passed on the request. If not provided, the default locale of the SolarNetwork service will be used.
+
+## Localized setting specifiers
+
+Some responses include a `localizedInfoMessages` response object. This objects contains a pair of
+localized messages for the setting specifier `key` values returned in the same response. The
+localized message pairs are in the form `X.key` (a title) and `X.desc` (a longer description) where
+`X` is a setting specifier key. For example, a response might look like:
+
+```json
+{
+  "id": "net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService",
+  "locale": "en-NZ",
+  "settingSpecifiers": [
+    {
+      "key": "headerRowCount",
+      "defaultValue": "1",
+      "secureTextEntry": false,
+      "transient": false,
+      "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+    },
+  ],
+  "localizedName": "CSV - Basic",
+  "localizedDescription": "Import data in a basic CSV format, with JSON encoded columns for instantaneous, accumulating, status, and tag sample data.",
+  "localizedInfoMessages": {
+    "headerRowCount.key": "Skip Rows",
+    "headerRowCount.desc": "The number of rows to skip. Can be used to skip header rows, or to skip previously loaded rows from  a partially completed import job."
+  }
+}
+```
+
+A single `headerRowCount` setting is defined for this service. The `localizedInfoMessages` object
+thus defines the title for that setting via `headerRowCount.key` _(Skip Rows)_ and a description
+via `headerRowCount.desc` _(The number of rows to skip. …)_.
+
+
+# Import task submit
+
+Submit an import task configuration for asynchronous execution. Once submitted, the import task
+will **either** become:
+
+ 1. **staged** if the configuration requests it, meaning the import task will not execute but
+    can be [previewed](#import-task-preview) and then must be [confirmed](#import-task-confirm)
+    to execute or be [cancelled](#import-task-delete).
+ 2. **queued** and execute at some point in the future.
+ 
+Either way, use the [list](#import-task-list) or [view](#import-task-view) endpoints to check on
+the status of submitted tasks.
+
+| POST | `/solaruser/api/v1/sec/user/import` |
+| :-- | :--- |
+| `config` | The import configuration JSON object, as an `application/json` multipart object. |
+| `data`   | The import data, as an `application/octet-stream` multipart object. |
+
+The request must be submitted as `multipart/form-data` with `config` and `data` parts, as described
+in the following sections.
+
+For example, the following HTTP request will import CSV data for staging:
+
+```
+POST /solaruser/api/v1/sec/user/import/jobs HTTP/1.1
+Authorization: SNWS2 <<SNWS2 AUTH HERE>>
+Date: Tue, 16 Mar 2021 21:11:00 GMT
+Content-MD5: s749I4GCeoV6YcTgvgxmMA==
+Content-Type: multipart/form-data; charset=utf-8; boundary=__X_PAW_BOUNDARY__
+Host: data.solarnetwork.net:443
+Connection: close
+Content-Length: 929
+
+--__X_PAW_BOUNDARY__
+Content-Disposition: form-data; name="config"
+Content-Type: application/json
+
+{"name":"Test Import","stage":true,"inputConfiguration":{"name":"Test Input","timeZoneId":"America/New_York","serviceIdentifier":"net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService","serviceProperties":{"headerRowCount":"0","dateColumnsValue":"1","dateFormat":"MM/dd/yyyy HH:mm:ss","nodeIdColumn":"2","sourceIdColumn":"3"}}}
+--__X_PAW_BOUNDARY__
+Content-Disposition: form-data; name="data"; filename="test-data-load-123-XSM.csv"
+Content-Type: text/csv
+
+01/01/2013 07:25:00,123,/S01/TEST,"{""irradiance"":0.000}"
+01/01/2013 07:30:00,123,/S01/TEST,"{""irradiance"":9.000}"
+01/01/2013 07:35:00,123,/S01/TEST,"{""irradiance"":12.336}"
+01/01/2013 07:40:00,123,/S01/TEST,"{""irradiance"":15.660}"
+01/01/2013 07:45:00,123,/S01/TEST,"{""irradiance"":18.996}"
+--__X_PAW_BOUNDARY__--
+
+
+```
+
+## Import task configuration
+
+The `config` HTTP request part must be of type `application/json` and contain a JSON object that
+specifies the import task configuration.
+
+| Property             | Type    | Description |
+| :---                 | :---    | :---        |
+| `name`               | string  | A descriptive name for the import task. |
+| `stage`              | boolean | `true` to stage the data so it can be [previewed](#import-task-preview) for errors, `false` to immediately queue the task for execution. |
+| `batchSize`          | integer | An optional transactional batch size. Values between 1,000 - 10,000 are good candidates. |
+| `inputConfiguration` | object  | [Input format configuration](#input-format-configuration) object that defines the format to dencode the data as. |
+
+The `stage` property allows you to upload the data set without actually trying to import the data.
+You can call the [preview](#import-task-preview) endpoint to see if the data will be parsed 
+correctly, and then [confirm or cancel](#import-task-confirm) the task execution.
+
+The `batchSize` controls how many datum are imported per transaction. If any error occurs during the
+import process, the datum imported within the current transaction will be discarded. Or put another
+way, all datum up to the start of the current transaction will have been committed. The 
+[result status](#import-task-view) for the import task will provide details on how many datum 
+were successfully imported, so you could then create a new import task with the problem corrected
+and the successfully imported datum omitted.
+
+## Input format configuration
+
+The `inputConfiguration` task configuration property defines the format of the `data` HTTP request
+part. The supported import formats are available via the [List input formats](#list-input-formats)
+endpoint.
+
+| Property            | Type | Description |
+| :---                | :--- | :---        |
+| `name`              | string | A descriptive name for the input format. |
+| `timeZoneId`        | string | A time zone to apply to imported datum that do not specify a time zone. |
+| `serviceIdentifier` | string | The `id` of any supported [input format](#list-input-formats). |
+| `serviceProperties` | object | An optional object of setting keys and associated values to apply on the selected input format. |
+
+The supported `serviceProperties` are specific to each input format. Consult the 
+[List input formats](#list-input-formats) documentation for more information.
+
+An example input configuration object that imports datum in CSV form with no header row and local
+dates in the `America/New_York` time zone:
+
+```json
+{
+  "name": "Test Input",
+  "timeZoneId": "America/New_York",
+  "serviceIdentifier": "net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService",
+  "serviceProperties": {
+    "headerRowCount": "0",
+    "dateColumnsValue": "1",
+    "dateFormat": "MM/dd/yyyy HH:mm:ss",
+    "nodeIdColumn": "2",
+    "sourceIdColumn": "3"
+  }
+}
+```
+
+## Import task submit response
+
+The response will be a task object. See the [view task response](#view-import-task-response) for more details.
+
+```
+{
+  "success": true,
+  "data": {
+    "jobId": "7e426ffb-5928-420d-90c6-c7c0404c6da1",
+    "jobState": "Staged"
+  }
+}
+```
+
+# Import task list
+
+List the available import tasks previously submitted via a `POST` to this same URL.
+
+| GET      | `/solaruser/api/v1/sec/user/import/jobs` |
+| :--      | :--- |
+| `states` | An optional comma-delimited list of [import task state](SolarUser-API-enumerated-types#datum-import-task-state-type) values. If not provided, tasks for all states are returned. |
+
+For example, to find all _pending_ tasks you'd call this API like:
+
+```
+/solaruser/api/v1/sec/user/import/jobs?states=Queued,Staged,Claimed,Executing
+```
+
+To find all _executing_ tasks you'd call this API like:
+
+```
+/solaruser/api/v1/sec/user/import/jobs?states=Executing
+```
+
+To find all _completed_ tasks (both successful and failed) you'd call this API like:
+
+```
+/solaruser/api/v1/sec/user/import/jobs?states=Completed
+```
+
+## Import task list response
+
+The response contains a list of import tasks. See the [view import task response](#import-task-view-response)
+for more details.
+
+
+# Import task view
+
+View details on a previously submitted import task.
+
+| GET      | `/solaruser/api/v1/sec/user/import/jobs/{jobId}` |
+| :--      | :--- |
+| `jobId` | The import task job ID, returned via the [submit import task](#import-task-submit) API. |
+
+## Import task view response
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `jobId` | string | A unique identifier assigned by SolarNetwork. |
+| `jobState` | string | The current [import task state](SolarUser-API-enumerated-types#datum-import-task-state-type). |
+| `success` | boolean | `true` if the task has completed successfully. |
+| `cancelled` | boolean | `true` if the task was cancelled. |
+| `done` | boolean | `true` if the task is complete. |
+| `userId` | number | The ID of the user that owns the task. |
+| `submitDate` | number | The date the task was submitted, in milliseconds since Jan 1, 1970, in the UTC time zone. |
+| `startedDate` | number | The date the task started executing, in milliseconds since Jan 1, 1970, in the UTC time zone. Set to `0` if the task has not yet started. |
+| `completedDate` | number | The date the task finished executing, in milliseconds since Jan 1, 1970, in the UTC time zone. Set to `0` if the task has not yet done. |
+| `loadedCount` | number | The count of datum that have been imported so far. |
+| `percentComplete` | number | The percent of datum that have been imported so far, between `0` and `1`. |
+| `importDate` | number | The date used as the `posted` date on the imported datum, in milliseconds since Jan 1, 1970, in the UTC time zone. This will be approximate to the `submitDate` and set internally by SolarNetwork. |
+| `configuration` | object | The full import task configuration. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "jobId": "7e426ffb-5928-420d-90c6-c7c0404c6da1",
+    "jobState": "Staged",
+    "success": false,
+    "cancelled": false,
+    "done": false,
+    "userId": 147,
+    "submitDate": 1615929546543,
+    "startedDate": 0,
+    "completionDate": 0,
+    "loadedCount": 0,
+    "percentComplete": 0.0,
+    "importDate": 1615929545362,
+    "configuration": {
+      "name": "Test Import",
+      "stage": true,
+      "inputConfiguration": {
+        "name": "Test Input",
+        "serviceIdentifier": "net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService",
+        "timeZoneId": "America/New_York",
+        "serviceProperties": {
+          "dateFormat": "MM/dd/yyyy HH:mm:ss",
+          "nodeIdColumn": "2",
+          "headerRowCount": "0",
+          "sourceIdColumn": "3",
+          "dateColumnsValue": "1"
+        }
+      }
+    }
+  }
+}
+```
+
+# Import task delete
+
+Cancel a previously submitted import task.
+
+| GET      | `/solaruser/api/v1/sec/user/import/jobs/{jobId}/preview` |
+| :--      | :--- |
+| `jobId` | The import task job ID, returned via the [submit import task](#import-task-submit) API. |
+
+## Import task delete response
+
+The full task status object will be returned. See the [view import task](#import-task-view) API for
+more details.
+
+
+# Import task preview
+
+Preview how SolarNetwork will parse a staged import task.
+
+| GET      | `/solaruser/api/v1/sec/user/import/jobs/{jobId}/preview` |
+| :--      | :--- |
+| `jobId` | The import task job ID, returned via the [submit import task](#import-task-submit) API. |
+
+## Import task preview response
+
+If the imported data cannot be parsed, a `422` HTTP status will be returned along with an error
+message. For example:
+
+```json
+{
+  "success": false,
+  "code": "DI.00400",
+  "message": "Import not allowed for node 123"
+}
+```
+
+If the imported data is parsed successfully, a `200` HTTP status will be returned along with a 
+limited set of the parsed datum. For example:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 307,
+    "startingOffset": 0,
+    "returnedResultCount": 50,
+    "results": [
+      {
+        "created": "2013-01-01 05:00:00.000Z",
+        "nodeId": 123,
+        "sourceId": "/S01/TEST",
+        "localDate": "2013-01-01",
+        "localTime": "18:00",
+        "i": {
+          "irradiance": "0.000"
+        },
+        "a": {
+          "wattHours": 0
+        }
+      },
+      ...	
+    ]
+  }
+}
+```
+
+# Import task confirm
+
+Confirm a staged import task into the `Queued` state so it may execute at some point in the future.
+
+| GET      | `/solaruser/api/v1/sec/user/import/jobs/{jobId}/confirm` |
+| :--      | :--- |
+| `jobId` | The import task job ID, returned via the [submit import task](#import-task-submit) API. |
+
+
+# Input format list
+
+This method will list the input formats supported by the SolarNetwork datum import service. Input
+formats dictate the format the imported data must be encoded as.
+
+| GET | `/solaruser/api/v1/sec/user/import/services/input` |
+| :-- | :--- |
+
+SolarNetwork supports the following input formats:
+
+| Destination | Description |
+| :---     | :---        |
+| [CSV](#csv-input-format) | Format the data as comma separated values (spreadsheet). |
+
+## List input formats response
+
+The response contains an array of input format service definitions.
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | string | The service unique identifier. |
+| `settingSpecifiers` | array | The configurable [setting specifiers](SolarQuery-API-global-objects#setting-specifier) for the service. |
+| `locale` | string | The locale of the localized messages in the response. |
+| `localizedName` | string | A localized name for the service. |
+| `localizedDescription` | string | A localized description of the service. |
+| `localizedInfoMessages` | object | Localized messages for the associated setting specifiers. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService",
+      "locale": "en-NZ",
+      "settingSpecifiers": [
+        {
+          "key": "headerRowCount",
+          "defaultValue": "1",
+          "secureTextEntry": false,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        },
+        ...
+      ],
+      "localizedName": "CSV - Basic",
+      "localizedDescription": "Import data in a basic CSV format, with JSON encoded columns for instantaneous, accumulating, status, and tag sample data.",
+      "localizedInfoMessages": {
+        "headerRowCount.key": "Skip Rows",
+        "headerRowCount.desc": "The number of rows to skip. Can be used to skip header rows, or to skip previously loaded rows from  a partially completed import job.",
+        ...
+      }
+    }
+  ]
+}
+```
+
+## CSV input format
+
+| ID | `net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService` |
+| :-- | :--- |
+
+The CSV input format encodes each datum as a CSV row, with datum properties as columns. It supports
+the following settings:
+
+| Setting          | Type    | Default | Description |
+| :---             | :---    | :---    | :---        |
+| `headerRowCount` | integer | `1` | The number of header lines to skip in the import data. |
+| `nodeIdColumn`   | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
+| `sourceIdColumn` | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
+| `dateColumns`    | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
+| `dateFormat`     | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
+| `instantaneousDataColumn` | integer | `4` | The CSV column number that contains the instantaneous property values, as JSON objects. |
+| `accumulatingDataColumn`  | integer | `5` | The CSV column number that contains the accumulating property values, as JSON objects. |
+| `statusDataColumn`        | integer | `6` | The CSV column number that contains the status property values, as JSON objects. |
+| `tagDataColumn`           | integer | `7` | The CSV column number that contains the tags, as comma-delimited strings. |
+
+Example input looks like this:
+
+```csv
+created,nodeId,sourceId,i,a
+01/01/2013 07:25:00,123,/S01/TEST,"{""irradiance"":0.000}","{""wattHours"":0.000}"
+01/01/2013 07:30:00,123,/S01/TEST,"{""irradiance"":9.000}","{""wattHours"":10.100}"
+01/01/2013 07:35:00,123,/S01/TEST,"{""irradiance"":12.336}","{""wattHours"":15.020}"
+01/01/2013 07:40:00,123,/S01/TEST,"{""irradiance"":15.660}","{""wattHours"":19.325}"
+01/01/2013 07:45:00,123,/S01/TEST,"{""irradiance"":18.996}","{""wattHours"":25.923}"
+```
+
+> :warning: **Note** that the JSON column values must correctly escape the quotes _within_ the JSON
+> values by replacing each quote character with two quote characters.

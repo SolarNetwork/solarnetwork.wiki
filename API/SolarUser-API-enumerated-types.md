@@ -255,13 +255,30 @@ This enumeration defines the possible states a datum export task can be in. Each
 name and key. Some APIs use the key values. Export tasks generally start in the `Queued` state, then
 will transition to `Executing` and then finally `Completed`.
 
-| Name | Key | Description |
-| :---     | :--- | :---        |
-| `Unknown` | `u` | The state is not known. |
-| `Queued` | `q` | The export job has been queued, but not started yet.|
-| `Claimed` | `p` | The export job as been _claimed_ for execution but has not started executing yet. |
+| Name        | Key | Description |
+| :---        | :--- | :---        |
+| `Unknown`   | `u` | The state is not known. |
+| `Queued`    | `q` | The export job has been queued, but not started yet. |
+| `Claimed`   | `p` | The export job as been _claimed_ for execution but has not started executing yet. |
 | `Executing` | `e` | The export task is currently executing. |
 | `Completed` | `c` | The export task has completed. |
+
+
+# Datum import task state type
+
+This enumeration defines the possible states a datum import task can be in. Each state has both a
+name and key. Some APIs use the key values. Import tasks generally start in `Staged` or `Queued`
+state, then will transition to `Executing` and then finally `Completed`.
+
+| Name        | Key | Description |
+| :---        | :--- | :---        |
+| `Unknown`   | `u` | The state is not known. |
+| `Staged`    | `s` | The import job has been submitted, but will not automatically transition out of this state. |
+| `Retracted` | `r` | The import job has been cancelled after being in the `Staged` state. |
+| `Queued`    | `q` | The import job has been queued, but not started yet. |
+| `Claimed`   | `p` | The import job as been _claimed_ for execution but has not started executing yet. |
+| `Executing` | `e` | The import task is currently executing. |
+| `Completed` | `c` | The import task has completed. |
 
 
 [op-modes]: SolarNode-Operational-Modes
