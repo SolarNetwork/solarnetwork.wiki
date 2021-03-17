@@ -284,6 +284,23 @@ An example response looks like:
 }
 ```
 
+
+# Import task update
+
+Update the configuration of a previously submitted but not yet executed import task.
+
+| POST     | `/solaruser/api/v1/sec/user/import/jobs/{jobId}` |
+| :--      | :--- |
+
+This request must provide a `application/json` HTTP content with a JSON object representing the full
+job configuration to update. The submitted configuration will replace the existing configuration.
+Once updated, a staged task can be previewed again using the new settings. This allows you to
+correct any mistakes in the configuration without having to re-upload the import data.
+
+See the [submit import task](#import-task-configuration) documentation on how the configuration
+JSON object is structured. The JSON is basically the `config` part of that API.
+
+
 # Import task delete
 
 Cancel a previously submitted import task.
