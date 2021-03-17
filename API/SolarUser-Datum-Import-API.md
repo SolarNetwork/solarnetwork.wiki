@@ -78,7 +78,7 @@ will **either** become:
 Either way, use the [list](#import-task-list) or [view](#import-task-view) endpoints to check on
 the status of submitted tasks.
 
-| POST | `/solaruser/api/v1/sec/user/import` |
+| POST | `/solaruser/api/v1/sec/user/import/jobs` |
 | :-- | :--- |
 | `config` | The import configuration JSON object, as an `application/json` multipart object. |
 | `data`   | The import data, as an `application/octet-stream` multipart object. |
