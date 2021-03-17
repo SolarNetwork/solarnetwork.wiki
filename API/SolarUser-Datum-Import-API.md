@@ -291,8 +291,9 @@ Update the configuration of a previously submitted but not yet executed import t
 
 | POST     | `/solaruser/api/v1/sec/user/import/jobs/{jobId}` |
 | :--      | :--- |
+| `jobId` | The import task job ID to update, previously returned via the [submit import task](#import-task-submit) API. |
 
-This request must provide a `application/json` HTTP content with a JSON object representing the full
+This request must provide `application/json` HTTP content of a JSON object representing the full
 job configuration to update. The submitted configuration will replace the existing configuration.
 Once updated, a staged task can be previewed again using the new settings. This allows you to
 correct any mistakes in the configuration without having to re-upload the import data.
@@ -307,7 +308,7 @@ Cancel a previously submitted import task.
 
 | GET      | `/solaruser/api/v1/sec/user/import/jobs/{jobId}/preview` |
 | :--      | :--- |
-| `jobId` | The import task job ID, returned via the [submit import task](#import-task-submit) API. |
+| `jobId` | The import task job ID, previously returned via the [submit import task](#import-task-submit) API. |
 
 ## Import task delete response
 
