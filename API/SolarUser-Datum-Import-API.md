@@ -117,6 +117,16 @@ Content-Type: text/csv
 
 ```
 
+## Import data compression
+
+The `data` component can provide compressed content, to reduce the size of the HTTP request. The
+following compression formats are supported:
+
+ * bzip2
+ * gzip
+ * lz4
+ * xz
+
 ## Import task configuration
 
 The `config` HTTP request part must be of type `application/json` and contain a JSON object that
@@ -476,3 +486,4 @@ It is not a problem if a specified column does not actually exist in the importe
 shown above does not contain status or tag columns, even though those settings default to columns
 `6` and `7`, respectively. Missing columns will simply be ignored during the import process.
 Additionally, empty column values are allowed except for the node ID, source ID, and date columns.
+
