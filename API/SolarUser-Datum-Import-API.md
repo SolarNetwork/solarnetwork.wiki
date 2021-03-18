@@ -461,11 +461,11 @@ Example input looks like this:
 
 ```csv
 created,nodeId,sourceId,i,a
-01/01/2013 07:25:00,123,/S01/TEST,"{""irradiance"":0.000}","{""wattHours"":0.000}"
-01/01/2013 07:30:00,123,/S01/TEST,"{""irradiance"":9.000}","{""wattHours"":10.100}"
-01/01/2013 07:35:00,123,/S01/TEST,"{""irradiance"":12.336}","{""wattHours"":15.020}"
-01/01/2013 07:40:00,123,/S01/TEST,"{""irradiance"":15.660}","{""wattHours"":19.325}"
-01/01/2013 07:45:00,123,/S01/TEST,"{""irradiance"":18.996}","{""wattHours"":25.923}"
+123,/S01/TEST,01/01/2013 07:25:00,"{""irradiance"":0.000}","{""wattHours"":0.000}"
+123,/S01/TEST,01/01/2013 07:30:00,"{""irradiance"":9.000}","{""wattHours"":10.100}"
+123,/S01/TEST,01/01/2013 07:35:00,"{""irradiance"":12.336}","{""wattHours"":15.020}"
+123,/S01/TEST,01/01/2013 07:40:00,"{""irradiance"":15.660}","{""wattHours"":19.325}"
+123,/S01/TEST,01/01/2013 07:45:00,"{""irradiance"":18.996}","{""wattHours"":25.923}"
 ```
 
 > :warning: **Note** that the JSON column values must correctly escape the quotes _within_ the JSON
