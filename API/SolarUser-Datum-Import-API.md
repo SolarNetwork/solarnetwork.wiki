@@ -445,13 +445,13 @@ An example response looks like:
 The CSV input format encodes each datum as a CSV row, with datum properties as columns. It supports
 the following settings:
 
-| Setting          | Type    | Default | Description |
-| :---             | :---    | :---    | :---        |
-| `headerRowCount` | integer | `1` | The number of header lines to skip in the import data. |
-| `nodeIdColumn`   | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
-| `sourceIdColumn` | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
-| `dateColumns`    | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
-| `dateFormat`     | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
+| Setting            | Type    | Default | Description |
+| :---               | :---    | :---    | :---        |
+| `headerRowCount`   | integer | `1` | The number of header lines to skip in the import data. |
+| `nodeIdColumn`     | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
+| `sourceIdColumn`   | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
+| `dateColumnsValue` | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
+| `dateFormat`       | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
 | `instantaneousDataColumn` | integer | `4` | The CSV column number that contains the instantaneous property values, as JSON objects. |
 | `accumulatingDataColumn`  | integer | `5` | The CSV column number that contains the accumulating property values, as JSON objects. |
 | `statusDataColumn`        | integer | `6` | The CSV column number that contains the status property values, as JSON objects. |
@@ -470,3 +470,9 @@ created,nodeId,sourceId,i,a
 
 > :warning: **Note** that the JSON column values must correctly escape the quotes _within_ the JSON
 > values by replacing each quote character with two quote characters.
+
+
+It is not a problem if a specified column does not actually exist in the imported data. The example
+shown above does not contain status or tag columns, even though those settings default to columns
+`6` and `7`, respectively. Missing columns will simply be ignored during the import process.
+Additionally, empty column values are allowed except for the node ID, source ID, and date columns.
