@@ -460,7 +460,7 @@ the following settings:
 Example input looks like this:
 
 ```csv
-created,nodeId,sourceId,i,a
+nodeId,sourceId,created,i,a
 123,/S01/TEST,01/01/2013 07:25:00,"{""irradiance"":0.000}","{""wattHours"":0.000}"
 123,/S01/TEST,01/01/2013 07:30:00,"{""irradiance"":9.000}","{""wattHours"":10.100}"
 123,/S01/TEST,01/01/2013 07:35:00,"{""irradiance"":12.336}","{""wattHours"":15.020}"
