@@ -137,6 +137,7 @@ specifies the import task configuration.
 | `name`               | string  | A descriptive name for the import task. |
 | `stage`              | boolean | `true` to stage the data so it can be [previewed](#import-task-preview) for errors, `false` to immediately queue the task for execution. |
 | `batchSize`          | integer | An optional transactional batch size. Values between 1,000 - 10,000 are good candidates. |
+| `groupKey`           | string  | An optional import group key. See the section on [parallel import jobs](#parallel-import-jobs) for more information. |
 | `inputConfiguration` | object  | [Input format configuration](#input-format-configuration) object that defines the format to decode the data as. |
 
 The `stage` property allows you to upload the data set without actually trying to import the data.
@@ -150,6 +151,19 @@ way, all datum up to the start of the current transaction will have been committ
 [result status](#import-task-view) for the import task will provide details on how many datum 
 were successfully imported, so you could then create a new import task with the problem corrected
 and the successfully imported datum omitted.
+
+## Parallel import jobs
+
+Import jobs are processed by creation order, from oldest to newest. SolarNetwork can process
+multiple jobs in parallel, however. If two import jobs include datum that overwrite each other and
+they are executed at the same time, one of them can fail from a transactional deadlock as they both
+try to write the same datum. To prevent this from happening, define a **group key** for the import
+jobs so that all jobs importing datum for the same node and source ID stream share a common
+`groupKey` value. Then those jobs will be imported sequentially, from oldest to newest, without
+conflicting with each other.
+
+If no `groupKey` is provided with a given import job, SolarNetwork will assign a unique value 
+itself.
 
 ## Input format configuration
 
@@ -194,7 +208,8 @@ The response will be a task object. See the [view task response](#view-import-ta
   "success": true,
   "data": {
     "jobId": "7e426ffb-5928-420d-90c6-c7c0404c6da1",
-    "jobState": "Staged"
+    "jobState": "Staged",
+    "groupKey": "4dff899d-0fee-47e1-8f74-a0e74941ac1f"
   }
 }
 ```
@@ -247,6 +262,7 @@ The response is an import task status object, with the following properties:
 | :---     | :--- | :---        |
 | `jobId` | string | A unique identifier assigned by SolarNetwork. |
 | `jobState` | string | The current [import task state](SolarUser-API-enumerated-types#datum-import-task-state-type). |
+| `groupKey` | string | The job group key. See the section on [parallel import jobs](#parallel-import-jobs) for more information. |
 | `success` | boolean | `true` if the task has completed successfully. |
 | `cancelled` | boolean | `true` if the task was cancelled. |
 | `done` | boolean | `true` if the task is complete. |
@@ -267,6 +283,7 @@ An example response looks like:
   "data": {
     "jobId": "7e426ffb-5928-420d-90c6-c7c0404c6da1",
     "jobState": "Staged",
+    "groupKey": "4dff899d-0fee-47e1-8f74-a0e74941ac1f",
     "success": false,
     "cancelled": false,
     "done": false,
