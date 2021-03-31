@@ -33,7 +33,7 @@ Here are some example settings with placeholders with what they would resolve to
 
 SolarNode will look for placeholder values defined in properties files stored in the
 `conf/placeholders.d` directory by default. In SolarNodeOS this is the
-`/etc/solarnode/pplaceholders.d` directory. The properties file names must have a `.properties`
+`/etc/solarnode/placeholders.d` directory. The properties file names must have a `.properties`
 extension and follow Java properties file syntax. Put simply, each file contains lines like
 
 ```
