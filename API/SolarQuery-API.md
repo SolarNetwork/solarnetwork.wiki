@@ -441,6 +441,12 @@ The `readingType` parameter controls the type of reading you'd like to perform, 
 | `CalculatedAt` | Derive a reading from the datum nearest before and after the given start date. |
 | `CalcualtedAtDifference` | Derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them. |
 
+**Note** that if no datum exists before a given start date, either because there simply isn't any
+data or there isn't any data within the `tolerance` range of the start date, the queries will
+include the first available datum _within_ the given start/end dates. This can happen if datum are
+posted infrequently or at the very start of a datum stream, for example when querying for datum in
+the month the stream started and the stream starts in the middle of the month.
+
 ## Datum reading response
 
 The response contains a list of datum with the same basic properties as returned by the
