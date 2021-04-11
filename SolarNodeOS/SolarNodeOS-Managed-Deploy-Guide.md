@@ -14,7 +14,14 @@ following:
 
 This guide will describe how you can create a customized SolarNodeOS, possibly with custom OS 
 packages, that you can then easily deploy to as many nodes as needed.
- 
+
+> :warning: **Note** that when following the recommendations in this guide, you should _not_
+> use the Plugins page in the SolarNode setup app to install/upgrade plugins. The reason for that
+> is because the Plugins manager won't know that plugins have been installed via OS packages, and
+> you could end up with a broken SolarNode system. In practice this is not much of an inconvenience,
+> as it is easier and more consistent in the long run to maintain nodes using packages as outlined
+> in this guide. 
+
 # General requirements
 
 This guide assumes you have access to a Debian-based Linux workstation. This could be an actual 
