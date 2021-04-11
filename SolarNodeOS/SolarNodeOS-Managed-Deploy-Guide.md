@@ -5,9 +5,9 @@ SolarNode devices. SolarNetwork Foundation maintains a Debian package repository
 needed by a SolarNode device. When deploying a fleet of nodes, you will need to consider the 
 following:
 
- 1. What node plugin(s) will be using, that you could have installed in each node? For example you
-    might know in advance that all your nodes will need to integrate with modbus devices, and thus
-    would need the [Modbus Device][modbus-ds] plugin installed.
+ 1. What node plugin(s) will you be using, that you could have installed in each node? For example 
+    you might know in advance that all your nodes will need to integrate with modbus devices, and
+    thus would need the [Modbus Device][modbus-ds] plugin installed.
  2. What standardized plugin configuration would be helpful, that you could have auto-configured
     in each node? For example you might be integrating with a known modbus device that would
     require a known configuration.
