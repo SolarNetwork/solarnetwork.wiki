@@ -76,6 +76,9 @@ bit offset for each flag along with a description:
 | 0 | Ignore modification date | If this flag is set then changes to the associated setting will not trigger a new auto backup. |
 | 1 | Volatile | If this flag is set then changes to the associated setting will not trigger an internal "setting changed" event to be broadcast. |
 
+**Note** these are bit offsets, so the decimal value to ignore modification date is `1`, to mark
+as volatile is `2`, and for both is `3`.
+
 ## Component factories
 
 Many plugins provide _component factories_ which allow you to configure any number of a given 
