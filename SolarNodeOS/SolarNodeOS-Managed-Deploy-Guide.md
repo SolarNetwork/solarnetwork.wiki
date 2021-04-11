@@ -46,7 +46,7 @@ sudo apt install git git-lfs openjdk-11-jdk-headless
 
 You will need to set up a build environment for running the SolarNodeOS customization scripts
 and/or creating packages. In this guide, we'll create a `~/Documents/SolarNodeOS` directory to hold
-everything, and all example command will be based on this directory:
+everything, and all example commands will be based on this directory:
 
 ```sh
 # create build environment base directory
@@ -108,7 +108,7 @@ node management:
 
 echo "!!! Begin my SolarNodeOS customizations..."
 
-apt install -qy yasdishell
+apt install -qy tmux
 
 echo "!!! Finished my SolarNodeOS customizations."
 ```
@@ -254,6 +254,7 @@ First create a directory for our custom package, which we'll name `my-solarnode-
 mkdir -p ~/Documents/SolarNodeOS/packages/my-solarnode-app-core/debian
 
 # create symlink to solarnetwork-build dir
+cd ~/Documents/SolarNodeOS/packages/my-solarnode-app-core/debian
 ln -s ../../../solarnetwork-build
 ```
 
@@ -544,10 +545,59 @@ apt install -qy my-solarnode-app-core
 echo "!!! Finished my SolarNodeOS customizations."
 ```
 
+# Custom SolarNode initial settings
+
+This section will outline how you can supply custom SolarNode plugin configuration that is applied
+when SolarNode first starts up. This allows you to have components configured with settings that 
+you know in advance will be used by your nodes. For example, you might know that your nodes will
+be integrated with a modbus-based temperature sensor via a specific serial port.
+
+## SolarNode auto settings
+
+SolarNode plugins with configurable properties, called settings, can be set via the SolarNode setup
+web application, using web forms to configure the settings. Those settings can also be configured
+via "auto settings" when SolarNode starts up, by placing CSV files using a specific format in the
+`/etc/solarnode/auto-settings.d` directory. See the [SolarNode Settings](SolarNode-Settings) page
+for more details. Auto settings files can then be incorporated into the SolarNodeOS customization
+process, for example by including them in a custom package.
+
+Here's an example auto settings file that could be saved as
+`/etc/solarnode/auto-settings.d/db-sensor.csv` and would serve to configure the following:
+
+ 1. A [Modbus serial port][modbus-io] `/dev/ttyS2` named **db Sensor Port**.
+ 2. A [Modbus Device][modbus-ds] data source using the modbus port named **db Sensor Port** that 
+    collects a datum stream `/DB/1` from the default unit ID (1) with a single property `loudness` 
+    read from the default register (0) as a 16-bit unsigned integer value multiplied by `0.1`.
+
+```
+net.solarnetwork.node.io.modbus.1,serialParams.portName,/dev/ttyS2,0,2020-08-27 00:00:00
+net.solarnetwork.node.io.modbus.1,uid,db Sensor Port,0,2020-08-27 00:00:00
+net.solarnetwork.node.io.modbus.FACTORY,1,1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].modbusNetwork.propertyFilters['UID'],db Sensor Port,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].sourceId,/DB/1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigsCount,1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigs[0].name,loudness,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigs[0].dataTypeKey,u16,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigs[0].unitMultiplier,0.1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.FACTORY,1,1,0,2020-08-27 00:00:00
+```
+
+## Creating an auto settings file
+
+It isn't exactly obvious how to construct a settings CSV file. Often the easiest way to see the
+format is to use the SolarNode setup app to configure the components exactly the way you need them,
+and then export the SolarNode settings. That will generate a CSV file of all SolarNode settings,
+from which you can extract out just the relevant lines. If you're not sure which lines are relevant,
+then save a copy of the exported settings **before** you configure your components. Then **after**
+you configure your components and export the settings again, you can compare the difference between
+the before/after settings files and see what lines were added in the "after" settings file. The
+added lines are the only ones you need to put in your auto settings file.
+
 [aptly]: https://www.aptly.info/
 [debian]: https://www.debian.org/
 [fpm]: https://github.com/jordansissel/fpm
 [modbus-ds]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus
+[modbus-io]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus
 [solarnode-obr]: https://dev.solarnetwork.net/obr/solarnetwork/net/solarnetwork/node/
 [solarnode-os-images]: https://github.com/SolarNetwork/solarnode-os-images
 [solarnetwork-build]: https://github.com/SolarNetwork/solarnetwork-build
