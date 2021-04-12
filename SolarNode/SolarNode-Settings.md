@@ -43,7 +43,7 @@ net.solarnetwork.node.io.modbus.1,serialParams.portName,/dev/cuaU0,0,2014-03-01 
 net.solarnetwork.node.io.modbus.FACTORY,1,1,0,2014-03-01 21:00:31
 ```
 
-These settings all belong to the `net.solarnetwork.node.io.modbus` settings service.
+These settings all belong to the `net.solarnetwork.node.io.modbus` service.
 
 
 ## Setting property syntax
