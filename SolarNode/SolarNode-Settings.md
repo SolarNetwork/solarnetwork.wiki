@@ -1,7 +1,12 @@
 SolarNode plugins support configurable properties, called _settings_. The SolarNode setup app allows
-you to manage settings via forms on web pages. Settings can also be exported and imported via a CSV
-format, and can be applied when SolarNode starts up via _auto settings_ CSV files. Here's an
-example of a settings form in the SolarNode setup app:
+you to manage settings via forms on web pages.
+
+> _Nearly every form field you can edit in the SolarNode setup app represents a setting for a
+> plugin in SolarNode._
+
+Settings can also be exported and imported via a CSV format, and can be applied when SolarNode
+starts up via _auto settings_ CSV files. Here's an example of a settings form in the SolarNode setup
+app:
 
 ![SolarNode example settings form](images/solarnode/solarnode-datasource-expression-settings.png)
 
