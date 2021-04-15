@@ -33,8 +33,11 @@ Here are some example settings with placeholders with what they would resolve to
 
 SolarNode will look for placeholder values defined in properties files stored in the
 `conf/placeholders.d` directory by default. In SolarNodeOS this is the
-`/etc/solarnode/placeholders.d` directory. The properties file names must have a `.properties`
-extension and follow Java properties file syntax. Put simply, each file contains lines like
+`/etc/solarnode/placeholders.d` directory. These files are **only loaded once, when SolarNode starts
+up**. If you make changes to any of them then SolarNode must be restarted.
+
+The properties file names must have a `.properties` extension and follow Java properties file
+syntax. Put simply, each file contains lines like
 
 ```
 name = value
@@ -56,7 +59,12 @@ The SolarUser [/instruction/add](SolarUser-API#queue-instruction) API can be use
 [UpdateSetting](SolarUser-API-enumerated-types#updatesetting) topic to modify the placeholder
 values as needed. The `type` value is the placeholder name and the `value` the placeholder
 value. Placeholders defined this way have priority over any similarly-named placeholders 
-defined statically.
+defined statically. **Changes take effect as soon as SolarNode receives and processes the
+instruction.**
+
+> :warning: **Note** that once a placeholder value is set via the `UpdateSetting` instruction, the
+> same value defined as a [static](#static-placeholder-configuration) placeholder will be overridden
+> and changes to the static value will be ignored.
 
 For example, to set the `floor` placeholder to `2` on node 123, you could make a `POST` request to
 `/solaruser/api/v1/sec/instr/add/UpdateSetting` with the following JSON body:
