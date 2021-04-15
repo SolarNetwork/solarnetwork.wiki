@@ -498,7 +498,6 @@ Finally, create a `Makefile` like this:
 
 ```
 NAME = my-s3-repo
-DIST = 
 VERSION = 1.0.0-1
 PATHS = etc
 
@@ -593,12 +592,195 @@ you configure your components and export the settings again, you can compare the
 the before/after settings files and see what lines were added in the "after" settings file. The
 added lines are the only ones you need to put in your auto settings file.
 
+# S3 Backup
+
+SolarNode includes a service to perform backups of the node's configuration. By default this service
+creates backup archive files on the node itself. You can instead install the **S3 Backup** plugin to
+enable performing backups to any S3-compatible service. This makes for a robust backup solution
+where a failed node can be brought back to life by starting from a new, unassociated SolarNodeOS
+image and restoring the failed node's backup directly from S3.
+
+![SolarNode S3 backup settings form](images/solarnode/solarnode-s3-backup-settings.png)
+
+S3 Backup requires some configuration to set up in SolarNode, so the recommended way to achieve this
+is to create another custom OS package with the relevant files so SolarNode can start up with S3
+Backup all ready to go from the start.
+
+## S3 Backup configuration
+
+The `/etc/solarnode/services/net.solarnetwork.node.backup.s3.S3BackupService.cfg` file can be used
+to configure the S3 Backup settings. See the [full plugin documentation][s3-backup-conf] for
+details, but here's an example file to give you a good idea what is required:
+
+```
+accessToken = 123abc
+accessSecret = 234bcd
+regionName = us-east-1
+bucketName = mybucket
+storageClass = STANDARD_IA
+objectKeyPrefix = solarnode-backups/basic/
+```
+
+Finally the `/etc/solarnode/services/net.solarnetwork.node.backup.DefaultBackupManager.cfg` file
+can be used to make S3 Backup the default backup service. The contents of this file should be:
+
+> :warning: **Note** that all nodes that include the same S3 Backup configuration will have access
+> to all backups created by itself _and all other nodes sharing the same configuration_. You must
+> use different `bucketName` and/or `objectKeyPrefix` values to partition sets of nodes from one
+> another, if needed. 
+
+
+```
+preferredBackupServiceKey = net.solarnetwork.node.backup.s3.S3BackupService
+```
+
+## S3 Backup package
+
+You can create another custom package with the configuration files listed in the previous sections,
+for example a package named `my-solarnode-s3-backup` could be created with a `Makefile` like:
+
+```
+NAME = my-solarnode-s3-backup
+VERSION = 1.0.0-1
+PATHS = etc
+
+deb :
+	fpm \
+	--input-type dir \
+	--output-type deb \
+	--name $(NAME) \
+	--version $(VERSION) \
+	--architecture all \
+	--maintainer 'Me <me@localhost>' \
+	--vendor 'Me' \
+	--description 'My SolarNode S3 Backup configuration' \
+	--license 'Proprietary' \
+	--force \
+	--deb-no-default-config-files \
+	$(PATHS)
+```
+
+where you had the configuration files arranged in an `etc` directory, like:
+
+```
+.
+├── Makefile
+└── etc
+    └── solarnode
+        └── services
+            ├── net.solarnetwork.node.backup.DefaultBackupManager.cfg
+            └── net.solarnetwork.node.backup.s3.S3BackupService.cfg
+```
+
+Once you create this package, you can integrate the package into your custom SolarNodeOS image in 
+the [same way as outlined previously](#customize-solarnodeos-image-with-custom-package).
+
+# S3 Setup
+
+When you have to manage more than just a few nodes, then keeping all the nodes updated with the same
+set of software can be time consuming. The S3 Setup SolarNode plugin can help here: it provides a
+way to define versioned "setup packages" that consist of SolarNode plugins, configuration, or most
+helpful OS packages. The configuration and resources are stored on S3 (or compatible service) and
+nodes can be configured to
+
+ 1. automatically download and install the newest setup package version the first time the node
+    starts up
+ 2. respond to [UpdatePlatform][update-platform-instr] SolarNetwork 
+    [instructions][solaruser-instr-queue] to download and install specific setup package versions
+
+Conceptually, you can think of a _setup package_ as a set of resources to be installed together.
+For example, you could define a version `1` setup package to contain:
+
+ * the `solarnode-base` OS package version `1.8.1`
+ * the `solarnode-app-core` OS package version `1.14.0`
+ * the `my-solarnode-app-core` OS package version `1.0.0`
+
+When a new node configured to use S3 Setup starts up the first time, it would find that setup 
+package and download/install the 3 OS packages specified there. If a node was sent an 
+`UpdatePlatform` instruction with a `Version=1` parameter, it would likewise download/install those
+same 3 OS packages.
+
+## S3 Setup configuration
+
+S3 Setup requires S3 Backup to also be configured, and it shares the S3 credentials defined there.
+The S3 object key prefix setting required, which can be set in the 
+`/etc/solarnode/services/net.solarnetwork.node.setup.s3.S3SetupManager.cfg` file. For example:
+
+```
+objectKeyPrefix = solarnode-setup/basic/
+```
+
+This defines the S3 path `solarnode-setup/basic/` as the root of where S3 Setup metadata files and
+resource files will be stored. The metadata files are created in a `setup-meta/` sub-path, and the
+names must be numbers that define the setup package version, with a `.json` suffix . It can be
+convenient to include leading zeros in the names for sorting purposes. The content is a JSON object
+that defines all attributes of the package. See the [S3 Setup configuration][s3-setup-conf] and
+[metadata structure][s3-setup-meta] docs for more details.
+
+Here is an example version `1` metadata file `solarnode-setup/basic/setup-meta/000001.json`, that
+installs the `my-solarnode-app-core` OS package available in S3 and the `solarnode-base` and 
+`solarnode-app-core` OS packages from OS-configured package repositories:
+
+```json
+{
+	"cleanPaths":[
+		"{osgi.configuration.area}/config.ini"
+	],
+	"objects":[
+		"solarnode-setup/basic/setup-data/my-solarnode-app-core_1.0.0-1_all.deb"
+	],
+	"packages":[
+		{"action":"Install","name":"solarnode-base","version":"1.8.1_1"},
+		{"action":"Install","name":"solarnode-app-core","version":"1.14.0_1"}
+	],
+	"restartRequired":true
+}
+```
+
+If you have a custom OS package repository configured, then all the OS packages could be installed
+from repositories like:
+
+```json
+{
+	"cleanPaths":[
+		"{osgi.configuration.area}/config.ini"
+	],
+	"packages":[
+		{"action":"Install","name":"solarnode-base","version":"1.8.1_1"},
+		{"action":"Install","name":"solarnode-app-core","version":"1.14.0_1"},
+		{"action":"Install","name":"my-solarnode-app-core","version":"1.0.0_1"}
+	],
+	"restartRequired":true
+}
+```
+
+S3 Setup also supports upgrading _all_ OS packages from the configured OS package repositories by
+using the `Upgrade` action, like this:
+
+```json
+{
+	"cleanPaths":[
+		"{osgi.configuration.area}/config.ini"
+	],
+	"packages":[
+		{"action":"Upgrade"}
+	],
+	"restartRequired":true
+}
+```
+
+
+
 [aptly]: https://www.aptly.info/
 [debian]: https://www.debian.org/
 [fpm]: https://github.com/jordansissel/fpm
-[modbus-ds]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus
-[modbus-io]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus
+[modbus-ds]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.modbus
+[modbus-io]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.io.modbus
+[s3-backup-conf]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.backup.s3/#configuration
+[s3-setup-conf]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.setup.s3/#configuration
+[s3-setup-meta]: https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.setup.s3/#package-metadata-structure
 [solarnode-obr]: https://dev.solarnetwork.net/obr/solarnetwork/net/solarnetwork/node/
 [solarnode-os-images]: https://github.com/SolarNetwork/solarnode-os-images
 [solarnetwork-build]: https://github.com/SolarNetwork/solarnetwork-build
-
+[solaruser-instr-queue]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarUser-API#queue-instruction
+[update-platform-instr]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarUser-API-enumerated-types#updateplatform
