@@ -331,6 +331,7 @@ properties of the datum being queried.
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). |
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note the `*Minute` types enforce a maximum date range of **5 weeks**. |
 | `partialAggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) for partial aggregation results to be included. See the [partial aggregation](SolarNet-aggregation#list-partial-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
