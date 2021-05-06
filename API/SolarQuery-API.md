@@ -1108,7 +1108,7 @@ This endpoint returns a single user metadata.
 
 | GET | `/solarquery/api/v1/{pub,sec}/users/meta/{userId}` |
 | :-- | :--- |
-| `userId` | The user ID to get metadata for. |
+| `userId` | The user ID to get metadata for. If not provided, then the user ID of the owner of the authenticated token is assumed. |
 
 
 ## User metadata view response
