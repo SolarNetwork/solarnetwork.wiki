@@ -1,12 +1,11 @@
-The SolarIn API provides methods for nodes to post data they've collected into
-SolarNetwork. All paths are relative to a <code>/solarin</code> prefix. All
-dates and times are represented in the Gregorian calendar system. Unless noted,
-all requests must provide a valid X.509 client certificate (and thus, use TLS)
--- typically issued as part of the SolarNode+SolarNetwork association process
-when nodes are first deployed.
+The SolarIn API provides methods for nodes to post data they've collected into SolarNetwork. All
+paths are relative to a `/solarin` prefix. All dates and times are represented in the Gregorian
+calendar system. Unless noted, all requests must provide a valid X.509 client certificate (and thus,
+use TLS) -- typically issued as part of the SolarNode+SolarNetwork association process when nodes
+are first deployed. This certificate determines what node is managed by the API calls.
 
-Some [legacy API endpoints](SolarIn-API-legacy) are still available, but should
-be transitioned to the supported methods outlined here.
+Some [legacy API endpoints](SolarIn-API-legacy) are still available, but should be transitioned to
+the supported methods outlined here.
 
 # Endpoints
 
@@ -19,6 +18,8 @@ be transitioned to the supported methods outlined here.
 | `POST` | [`/api/v1/sec/cert/renew`](#renew-node-certificate) | Renew a node's X.509 client certificate.
 | `GET` | [`/api/v1/sec/datum/meta/{nodeId}`](#node-datum-metadata-view) | Get metadata for a node datum source. |
 | `POST` | [`/api/v1/sec/datum/meta/{nodeId}`](#node-datum-metadata-add) | Add metadata to a node datum source. |
+| `GET` | [`/api/v1/sec/nodes/meta`](#node-metadata-view) | Get metadata for the node. |
+| `POST` | [`/api/v1/sec/nodes/meta`](#node-metadata-add) | Add metadata for the node. |
 
 # Bulk upload JSON datum
 
@@ -625,7 +626,7 @@ the node, which will contain the renewed certificate for SolarNode to install.
 This endpoint returns the node datum [metadata](SolarNet-API-global-objects#metadata) for a specific
 node and source.
 
-| GET | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| GET | `/solarin/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -671,7 +672,54 @@ by adding new values (or replacing existing values). The request body should be 
 document with values you want to merge into any existing values. If no metadata exists, it will be
 created.
 
-| POST | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| POST | `/solarin/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to update metadata for. |
 | `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+# Node metadata view
+
+This endpoint returns the node [metadata](SolarNet-API-global-objects#metadata).
+
+| GET | `/solarin/api/v1/sec/nodes/meta` |
+| :-- | :--- |
+
+## Node metadata view example response
+
+```json
+{
+  "success": true,
+  "data": {
+    "results": [
+      {
+        "created": "2017-02-27 04:41:17.510Z",
+        "updated": "2017-02-27 05:01:32.198Z",
+        "nodeId": 250,
+        "m": {
+          "num": 12
+        },
+        "pm": {
+          "room": {
+            "foo": "bar"
+          }
+        },
+      }
+    ],
+    "returnedResultCount": 1,
+    "startingOffset": 0,
+    "totalResults": 1
+  },
+}
+```
+
+
+# Node metadata add
+
+This endpoint allows updating existing node [metadata](SolarNet-API-global-objects#metadata) by
+adding new values (or replacing existing values). The request body should be a JSON metadata
+document with values you want to merge into any existing values. If no metadata exists, it will be
+created.
+
+| POST | `/solarin/api/v1/sec/nodes/meta` |
+| :-- | :--- |
