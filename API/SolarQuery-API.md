@@ -43,7 +43,7 @@ associated **Accept** header values, are:
 | `GET` | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a single node. |
 | `GET` | [`/range/interval`](#reportable-interval) | Get the available date range for data sets. |
 | `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
-| `GET` | [`/users/meta/{userId}`](#get-user-metadata) | Get metadata for a single user. |
+| `GET` | [`/users/meta/{userId}`](#user-metadata-view) | Get metadata for a single user. |
 
 
 # Refresh token
