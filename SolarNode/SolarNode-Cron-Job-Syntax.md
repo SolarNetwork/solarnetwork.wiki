@@ -1,6 +1,7 @@
 # SolarNode cron job syntax
 
-Many tasks in SolarNode are executed as periodic jobs, the period being defined by a [cron expression][cron]. This document describes the cron expression syntax used by SolarNode.
+Many tasks in SolarNode are executed as periodic jobs, the period being defined by a [cron
+expression][cron]. This document describes the cron expression syntax used by SolarNode.
 
 # Examples
 
@@ -14,10 +15,12 @@ Before diving in the formal syntax of cron expressions, here are some common exa
 | `0 0/15 9-17 ? * MON-FRI` | Every 15 minutes between 9am and 5pm on Monday to Friday |
 | `0 0 2 1,15 * ?` | The 1st and 15th of each month at 2am |
 | `0 15 10 ? * 6L` | 10:15am on the last Friday of every month |
+| `500` | Every 500ms — if a simple whole number is specified, then it represents a **millisecond** interval |
 
 # Formal syntax
 
-Cron expressions define a precise repeating period at which a task should be executed. The expressions are defined by 6 required fields plus 1 optional field separated by spaces:
+Cron expressions define a precise repeating period at which a task should be executed. The
+expressions are defined by 6 required fields plus 1 optional field separated by spaces:
 
 |   | Field           | Values          | Special        |
 |---|-----------------|-----------------|----------------|
