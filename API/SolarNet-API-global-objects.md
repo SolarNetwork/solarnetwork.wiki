@@ -7,6 +7,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Datum](#datum) | The fundamental time-stamped data structure collected by SolarNetwork. |
 | [Datum samples](#datum-samples) | The measurement fact data structure collected by SolarNetwork. |
 | [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
+| [Datum stream](#datum-stream) | A collection of datum with a common identifier over time. |
 | [Device operating states](#standard-device-operating-states) | Standarized device operating state enumeration. |
 | [Sky conditions](#standard-sky-conditions) | Standarized atmospheric sky conditions enumeration. |
 | [Metadata](#metadata) | Common metadata structure associated with users, nodes, and data streams. |
@@ -61,6 +62,9 @@ obtained for a datum. A datum sample is a collection of named properties, for ex
 	"mode": "auto"
 }
 ```
+
+
+## Datum property classifications
 
 Internally, the properties are further organized into three classifications: `i`
 for instantaneous, `a` for accumulating, and `s` for status. These
@@ -137,51 +141,6 @@ using when appropriate.
 | `skies`       |       | `s`      | A bitmask of [standardized sky condition](#standard-sky-conditions) codes. |
 | `temp`        | °C    | `i`      | A temperature, in degrees Celsius.                                   |
 | `visibility`  | m     | `i`      | A visibility distance, in meters.                                    |
-
-
-# Standard device operating states
-
-The following values represent a standarized set of operating states for devices, typically
-devices being monitored by nodes:
-
-| Name | Code | Description |
-|------|------|-------------|
-| `Unknown`  | `0` | An unknown state. |
-| `Normal`   | `1` | Normal operating state. |
-| `Starting` | `2` | A startup/initializing state.  |
-| `Standby`  | `3` | A standby/low power state. |
-| `Shutdown` | `4` | A shutdown/off state.  |
-| `Fault`    | `5` | A faulty state. |
-| `Disabled` | `6` | A disabled state. |
-| `Recovery` | `7` | A recovery state. |
-| `Override` | `8` | An overridden state. |
-
-
-# Standard sky conditions
-
-The following values represent a standarized set of sky conditions:
-
-| Name               | Code | Description |
-|:-------------------|-----:|:------------|
-| `Clear`            |  `1` | Clear sky. |
-| `ScatteredClouds`  |  `2` | Scattered/few clouds.  |
-| `Cloudy`           |  `3` | Mostly cloudy. |
-| `Fog`              |  `4` | Fog.  |
-| `Drizzle`          |  `5` | Drizzle/light rain. |
-| `ScatteredShowers` |  `6` | Very occasional/light rain. |
-| `Showers`          |  `7` | Occasional/light rain |
-| `Rain`             |  `8` | Mostly rain. |
-| `Hail`             |  `9` | Hail. |
-| `ScatteredSnow`    | `10` | Occasional/light snow. |
-| `Snow`             | `11` | Mostly snow. |
-| `Storm`            | `12` | Storm. |
-| `SevereStorm`      | `13` | Servere storm. |
-| `Thunder`          | `14` | Thunder/lightning storm. |
-| `Windy`            | `15` | Windy. |
-| `Hazy`             | `16` | Hazy. |
-| `Tornado`          | `17` | Tornado. |
-| `Hurricane`        | `18` | Hurricane. |
-| `Dusty`            | `19` | Dust/sand storm. |
 
 
 # Datum auxiliary
@@ -287,6 +246,184 @@ Adding up the **Difference Prev** column of both portions of the split stream yi
 ```
 
 That is a much better answer.
+
+
+# Datum stream
+
+Internally SolarNetwork stores datum in a _stream_ format, where a stream is uniquely identified
+by the combination of an _object ID_ and a _source ID_. An _object ID_ can be either a node ID or
+a location ID. Each stream is assigned a unique _stream ID_ by SolarNetwork, the first time a datum
+is stored with an object and source ID combination that does not exist in SolarNetwork yet.
+
+Over time, some SolarNetwork APIs have been developed to make use of datum streams for more 
+efficient use of resources, such as reducing the bandwidth required to post datum to SolarIn.
+
+## Datum stream kind
+
+A datum stream has an associated _kind_ that what the stream's object ID represents. The kind
+appears in APIs in coded form, defined by this table:
+
+| Kind     | Code |
+|:---------|:----|
+| Node     | `n` |
+| Location | `l` |
+
+## Datum stream metadata
+
+SolarNetwork automatically maintains some metadata about each datum stream. The metadata includes
+the stream, object, and source IDs, the stream kind, a location, and a list of datum property names
+for each [datum property classification](#datum-property-classifications). SolarNetwork maintains
+the datum property lists automatically, and will add new names to the end but will never remove a
+value or change the list order.
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `streamId` | UUID String | The stream's unique ID, assigned by SolarNetwork. |
+| `objectId` | Long | A node or location ID. |
+| `sourceId` | String | A unique identifier assigned by users. |
+| `zone`     | String | A time zone identifier associated with the stream's location. |
+| `kind`     | String | A [datum stream kind](#datum-stream-kind) code value that identifies the type of stream. |
+| `location` | Object | An optional set of properties describing the stream's location. |
+| `i`        | Array\<String\> | An ordered list of instantaneous datum properties names, as seen by SolarNetwork. |
+| `a`        | Array\<String\> | An ordered list of accumulating datum properties names, as seen by SolarNetwork. |
+| `s`        | Array\<String\> | An ordered list of status datum properties names, as seen by SolarNetwork. |
+
+Here is an example of the metadata for a datum stream, in JSON form:
+
+```json
+{
+  "streamId": "a66e3344-3791-4113-afff-22b44eb3c833",
+  "objectId": 123,
+  "sourceId": "meter/a",
+  "zone": "Pacific/Auckland",
+  "kind": "n",
+  "location": {
+    "country": "NZ",
+    "region": "Wellington",
+    "locality": "Wellington",
+    "zone": "Pacific/Auckland"
+  },
+  "i": ["current","voltage","watts"],
+  "a": ["wattHours"],
+  "s": ["status"]
+}
+```
+
+## Stream datum
+
+A stream datum is a [datum](#datum) that contains the datum sample property values without any
+description of what the values represent. Because it only holds the datum property values, it is
+usually necessary to obtain the [stream's metadata](#datum-stream-metadata) to be able to interpret
+the meaning of the data.
+
+| Index | Type | Description |
+|:------|:-----|:------------|
+| 0     | Long | The datum timestamp, in milliseconds since the epoch.
+| 1     | Long | The stream ID, upper 64 bits. |
+| 2     | Long | The stream ID, lower 64 bits. |
+| 3     | Array\<Decimal\> | The instantaneous property values, or `null`. |
+| 4     | Array\<Decimal\> | The accumulating property values, or `null`. |
+| 5     | Array\<String\> | The status property values, or `null`. |
+| 6     | Array\<String\> | The tags, or `null`. |
+
+Here's an example stream datum using the same `a66e3344-3791-4113-afff-22b44eb3c833` stream 
+example shown in the [metadata](#datum-stream-metadta) section, in JSON form. Note the stream ID
+values are shown in **unsigned** form:
+
+```json
+[
+  1623110379000,
+  11992579225817268499,
+  12681893233508468787,
+  [13.4,240.0,3216.0],
+  [585092900],
+  ["overtemp"],
+  ["error"]
+]
+```
+
+Here's that same stream datum, this time showing the stream ID values as **signed** values:
+
+```json
+[
+  1623110379000,
+  -6454164847892283117,
+  -5764850840201082829,
+  [13.4,240.0,3216.0],
+  [585092900],
+  ["overtemp"],
+  ["error"]
+]
+```
+
+When combined with the example [metadata](#datum-stream-metadta), this stream datum can be expressed
+as a general datum in JSON form like this:
+
+```json
+{
+  "created":  "2021-06-07 23:59:39.000Z",
+  "nodeId":   123,
+  "sourceId": "meter/a",
+  "i": {
+    "current": 13.4,
+    "voltage": 240.0,
+    "watts":   3216.0
+  },
+  "a": {
+    "wattHours": 585092900
+  },
+  "s": {
+    "status": "overtemp"
+  },
+  "t": ["error"]
+}
+```
+
+
+# Standard device operating states
+
+The following values represent a standarized set of operating states for devices, typically
+devices being monitored by nodes:
+
+| Name | Code | Description |
+|------|------|-------------|
+| `Unknown`  | `0` | An unknown state. |
+| `Normal`   | `1` | Normal operating state. |
+| `Starting` | `2` | A startup/initializing state.  |
+| `Standby`  | `3` | A standby/low power state. |
+| `Shutdown` | `4` | A shutdown/off state.  |
+| `Fault`    | `5` | A faulty state. |
+| `Disabled` | `6` | A disabled state. |
+| `Recovery` | `7` | A recovery state. |
+| `Override` | `8` | An overridden state. |
+
+
+# Standard sky conditions
+
+The following values represent a standarized set of sky conditions:
+
+| Name               | Code | Description |
+|:-------------------|-----:|:------------|
+| `Clear`            |  `1` | Clear sky. |
+| `ScatteredClouds`  |  `2` | Scattered/few clouds.  |
+| `Cloudy`           |  `3` | Mostly cloudy. |
+| `Fog`              |  `4` | Fog.  |
+| `Drizzle`          |  `5` | Drizzle/light rain. |
+| `ScatteredShowers` |  `6` | Very occasional/light rain. |
+| `Showers`          |  `7` | Occasional/light rain |
+| `Rain`             |  `8` | Mostly rain. |
+| `Hail`             |  `9` | Hail. |
+| `ScatteredSnow`    | `10` | Occasional/light snow. |
+| `Snow`             | `11` | Mostly snow. |
+| `Storm`            | `12` | Storm. |
+| `SevereStorm`      | `13` | Servere storm. |
+| `Thunder`          | `14` | Thunder/lightning storm. |
+| `Windy`            | `15` | Windy. |
+| `Hazy`             | `16` | Hazy. |
+| `Tornado`          | `17` | Tornado. |
+| `Hurricane`        | `18` | Hurricane. |
+| `Dusty`            | `19` | Dust/sand storm. |
+
 
 # Metadata
 

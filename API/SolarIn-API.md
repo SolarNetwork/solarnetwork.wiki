@@ -16,8 +16,9 @@ the supported methods outlined here.
 | `GET` | [`/priceLocationLookup.do`](#price-location-lookup) | Lookup the location ID of a price location based on search criteria. |
 | `GET` | [`/weatherLocationLookup.do`](#weather-location-lookup) | Lookup the location ID of a weather location based on search criteria. |
 | `POST` | [`/api/v1/sec/cert/renew`](#renew-node-certificate) | Renew a node's X.509 client certificate.
-| `GET` | [`/api/v1/sec/datum/meta/{nodeId}`](#node-datum-metadata-view) | Get metadata for a node datum source. |
-| `POST` | [`/api/v1/sec/datum/meta/{nodeId}`](#node-datum-metadata-add) | Add metadata to a node datum source. |
+| `GET` | [`/api/v1/sec/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-view) | Get metadata for a node datum source. |
+| `POST` | [`/api/v1/sec/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Add metadata to a node datum source. |
+| `GET` | [`/api/v1/sec/datum/meta/{objectId}/stream/{sourceId}`](#datum-stream-metadata-view) | Get metadata for a datum stream. |
 | `GET` | [`/api/v1/sec/nodes/meta`](#node-metadata-view) | Get metadata for the node. |
 | `POST` | [`/api/v1/sec/nodes/meta`](#node-metadata-add) | Add metadata for the node. |
 
@@ -660,7 +661,7 @@ node and source.
     "returnedResultCount": 1,
     "startingOffset": 0,
     "totalResults": 1
-  },
+  }
 }
 ```
 
@@ -709,7 +710,41 @@ This endpoint returns the node [metadata](SolarNet-API-global-objects#metadata).
     "returnedResultCount": 1,
     "startingOffset": 0,
     "totalResults": 1
-  },
+  }
+}
+```
+
+
+# Datum stream metadata view
+
+| GET | `/solarin/api/v1/sec/datum/meta/{objectId}/stream/{sourceId}` |
+| :-- | :--- |
+| `objectId` | The node or location ID to get metadata for. |
+| `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123/stream?sourceId=Foo`. |
+
+This endpoint returns the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) for a specific
+node/location and source.
+
+## Datum stream metadata view example response
+
+```json
+{
+  "success": true,
+  "data":   {
+    "streamId": "a66e3344-3791-4113-afff-22b44eb3c833",
+    "objectId": 123,
+    "sourceId": "meter/a",
+    "zone": "Pacific/Auckland",
+    "kind": "n",
+    "location": {
+      "country": "NZ",
+      "region": "Wellington",
+      "locality": "Wellington",
+      "zone": "Pacific/Auckland"
+    },
+    "i": ["current","voltage","watts"],
+    "a": ["wattHours"]
+  }
 }
 ```
 
