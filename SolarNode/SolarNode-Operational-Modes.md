@@ -6,7 +6,9 @@ you like.
 Modes can be used by SolarNode plugins to alter the state of the node dynamically. For example a
 plugin might stop collecting data from a set of data sources if the `quiet` mode is active, or start
 collecting data at an increased frequency if `hyper` is active. Some SolarNode plugins might require
-specific names, which are described in their documentation.
+specific names, which are described in their documentation. Plugins that allow configuring a
+required operational mode setting can also invert the requirement by adding a `!` prefix to the mode
+name, for example `!hyper` can be thought of as _"when `hyper` is **not** active"_.
 
 The SolarUser Instruction API can be used to toggle operational modes on/off. The
 [`EnableOperationalModes`][enable-instr] instruction activates modes and
