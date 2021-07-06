@@ -572,10 +572,23 @@ Node instructions have a _topic_ and an optional set of _parameters_. See
 [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for a list of 
 standard instruction topics and the parameters they accept.
 
-See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for
-possible state types. This request can handle either `application/x-www-form-urlencoded` or 
-`application/json` content, but their syntax is slightly different. For `application/x-www-form-urlencoded`
-the parameters are:
+Instructions are executed in an **asynchronous** fashion. After an instruction has been submitted
+via this endpoint, the _state_ of the instruction will change over time as the node specified in the
+instruction receives and processes the instruction. See the [Node instruction state
+type](SolarUser-API-enumerated-types#node-instruction-state-type) documentation for possible state
+types. In general an instruction's state will transition like this:
+
+ 1. `Queuing`
+ 2. `Queued`
+ 3. `Received`
+ 4. `Executing`
+ 5. `Completed`
+ 
+A node might also post a set of _result parameters_ after executing the instruction. See the 
+[View instruction](#view-instruction) endpoint for more information.
+
+This endpoint can handle either `application/x-www-form-urlencoded` or `application/json` content, but
+their syntax is slightly different. For `application/x-www-form-urlencoded` the parameters are:
 
 | POST | `/solaruser/api/v1/sec/instr/add/{topic}` |
 | :-- | :-- |
