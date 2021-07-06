@@ -10,9 +10,14 @@ specific names, which are described in their documentation. Plugins that allow c
 required operational mode setting can also invert the requirement by adding a `!` prefix to the mode
 name, for example `!hyper` can be thought of as _"when `hyper` is **not** active"_.
 
-The SolarUser Instruction API can be used to toggle operational modes on/off. The
+The SolarNode UI will show the list of active operational modes on the Settings page:
+
+![SolarNode Operational Mode Service settings](images/solarnode/solarnode-op-modes-service-settings.png)
+
+The [SolarUser Instruction API][add-instr] can be used to toggle operational modes on/off. The
 [`EnableOperationalModes`][enable-instr] instruction activates modes and
 [`DisableOperationalModes`][disable-instr] deactivates them.
 
+[add-instr]: SolarUser-API#queue-instruction
 [disable-instr]: SolarUser-API-enumerated-types#DisableOperationalModes
 [enable-instr]: SolarUser-API-enumerated-types#EnableOperationalModes
