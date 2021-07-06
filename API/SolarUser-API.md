@@ -567,7 +567,10 @@ An example response looks like:
 
 # Queue instruction
 
-This method queues an instruction for a SolarNode to execute at some point in the future.
+This method queues an instruction for a SolarNode to execute at some point in the future. 
+Node instructions have a _topic_ and an optional set of _parameters_. See
+[Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for a list of 
+standard instruction topics and the parameters they accept.
 
 See [Node instruction state type](SolarUser-API-enumerated-types#node-instruction-state-type) for
 possible state types. This request can handle either `application/x-www-form-urlencoded` or 
