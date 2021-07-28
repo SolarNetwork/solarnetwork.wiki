@@ -8,7 +8,8 @@ plugin might stop collecting data from a set of data sources if the `quiet` mode
 collecting data at an increased frequency if `hyper` is active. Some SolarNode plugins might require
 specific names, which are described in their documentation. Plugins that allow configuring a
 required operational mode setting can also invert the requirement by adding a `!` prefix to the mode
-name, for example `!hyper` can be thought of as _"when `hyper` is **not** active"_.
+name, for example `!hyper` can be thought of as _"when `hyper` is **not** active"_. You can also
+specify exactly `!` to match only when _no_ mode is active.
 
 The SolarNode UI will show the list of active operational modes on the Settings page:
 
