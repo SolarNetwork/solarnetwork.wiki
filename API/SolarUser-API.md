@@ -476,12 +476,14 @@ be used to cause the aggregate data to be re-computed.
 
 | POST | `/solaruser/api/v1/sec/datum/maint/agg/stale` |
 | :-- | :-- |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `startDate` | An **inclusive** starting date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `nodeId` | The ID of a single node to use in the criteria. |
 | `nodeIds` | A comma-delimited list of node IDs to use in the criteria. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to use in the criteria. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
 | `sourceIds` | A comma-delimited list of source IDs to use in the criteria. This parameter may also be provided multiple times. |
-| `startDate` | An **inclusive** starting date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 
 The node, source, and date range parameters must all be provided. Once invoked, SolarNetwork will re-compute
 the aggregate data matching the criteria at some point in the future. The amount of time it takes to completely
