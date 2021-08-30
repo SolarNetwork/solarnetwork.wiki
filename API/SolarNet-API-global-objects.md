@@ -9,6 +9,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
 | [Datum stream](#datum-stream) | A collection of datum with a common identifier over time. |
 | [Device operating states](#standard-device-operating-states) | Standarized device operating state enumeration. |
+| [Location](#location) | Location information. |
 | [Sky conditions](#standard-sky-conditions) | Standarized atmospheric sky conditions enumeration. |
 | [Metadata](#metadata) | Common metadata structure associated with users, nodes, and data streams. |
 | [Metadata filter](#metadata-filter) | Common metadata search filter syntax. |
@@ -397,6 +398,29 @@ devices being monitored by nodes:
 | `Recovery` | `7` | A recovery state. |
 | `Override` | `8` | An overridden state. |
 
+
+# Location
+
+A location represents a physical place. Each node has a location associated with it, and location
+datum streams have a location associated with them. A location has the following properties, but
+only `country` and `timeZoneId` are required to be present:
+
+| Name | Type | Description |
+|:-----|:-----|:------------|
+| `country`         | string | A standard 2-character country code. |
+| `timeZoneId`      | string | A time zone identifier. |
+| `region`          | string | A region identifier. |
+| `stateOrProvince` | string | A state or province name. |
+| `locality`        | string | A locality (city) name. |
+| `postalCode`      | string | A postal code. |
+| `street`          | string | A street address. |
+| `latitude`        | number | A decimal latitude value. |
+| `longitude`       | number | A decimal longitude value. |
+| `elevation`       | number | An elevation, in meters. |
+
+> :warning: **Note** that when querying location data generally only details up to the `postalCode`
+> property is returned. Full details are only available for the locations associated with your own
+> nodes.
 
 # Standard sky conditions
 

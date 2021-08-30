@@ -19,6 +19,9 @@ the supported methods outlined here.
 | `GET` | [`/api/v1/sec/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-view) | Get metadata for a node datum source. |
 | `POST` | [`/api/v1/sec/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Add metadata to a node datum source. |
 | `GET` | [`/api/v1/sec/datum/meta/{objectId}/stream/{sourceId}`](#datum-stream-metadata-view) | Get metadata for a datum stream. |
+| `GET` | [`/api/v1/sec/location`](#location-query) | Search for locations. |
+| `GET` | [`/api/v1/sec/location/{locationId}`](#location-view) | Get a location. |
+| `POST` | [`/api/v1/sec/location/update`](#location-update) | Update a node's own location. |
 | `GET` | [`/api/v1/sec/nodes/meta`](#node-metadata-view) | Get metadata for the node. |
 | `POST` | [`/api/v1/sec/nodes/meta`](#node-metadata-add) | Add metadata for the node. |
 
@@ -758,3 +761,60 @@ created.
 
 | POST | `/solarin/api/v1/sec/nodes/meta` |
 | :-- | :--- |
+
+
+# Location query
+
+This endpoint allows a node to query for locations so a location ID can be associated with location
+datum. For example a weather data source would need to provide the location ID associated with the
+weather data it collects.
+
+| GET | `/api/v1/sec/location` |
+| :-- | :--- |
+| `query` | A general full-text search value. |
+| `locationId` | A specific location ID to filter by. |
+| `sourceId` | A specific source ID to filter by. |
+| `tags` | A tag, or comma-delimited list of tags, to filter by. Multiple `tags` parameters are also allowed. |
+
+The response contains a list of matching location metadata. See [Location view](#location-view) for
+more details.
+
+
+# Location view
+
+This endpoint allows a node to query for a specific location or all locations for a source.
+
+| GET | `/api/v1/sec/location/{locationId}` |
+| :-- | :--- |
+| `sourceId` | A specific source ID to filter by. |
+
+The response contains a list of matching location metadata with the following properties:
+
+| Property | Description |
+|:---------|:------------|
+| `locationId` | The unique identifier for the location. |
+| `sourceId`   | A source identifier. |
+| `location`   | A [location](SolarNet-API-global-objects#location) object. |
+
+
+# Location update
+
+This endpoint allows a node to update its own location details.
+
+| POST | `/api/v1/sec/location/update` |
+| :-- | :--- |
+
+The request body must be a JSON [location](SolarNet-API-global-objects#location) object with the
+location properties to update. **Note** that only the following properties are supported:
+
+| Name | Type | Description |
+|:-----|:-----|:------------|
+| `latitude`        | number | A decimal latitude value. |
+| `longitude`       | number | A decimal longitude value. |
+| `elevation`       | number | An elevation, in meters. |
+
+An example request body looks like this:
+
+```json
+{"latitude":51.178882,"longitude":-1.828409,"elevation":100}
+```
