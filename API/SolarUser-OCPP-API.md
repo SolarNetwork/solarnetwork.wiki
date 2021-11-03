@@ -488,7 +488,7 @@ The response will be a empty.
 # Connectors save
 
 Create or update a connector entity. A connector represents a physical connection on a charger that
-connect the charger to devices to charge, such as a cable attached to the connector that plugs into
+connects the charger to devices to charge, such as a cable attached to the connector that plugs into
 an electric vehicle.
 
 Connectors are always associated with a charger. They have an indexed ID value that starts at `1`
