@@ -26,7 +26,7 @@ It has a flexible structure with the following core properties:
 | Property    | Type   | Description |
 |:------------|:-------|:------------|
 | `nodeId`    | number | A unique ID assigned to nodes by SolarNetwork. |
-| `sourceId`  | string | A node-unique identifier that defines a single stream of data from a specific source, up to 64 characters long. |
+| `sourceId`  | string | A node-unique identifier that defines a single stream of data from a specific source, up to 64 characters long. Certain characters are not allowed, see [below](#datum-source-ids). |
 | `created`   | date   | A time stamp of when the datum was collected, or the date the datum is associated with. |
 | `samples`   | [datum samples](#datum-samples) | The measurements. |
 
@@ -43,6 +43,9 @@ to follow, especially for larger deployment of nodes with many source IDs:
  * Use as short as possible IDs, for example `Meter1` is better than `Schneider ION6200 Meter - Main Building`.
  * Use a path-like structure to encode a logical hierarchy, in least specific to most specific
    order. For example `/S1/B1/M1` could imply the first meter in the first building on the first site.
+ * The `+` and `#` characters **should not be used**. This is actually a constraint in the MQTT 
+   protocol used in parts of SolarNetwork, where the MQTT topic name includes the source ID. These 
+   characters are MQTT topic filter wildcards, and cannot be used in topic names.
  * Avoid using [wildcard](#wildcard-patterns) special characters.
 
 The path-like structure becomes useful in places where [wildcard patterns](#wildcard-patterns) are
