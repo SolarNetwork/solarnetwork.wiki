@@ -33,6 +33,7 @@ associated **Accept** header values, are:
 | `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#delete-node-datum-metadata) | Delete metadata for a node datum source. |
 | `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
 | `GET` | [`/datum/reading`](#datum-reading) | Get data at specific dates or the difference between two dates. |
+| `GET` | [`/datum/stream/meta/node`](#datum-stream-metadata-list) | Find metadata for a node datum stream. |
 | `GET` | [`/location`](#location-lookup) | Find locations by name. |
 | `GET` | [`/location/datum/list`](#location-datum-list) | Query raw or aggregate location data by time, source, and location. |
 | `GET` | [`/location/datum/meta`](#find-location-datum-metadata) | Find location datum metadata, or locations via metadata. |
@@ -1000,6 +1001,72 @@ This endpoint allows deleting entire node datum metadata documents.
 | :-- | :--- |
 | `nodeId` | The node ID to delete metadata for. |
 | `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+# Datum stream metadata list
+
+Query for node datum stream metadata. This can be used to list the stream metadata for a given
+set of stream IDs, or list the metadata matching a set of node IDs and/or source IDs.
+
+| GET | `/solarquery/api/v1/{pub,sec}/datum/stream/meta/node` |
+| :-- | :--- |
+| `nodeId` | The ID of a single node to restrict the results to. |
+| `nodeIds` | A comma-delimited list of node IDs to restrict the results to. |
+| `streamId` | The ID of a single stream to restrict the results to. |
+| `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+
+## Datum stream metadata list response
+
+The response contains a list of [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
+objects.
+
+Here's an example response with 2 results:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "streamId": "9458020e-789b-49d5-8a29-d9b53fde622f",
+      "zone": "Pacific/Auckland",
+      "kind": "n",
+      "objectId": 123,
+      "sourceId": "/test/power/meter/1",
+      "i": [
+        "watts",
+        "current",
+        "voltage",
+        "frequency",
+        "realPower",
+        "powerFactor",
+        "phaseVoltage",
+        "apparentPower",
+        "reactivePower"
+      ],
+      "a": [
+        "wattHours"
+      ]
+    },
+    {
+      "streamId": "0168b2cd-3489-494f-9881-007189ac1526",
+      "zone": "Pacific/Auckland",
+      "kind": "n",
+      "objectId": 123,
+      "sourceId": "/gps/1",
+      "i": [
+        "alt",
+        "lat",
+        "lon",
+        "alt_ep",
+        "lon_ep",
+        "latError",
+        "lat_ep"
+      ]
+    }
+  ]
+}```
 
 
 # Node metadata list
