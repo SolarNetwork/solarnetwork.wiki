@@ -15,6 +15,7 @@ tokens.
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET`    | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-list) | List stale aggregate datum records. |
 | `POST`   | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-mark) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
+| `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node and source ID associations with datum stream metadata. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
@@ -489,6 +490,43 @@ The node, source, and date range parameters must all be provided. Once invoked, 
 the aggregate data matching the criteria at some point in the future. The amount of time it takes to completely
 re-compute the aggregate data depends on the amount of data matching the given criteria. Generally speaking,
 the larger the date range or more node/source IDs provided, the longer it will take.
+
+
+# Datum stream metadata update
+
+Use this method to change the node ID or source ID associated with a datum stream. You can update
+just one of the IDs by omitting the other, in which case the omitted ID will remain unchanged.
+
+| PATCH | `/solaruser/api/v1/sec/datum/stream/meta/node/{streamId}` |
+| :-- | :-- |
+| `streamId` | The ID of the stream to update. Can be provided as a path parameter or a request parameter. |
+| `nodeId` | The new node ID to associate with the stream. Omit to leave the node ID unchanged. |
+| `sourceId` | The new source ID to associate with the stream. Omit to leave the source ID unchanged. |
+
+## Datum stream metadata update response
+
+The response is a datum stream metadata ID object, with the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `streamId` | string | The stream ID. |
+| `kind` | string | The name assigned to the node. |
+| `objectId` | number | The updated (or unchanged) node ID. |
+| `sourceId` | string | The updated (or unchanged) source ID. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "streamId": "5add151c-9bc5-4b18-951f-24d49a2e90bd"
+    "kind": "Node",
+    "objectId": 123,
+    "sourceId": "/foo/bar",
+  }
+}
+```
 
 
 # List nodes
