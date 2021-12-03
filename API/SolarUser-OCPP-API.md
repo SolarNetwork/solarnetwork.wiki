@@ -31,6 +31,8 @@ on sending OCPP messages to chargers.
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
 | `DELETE` | [`/user/ocpp/credentials/{id}`](#credentials-delete) | Delete a charger credential. |
 | `GET`    | [`/user/ocpp/credentials?username={username}`](#credentials-get-by-username) | Get a charger credential by its username. |
+| `GET`    | [`/user/ocpp/sessions/{id}`](#sessions-view) | Get a charge session by its ID. |
+| `GET`    | [`/user/ocpp/sessions/incomplete/{chargePointId}`](#sessions-list-incomplete-for-charger) | List incomplete charge sessions for a particular charger. |
 | `POST`   | [`/user/ocpp/settings`](#settings-save) | Create or update account settings. |
 | `GET`    | [`/user/ocpp/settings`](#settings-view) | View account settings. |
 | `DELETE` | [`/user/ocpp/settings`](#settings-delete) | Delete account settings. |
@@ -878,6 +880,85 @@ An example response looks like:
   }
 }
 ```
+
+
+# Sessions view
+
+View the details of a specific charge session.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/sessions/{id}` |
+| :-- | :--- |
+| `id` | The charge session ID to view. |
+
+## Sessions view response
+
+The response contains a charge session entity. Sessions have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | string | The session ID that uniquely identifies the entity. |
+| `created` | timestamp | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `authId` | number | The authorization ID that started the session. |
+| `chargePointId` | number | The unique ID of the [charger entity](#chargers-save). |
+| `connectorId` | number | The connector ID value of the [connector entity](#connectors-save). |
+| `transactionId` | number | The ID charge session transaction. |
+| `ended` | timestamp | If provided, the date the charge session finished, in ISO 8601 timestamp format in the UTC time zone. |
+| `endAuthId` | number | If provided, the authorization ID that ended the session. |
+| `endReason` | `ChargeSessionEndReason` | If provided, see [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) for possible values. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "4372ced0-5555-4444-3333-fabe454cf141",
+    "created": "2020-12-14 03:13:14Z",
+    "authId": "E10F2832",
+    "chargePointId": 2,
+    "connectorId": 1,
+    "transactionId": 3,
+    "ended": "2020-12-14 03:24:36Z",
+    "endAuthId": "E10F2832",
+    "endReason": "Local",
+    "posted": "2020-12-14 03:24:37.92Z"
+  }
+}
+```
+
+## ChargeSessionEndReason enumeration
+
+The `ChargeSessionEndReason` enumeration contains the following values:
+
+| Value | Description |
+|:------|:------------|
+| `Unknown` | The reason is not known. |
+| `EmergencyStop` | Emergency stop button was used. |
+| `EVDisconnected` | The disconnecting of a cable, or vehicle moved away from inductive charge unit. |
+| `HardReset` | A hard reset command was received. |
+| `Local` | Stopped locally on request of the user at the Charge Point. This is a regular termination of a transaction. Examples: presenting an RFID tag, pressing a button to stop. |
+| `Other` | Any other reason. |
+| `PowerLoss` | Complete loss of power. |
+| `Reboot` | A locally initiated reset/reboot occurred (for instance watchdog kicked in). |
+| `Remote` | Stopped remotely on request of the user. This is a regular termination of a transaction. Examples: termination using a smartphone app, exceeding a (non local) prepaid credit. |
+| `SoftReset` | A soft reset command was received. |
+| `UnlockCommand` | An unlock connector command was received. |
+| `DeAuthorized` | The transaction was stopped because of the authorization status in a start transaction. |
+
+
+# Sessions list incomplete for charger
+
+List all incomplete charge sessions for a given charger. A session is considered _incomplete_ if it
+has no `ended` value.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/sessions/incomplete/{chargePointId}` |
+| :-- | :--- |
+| `chargePointId` | number | The ID of the charger to list sessions for. |
+
+## Sessions view response
+
+The response will be a list of charge session entities. See 
+[Sessions view response](#sessions-view-response) for more details.
 
 
 # Settings save
