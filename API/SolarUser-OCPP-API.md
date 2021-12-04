@@ -904,7 +904,7 @@ The response contains a charge session entity. Sessions have the following prope
 | `transactionId` | number | The ID charge session transaction. |
 | `ended` | timestamp | If provided, the date the charge session finished, in ISO 8601 timestamp format in the UTC time zone. |
 | `endAuthId` | number | If provided, the authorization ID that ended the session. |
-| `endReason` | `ChargeSessionEndReason` | If provided, see [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) for possible values. |
+| `endReason` | [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) | If not `Unknown` the reason the session ended. See [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) for possible values. |
 
 An example response looks like:
 
@@ -932,7 +932,7 @@ The `ChargeSessionEndReason` enumeration contains the following values:
 
 | Value | Description |
 |:------|:------------|
-| `Unknown` | The reason is not known. |
+| `Unknown` | There is no end reason given, which is also the reason given when the session is incomplete (i.e. has no `ended` timestamp). |
 | `EmergencyStop` | Emergency stop button was used. |
 | `EVDisconnected` | The disconnecting of a cable, or vehicle moved away from inductive charge unit. |
 | `HardReset` | A hard reset command was received. |
