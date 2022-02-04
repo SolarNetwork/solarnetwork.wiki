@@ -1,0 +1,164 @@
+# SolarNode Expressions (Spel)
+
+Many SolarNode components support a general [expressions][expressions] framework that can be used to
+derive property values out of the raw values captured from the device the data source captures data
+from. In the SolarNode UI a typical component might present a configurable list of expression
+settings like this:
+
+![expressions-config](images/solarnode/solarnode-datasource-expression-settings.png)
+
+In this example screen shot of a datum data source component, a each time the data source captures
+data from the device it is communicating with it will derive a new `watts` property by multiplying
+the captured `amps` and `volts` properties. In essence the expression is like this code:
+
+```
+watts = amps × volts
+```
+
+SolarNode comes with the [Spel][spel] expression language by default, so this guide describes that
+language.
+
+# Datum expression root object
+
+Many SolarNode expressions are evaluated in the context of a [datum][datum], typically one captured
+from a device SolarNode is collecting data from. In this context, the expression [root
+object][expression-root] (the object whose properties and functions can be referred to by
+expressions) supports accessing datum properties directly as expression variables, and provides some
+helpful functions.
+
+## Datum property variables
+
+All datum properties with _simple_ names can be referred to directly as variables. Here _simple_ 
+just means a name that is also a [legal variable name][expression-variable-names]. The [property
+classifications][datum-prop-class] do not matter in this context: the expression will look for
+properties in all classifications.
+
+For example, given a datum like this:
+
+```json
+{
+	"i": {
+		"watts": 123
+	},
+	"a": {
+		"wattHours": 987654321
+	},
+	"s": {
+		"mode": "auto"
+	}
+}
+```
+
+The expression can use the variables `watts`, `wattHours`, and `mode`.
+
+## Other variables
+
+A basic data source will provide a root object which has the following variables available to 
+expressions:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datum` | `GeneralNodeDatum` | A [`Datum`][datum-class] object, in case you need direct access to the functions provided there. |
+| `props` | `Map<String,Object>` | Simple map based access to all properties in `datum`. As datum properties are also available directly as variables, this is rarely needed but can be helpful for properties with names that are not legal variable names. |
+
+## Functions
+
+Some functions are provided to help with datum-related expressions. The `latest()` and `offset()` 
+functions give you access to recently-captured datum from any SolarNode source, so you can refer
+to any datum stream being generated in SolarNode. They return another datum expression root object, 
+which means you have access to all the variables and functions documented here on them as well.
+
+The following functions are available:
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `has(name)`                | `String` | `boolean` | Returns `true` if a property named `name` is defined. Can be used to prevent expression errors on datum property variables that are missing. |
+| `hasLatest(source)`        | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
+| `hasOffset(offset)`        | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
+| `hasOffset(source,offset)` | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
+| `latest(source)`           | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
+| `offset(offset)`           | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
+| `offset(source,offset)`    | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
+
+
+# Expression examples
+
+Let's assume a captured datum like this, expressed as JSON:
+
+```json
+{
+	"i" : {
+		"amps" 		: 4.2,
+		"volts" 	: 240.0
+	},
+	"a" : {
+		"reading" 	: 38009138
+	},
+	"s" : {
+		"state" 	: "Ok"
+	}
+}
+```
+
+Then here are some example [Spel][spel] expressions and the results they would produce:
+
+| Expression | Result | Comment |
+|:-----------|:-------|:--------|
+| `state` | `Ok` | Returns the `state` status property directly, which is `Ok`. |
+| `datum.s['state]` | `Ok` | Returns the `state` status property explicitly. |
+| `props['state']` | `Ok` | Same result as `datum.s['state']` but using the short-cut `props` accessor. |
+| `amps * volts` | `1008.0` | Returns the result of multiplying the `amps` and `volts` properties together: `4.2 × 240.0 = 1008.0`. |
+
+## Datum stream history
+
+Building on the previous example datum, let's assume an **earlier** datum for the same source ID had
+been collected with these properties (the classifications have been omitted for brevity):
+
+```json
+{
+	"amps" 		: 3.1,
+	"volts" 	: 241.0, 
+	"reading" 	: 38009130,
+	"state" 	: "Ok"
+}
+```
+
+Then here are some example expressions and the results they would produce given the original datum
+example:
+
+| Expression | Result | Comment |
+|:-----------|:-------|:--------|
+| `hasOffset(1)` | `true` | Returns `true` because of the earlier datum that is available. |
+| `hasOffset(2)` | `false` | Returns `false` because only one earlier datum is available. |
+| `amps - offset(1).amps` | `1.1` | Computes the difference between the current and previous `amps` properties, which is `4.2 - 3.1 = 1.1`. |
+
+## Other datum stream history
+
+Other datum stream histories collected by SolarNode can also be accessed via the
+`offset(source,offset)` function. Let's assume SolarNode is collecting a datum stream for the source
+ID `solar`, and had amassed the following history, in newest-to-oldest order:
+
+```json
+[
+  {"amps" : 6.0, "volts" : 240.0 },
+  {"amps" : 5.9, "volts" : 239.9 }
+]
+```
+
+Then here are some example expressions and the results they would produce given the original datum
+example:
+
+| Expression | Result | Comment |
+|:-----------|:-------|:--------|
+| `latest('solar')` | `true` | Returns `true` because of a datum for source `solar` is available. |
+| `hasOffset('solar',2)` | `false` | Returns `false` because only one earlier datum from the latest with source `solar` is available. |
+| `(amps * volts) - (latest('solar').amps * latest('solar').volts)` | `432.0` | Computes the difference in energy between the latest `solar` datum and the current datum, which is `(6.0 × 240.0) - (4.2 × 240.0) = 432.0`. |
+
+
+[datum]: SolarNet-API-global-objects#datum
+[datum-class]: https://github.com/SolarNetwork/solarnetwork-common/blob/develop/net.solarnetwork.common/src/net/solarnetwork/domain/datum/Datum.java
+[datum-prop-class]: SolarNet-API-global-objects#datum-property-classifications
+[expressions]: Expression-Languages
+[expression-root]: Spring-Expression-Language#root-object
+[expression-variable-names]: Spring-Expression-Language#variable-names
+[spel]: Spring-Expression-Language
