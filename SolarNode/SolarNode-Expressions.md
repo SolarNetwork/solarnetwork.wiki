@@ -105,7 +105,7 @@ Then here are some example [Spel][spel] expressions and the results they would p
 | Expression | Result | Comment |
 |:-----------|:-------|:--------|
 | `state` | `Ok` | Returns the `state` status property directly, which is `Ok`. |
-| `datum.s['state]` | `Ok` | Returns the `state` status property explicitly. |
+| `datum.s['state']` | `Ok` | Returns the `state` status property explicitly. |
 | `props['state']` | `Ok` | Same result as `datum.s['state']` but using the short-cut `props` accessor. |
 | `amps * volts` | `1008.0` | Returns the result of multiplying the `amps` and `volts` properties together: `4.2 × 240.0 = 1008.0`. |
 
