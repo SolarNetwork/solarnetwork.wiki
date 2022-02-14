@@ -76,6 +76,7 @@ The following functions are available:
 | `hasLatest(source)`        | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
 | `hasOffset(offset)`        | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
 | `hasOffset(source,offset)` | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
+| `isOpMode(mode)` | | `String` | `boolean` | Returns `true` if the `mode` operational mode is active. |
 | `latest(source)`           | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
 | `offset(offset)`           | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
 | `offset(source,offset)`    | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
