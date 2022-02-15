@@ -86,15 +86,20 @@ multiplication. The following functions help with other math operations:
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
+| `ceil(n)` | `Number` | `Number` | Round a number larger, to the nearest integer. |
 | `ceil(n,significance)` | `Number`, `Number` | `Number` | Round a number larger, to the nearest integer multiple of `significance`. |
+| `down(n)` | `Number` | `Number` | Round numbers towards zero, to the nearest integer. |
 | `down(n,significance)` | `Number`, `Number` | `Number` | Round numbers towards zero, to the nearest integer multiple of `significance`. |
+| `floor(n)` | `Number` | `Number` | Round a number smaller, to the nearest integer. |
 | `floor(n,significance)` | `Number`, `Number` | `Number` | Round a number smaller, to the nearest integer multiple of `significance`. |
 | `max(n1,n2)` | `Number`, `Number` | `Number` | Return the larger of two numbers. |
 | `min(n1,n2)` | `Number`, `Number` | `Number` | Return the smaler of two numbers. |
 | `mround(n,significance)` | `Number`, `Number` | `Number` | Round a number to the nearest integer multiple of `significance`. |
+| `round(n)` | `Number` | `Number` | Round a number to the nearest integer. |
 | `round(n,digits)` | `Number`, `Number` | `Number` | Round a number to the nearest number with `digits` decimal digits. |
 | `roundDown(n,digits)` | `Number`, `Number` | `Number` | Round a number towards zero to the nearest number with `digits` decimal digits. |
 | `roundUp(n,digits)` | `Number`, `Number` | `Number` | Round a number away from zero to the nearest number with `digits` decimal digits. |
+| `up(n)` | `Number` | `Number` | Round numbers away from zero, to the nearest integer. |
 | `up(n,significance)` | `Number`, `Number` | `Number` | Round numbers away from zero, to the nearest integer multiple of `significance`. |
 
 
