@@ -18,13 +18,10 @@ watts = amps × volts
 SolarNode comes with the [Spel][spel] expression language by default, so this guide describes that
 language.
 
-# Datum expression root object
+# Datum Expressions
 
 Many SolarNode expressions are evaluated in the context of a [datum][datum], typically one captured
-from a device SolarNode is collecting data from. In this context, the expression [root
-object][expression-root] (the object whose properties and functions can be referred to by
-expressions) supports accessing datum properties directly as expression variables, and provides some
-helpful functions.
+from a device SolarNode is collecting data from. In this context, the expression supports accessing datum properties directly as expression variables, and provides some helpful functions.
 
 ## Datum property variables
 
@@ -58,28 +55,65 @@ expressions:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `datum` | `GeneralNodeDatum` | A [`Datum`][datum-class] object, in case you need direct access to the functions provided there. |
+| `datum` | `Datum` | A [`Datum`][datum-class] object, in case you need direct access to the functions provided there. |
 | `props` | `Map<String,Object>` | Simple map based access to all properties in `datum`. As datum properties are also available directly as variables, this is rarely needed but can be helpful for properties with names that are not legal variable names. |
 
 ## Functions
 
-Some functions are provided to help with datum-related expressions. The `latest()` and `offset()` 
-functions give you access to recently-captured datum from any SolarNode source, so you can refer
-to any datum stream being generated in SolarNode. They return another datum expression root object, 
-which means you have access to all the variables and functions documented here on them as well.
+Some functions are provided to help with datum-related expressions.
 
-The following functions are available:
+### Datum stream functions
+
+The following functions deal with datum streams. The `latest()` and `offset()` functions give you
+access to recently-captured datum from any SolarNode source, so you can refer to any datum stream
+being generated in SolarNode. They return another datum expression root object, which means you have
+access to all the variables and functions documented on this page with them as well.
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
-| `has(name)`                | `String` | `boolean` | Returns `true` if a property named `name` is defined. Can be used to prevent expression errors on datum property variables that are missing. |
 | `hasLatest(source)`        | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
 | `hasOffset(offset)`        | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
 | `hasOffset(source,offset)` | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
-| `isOpMode(mode)` | | `String` | `boolean` | Returns `true` if the `mode` operational mode is active. |
 | `latest(source)`           | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
 | `offset(offset)`           | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
 | `offset(source,offset)`    | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
+
+
+### Math functions
+
+Expressions support basic [math operators][spel-math] like `+` for addition and `*` for
+multiplication. The following functions help with other math operations:
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `ceil(n,significance)` | `Number`, `Number` | `Number` | Round a number larger, to the nearest integer multiple of `significance`. |
+| `down(n,significance)` | `Number`, `Number` | `Number` | Round numbers towards zero, to the nearest integer multiple of `significance`. |
+| `floor(n,significance)` | `Number`, `Number` | `Number` | Round a number smaller, to the nearest integer multiple of `significance`. |
+| `max(n1,n2)` | `Number`, `Number` | `Number` | Return the larger of two numbers. |
+| `min(n1,n2)` | `Number`, `Number` | `Number` | Return the smaler of two numbers. |
+| `mround(n,significance)` | `Number`, `Number` | `Number` | Round a number to the nearest integer multiple of `significance`. |
+| `round(n,digits)` | `Number`, `Number` | `Number` | Round a number to the nearest number with `digits` decimal digits. |
+| `roundDown(n,digits)` | `Number`, `Number` | `Number` | Round a number towards zero to the nearest number with `digits` decimal digits. |
+| `roundUp(n,digits)` | `Number`, `Number` | `Number` | Round a number away from zero to the nearest number with `digits` decimal digits. |
+| `up(n,significance)` | `Number`, `Number` | `Number` | Round numbers away from zero, to the nearest integer multiple of `significance`. |
+
+
+### Operational functions
+
+The following functions deal with general SolarNode operations:
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `isOpMode(mode)` | `String` | `boolean` | Returns `true` if the `mode` operational mode is active. |
+
+
+### Property functions
+
+The following functions help with expression properties (variables):
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `has(name)` | `String` | `boolean` | Returns `true` if a property named `name` is defined. Can be used to prevent expression errors on datum property variables that are missing. |
 
 
 # Expression examples
@@ -163,3 +197,4 @@ example:
 [expression-root]: Spring-Expression-Language#root-object
 [expression-variable-names]: Spring-Expression-Language#variable-names
 [spel]: Spring-Expression-Language
+[spel-math]: https://docs.spring.io/spring-framework/docs/4.3.x/spring-framework-reference/html/expressions.html#expressions-operators-mathematical
