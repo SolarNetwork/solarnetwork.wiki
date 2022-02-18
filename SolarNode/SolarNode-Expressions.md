@@ -21,7 +21,8 @@ language.
 # Datum Expressions
 
 Many SolarNode expressions are evaluated in the context of a [datum][datum], typically one captured
-from a device SolarNode is collecting data from. In this context, the expression supports accessing datum properties directly as expression variables, and provides some helpful functions.
+from a device SolarNode is collecting data from. In this context, the expression supports accessing
+datum properties directly as expression variables, and provides some helpful functions.
 
 ## Datum property variables
 
@@ -190,7 +191,7 @@ example:
 
 | Expression | Result | Comment |
 |:-----------|:-------|:--------|
-| `latest('solar')` | `true` | Returns `true` because of a datum for source `solar` is available. |
+| `hasLatest('solar')` | `true` | Returns `true` because of a datum for source `solar` is available. |
 | `hasOffset('solar',2)` | `false` | Returns `false` because only one earlier datum from the latest with source `solar` is available. |
 | `(amps * volts) - (latest('solar').amps * latest('solar').volts)` | `432.0` | Computes the difference in energy between the latest `solar` datum and the current datum, which is `(6.0 × 240.0) - (4.2 × 240.0) = 432.0`. |
 
