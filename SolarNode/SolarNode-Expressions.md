@@ -87,6 +87,7 @@ multiplication. The following functions help with other math operations:
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
+| `avg(collection)` | `Collection<Number>` | `Number` | Calculate the average (mean) of a collection of numbers. Useful when combined with the `group(pattern)` function. |
 | `ceil(n)` | `Number` | `Number` | Round a number larger, to the nearest integer. |
 | `ceil(n,significance)` | `Number`, `Number` | `Number` | Round a number larger, to the nearest integer multiple of `significance`. |
 | `down(n)` | `Number` | `Number` | Round numbers towards zero, to the nearest integer. |
@@ -100,6 +101,7 @@ multiplication. The following functions help with other math operations:
 | `round(n,digits)` | `Number`, `Number` | `Number` | Round a number to the nearest number with `digits` decimal digits. |
 | `roundDown(n,digits)` | `Number`, `Number` | `Number` | Round a number towards zero to the nearest number with `digits` decimal digits. |
 | `roundUp(n,digits)` | `Number`, `Number` | `Number` | Round a number away from zero to the nearest number with `digits` decimal digits. |
+| `sum(collection)` | `Collection<Number>` | `Number` | Calculate the sum of a collection of numbers. Useful when combined with the `group(pattern)` function. |
 | `up(n)` | `Number` | `Number` | Round numbers away from zero, to the nearest integer. |
 | `up(n,significance)` | `Number`, `Number` | `Number` | Round numbers away from zero, to the nearest integer multiple of `significance`. |
 
@@ -120,7 +122,7 @@ The following functions help with expression properties (variables):
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
 | `has(name)` | `String` | `boolean` | Returns `true` if a property named `name` is defined. Can be used to prevent expression errors on datum property variables that are missing. |
-
+| `group(pattern)` | `String` | `Collection<Number>` | Creates a collection out of numbered properties whose `name` matches the given regular expression `pattern`. |
 
 # Expression examples
 
