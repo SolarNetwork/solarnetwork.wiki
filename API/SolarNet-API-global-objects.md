@@ -4,6 +4,8 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 
 | Object | Description |
 |:-------|:------------|
+| [Date parsing](#date-parsing) | How SolarNetwork parses date and time values in API requests. |
+| [Date formatting](#date-formatting) | How SolarNetwork formats date and time values in API responses. |
 | [Datum](#datum) | The fundamental time-stamped data structure collected by SolarNetwork. |
 | [Datum samples](#datum-samples) | The measurement fact data structure collected by SolarNetwork. |
 | [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
@@ -17,6 +19,45 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Wildcard patterns](#wildcard-patterns) | Wildcard syntax used in security policies and various queries. |
 | [Setting specifier](#setting-specifier) | API for UI metadata. |
 
+# Date parsing
+
+When parsing dates in API requests, times, and timestamps (date + time) in SolarNetwork API
+requests, the following syntaxes are used. Consult specific API method documentation for what
+form(s) are supported. The syntax patterns used here are those as [defined in the Java
+DateTimeFormatter class][date-patterns].
+
+> :warning: **Note** that unless otherwise noted, the `.SSS` pattern means _milliseconds of second_
+> and exactly 3 digits must be provided. This is **different** from how API responses format
+> dates. See [Date formatting](#date-formatting) for details.
+
+| Type | Syntax | Example | Description |
+|:-----|:-------|:--------|:------------|
+| Date | `yyyy-MM-dd` | `2022-02-24` | A year/month/day date without any time zone. |
+| Time | `HH:mm:ss.SSS` | `14:30:15.387`, `14:30` | An hour/minute/second time without any time zone. Some APIs accept values without seconds and/or fractional seconds. |
+| Timestamp | `yyyy-MM-dd HH:mm:ss.SSS` | `2022-02-24 14:30:15.387`, `2022-02-24 14:30` | A date + time without any time zone, or an API-defined implicit `UTC` time zone. Some APIs accept values without seconds and/or fractional seconds. |
+| Epoch timestamp | 64-bit integer | `1645713015387` | The number of milliseconds since the Unix epoch of midnight 1 Jan 1970, UTC. |
+| Period | ISO-8601 | `P1Y2M3W4D`, `P4W` | A date-based amount of time in the ISO-8601 calendar system. |
+
+
+# Date formatting
+
+When rendering dates, times, and timestamps (date + time) in SolarNetwork API responses, the
+following syntaxes. Consult specific API method documentation for what form(s) are supported. The
+syntax patterns used here are those as [defined in the Java DateTimeFormatter class][date-patterns].
+
+> :warning: **Note** that the `.SSS` pattern means _fractional seconds_ and may contain anywhere
+> between 1 to 9 digits. Trailing zeros may be omitted, and the entire fraction may be omitted when
+> equal to `0`. This is **different** from how API requests parse dates. See [Date
+> parsing](#date-parsing) for details.
+
+| Type | Syntax | Example | Description |
+|:-----|:-------|:--------|:------------|
+| Local date | `yyyy-MM-dd` | `2022-02-24` | A year/month/day date without any time zone. |
+| Local time | `HH:mm:ss.SSS` | `14:30:15.387345`, `14:30` | An hour/minute/second time without any time zone. |
+| Local timestamp | `yyyy-MM-dd HH:mm:ss.SSS` | `2022-02-24 14:30:15.387345`, `2022-02-24 14:30` | A date + time without any time zone. Some APIs accept values without seconds and/or fractional seconds. |
+| Timestamp | `yyyy-MM-dd HH:mm:ss.SSSZ` | `2022-02-24 14:30:15.387345Z` | A date + time in a specific time zone. Usually the `UTC` time zone is used, which may be abbreviated to the literal `Z` character. |
+| Epoch timestamp | 64-bit integer | `1645713015387` | The number of milliseconds since the Unix epoch of midnight 1 Jan 1970, UTC. |
+| Period | ISO-8601 | `P1Y2M3W4D`, `P4W` | A date-based amount of time in the ISO-8601 calendar system. |
 
 # Datum
 
@@ -786,3 +827,6 @@ response might look like:
 A single `includeHeader` setting is defined for this service. The `localizedInfoMessages` object
 thus defines the title for that setting via `includeHeader.key` (_Include Header_) and a description
 via `includeHeader.desc` (_Toggle the inclusion of a CSV header row._).
+
+
+[date-patterns]: https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns
