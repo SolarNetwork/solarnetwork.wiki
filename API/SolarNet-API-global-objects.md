@@ -47,9 +47,8 @@ supported. The syntax patterns used here are those as [defined in the Java DateT
 class][date-patterns].
 
 > :warning: **Note** that the `.SSS` pattern means _fractional seconds_ and may contain anywhere
-> between 1 to 9 digits. Trailing zeros may be omitted, and the entire fraction may be omitted when
-> equal to `0`. This is **different** from how API requests parse dates. See [Date
-> parsing](#date-parsing) for details.
+> between 1 to 9 digits. The entire fraction may be omitted when equal to `0`. This is **different**
+> from how API requests parse dates. See [Date parsing](#date-parsing) for details.
 
 | Type | Syntax | Example | Description |
 |:-----|:-------|:--------|:------------|
