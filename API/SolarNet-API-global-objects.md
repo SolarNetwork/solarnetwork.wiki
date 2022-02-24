@@ -42,8 +42,9 @@ DateTimeFormatter class][date-patterns].
 # Date formatting
 
 When rendering dates, times, and timestamps (date + time) in SolarNetwork API responses, the
-following syntaxes. Consult specific API method documentation for what form(s) are supported. The
-syntax patterns used here are those as [defined in the Java DateTimeFormatter class][date-patterns].
+following syntaxes are used. Consult specific API method documentation for what form(s) are
+supported. The syntax patterns used here are those as [defined in the Java DateTimeFormatter
+class][date-patterns].
 
 > :warning: **Note** that the `.SSS` pattern means _fractional seconds_ and may contain anywhere
 > between 1 to 9 digits. Trailing zeros may be omitted, and the entire fraction may be omitted when
