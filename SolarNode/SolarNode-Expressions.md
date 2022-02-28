@@ -72,12 +72,14 @@ access to all the variables and functions documented on this page with them as w
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
-| `hasLatest(source)`        | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
-| `hasOffset(offset)`        | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
-| `hasOffset(source,offset)` | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
-| `latest(source)`           | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
-| `offset(offset)`           | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
-| `offset(source,offset)`    | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
+| `hasLatest(source)`          | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
+| `hasLatestMatching(pattern)` | `String` | `Collection<DatumExpressionRoot>` | Returns `true` if `latestMatching(pattern)` returns a non-empty collection. |
+| `hasOffset(offset)`          | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
+| `hasOffset(source,offset)`   | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
+| `latest(source)`             | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
+| `latestMatching(pattern)`    | `String` | `Collection<DatumExpressionRoot>` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards].  |
+| `offset(offset)`             | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
+| `offset(source,offset)`      | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
 
 
 ### Math functions
@@ -94,7 +96,9 @@ multiplication. The following functions help with other math operations:
 | `down(n,significance)` | `Number`, `Number` | `Number` | Round numbers towards zero, to the nearest integer multiple of `significance`. |
 | `floor(n)` | `Number` | `Number` | Round a number smaller, to the nearest integer. |
 | `floor(n,significance)` | `Number`, `Number` | `Number` | Round a number smaller, to the nearest integer multiple of `significance`. |
+| `max(collection)` | `Collection<Number>` | `Number` | Return the largest value from a set of numbers. |
 | `max(n1,n2)` | `Number`, `Number` | `Number` | Return the larger of two numbers. |
+| `min(collection)` | `Collection<Number>` | `Number` | Return the smallest value from a set of numbers. |
 | `min(n1,n2)` | `Number`, `Number` | `Number` | Return the smaler of two numbers. |
 | `mround(n,significance)` | `Number`, `Number` | `Number` | Round a number to the nearest integer multiple of `significance`. |
 | `round(n)` | `Number` | `Number` | Round a number to the nearest integer. |
@@ -197,6 +201,29 @@ example:
 | `hasOffset('solar',2)` | `false` | Returns `false` because only one earlier datum from the latest with source `solar` is available. |
 | `(amps * volts) - (latest('solar').amps * latest('solar').volts)` | `432.0` | Computes the difference in energy between the latest `solar` datum and the current datum, which is `(6.0 × 240.0) - (4.2 × 240.0) = 432.0`. |
 
+If we add another datum stream for the source ID `solar1` like this:
+
+```json
+[
+  {"amps" : 1.0, "volts" : 240.0 }
+]
+```
+
+If we also add another datum stream for the source ID `solar2` like this:
+
+```json
+[
+  {"amps" : 3.0, "volts" : 240.0 }
+]
+```
+
+Then here are some example expressions and the results they would produce given the previous datum
+examples:
+
+| Expression | Result | Comment |
+|:-----------|:-------|:--------|
+| `sum(latestMatching('solar*').?[amps>1].![amps * volts])` | `2160` | Returns the sum power of the latest `solar` and `solar2` datum. The `solar1` power is omitted because its `amps` property is not greater than `1`, so we end up with `(6 * 240) + (3 * 240) = 2160`. |
+
 
 [datum]: SolarNet-API-global-objects#datum
 [datum-class]: https://github.com/SolarNetwork/solarnetwork-common/blob/develop/net.solarnetwork.common/src/net/solarnetwork/domain/datum/Datum.java
@@ -206,3 +233,4 @@ example:
 [expression-variable-names]: Spring-Expression-Language#variable-names
 [spel]: Spring-Expression-Language
 [spel-math]: https://docs.spring.io/spring-framework/docs/4.3.x/spring-framework-reference/html/expressions.html#expressions-operators-mathematical
+[wildcards]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#wildcard-patterns
