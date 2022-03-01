@@ -589,7 +589,7 @@ The supported logic operators are:
 The _key path_ of each component in a metadata filter is a URL-like path starting at the root of the
 metadata object. Path separators represent descending into nested objects. A leading `/` is assumed,
 and can be omitted if desired. Using the [example metadata](#metadata-example) object above, here
-are key key paths available:
+are the key paths available:
 
 | Key path            | Value |
 |:--------------------|:------|
