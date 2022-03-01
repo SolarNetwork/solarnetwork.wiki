@@ -74,10 +74,13 @@ access to all the variables and functions documented on this page with them as w
 |:---------|:----------|:-------|:------------|
 | `hasLatest(source)`          | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
 | `hasLatestMatching(pattern)` | `String` | `Collection<DatumExpressionRoot>` | Returns `true` if `latestMatching(pattern)` returns a non-empty collection. |
+| `hasMeta(source)`            | `String` | `boolean` | Returns `true` if `datumMeta(source)` would return a non-null value. |
 | `hasOffset(offset)`          | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
 | `hasOffset(source,offset)`   | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
 | `latest(source)`             | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
 | `latestMatching(pattern)`    | `String` | `Collection<DatumExpressionRoot>` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards].  |
+| `meta(source)`               | `String` | `DatumMetadataOperations` | Get [datum metadata](#datum-metadata) for a specific source ID. |
+| `metaMatching(pattern)`      | `String` | `Collection<DatumMetadataOperations>` | Find [datum metadata](#datum-metadata) for sources matching a given source ID [wildcard pattern][wildcards]. |
 | `offset(offset)`             | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
 | `offset(source,offset)`      | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
 
@@ -225,12 +228,68 @@ examples:
 | `sum(latestMatching('solar*').?[amps>1].![amps * volts])` | `2160` | Returns the sum power of the latest `solar` and `solar2` datum. The `solar1` power is omitted because its `amps` property is not greater than `1`, so we end up with `(6 * 240) + (3 * 240) = 2160`. |
 
 
+# Datum metadata
+
+Some functions return [`DatumMetadataOperations`][DatumMetadataOperations] objects. These objects
+provide [metadata][sn-metadata] for things like a specific source ID on SolarNode. 
+
+## Datum metadata properties
+
+The properties available on datum metadata objects are:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `empty`            | `boolean` | Is `true` if the metadata does not contain any values. |
+| `info`             | `Map<String,Object>` | Simple map based access to the general metadata (e.g. the keys of the [`m` metadata][sn-metadata] map). |
+| `infoKeys`         | `Set<String>` | The set of general metadata keys available (e.g. the keys of the [`m` metadata][sn-metadata] map). |
+| `propertyInfoKeys` | `Set<String>` | The set of property metadata keys available (e.g. the keys of the [`pm` metadata][sn-metadata] map). |
+| `tags`             | `Set<String>` | A set of tags associated with the metadata. |
+
+## Datum metadata general info functions
+
+The following functions available on datum metadata objects support access to the general
+metadata (e.g. the [`m` metadata][sn-metadata] map):
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `getInfo(key)` | `String` | `Object` | Get the general metadata value for a specific key. |
+| `getInfoNumber(key)` | `String` | `Number` | Get a general metadata value for a specific key as a `Number`. Other more specific number value functions are also available such as `getInfoInteger(key)` or `getInfoBigDecimal(key)`. |
+| `getInfoString(key)` | `String` | `String` | Get a general metadata value for a specific key as a `String`. |
+| `hasInfo(key)` | `String` | `boolean` | Returns `true` if a non-null general metadata value exists for the given key. |
+
+## Datum metadata property info functions
+
+The following functions available on datum metadata objects support access to the property
+metadata (e.g. the [`pm` metadata][sn-metadata] map):
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `getPropertyInfo(prop)` | `String` | `Map<String,Object>` | Get the property metadata for a specific property. |
+| `getInfoNumber(prop,key)` | `String`, `String` | `Number` | Get a property metadata value for a specific property and key as a `Number`. Other more specific number value functions are also available such as `getInfoInteger(prop,key)` or `getInfoBigDecimal(prop,key)`. |
+| `getInfoString(prop,key)` | `String`, `String` | `String` | Get a property metadata value for a specific property and key as a `String`. |
+| `hasInfo(prop,key)` | `String`, `String` | `String` | Returns `true` if a non-null property metadata value exists for the given property and key. |
+
+## Datum metadata global functions
+
+The following functions available on datum metadata objects support access to both general and property metadata:
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `differsFrom(metadata)` | `DatumMetadataOperations` | `boolean` | Returns `true` if the given metadata has any different values than the receiver. |
+| `hasTag(tag)` | `String` | `boolean` | Returns `true` if the given tag is available. |
+| `metadataAtPath(path)` | `String` | `Object` | Get the metadata value at a [metadata key path][sn-metadata-path]. |
+| `hasMetadataAtPath(path)` | `String` | `boolean` | Returns `true` if `metadataAtPath(path)` would return a non-null value. |
+
+
 [datum]: SolarNet-API-global-objects#datum
 [datum-class]: https://github.com/SolarNetwork/solarnetwork-common/blob/develop/net.solarnetwork.common/src/net/solarnetwork/domain/datum/Datum.java
 [datum-prop-class]: SolarNet-API-global-objects#datum-property-classifications
+[DatumMetadataOperations]: https://github.com/SolarNetwork/solarnetwork-common/blob/develop/net.solarnetwork.common/src/net/solarnetwork/domain/datum/DatumMetadataOperations.java
 [expressions]: Expression-Languages
 [expression-root]: Spring-Expression-Language#root-object
 [expression-variable-names]: Spring-Expression-Language#variable-names
+[sn-metadata]: SolarNet-API-global-objects#metadata
+[sn-metadata-path]: SolarNet-API-global-objects#metadata-filter-key-paths
 [spel]: Spring-Expression-Language
 [spel-math]: https://docs.spring.io/spring-framework/docs/4.3.x/spring-framework-reference/html/expressions.html#expressions-operators-mathematical
 [wildcards]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#wildcard-patterns
