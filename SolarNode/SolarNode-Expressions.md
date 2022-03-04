@@ -57,7 +57,9 @@ expressions:
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `datum` | `Datum` | A [`Datum`][datum-class] object, in case you need direct access to the functions provided there. |
+| `meta`  | `DatumMetadataOperations` | Get [datum metadata](#datum-metadata) for the current source ID. |
 | `props` | `Map<String,Object>` | Simple map based access to all properties in `datum`. As datum properties are also available directly as variables, this is rarely needed but can be helpful for properties with names that are not legal variable names. |
+| `sourceId` | `String` | The source ID of the current datum. |
 
 ## Functions
 
@@ -74,15 +76,19 @@ access to all the variables and functions documented on this page with them as w
 |:---------|:----------|:-------|:------------|
 | `hasLatest(source)`          | `String` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `latest(source)` function. |
 | `hasLatestMatching(pattern)` | `String` | `Collection<DatumExpressionRoot>` | Returns `true` if `latestMatching(pattern)` returns a non-empty collection. |
+| `hasLatestOtherMatching(pattern)` | `String` | `Collection<DatumExpressionRoot>` | Returns `true` if `latestOthersMatching(pattern)` returns a non-empty collection. |
+| `hasMeta()`                  | `boolean` | Returns `true` if metadata for the current source ID is available. |
 | `hasMeta(source)`            | `String` | `boolean` | Returns `true` if `datumMeta(source)` would return a non-null value. |
 | `hasOffset(offset)`          | `int` | `boolean` | Returns `true` if a datum is available via the `offset(offset)` function. |
 | `hasOffset(source,offset)`   | `String`, `int` | `boolean` | Returns `true` if a datum with source ID `source` is available via the `offset(source,int)` function. |
 | `latest(source)`             | `String` | `DatumExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
 | `latestMatching(pattern)`    | `String` | `Collection<DatumExpressionRoot>` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards].  |
+| `latestOthersMatching(pattern)` | `String` | `Collection<DatumExpressionRoot>` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards], excluding the current datum if its source ID happens to match the pattern.  |
 | `meta(source)`               | `String` | `DatumMetadataOperations` | Get [datum metadata](#datum-metadata) for a specific source ID. |
 | `metaMatching(pattern)`      | `String` | `Collection<DatumMetadataOperations>` | Find [datum metadata](#datum-metadata) for sources matching a given source ID [wildcard pattern][wildcards]. |
 | `offset(offset)`             | `int` | `DatumExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the datum just before this datum, and so on. |
 | `offset(source,offset)`      | `String`, `int` | `DatumExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. SolarNode only maintains a limited history for each source, do do not rely on more than a few datum to be available via this method. This history is also cleared when SolarNode restarts. |
+| `selfAndLatestMatching(pattern)` | `String` | `Collection<DatumExpressionRoot>` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards], including the current datum. The current datum will always be the first datum returned. |
 
 
 ### Math functions
