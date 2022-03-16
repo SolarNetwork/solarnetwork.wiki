@@ -40,6 +40,12 @@ associated **Accept** header values, are:
 | `GET` | [`/location/datum/meta`](#find-location-datum-metadata) | Find location datum metadata, or locations via metadata. |
 | `GET` | [`/location/datum/meta/{locationId}`](#list-location-datum-metadata) | Get all location datum metadata for a location. |
 | `GET` | [`/location/datum/meta/{locationId}/{sourceId}`](#get-location-datum-metadata) | Get location datum metadata for a location and source. |
+| `POST` | [`/location/datum/meta/{locationId}/{sourceId}`](#add-location-datum-metadata) | Add metadata to a location datum source. |
+| `PUT` | [`/location/datum/meta/{locationId}/{sourceId}`](#store-location-datum-metadata) | Store metadata for a location datum source. |
+| `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#delete-location-datum-metadata) | Delete metadata for a location datum source. |
+| `GET` | [`/location/datum/mostRecent`](#location-datum-most-recent) | Get the most recently posted location data by source. |
+| `GET` | [`/location/datum/interval`](#location-reportable-interval) | Get the available date range for location data sets. |
+| `GET` | [`/location/datum/sources`](#location-reportable-sources) | Get the available source IDs for a set of location IDs. |
 | `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
 | `GET` | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
 | `GET` | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a single node. |
@@ -271,9 +277,6 @@ nodes.
 
 **Notes:**
 
- * Multiple node IDs (via the `nodeIds` parameter) cannot be combined with source IDs (
-   via either the `sourceId` or `sourceIDs` parameters). If any source ID is provided,
-   only the _first_ node ID will be used.
  * Supported `aggregation` values are limited to:
    * `Hour`
    * `Day`
@@ -500,52 +503,17 @@ location based on its name and other attributes. When querying, at least one
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-## Location lookup request
+| GET | `/api/v1/{pub,sec}/location` |
+| :-- | :-- |
+| `location.name` | A location name. |
+| `location.country` | A 2-character country code for the country the location represents. |
+| `location.region` | A region name the location represents. |
+| `location.stateOrProvince` | A state or province name the location represents. |
+| `location.postalCode` | A postal code for the place the location represents. |
+| `location.timeZoneId` | A time zone name for the weather location, e.g. `Pacific/Auckland`. |
 
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/location</code></td>
-	</tr>
-	<tr>
-		<th><code>id</code></th>
-		<td>A specific unique ID for the location.</td>
-	</tr>
-	<tr>
-		<th><code>source</code></th>
-		<td>A name of the source associated with the location. A source is an entity providing one or more locations, e.g. a utility that offers many different price schemes or a weather service.</td>
-	</tr>
-	<tr>
-		<th><code>tags</code></th>
-		<td>An array of tag string values, e.g. <code>day</code>, <code>price</code>, or <code>weather</code>.</td>
-	</tr>
-	<tr>
-		<th><code>location.name</code></th>
-		<td>A name for the <em>price location</em>.</td>
-	</tr>
-	<tr>
-		<th><code>location.country</code></th>
-		<td>A 2-character country code for the country the location represents.</td>
-	</tr>
-	<tr>
-		<th><code>location.region</code></th>
-		<td>A region name the location represents.</td>
-	</tr>
-	<tr>
-		<th><code>location.stateOrProvince</code></th>
-		<td>A state or province name the location represents.</td>
-	</tr>
-	<tr>
-		<th><code>location.postalCode</code></th>
-		<td>A postal code for the place the location represents.</td>
-	</tr>
-	<tr>
-		<th><code>location.timeZoneId</code></th>
-		<td>A time zone name for the weather location, e.g. <code>Pacific/Auckland</code>.</td>
-	</tr>
-</table>
 
-### Location lookup  request sort parameters
+## Location lookup  request sort parameters
 
 This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
@@ -557,7 +525,22 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
  * `location.postalCode`
  * `location.timeZoneId`
 
-## Location lookup example response
+## Location lookup response
+
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
+with an array of location objects. All location objects contain the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `id` | number | The unique ID of the location. |
+| `created` | timestamp | The date the location was created. |
+| `country` | string | The 2-character country code of the location. |
+| `region` | string | The region of the location. |
+| `locality` | string | The locality/city of the location. |
+| `postalCode` | string | The postal code of the location. |
+| `timeZoneId` | string | The time zone of the location, e.g. `Pacific/Auckland`. |
+
+An example response looks like this:
 
 ```json
 {
@@ -580,89 +563,94 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
 }
 ```
 
-## Location lookup response object
 
-The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object) with an array of location objects. All location objects contain the following properties:
+# Location datum most recent
 
-<table>
-	<tr>
-		<th><code>id</code></th>
-		<td>number</td>
-		<td>The unique ID of the price location.</td>
-	</tr>
-	<tr>
-		<th><code>locationName</code></th>
-		<td>string</td>
-		<td>The name of the price location.</td>
-	</tr>
-	<tr>
-		<th><code>country</code></th>
-		<td>string</td>
-		<td>The 2-character country code of the location.</td>
-	</tr>
-	<tr>
-		<th><code>region</code></th>
-		<td>string</td>
-		<td>The region of the location.</td>
-	</tr>
-	<tr>
-		<th><code>locality</code></th>
-		<td>string</td>
-		<td>The locality of the location.</td>
-	</tr>
-	<tr>
-		<th><code>postalCode</code></th>
-		<td>string</td>
-		<td>The postal code of the location.</td>
-	</tr>
-	<tr>
-		<th><code>timeZoneId</code></th>
-		<td>string</td>
-		<td>The time zone of the location, e.g. <code>Pacific/Auckland</code>.</td>
-	</tr>
-</table>
+This method returns the most recently posted location datum, by source, for a given node or set of
+locations.
+
+| GET | `/solarquery/api/v1/{pub,sec}/location/datum/mostRecent` |
+| :-- | :-- |
+| `locationId` | The ID of a single location. |
+| `locationIds` | A comma-delimited list of location IDs. This parameter may also be provided multiple times. |
+| `sourceId` | The ID of a single source. A single [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict source IDs to only those that match the pattern. |
+| `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) which will return the most recent aggregate datum for the given level, instead of the raw datum. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
+
+**Notes:**
+
+ * Supported `aggregation` values are limited to:
+   * `Hour`
+   * `Day`
+   * `Month`
+
+## Location datum most recent response
+
+The response will contain an array of datum objects, one for each matching source ID.
+All response objects have the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `locationId` | number | The location ID. |
+| `sourceId` | string | The source ID. |
+| `localDate` | string | The date of the datum, in a `YYYY-MM-dd` pattern in the node's local time zone. |
+| `localTime` | string | The time of the datum, in a `HH:mm` pattern in the node's local time zone. |
+| `tags` | array | An array of associated tag string values. |
+| _sample properties_ | varies | The [general location datum samples](SolarIn-API#general-location-datum) `a`, `i`, and `s` objects will have their properties returned _directly on the response object_. |
+
+An example response looks like (notice the inline sample properties):
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "created": "2021-10-19 00:00:00Z",
+      "locationId": 11536828,
+      "sourceId": "Yr",
+      "localDate": "2021-10-19",
+      "localTime": "13:00:00",
+      "atm": 101750,
+      "rain": 0,
+      "temp": 15,
+      "wdir": 321,
+      "wspeed": 9.4,
+      "sky": "Partly cloudy",
+      "validTo": "2021-10-19T01:00:00Z",
+      "symbolVar": "03d",
+      "tags": [
+        "forecast"
+      ]
+    }
+  ]
+}
+```
 
 
 # Location datum list
 
-This method returns location datum values, either raw data or aggregated if the
-`aggregation` parameter is provided. Location data is not node-specific, so it
-can be shared across any number of nodes. The structure is similar to the [datum
-list](#datum-list) API, with a _location ID_ property associated with each datum
-instead of a _node ID_.
+This method returns location datum values, either raw data or aggregated if the `aggregation`
+parameter is provided. Location data is not node-specific, so it can be shared across any number of
+nodes. The structure is similar to the [datum list](#datum-list) API, with a _location ID_ property
+associated with each datum instead of a _node ID_.
 
-This method supports [paged query
-parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition,
-each datum type supports filtering and sorting the results based on the
-properties of the datum being queried.
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+In addition, each datum type supports filtering and sorting the results based on the properties of
+the datum being queried.
 
-## Location datum list request common parameters
-
-<table>
-	<tr>
-		<th>GET</th>
-		<td><code>/api/v1/{pub,sec}/location/datum/list</code></td>
-	</tr>
-	<tr>
-		<th><code>locationId</code></th>
-		<td>The ID of the location to return data for. You can look up available IDs via <a href="#weather-location-lookup"</td>
-	</tr>
-	<tr>
-		<th><code>startDate</code></th>
-		<td>An <b>inclusive</b> starting date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>endDate</code></th>
-		<td>An <b>exclusive</b> ending date to use in the query, in <code>YYYY-MM-dd</code> or <code>YYYY-MM-ddTHH:mm</code> patterns. The date must be provided in the UTC time zone.</td>
-	</tr>
-	<tr>
-		<th><code>aggregation</code></th>
-		<td>An optional <a href="SolarQuery-API-enumerated-types#aggregation-types">aggregation type</a>. Not all types are supported for all data types.
-		    If not provided, then non-aggregated data will be returned.</td>
-	</tr>
-</table>
-
-## Location datum list request sort parameters
+| GET | `/solarquery/api/v1/{pub,sec}/location/datum/list` |
+| :-- | :-- |
+| `locationId` | The ID of a single location. The ID of the location to return data for. You can look up available IDs via [Location lookup](#location-lookup). |
+| `locationIds` | A comma-delimited list of location IDs. This parameter may also be provided multiple times. |
+| `sourceId` | The ID of a single source. A single [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict source IDs to only those that match the pattern. |
+| `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note the `*Minute` types enforce a maximum date range of **5 weeks**. |
 
 Location datum queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
@@ -675,33 +663,27 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
  * `location.stateOrProvince`
  * `location.postalCode`
 
-### Location datum list response object
+**Notes:**
 
-The following additional properties will be returned:
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
+   providing `localStartDate` and `endDate` parameters is not supported.
 
-<table>
-	<tr>
-		<th>localDate</th>
-		<td>string</td>
-		<td>The date of the datum, in a <code>YYYY-MM-dd</code> pattern in the node's local time zone.</td>
-	</tr>
-	<tr>
-		<th>localTime</th>
-		<td>string</td>
-		<td>The time of the datum, in a <code>HH:mm</code> pattern in the node's local time zone.</td>
-	</tr>
-	<tr>
-		<th><i>samples</i></th>
-		<td>varies</td>
-		<td>The general node datum <b>samples</b> <code>a</code>, <code>i</code>, and <code>s</code> objects will have their properties returned <i>directly
-		    on the response object</i>.</td>
-	</tr>
-	<tr>
-		<th>tags</th>
-		<td>array</td>
-		<td>An array of associated tag string values.</td>
-	</tr>
-</table>
+
+## Location datum list response
+
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) with the following
+properties returned for each result datum:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `locationId` | number | The location ID. |
+| `sourceId` | string | The source ID. |
+| `localDate` | string | The date of the datum, in a `YYYY-MM-dd` pattern in the node's local time zone. |
+| `localTime` | string | The time of the datum, in a `HH:mm` pattern in the node's local time zone. |
+| `tags` | array | An array of associated tag string values. |
+| _sample properties_ | varies | The [general location datum samples](SolarIn-API#general-location-datum) `a`, `i`, and `s` objects will have their properties returned _directly on the response object_. |
 
 An example response object looks like this:
 
@@ -717,56 +699,6 @@ An example response object looks like this:
 	"moonrise": "00:02",
 	"moonset": "13:18",
 	"sky": "Partly cloudy"
-}
-```
-
-### Location datum list example day location response
-
-```json
-{
-    "success": true,
-    "data": {
-        "results": [{
-            "created": "2016-05-29 12:00:00.000Z",
-            "locationId": 11536819,
-            "sourceId": "NZ MetService Day",
-            "localDate": "2016-05-30",
-            "localTime": "00:00",
-            "sunrise": "07:33",
-            "sunset": "17:04",
-            "moonrise": "00:02",
-            "moonset": "13:18",
-            "sky": "Partly cloudy"
-        }],
-        "totalResults": 133,
-        "startingOffset": 0,
-        "returnedResultCount": 1
-    }
-}
-```
-
-### Location datum list example weather location response
-
-```json
-{
-    "success": true,
-    "data": {
-        "results": [{
-            "created": "2016-05-29 00:30:00.000Z",
-            "locationId": 11536819,
-            "sourceId": "NZ MetService",
-            "localDate": "2016-05-29",
-            "localTime": "12:30",
-            "temp": 15,
-            "humidity": 64,
-            "atm": 99400,
-            "sky": "Partly cloudy"
-        },
-        ],
-        "totalResults": 1,
-        "startingOffset": 0,
-        "returnedResultCount": 1
-    }
 }
 ```
 
@@ -878,6 +810,153 @@ This endpoint returns the location datum metadata for a specific location and so
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `location/datum/meta/123?sourceId=Foo`. |
 
 
+## Add location datum metadata
+
+This endpoint allows updating existing location datum metadata by adding new values (or replacing
+existing values). The request body should be a metadata document with values you want to merge into
+any existing values. If no metadata exists, it will be created.
+
+| POST | `/solarquery/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to update metadata for. |
+| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+## Store location datum metadata
+
+This endpoint allows storing complete node datum metadata documents, replacing any existing metadata
+for the given node and source ID. The request body should be the complete metadata document to
+store.
+
+| PUT | `/solarquery/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to store metadata for. |
+| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+## Delete location datum metadata
+
+This endpoint allows deleting entire node datum metadata documents.
+
+| DELETE | `/solarquery/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to delete metadata for. |
+| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+# Location reportable interval
+
+This method returns information about the span of time data is available for a particular location.
+
+| GET | `/solarquery/api/v1/{pub,sec}/location/datum/interval` |
+| :-- | :--- |
+| `locationId` | The node ID to get the interval for. |
+| `sourceId` | An optional source ID value to limit the result to. If not provided the returned interval represents all available location data. |
+
+## Location reportable interval response
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `timeZone` | string | The time zone the node is in. |
+| `endDate` | string | The ending date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `endDateMillis` | number | The ending date of the time span, as the number of milliseconds since the epoch, in GMT. |
+| `startDate` | string | The starting date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `startDateMillis` | number | The starting date of the time span, as the number of milliseconds since the epoch, in GMT. |
+| `yearCount` | number | The number of years represented by the time span. |
+| `monthCount` | number | The number of months represented by the time span. |
+| `dayCount` | number | The number of days represented by the time span. |
+
+An example response looks like:
+
+```json
+{
+    "success": true,
+    "data": {
+        "timeZone": "Pacific/Auckland",
+        "endDate": "2013-09-22 16:39",
+        "startDate": "2009-07-27 16:25",
+        "yearCount": 5,
+        "monthCount": 51,
+        "dayCount": 1519,
+        "endDateMillis": 1379824746781,
+        "startDateMillis": 1248668709972
+    }
+}
+```
+
+
+# Location reportable sources
+
+This method returns the available *source ID* values for a given location, or all *source ID* values matching
+a [location datum metadata](#location-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
+
+| GET | `/solarquery/api/v1/{pub,sec}/location/datum/sources` |
+| :-- | :--- |
+| `locationId` | The location ID to get the sources for. |
+| `locationIds` | A comma-delimited list of location IDs, or multiple parameters, to get the sources for. |
+| `sourceId` | An _optional_ [source ID wildcard](SolarNet-API-global-objects#wildcard-patterns) pattern to limit the results to. This pattern restricts the resulting source IDs to only those that match the pattern. |
+| `startDate` | An _optional_ start date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone. |
+| `endDate` | An _optional_ end date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the most recently available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone. |
+
+
+## Location reportable sources response
+
+The response returns an array of strings, each value representing a single source ID. The results
+are not returned in any particular order. An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    "Main2",
+    "Main1",
+    "Main"
+  ]
+}
+```
+
+A **wildcard** pattern can be used to search for source IDs matching a [wildcard
+pattern](SolarNet-API-global-objects#wildcard-patterns). For example a URL like this would
+restrict the results to just those starting with `/power`:
+
+```
+/api/v1/pub/location/datum/sources?locationId=123&sourceId=/power/**
+```
+
+which might return results like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    "/power/switch/1",
+    "/power/switch/2",
+    "/power/switch/3",
+    "/power/switch/grid"
+  ]
+}
+```
+
+while
+
+```
+/api/v1/pub/location/datum/sources?locationId=123&sourceId=/power/switch/%3F
+```
+
+might only return results like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    "/power/switch/1",
+    "/power/switch/2",
+    "/power/switch/3"
+  ]
+}
+```
+
+
 # Node datum metadata
 
 Node datum [metadata](SolarNet-API-global-objects#metadata) is metadata associated with a
@@ -976,7 +1055,7 @@ This endpoint allows updating existing node datum metadata by adding new values
 with values you want to merge into any existing values. If no metadata exists,
 it will be created.
 
-| POST | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| POST | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to update metadata for. |
 | `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -988,7 +1067,7 @@ This endpoint allows storing complete node datum metadata documents, replacing
 any existing metadata for the given node and source ID. The request body should
 be the complete metadata document to store.
 
-| PUT | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| PUT | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to store metadata for. |
 | `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -998,7 +1077,7 @@ be the complete metadata document to store.
 
 This endpoint allows deleting entire node datum metadata documents.
 
-| DELETE | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
+| DELETE | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to delete metadata for. |
 | `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
@@ -1222,7 +1301,7 @@ policy](SolarNet-API-global-objects#security-policy) specified.
 
 This endpoint returns a single user metadata.
 
-| GET | `/solarquery/api/v1/{pub,sec}/users/meta/{userId}` |
+| GET | `/solarquery/api/v1/sec/users/meta/{userId}` |
 | :-- | :--- |
 | `userId` | The user ID to get metadata for. If not provided, then the user ID of the owner of the authenticated token is assumed. |
 
