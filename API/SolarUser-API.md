@@ -522,7 +522,7 @@ An example response looks like this:
   "success": true,
   "data": {
     "streamId": "5add151c-9bc5-4b18-951f-24d49a2e90bd"
-    "kind": "Node",
+    "kind": "n",
     "objectId": 123,
     "sourceId": "/foo/bar",
   }
