@@ -30,10 +30,17 @@ tokens.
 | `POST`   | [`/nodes/meta`](#node-metadata-add) | Add metadata to a node. |
 | `PUT`    | [`/nodes/meta`](#node-metadata-store) | Store metadata on a node. |
 | `DELETE` | [`/nodes/meta`](#node-metadata-delete) | Remove metadata from a node. |
+| `GET`    | [`/user/auth-tokens`](#security-token-list) | List security tokens. | 
+| `DELETE` | [`/user/auth-tokens`](#security-token-delete) | Delete a security token. | 
+| `POST`   | [`/user/auth-tokens/generate/{type}`](#security-token-add) | Create a new security token. |
+| `PATCH`  | [`/user/auth-tokens/policy`](#security-token-policy-add) | Add new policy elements to a security token. |
+| `PUT`    | [`/user/auth-tokens/policy`](#security-token-policy-store) | Save a policy on a security token. |
+| `POST`   | [`/user/auth-tokens/status`](#security-token-update-status) | Update the status of a security token. |
 | `GET`    | [`/users/meta`](#user-metadata-view) | Get metadata for the active user. |
 | `POST`   | [`/users/meta`](#user-metadata-add) | Add metadata to the active user. |
 | `PUT`    | [`/users/meta`](#user-metadata-store) | Store metadata on the active user. |
 | `DELETE` | [`/users/meta`](#user-metadata-delete) | Remove metadata from the active user. |
+| `GET`    | [`/whoami`](#authentication-check) | Verify authentication. |
 
 
 # Associate node
@@ -1065,3 +1072,211 @@ This endpoint allows deleting the entire user metadata document for the active u
 | DELETE | `/solaruser/api/v1/sec/users/meta` |
 | :-- | :--- |
 
+
+# Authentication check
+
+Check who the caller is. This is a convenient way to verify the credentials of a user.
+
+| GET | `/solaruser/api/v1/sec/whoami` |
+| :-- | :--- |
+
+## Authentication check response
+
+| Property           | Type   | Description |
+|:-------------------|:-------|:------------|
+| `token`            | string | The security token authorized on the request. |
+| `tokenType`        | string | Either `ReadNodeData` or `User`. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "token": "abcdefghijklmnop",
+    "tokenType": "User"
+  }
+}
+```
+
+# Security tokens
+
+The following endpoints support managing account security tokens.
+
+## Security token list
+
+This method returns a list of all available security tokens in the current account.
+
+| GET | `/solaruser/api/v1/sec/user/auth-tokens` |
+| :-- | :--- |
+
+### Security token list response
+
+The response contains a list of security token detail objects. Each object contains the following
+properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `id`      | string  | The security token ID. |
+| `created` | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `userId`  | number  | The user ID that owns the token. |
+| `status`  | string  | Either `Active` or `Disabled`. |
+| `type`    | string  | The token type. Either `ReadNodeData` or `User`. |
+| `expired` | boolean | `true` if the token has expired. |
+| `policy`  | object  | A [security policy](SolarNet-API-global-objects#security-policy). |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "abcdefghijklmnop0001",
+      "created": "2017-06-19 03:09:01.716Z",
+      "userId": 1,
+      "status": "Active",
+      "type": "User",
+      "expired": false
+    },
+    {
+      "id": "abcdefghijklmnop0002",
+      "created": "2018-04-15 08:29:51.625Z",
+      "userId": 1,
+      "status": "Active",
+      "type": "ReadNodeData",
+      "policy": {
+        "nodeIds": [
+          123
+        ],
+        "sourceIds": [
+          "/power/switch/2",
+          "/power/switch/3"
+        ],
+        "nodeMetadataPaths": [
+          "/pm/**"
+        ],
+        "userMetadataPaths": [
+          "/pm/**"
+        ]
+      },
+      "expired": false
+    }
+  ]
+}
+```
+
+## Security token add
+
+This method generates a new security token.
+
+| POST | `/solaruser/api/v1/sec/user/auth-tokens/generate/{type}` |
+|:----|:----|
+| `type` | The token type, either `ReadNodeData` or `User`. |
+
+
+### Security token add response
+
+The response contains a the new security token detail object, **including the generated secret value**.
+The secret value will not be returned from any SolarNetwork API after this point, so it should be
+saved in a safe place. The token object will contain the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `id`      | string  | The security token ID. |
+| `authSecret` | string | The security token secret. :warning: You must store this in a safe place, it cannot be retrieved after this point. |
+| `created` | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `userId`  | number  | The user ID that owns the token. |
+| `status`  | string  | Either `Active` or `Disabled`. |
+| `type`    | string  | The token type requested. |
+| `expired` | boolean | Will start off as `false`. |
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "abcdefghijklmnop0001",
+    "created": "2022-03-16 21:04:48.218599Z",
+    "userId": 147,
+    "authSecret": "abcdefghijklmnopqrstuvwxyz",
+    "status": "Active",
+    "type": "ReadNodeData",
+    "expired": false
+  }
+}
+```
+
+## Security token update status
+
+This method allows you to change the status of a specific token.
+
+| POST | `/solaruser/api/v1/sec/user/auth-tokens/status` |
+|:----|:----|
+| `tokenId` | The token to update the status for. |
+| `status` | The desired status, either `Active` or `Disabled`. |
+
+The response will indicate success, for example:
+
+```json
+{
+  "success": true
+}
+```
+
+## Security token delete
+
+This method allows you to change the status of a specific token.
+
+| DELETE | `/solaruser/api/v1/sec/user/auth-tokens` |
+|:----|:----|
+| `tokenId` | The token to remove. |
+
+The response will indicate success, for example:
+
+```json
+{
+  "success": true
+}
+```
+
+## Security token policy add
+
+This method allows you to add elements to a token's security policy. The posted policy values are
+**merged** into any existing policy. For example, any node IDs in the request policy will be
+**added** to any node IDs already in the token's policy.
+
+| PATCH | `/solaruser/api/v1/sec/user/auth-tokens/policy` |
+|:----|:----|
+| `tokenId` | The token to add policy to. |
+
+The request body must be a [security policy](SolarNet-API-global-objects#security-policy) JSON
+object, for example:
+
+```json
+{
+  "nodeIds": [1, 2, 3],
+  "sourceIds": ["/foo", "/bar"]
+}
+```
+
+The response will be the final token detail object with the final merged policy values.
+
+## Security token policy store
+
+This method sets a token's security policy, replacing any existing policy with the given policy.
+
+| PUT | `/solaruser/api/v1/sec/user/auth-tokens/policy` |
+|:----|:----|
+| `tokenId` | The token to set the policy for. |
+
+The request body must be a [security policy](SolarNet-API-global-objects#security-policy) JSON
+object, for example:
+
+```json
+{
+  "nodeIds": [1, 2, 3],
+  "sourceIds": ["/foo", "/bar"]
+}
+```
+
+The response will be the final token detail object with the given policy values.
