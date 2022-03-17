@@ -274,6 +274,10 @@ nodes.
 | `sourceId` | The ID of a single source. A single [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict source IDs to only those that match the pattern. |
 | `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) which will return the most recent aggregate datum for the given level, instead of the raw datum. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 
 **Notes:**
 
@@ -281,6 +285,8 @@ nodes.
    * `Hour`
    * `Day`
    * `Month`
+ * If date criteria are included, the results will be the most recent available within the date
+   range constraints.
 
 ## Most recent datum response
 
@@ -576,6 +582,10 @@ locations.
 | `sourceId` | The ID of a single source. A single [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict source IDs to only those that match the pattern. |
 | `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) which will return the most recent aggregate datum for the given level, instead of the raw datum. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 
 **Notes:**
 
@@ -583,6 +593,8 @@ locations.
    * `Hour`
    * `Day`
    * `Month`
+ * If date criteria are included, the results will be the most recent available within the date
+   range constraints.
 
 ## Location datum most recent response
 
