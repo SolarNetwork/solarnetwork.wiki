@@ -10,6 +10,7 @@
    * [SolarQuery global objects](SolarQuery-API-global-objects)
    * [SolarQuery caching proxy](SolarQuery-Caching-Proxy)
  * [SolarUser API](SolarUser-API)
+   * [SolarUser datum expire API](SolarUser-Datum-Expire-API)
    * [SolarUser datum export API](SolarUser-Datum-Export-API)
    * [SolarUser datum import API](SolarUser-Datum-Import-API)
    * [SolarUser event hook API](SolarUser-Event-Hook-API)
