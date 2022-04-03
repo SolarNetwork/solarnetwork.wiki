@@ -65,6 +65,114 @@ thus defines the title for that setting via `headerRowCount.key` _(Skip Rows)_ a
 via `headerRowCount.desc` _(The number of rows to skip. …)_.
 
 
+# Input formats
+
+The following input data formats are supported; each input format has a unique service ID that is
+referenced in various endpoints, such as the [Import Task Submit](#import-task-submit) endpoint.
+
+| Format | Description |
+|:-------|:------------|
+| [CSV - Basic](#csv---basic-input-format) | CSV format with JSON-encoded columns for datum properties. |
+| [CSV - Simple](#csv---simple-input-format) | CSV format with simple property value columns. |
+
+## CSV - Basic input format
+
+| ID | `net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService` |
+| :-- | :--- |
+
+The CSV input format encodes each datum as a CSV row, with datum properties as 4 columns of JSON
+encoded objects for each supported property classification (instantaneous, accumulating, status, and
+tag). A header row is optional in this format. It supports the following settings:
+
+| Setting            | Type    | Default | Description |
+| :---               | :---    | :---    | :---        |
+| `headerRowCount`   | integer | `1` | The number of header lines to skip in the import data. |
+| `nodeIdColumn`     | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
+| `sourceIdColumn`   | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
+| `dateColumnsValue` | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
+| `dateFormat`       | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
+| `instantaneousDataColumn` | integer | `4` | The CSV column number that contains the instantaneous property values, as JSON objects. |
+| `accumulatingDataColumn`  | integer | `5` | The CSV column number that contains the accumulating property values, as JSON objects. |
+| `statusDataColumn`        | integer | `6` | The CSV column number that contains the status property values, as JSON objects. |
+| `tagDataColumn`           | integer | `7` | The CSV column number that contains the tags, as comma-delimited strings. |
+
+Example input looks like this:
+
+```csv
+nodeId,sourceId,created,i,a
+123,/S01/TEST,2013-01-21 07:25:00,"{""irradiance"":0.000}","{""wattHours"":0.000}"
+123,/S01/TEST,2013-01-21 07:30:00,"{""irradiance"":9.000}","{""wattHours"":10.100}"
+123,/S01/TEST,2013-01-21 07:35:00,"{""irradiance"":12.336}","{""wattHours"":15.020}"
+123,/S01/TEST,2013-01-21 07:40:00,"{""irradiance"":15.660}","{""wattHours"":19.325}"
+123,/S01/TEST,2013-01-21 07:45:00,"{""irradiance"":18.996}","{""wattHours"":25.923}"
+```
+
+> :warning: **Note** that the JSON column values must correctly escape the quotes _within_ the JSON
+> values by replacing each quote character with two quote characters.
+
+
+It is not a problem if a specified column does not actually exist in the imported data. The example
+shown above does not contain status or tag columns, even though those settings default to columns
+`6` and `7`, respectively. Missing columns will simply be ignored during the import process.
+Additionally, empty column values are allowed except for the node ID, source ID, and date columns.
+
+## CSV - Simple input format
+
+| ID | `net.solarnetwork.central.datum.imp.standard.SimpleCsvDatumImportInputFormatService` |
+| :-- | :--- |
+
+The CSV input format encodes each datum as a CSV row, with datum properties as individual columns.
+**A header row is required** as the datum property names are defined there. It supports the
+following settings:
+
+| Setting            | Type    | Default | Description |
+| :---               | :---    | :---    | :---        |
+| `headerRowCount`   | integer | `1` | The number of header lines to skip in the import data. At least one header row is required, and the **first** header row must define the datum property names. |
+| `nodeIdColumn`     | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
+| `sourceIdColumn`   | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
+| `dateColumnsValue` | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
+| `dateFormat`       | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
+| `instantaneousDataColumns` | string |  | The [CSV columns reference](#csv-columns-reference) for the **instantaneous** property values. |
+| `accumulatingDataColumns`  | string |  | The [CSV columns reference](#csv-columns-reference) for the **accumulating** property values. |
+| `statusDataColumns`        | string |  | The [CSV columns reference](#csv-columns-reference) for the **status** property values. |
+| `tagDataColumns`           | string |  | The [CSV columns reference](#csv-columns-reference) for the **tag** values. Tag values may be specified individually or as a comma-delimited list. |
+
+Example input looks like this:
+
+```csv
+node,source,date,irradiance,wattHours
+123,/S01/TEST,2013-01-21 07:25:00,0.000,0.000
+123,/S01/TEST,2013-01-21 07:30:00,9.000,10.100
+123,/S01/TEST,2013-01-21 07:35:00,12.336,15.020
+123,/S01/TEST,2013-01-21 07:40:00,15.660,19.325
+123,/S01/TEST,2013-01-21 07:45:00,18.996,25.923
+```
+
+It is not a problem if a specified column does not actually exist in the imported data. The example
+shown above does not contain status or tag columns. Missing columns will simply be ignored during
+the import process. Additionally, empty column values are allowed except for the node ID, source ID,
+and date columns.
+
+### CSV columns reference
+
+A CSV columns reference is a comma-delimited list of  column numbers, or letters, with optional ranges
+separated by a dash character. Numbers start at `1` and letters start at `A`, following the common
+spreadsheet method of adding additional letters as needed to reach columns higher than 26.
+
+Here are some examples:
+
+| Reference | Description |
+|:----------|:------------|
+| `4`        | The forth column. |
+| `4,5,6,10` | Four columns including 4, 5, 6, and 10. |
+| `4-6,10`   | Same as previous, using a range: four columns including 4, 5, 6, and 10. |
+| `D`        | The forth column. |
+| `D,E,F,J`  | Four columns including 4, 5, 6, and 10. |
+| `D-F,J`    | Same as previous, using a range: four columns including 4, 5, 6, and 10. |
+| `AA-AC,AG` | Four columns including 27, 28, 29, and 33. |
+| `4,E-F,10` | Four columns including 4, 5, 6, and 10. |
+
+
 # Import task submit
 
 Submit an import task configuration for asynchronous execution. Once submitted, the import task
@@ -463,44 +571,3 @@ An example response looks like:
   ]
 }
 ```
-
-## CSV input format
-
-| ID | `net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService` |
-| :-- | :--- |
-
-The CSV input format encodes each datum as a CSV row, with datum properties as columns. It supports
-the following settings:
-
-| Setting            | Type    | Default | Description |
-| :---               | :---    | :---    | :---        |
-| `headerRowCount`   | integer | `1` | The number of header lines to skip in the import data. |
-| `nodeIdColumn`     | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
-| `sourceIdColumn`   | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
-| `dateColumnsValue` | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
-| `dateFormat`       | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
-| `instantaneousDataColumn` | integer | `4` | The CSV column number that contains the instantaneous property values, as JSON objects. |
-| `accumulatingDataColumn`  | integer | `5` | The CSV column number that contains the accumulating property values, as JSON objects. |
-| `statusDataColumn`        | integer | `6` | The CSV column number that contains the status property values, as JSON objects. |
-| `tagDataColumn`           | integer | `7` | The CSV column number that contains the tags, as comma-delimited strings. |
-
-Example input looks like this:
-
-```csv
-nodeId,sourceId,created,i,a
-123,/S01/TEST,01/01/2013 07:25:00,"{""irradiance"":0.000}","{""wattHours"":0.000}"
-123,/S01/TEST,01/01/2013 07:30:00,"{""irradiance"":9.000}","{""wattHours"":10.100}"
-123,/S01/TEST,01/01/2013 07:35:00,"{""irradiance"":12.336}","{""wattHours"":15.020}"
-123,/S01/TEST,01/01/2013 07:40:00,"{""irradiance"":15.660}","{""wattHours"":19.325}"
-123,/S01/TEST,01/01/2013 07:45:00,"{""irradiance"":18.996}","{""wattHours"":25.923}"
-```
-
-> :warning: **Note** that the JSON column values must correctly escape the quotes _within_ the JSON
-> values by replacing each quote character with two quote characters.
-
-
-It is not a problem if a specified column does not actually exist in the imported data. The example
-shown above does not contain status or tag columns, even though those settings default to columns
-`6` and `7`, respectively. Missing columns will simply be ignored during the import process.
-Additionally, empty column values are allowed except for the node ID, source ID, and date columns.
-
