@@ -84,17 +84,16 @@ The CSV input format encodes each datum as a CSV row, with datum properties as 4
 encoded objects for each supported property classification (instantaneous, accumulating, status, and
 tag). A header row is optional in this format. It supports the following settings:
 
-| Setting            | Type    | Default | Description |
-| :---               | :---    | :---    | :---        |
-| `headerRowCount`   | integer | `1` | The number of header lines to skip in the import data. |
-| `nodeIdColumn`     | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
-| `sourceIdColumn`   | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
-| `dateColumnsValue` | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
-| `dateFormat`       | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
-| `instantaneousDataColumn` | integer | `4` | The CSV column number that contains the instantaneous property values, as JSON objects. |
-| `accumulatingDataColumn`  | integer | `5` | The CSV column number that contains the accumulating property values, as JSON objects. |
-| `statusDataColumn`        | integer | `6` | The CSV column number that contains the status property values, as JSON objects. |
-| `tagDataColumn`           | integer | `7` | The CSV column number that contains the tags, as comma-delimited strings. |
+| Setting                    | Type    | Default | Description |
+| :---                       | :---    | :---    | :---        |
+| `headerRowCount`           | integer | `1` | The number of header lines to skip in the import data. At least one header row is required, and the **first** header row must define the datum property names. |
+| `nodeIdColumn`             | string  | `1` | The CSV column number or name that contains the node ID values, starting from 1 or A. |
+| `sourceIdColumn`           | string  | `2` | The CSV column number or name that contains the source ID values, starting from 1 or A. |
+| `dateColumnsValue`         | string  | `3` | A [CSV columns reference](#csv-columns-reference) for the datum date and time. When multiple columns are configured, all column values are concatenated with a space to form the timestamp to be parsed using the configured date format. |
+| `instantaneousDataColumn`  | string  | `4` | The CSV column number or name, starting from 1 or A, that contains the instantaneous property values, as a JSON objects |
+| `accumulatingDataColumn`   | string  | `5` | The CSV column number or name, starting from 1 or A, that contains the accumulating property values, as a JSON objects |
+| `statusDataColumn`         | string  | `6` | The CSV column number or name, starting from 1 or A, that contains the status property values, as a JSON object. |
+| `tagDataColumn`            | string  | `7` | The CSV column number or name, starting from 1 or A, that contains the tags, as a comma-delimited string. |
 
 Example input looks like this:
 
@@ -125,17 +124,17 @@ The CSV input format encodes each datum as a CSV row, with datum properties as i
 **A header row is required** as the datum property names are defined there. It supports the
 following settings:
 
-| Setting            | Type    | Default | Description |
-| :---               | :---    | :---    | :---        |
-| `headerRowCount`   | integer | `1` | The number of header lines to skip in the import data. At least one header row is required, and the **first** header row must define the datum property names. |
-| `nodeIdColumn`     | integer | `1` | The CSV column number that contains the node ID values, starting from 1. |
-| `sourceIdColumn`   | integer | `2` | The CSV column number that contains the source ID values, starting from 1. |
-| `dateColumnsValue` | string  | `3` | A comma-delimited list of CSV column numbers that, combined, contain the datum date and time, starting from 1. |
-| `dateFormat`       | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
-| `instantaneousDataColumns` | string |  | The [CSV columns reference](#csv-columns-reference) for the **instantaneous** property values. |
-| `accumulatingDataColumns`  | string |  | The [CSV columns reference](#csv-columns-reference) for the **accumulating** property values. |
-| `statusDataColumns`        | string |  | The [CSV columns reference](#csv-columns-reference) for the **status** property values. |
-| `tagDataColumns`           | string |  | The [CSV columns reference](#csv-columns-reference) for the **tag** values. Tag values may be specified individually or as a comma-delimited list. |
+| Setting                    | Type    | Default | Description |
+| :---                       | :---    | :---    | :---        |
+| `headerRowCount`           | integer | `1` | The number of header lines to skip in the import data. At least one header row is required, and the **first** header row must define the datum property names. |
+| `nodeIdColumn`             | string  | `1` | The CSV column number or name that contains the node ID values, starting from 1 or A. |
+| `sourceIdColumn`           | string  | `2` | The CSV column number or name that contains the source ID values, starting from 1 or A. |
+| `dateColumnsValue`         | string  | `3` | A [CSV columns reference](#csv-columns-reference) for the datum date and time. When multiple columns are configured, all column values are concatenated with a space to form the timestamp to be parsed using the configured date format. |
+| `dateFormat`               | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
+| `instantaneousDataColumns` | string  |  | The [CSV columns reference](#csv-columns-reference) for the **instantaneous** property values. |
+| `accumulatingDataColumns`  | string  |  | The [CSV columns reference](#csv-columns-reference) for the **accumulating** property values. |
+| `statusDataColumns`        | string  |  | The [CSV columns reference](#csv-columns-reference) for the **status** property values. |
+| `tagDataColumns`           | string  |  | The [CSV columns reference](#csv-columns-reference) for the **tag** values. Tag values may be specified individually or as a comma-delimited list. |
 
 Example input looks like this:
 
