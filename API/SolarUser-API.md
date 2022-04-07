@@ -15,6 +15,9 @@ tokens.
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET`    | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-list) | List stale aggregate datum records. |
 | `POST`   | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-mark) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
+| `POST`   | [`/datum/meta/{nodeId}/{sourceId}`](#datum-metadata-add) | Add metadata to a node datum source. |
+| `PUT`    | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Store metadata for a node datum source. |
+| `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Delete metadata for a node datum source. |
 | `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node and source ID associations with datum stream metadata. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
@@ -22,6 +25,9 @@ tokens.
 | `GET`    | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
 | `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
 | `POST`   | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
+| `POST`   | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-add) | Add metadata to a location datum source. |
+| `PUT`    | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-store) | Store metadata for a location datum source. |
+| `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-delete) | Delete metadata for a location datum source. |
 | `GET`    | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
@@ -499,6 +505,45 @@ re-compute the aggregate data depends on the amount of data matching the given c
 the larger the date range or more node/source IDs provided, the longer it will take.
 
 
+# Datum metadata
+
+Datum metadata is metadata associated with a datum stream.
+
+## Datum metadata add
+
+This endpoint allows updating existing node datum metadata by adding new values
+(or replacing existing values). The request body should be a metadata document
+with values you want to merge into any existing values. If no metadata exists,
+it will be created.
+
+| POST | `/solaruser/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to update metadata for. |
+| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+## Datum metadata store
+
+This endpoint allows storing complete node datum metadata documents, replacing
+any existing metadata for the given node and source ID. The request body should
+be the complete metadata document to store.
+
+| PUT | `/solaruser/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to store metadata for. |
+| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+## Datum metadata delete
+
+This endpoint allows deleting entire node datum metadata documents.
+
+| DELETE | `/solaruser/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `nodeId` | The node ID to delete metadata for. |
+| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
 # Datum stream metadata update
 
 Use this method to change the node ID or source ID in a given [datum stream
@@ -535,6 +580,43 @@ An example response looks like this:
   }
 }
 ```
+
+# Location datum metadata
+
+Location datum metadata is metadata associated with a location datum stream.
+
+## Location datum metadata add
+
+This endpoint allows updating existing location datum metadata by adding new values (or replacing
+existing values). The request body should be a metadata document with values you want to merge into
+any existing values. If no metadata exists, it will be created.
+
+| POST | `/solaruser/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to update metadata for. |
+| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+## Location datum metadata store
+
+This endpoint allows storing complete node datum metadata documents, replacing any existing metadata
+for the given node and source ID. The request body should be the complete metadata document to
+store.
+
+| PUT | `/solaruser/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to store metadata for. |
+| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+
+
+## Location datum metadata delete
+
+This endpoint allows deleting entire node datum metadata documents.
+
+| DELETE | `/solaruser/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
+| :-- | :--- |
+| `locationId` | The location ID to delete metadata for. |
+| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
 # List nodes

@@ -28,9 +28,6 @@ associated **Accept** header values, are:
 | `GET` | [`/datum/list`](#datum-list) | Query raw or aggregate data by time, source, and node. |
 | `GET` | [`/datum/meta/{nodeId}`](#list-node-datum-metadata) | List metadata for all node datum sources. |
 | `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#get-node-datum-metadata) | Get metadata for a node datum source. |
-| `POST` | [`/datum/meta/{nodeId}/{sourceId}`](#add-node-datum-metadata) | Add metadata to a node datum source. |
-| `PUT` | [`/datum/meta/{nodeId}/{sourceId}`](#store-node-datum-metadata) | Store metadata for a node datum source. |
-| `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#delete-node-datum-metadata) | Delete metadata for a node datum source. |
 | `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
 | `GET` | [`/datum/reading`](#datum-reading) | Get data at specific dates or the difference between two dates. |
 | `GET` | [`/datum/stream/meta/node`](#datum-stream-metadata-list) | Find metadata for a node datum stream. |
@@ -40,9 +37,6 @@ associated **Accept** header values, are:
 | `GET` | [`/location/datum/meta`](#find-location-datum-metadata) | Find location datum metadata, or locations via metadata. |
 | `GET` | [`/location/datum/meta/{locationId}`](#list-location-datum-metadata) | Get all location datum metadata for a location. |
 | `GET` | [`/location/datum/meta/{locationId}/{sourceId}`](#get-location-datum-metadata) | Get location datum metadata for a location and source. |
-| `POST` | [`/location/datum/meta/{locationId}/{sourceId}`](#add-location-datum-metadata) | Add metadata to a location datum source. |
-| `PUT` | [`/location/datum/meta/{locationId}/{sourceId}`](#store-location-datum-metadata) | Store metadata for a location datum source. |
-| `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#delete-location-datum-metadata) | Delete metadata for a location datum source. |
 | `GET` | [`/location/datum/mostRecent`](#location-datum-most-recent) | Get the most recently posted location data by source. |
 | `GET` | [`/location/datum/interval`](#location-reportable-interval) | Get the available date range for location data sets. |
 | `GET` | [`/location/datum/sources`](#location-reportable-sources) | Get the available source IDs for a set of location IDs. |
@@ -822,40 +816,6 @@ This endpoint returns the location datum metadata for a specific location and so
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `location/datum/meta/123?sourceId=Foo`. |
 
 
-## Add location datum metadata
-
-This endpoint allows updating existing location datum metadata by adding new values (or replacing
-existing values). The request body should be a metadata document with values you want to merge into
-any existing values. If no metadata exists, it will be created.
-
-| POST | `/solarquery/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `locationId` | The location ID to update metadata for. |
-| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
-## Store location datum metadata
-
-This endpoint allows storing complete node datum metadata documents, replacing any existing metadata
-for the given node and source ID. The request body should be the complete metadata document to
-store.
-
-| PUT | `/solarquery/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `locationId` | The location ID to store metadata for. |
-| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
-## Delete location datum metadata
-
-This endpoint allows deleting entire node datum metadata documents.
-
-| DELETE | `/solarquery/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `locationId` | The location ID to delete metadata for. |
-| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
 # Location reportable interval
 
 This method returns information about the span of time data is available for a particular location.
@@ -1058,41 +1018,6 @@ This endpoint returns the node datum metadata for a specific node and source.
   },
 }
 ```
-
-
-## Add node datum metadata
-
-This endpoint allows updating existing node datum metadata by adding new values
-(or replacing existing values). The request body should be a metadata document
-with values you want to merge into any existing values. If no metadata exists,
-it will be created.
-
-| POST | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `nodeId` | The node ID to update metadata for. |
-| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
-## Store node datum metadata
-
-This endpoint allows storing complete node datum metadata documents, replacing
-any existing metadata for the given node and source ID. The request body should
-be the complete metadata document to store.
-
-| PUT | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `nodeId` | The node ID to store metadata for. |
-| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
-## Delete node datum metadata
-
-This endpoint allows deleting entire node datum metadata documents.
-
-| DELETE | `/solarquery/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `nodeId` | The node ID to delete metadata for. |
-| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
 # Datum stream metadata list
