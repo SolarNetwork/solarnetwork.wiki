@@ -407,7 +407,7 @@ individual hourly time slots, even for larger aggregates, and will ignore differ
 in data if the difference in time between two raw datum is too large. This endpoint
 will look for datum as close as possible to the requested dates, and then produce a result
 based on just those found datum. This is akin to taking a meter reading at the start
-and end of a billing cycle, where the change for the bill is the difference between the
+and end of a billing cycle, where the charge for the bill is the difference between the
 two readings. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info.
 
 This method will use any `Reset` type [datum auxiliary records](SolarNet-API-global-objects#datum-auxiliary)
