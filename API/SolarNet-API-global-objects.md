@@ -4,6 +4,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 
 | Object | Description |
 |:-------|:------------|
+| [General response](#general-response) | A general response structure used by most API methods. |
 | [Date parsing](#date-parsing) | How SolarNetwork parses date and time values in API requests. |
 | [Date formatting](#date-formatting) | How SolarNetwork formats date and time values in API responses. |
 | [Datum](#datum) | The fundamental time-stamped data structure collected by SolarNetwork. |
@@ -18,6 +19,17 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Security policy](#security-policy) | Rules and constraints for security tokens. |
 | [Wildcard patterns](#wildcard-patterns) | Wildcard syntax used in security policies and various queries. |
 | [Setting specifier](#setting-specifier) | API for UI metadata. |
+
+# General response
+
+Many SolarNet API methods return a general result object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `success` | boolean | Indicates if the request was processed successfully. |
+| `message` | string | An optional message, often used to convey an error message when `success` is `false`. |
+| `code`    | string | An optional error code included sometimes when `success` is `false`. |
+| `data`    | _any_ | The optional response data, specific to the API method. |
 
 # Date parsing
 
