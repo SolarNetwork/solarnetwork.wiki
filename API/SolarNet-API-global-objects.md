@@ -31,6 +31,16 @@ Many SolarNet API methods return a general result object with the following prop
 | `code`    | string | An optional error code included sometimes when `success` is `false`. |
 | `data`    | _any_ | The optional response data, specific to the API method. |
 
+
+A trivial example response looks like this, in JSON:
+
+```json
+{
+  "success" : true,
+  "data": {}
+}
+```
+
 # Date parsing
 
 When parsing dates in API requests, times, and timestamps (date + time) in SolarNetwork API
