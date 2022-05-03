@@ -57,7 +57,7 @@ keys:
 ## Datum stream datum list response
 
 The response contains a [general response object](SolarNet-API-global-objects#general-response) with
-a `data` object containing the following properties:
+the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
@@ -69,6 +69,7 @@ for more detailed information):
 
 ```json
 {
+  "success" : true,
   "meta": [
     {
       "streamId": "7714f762-2361-4ec2-98ab-7e96807b32a6",
