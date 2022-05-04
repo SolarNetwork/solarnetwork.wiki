@@ -114,11 +114,11 @@ for more detailed information):
 
 ## Datum stream datum data
 
-Each datum that matches the request criteria is represented as an array with 
+Each datum that matches the request criteria is represented as an array with the following items:
 
  * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
    associated with this datum. The metadata defines the property names and their order within 
-   the datum array, as well as the node/location/source/stream IDs associated with the datum stream
+   the datum array, as well as the node/location/source/stream IDs associated with the datum stream.
  * Datum timestamp
  * Instantaneous datum properties, as individual array elements
  * Accumulating datum properties, as individual array elements
