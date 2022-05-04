@@ -22,7 +22,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 
 # General response
 
-Many SolarNet API methods return a general result object with the following properties:
+Many SolarNet API methods return a general result object with the following standard properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
@@ -31,8 +31,8 @@ Many SolarNet API methods return a general result object with the following prop
 | `code`    | string | An optional error code included sometimes when `success` is `false`. |
 | `data`    | _any_ | The optional response data, specific to the API method. |
 
-
-A trivial example response looks like this, in JSON:
+Note that additionally properties might be provided by specific API methods. A trivial example
+response looks like this, in JSON:
 
 ```json
 {

@@ -1,5 +1,6 @@
 The SolarQuery Stream API provides methods to query the data collected by SolarNodes, in an 
-efficient datum stream format.
+efficient datum stream format. The methods in this API do not limit the number of returned results
+by default, so your client must be prepared to handle potentially large results.
 
 # Response formats
 
@@ -21,7 +22,8 @@ In addition the responses can be compressed with the `gzip` compressor by adding
 
 # Datum stream datum list
 
-This method returns datum stream values, either raw data or aggregated if the `aggregation` parameter is provided.
+This method returns datum stream values, either raw data or aggregated if the `aggregation`
+parameter is provided.
 
 | GET | `/solarquery/api/v1/sec/datum/stream/datum` |
 | :-- | :-- |
@@ -158,4 +160,167 @@ The elements of the array represent:
 
 # Datum stream reading list
 
-TODO
+This method returns datum stream reading values, either raw data or aggregated if the `aggregation`
+parameter is provided.
+
+| GET | `/solarquery/api/v1/sec/datum/stream/reading` |
+| :-- | :-- |
+| `readingType` | The type of reading to perform. See [Datum reading types](SolarQuery-API-enumerated-types#datum-reading-types) for possible values. |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If provided, then individual aggregate results covering the time range between the start/end dates will be returned, instead of just one result for the overall range. Only `Hour`, `Day`, and `Month` values are supported. Only the `Difference` reading type is supported. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
+| `nodeId` | The ID of a single node. |
+| `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `streamId` | The ID of a single stream to restrict the results to. |
+| `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `tolerance` | An optional time duration to restrict how far in time the query is allowed to look for matching raw datum. This duration is applied to both the start and end dates. The syntax is [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) and defaults to `P1M` (one month). Generally the shorter the duration, the faster the query can execute. |
+
+**Notes:**
+
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For
+   example, providing `localStartDate` and `endDate` parameters is not supported.
+ * When `aggregation` is provided, results for the specified aggregation are returned. For example,
+   if the date range is specified as `2000-01-01` to `2001-01-01` and `Month` aggregation is used,
+   12 results will be returned _per node and source combination_, one for each month. Each month's
+   results shows the reading values for just that month.
+ * If no datum exists before a given start date, either because there simply isn't any
+   data or there isn't any data within the `tolerance` range of the start date, the queries will
+   include the first available datum _within_ the given start/end dates. This can happen if datum are
+   posted infrequently or at the very start of a datum stream, for example when querying for datum in
+   the month the stream started and the stream starts in the middle of the month.
+
+## Datum stream reading list response
+
+The response contains a [general response object](SolarNet-API-global-objects#general-response) with
+the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `meta`   | object | An array of [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata), one element for every stream returned in the result data. |
+| `data`   | array  | An array of either [datum stream data](#datum-stream-datum-data) **or** [datum stream reading data](#datum-stream-reading-data) arrays for each datum matching the request criteria. |
+
+The `CalculatedAt` reading type will return [datum stream data](#datum-stream-datum-data) data while
+all other types will return [datum stream reading data](#datum-stream-reading-data).
+
+An example response object looks like this (see [datum stream reading data](#datum-stream-reading-data)
+for more detailed information):
+
+```json
+{
+  "success": true,
+  "meta": [
+    {
+      "streamId": "5514f762-2361-4ec2-98ab-7e96807b3255",
+      "zone": "America/New_York",
+      "kind": "n",
+      "objectId": 123,
+      "sourceId": "/pyrometer/1",
+      "i": [
+        "irradiance",
+        "temperature"
+      ],
+      "a": [
+        "irradianceHours"
+      ]
+    }
+  ],
+  "data": [
+    [
+      0,
+      [
+        1650945600000,
+        1651032000000
+      ],
+      [
+        3.6,
+        2,
+        0,
+        7.2
+      ],
+      [
+        19.1,
+        2,
+        18.1,
+        20.1
+      ],
+      [
+        1.422802,
+        1138.446687,
+        1139.869489
+      ]
+    ]
+  ]
+}
+```
+
+## Datum stream reading data
+
+Each datum that matches the request criteria is represented as an array with 
+
+ * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
+   associated with this datum. The metadata defines the property names and their order within 
+   the datum array, as well as the node/location/source/stream IDs associated with the datum stream
+ * A 2-element array with the reading start and end timestamps, as millisecond epoch numbers
+ * Instantaneous datum properties, each as 4-element arrays representing the average value,
+   count of values, minimum value, and maximum value.
+ * Accumulating datum properties, each as 3-element arrays representing the difference between the
+   ending and starting values, the starting value, and the ending value
+ 
+**Note** only the `CalculatedAt` reading type returns instantaneous values; all other types will
+return `null` values for the instantaneous properties.
+   
+More formally, the datum reading data array structure looks like this:
+
+| Index | Type | Description |
+|:------|:-----|:------------|
+| 0     | integer | The 0-based index in the `meta` array of the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) associated with this datum. |
+| 1     | array&lt;integer&gt;   | 2-element array representing the start and end reading timestamps, in millisecond epoch format. :warning: **Note** for aggregate results the end timestamp will be `null`, as the value is implied as the start timestamp plus the requested `aggregation` period. |
+| 2..x                          | array&lt;decimal&gt; | The instantaneous datum property values, each as a 4-element array representing the average value, count of values, minimum value, and maximum value, ordered by the `meta.i` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). :warning: **Note** that not all queries returns instantaneous values; if they are not supported the results will have `null` instead of a 4-element array. |
+| (2+`iLen`)..`x`               | array&lt;decimal&gt; | The accumulating datum property values, each as a 3-element array representing the difference between the ending and starting values, the starting value, and the ending value, ordered by the `meta.a` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
+
+The `iLen` variable represents the number of instantaneous datum properties included in the metadata
+associated with the datum. `null` will be inserted for any property defined in the metadata that the
+datum does not have, or for reading types that do not support instantaneous properties.
+
+Take the example datum data array shown previously:
+
+```json
+[
+      0,
+      [
+        1650945600000,
+        1651032000000
+      ],
+      [
+        3.6,
+        2,
+        0,
+        7.2
+      ],
+      [
+        19.1,
+        2,
+        18.1,
+        20.1
+      ],
+      [
+        1.422802,
+        1138.446687,
+        1139.869489
+      ]
+]
+```
+
+The elements of the array represent:
+
+| Index | Value | Description |
+|:------|:------|:------------|
+| 0     | `0`   | the first [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) returned in the `meta` array, i.e. stream `5514f762-2361-4ec2-98ab-7e96807b3255` |
+| 1     | `[1650945600000,1651032000000]` | the start/end timestamps in millisecond epoch form, i.e. midnight Saturday, Tuesday April 26, 2022 - Wednesday April 27, 2022  in the `America/New_York` time zone given in the stream metadata. |
+| 2     | `[3.6,2,0,7.2]` | the `irradiance` instantaneous property: average of `3.6` from `2` datum that ranged in value from `0` to `7.2` |
+| 3     | `[19.1,2,18.1,20.1]`  | the `temperature` instantaneous property: average of `19.1` from `2` datum that ranged in value from `18.1` to `20.1` |
+| 4     | `[1.422802,1138.446687,1139.869489]`   | the `irradianceHours` accumulating property that changed by `1.422802` from `1138.446687` to `1139.869489` |

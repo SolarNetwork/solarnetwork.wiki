@@ -417,7 +417,7 @@ how the `Reset` records are used to calculate the reading differences in the sam
 
 | GET | `/solarquery/api/v1/{pub,sec}/datum/reading` |
 | :-- | :-- |
-| `readingType` | The type of reading to perform. See [below](#datum-reading-types) for possible values. |
+| `readingType` | The type of reading to perform. See [Datum reading types](SolarQuery-API-enumerated-types#datum-reading-types) for possible values. |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
@@ -433,25 +433,15 @@ how the `Reset` records are used to calculate the reading differences in the sam
 
  * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For
    example, providing `localStartDate` and `endDate` parameters is not supported.
- * When `aggregation` is provided, results for the specified aggregation are returned. For example, if the date range is specified as `2000-01-01` to `2001-01-01` and `Month` aggregation is used, 12 results will be returned _per node and source combination_, one for each month. Each month's results shows the reading values for just that month.
-
-## Datum reading types
-
-The `readingType` parameter controls the type of reading you'd like to perform, and accepts the following values:
-
-| Reading Type | Description |
-| :-- | :-- |
-| `Difference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query can return datum far before the given start/end dates. |
-| `DifferenceWithin` | Find datum nearest to _and within_ the given start/end dates and compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query will never return datum before the given start date or after the given end date. |
-| `NearestDifference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. Similar to the `Difference` type but the `tolerance` parameter is used to constrain the amount of distance in time from the start/end dates the query will consider. |
-| `CalculatedAt` | Derive a reading from the datum nearest before and after the given start date. |
-| `CalcualtedAtDifference` | Derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them. |
-
-**Note** that if no datum exists before a given start date, either because there simply isn't any
-data or there isn't any data within the `tolerance` range of the start date, the queries will
-include the first available datum _within_ the given start/end dates. This can happen if datum are
-posted infrequently or at the very start of a datum stream, for example when querying for datum in
-the month the stream started and the stream starts in the middle of the month.
+ * When `aggregation` is provided, results for the specified aggregation are returned. For example,
+   if the date range is specified as `2000-01-01` to `2001-01-01` and `Month` aggregation is used,
+   12 results will be returned _per node and source combination_, one for each month. Each month's
+   results shows the reading values for just that month.
+ * If no datum exists before a given start date, either because there simply isn't any
+   data or there isn't any data within the `tolerance` range of the start date, the queries will
+   include the first available datum _within_ the given start/end dates. This can happen if datum are
+   posted infrequently or at the very start of a datum stream, for example when querying for datum in
+   the month the stream started and the stream starts in the middle of the month.
 
 ## Datum reading response
 

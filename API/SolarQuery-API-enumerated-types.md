@@ -10,6 +10,19 @@ Datum types represent the high-level types of data SolarNet collects.
   * `Power`
   * `Weather`
 
+# Datum reading types
+
+Datum reading types represent the ways SolarNetwork can calculate a "reading" between two datum in
+a stream.
+
+| Reading Type | Description |
+| :-- | :-- |
+| `Difference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query can return datum far before the given start/end dates. |
+| `DifferenceWithin` | Find datum nearest to _and within_ the given start/end dates and compute the difference between them. **Note** the `tolerance` parameter is **not** used by this method, and the query will never return datum before the given start date or after the given end date. |
+| `NearestDifference` | Find datum nearest to _and not after_ the given start/end dates and compute the difference between them. Similar to the `Difference` type but the `tolerance` parameter is used to constrain the amount of distance in time from the start/end dates the query will consider. |
+| `CalculatedAt` | Derive a reading from the datum nearest before and after the given start date. |
+| `CalcualtedAtDifference` | Derive readings like _CalculatedAt_ for the given start and end dates and compute the difference between them. |
+
 # Weather conditions
 
 Normalized set of weather conditions.
