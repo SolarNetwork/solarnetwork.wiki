@@ -44,17 +44,25 @@ parameter is provided.
 | `nodeIdMaps` | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned by providing multiple `nodeIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `sourceIdMaps` | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned by providing multiple `sourceIdMaps` query parameters. This parameter **requires** the `withoutTotalResultsCount` also be set to `true`. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 
-Datum list queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters)
+**Notes:**
+
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
+   providing `localStartDate` and `endDate` parameters is not supported.
+
+### Datum stream datum list sorting
+
+Datum stream list queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters)
 keys:
 
  * `created`
  * `node`
  * `source`
+ * `stream`
 
-**Notes:**
+The default sort order, if none provided, is (`stream`, `created`), both in ascending order.
 
- * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
-   providing `localStartDate` and `endDate` parameters is not supported.
+> :bulb: Sorting can be an expensive operation and slow your query down. The best-performing sort
+> is by `stream` then `created`.
 
 ## Datum stream datum list response
 
