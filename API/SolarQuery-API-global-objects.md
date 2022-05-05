@@ -1,4 +1,250 @@
-This page lists objects used throughout the SolarQuery API.
+This page documents structures used throughout the SolarQuery API.
+
+| Object | Description |
+|:-------|:------------|
+| [Datum stream aggregate](#datum-stream-aggregate) | A compact aggregate datum used in the [SolarQuery Stream API](SolarQuery-Stream-API). |
+| [Datum stream datum](#datum-stream-datum) | A compact datum used in the [SolarQuery Stream API](SolarQuery-Stream-API). |
+| [Paged query parameters](#paged-query-parameters) | Standard request parameters used for queries that support paginated results. |
+| [Paged results object](#paged-results-object) | A response structure used for paginated query results. |
+| [Sort query parameters](#sort-query-parameters) | Standard request parameters used for queries that support ordering of the results. |
+| [Virtual ID queries](#virtual-ID-queries) | Standard request parameters used for queries that support "virtual" node/source ID results. |
+
+# Datum stream datum
+
+Datum stream datum are array objects returned from [SolarQuery Stream API](SolarQuery-Stream-API)
+methods. They are a compact encoding of a datum, without any property names.
+
+Each datum that matches the request criteria is represented as an array with the following items:
+
+ * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
+   associated with this datum. The metadata defines the property names and their order within 
+   this array, as well as the node/location/source/stream IDs associated with the datum stream.
+ * Datum timestamp
+ * Instantaneous datum properties, as individual array elements
+ * Accumulating datum properties, as individual array elements
+ * Status datum properties, as individual array elements
+ * Tags, as individual array elements
+ 
+An example datum stream datum looks like this:
+
+```json
+[
+  0,
+  1650667326308,
+  12326,
+  null,
+  230.19719,
+  50.19501,
+  6472722,
+  "ok",
+  "reset"
+]
+```
+
+More formally, the datum stream datum array structure looks like this:
+
+| Index | Type | Description |
+|:------|:-----|:------------|
+| 0     | integer | The 0-based index in the `meta` array of the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) associated with this datum. |
+| 1     | integer | The datum timestamp, in millisecond epoch format. |
+| 2..x                          | decimal | The instantaneous datum property values, ordered by the `meta.i` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
+| (2+`iLen`)..`x`               | decimal | The accumulating datum property values, ordered by the `meta.a` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
+| (2+`iLen`+`aLen`)..`x`        | string  | The status datum property values, ordered by the `meta.s` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
+| (2+`iLen`+`aLen`+`sLen`)..`x` | string  | The tag values, if any tags available. |
+
+The `iLen`, `aLen`, and `sLen` variables represent the number of instantaneous, accumulating, and
+status datum properties (respectively) included in the metadata associated with the datum. `null`
+will be inserted for any property defined in the metadata that the datum does not have.
+
+Take the example datum stream datum array shown previously, in the context of a full response with 
+associated metadata:
+
+```json
+{
+  "success" : true,
+  "meta": [
+    {
+      "streamId": "7714f762-2361-4ec2-98ab-7e96807b32a6",
+      "zone": "Pacific/Auckland",
+      "kind": "n",
+      "objectId": 123,
+      "sourceId": "/power/1",
+      "i": [
+        "watts",
+        "current",
+        "voltage",
+        "frequency"
+      ],
+      "a": [
+        "wattHours"
+      ],
+      "s": [
+      	"state"
+      ]
+    }
+  ],
+  "data": [
+    [
+      0,
+      1650667326308,
+      12326,
+      null,
+      230.19719,
+      50.19501,
+      6472722,
+      "ok",
+      "reset"
+    ]
+  ]
+}
+```
+
+Given that metadata, the elements of the datum stream datum array represent:
+
+| Index | Value | Description |
+|:------|:------|:------------|
+| 0     | `0`   | the first [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) returned in the `meta` array, i.e. stream `7714f762-2361-4ec2-98ab-7e96807b32a6` |
+| 1     | `1650667326308` | the timestamp in millisecond epoch form, i.e. Saturday, April 23, 2022 10:42:06.308 AM in the `Pacific/Auckland` time zone given in the stream metadata. |
+| 2     | `12326` | the `watts` instantaneous property |
+| 3     | `null`  | the `current` instantaneous property (missing in datum) |
+| 4     | `230.19719` | the `voltage` instantaneous property |
+| 5     | `50.19501`  | the `frequency` instantaneous property |
+| 6     | `6472722`   | the `wattHours` instantaneous property |
+| 7     | `ok`        | the `state` status property |
+| 8     | `reset`     | a tag |
+
+# Datum stream aggregate
+
+Datum stream aggregates are array objects returned from [SolarQuery Stream API](SolarQuery-Stream-API)
+methods. They are a compact encoding of an aggregate datum, without any property names.
+
+Each aggregate datum that matches the request criteria is represented as an array with the
+following items:
+
+ * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
+   associated with this datum. The metadata defines the property names and their order within 
+   the datum array, as well as the node/location/source/stream IDs associated with the datum stream
+ * A 2-element array with the aggregate start and end timestamps, as millisecond epoch numbers.
+   For queries where the aggregate period is a fixed value, the end timestamp will be set to `null`
+   as the value is implied by the aggregate period.
+ * Instantaneous datum properties, each as 4-element arrays representing the average value,
+   count of values, minimum value, and maximum value.
+ * Accumulating datum properties, each as 3-element arrays representing the difference between the
+   ending and starting values, the starting value, and the ending value
+ * Status datum properties, as individual array elements. Not all queries return status properties,
+   so these may be omitted.
+ * Tags, as individual array elements. Not all queries return tags, so these may be omitted.
+
+An example datum stream datum looks like this:
+
+```json
+[
+      0,
+      [
+        1650945600000,
+        1651032000000
+      ],
+      [
+        3.6,
+        2,
+        0,
+        7.2
+      ],
+      [
+        19.1,
+        2,
+        18.1,
+        20.1
+      ],
+      [
+        1.422802,
+        1138.446687,
+        1139.869489
+      ],
+      "Nominal"
+]
+```
+
+More formally, the datum stream aggregate array structure looks like this:
+
+| Index | Type | Description |
+|:------|:-----|:------------|
+| 0     | integer | The 0-based index in the `meta` array of the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) associated with this datum. |
+| 1     | array&lt;integer&gt;   | 2-element array representing the start and end reading timestamps, in millisecond epoch format. :warning: For aggregate results from a query with a fixed aggregate period, the end timestamp will be `null` as the value is implied as the start timestamp plus the requested `aggregation` period. |
+| 2..x                          | array&lt;decimal&gt; | The instantaneous datum property values, each as a 4-element array representing the average value, count of values, minimum value, and maximum value, ordered by the `meta.i` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). :warning: Not all queries returns instantaneous values; if they are not supported the results will have `null` instead of a 4-element array. |
+| (2+`iLen`)..`x`               | array&lt;decimal&gt; | The accumulating datum property values, each as a 3-element array representing the difference between the ending and starting values, the starting value, and the ending value, ordered by the `meta.a` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
+| (2+`iLen`+`aLen`)..`x`        | string  | The status datum property values, ordered by the `meta.s` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). :warning: These may be omitted if the query does not support status values. |
+| (2+`iLen`+`aLen`+`sLen`)..`x` | string  | The tag values, if any tags available.  :warning: These may be omitted if the query does not support tags. |
+
+The `iLen`, `aLen`, and `sLen` variables represent the number of instantaneous, accumulating, and
+status datum properties (respectively) included in the metadata associated with the datum. `null`
+will be inserted for any property defined in the metadata that the datum does not have.
+
+Take the example datum stream aggregate array shown previously, in the context of a full response
+with associated metadata:
+
+```json
+{
+  "success": true,
+  "meta": [
+    {
+      "streamId": "5514f762-2361-4ec2-98ab-7e96807b3255",
+      "zone": "America/New_York",
+      "kind": "n",
+      "objectId": 123,
+      "sourceId": "/pyrometer/1",
+      "i": [
+        "irradiance",
+        "temperature"
+      ],
+      "a": [
+        "irradianceHours"
+      ],
+      "s": [
+        "state"
+      ]
+    }
+  ],
+  "data": [
+    [
+      0,
+      [
+        1650945600000,
+        1651032000000
+      ],
+      [
+        3.6,
+        2,
+        0,
+        7.2
+      ],
+      [
+        19.1,
+        2,
+        18.1,
+        20.1
+      ],
+      [
+        1.422802,
+        1138.446687,
+        1139.869489
+      ],
+      "Nominal"
+    ]
+  ]
+}
+```
+
+Given that metadata, the elements of the datum stream aggregate array represent:
+
+| Index | Value | Description |
+|:------|:------|:------------|
+| 0     | `0`   | the first [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) returned in the `meta` array, i.e. stream `5514f762-2361-4ec2-98ab-7e96807b3255` |
+| 1     | `[1650945600000,1651032000000]` | the start/end timestamps in millisecond epoch form, i.e. midnight Saturday, Tuesday April 26, 2022 - Wednesday April 27, 2022  in the `America/New_York` time zone given in the stream metadata. |
+| 2     | `[3.6,2,0,7.2]` | the `irradiance` instantaneous property: average of `3.6` from `2` datum that ranged in value from `0` to `7.2` |
+| 3     | `[19.1,2,18.1,20.1]` | the `temperature` instantaneous property: average of `19.1` from `2` datum that ranged in value from `18.1` to `20.1` |
+| 4     | `[1.422802,1138.446687,1139.869489]` | the `irradianceHours` accumulating property that changed by `1.422802` from `1138.446687` to `1139.869489` |
+| 5     | `Nominal` | the `state` status property value |
 
 # Paged results object
 
@@ -104,7 +350,7 @@ which might return results like this:
   {"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/2", "wattHours":1000},
   {"created":"2018-05-01 13:00:00.000Z", "sourceId":"/pv/3", "wattHours":1000}
 ]
-````
+```
 
 Virtual IDs provide a way to let SolarQuery sum them for you, by mapping the three source IDs into a
 single virtual ID `PV`. To do this, you would provide query parameters like this (**in addition to
@@ -119,7 +365,7 @@ This query will return a single result for those three real source IDs, like thi
   {"created":"2018-05-01 12:00:00.000Z", "sourceId":"PV", "wattHours":3000},
   {"created":"2018-05-01 13:00:00.000Z", "sourceId":"PV", "wattHours":3000}
 ]
-````
+```
 
 Node IDs can also be combined into virtual IDs. Imagine a query like this (**date parameters
 omitted**):
@@ -137,7 +383,7 @@ that returned results like this:
   {"created":"2018-05-01 12:00:00.000Z", "nodeId":345, "sourceId":"/pv/2", "wattHours":1000},
   {"created":"2018-05-01 12:00:00.000Z", "nodeId":345, "sourceId":"/pv/3", "wattHours":1000}
 ]
-````
+```
 
 These can be combined into a single `-100` virtual ID with query parameters like this (in addition
 to those shown before):
@@ -152,7 +398,7 @@ that returned results like this:
   {"created":"2018-05-01 12:00:00.000Z", "nodeId":-100, "sourceId":"/pv/2", "wattHours":2000},
   {"created":"2018-05-01 12:00:00.000Z", "nodeId":-100, "sourceId":"/pv/3", "wattHours":2000}
 ]
-````
+```
 
 Both node IDs and source IDs can be combined at once, so for example you could combine all
 results into a single virtual source ID `PV` and node ID `-100` with query parameters like:
@@ -165,7 +411,7 @@ which would result in:
 [
   {"created":"2018-05-01 12:00:00.000Z", "nodeId":-100, "sourceId":"PV", "wattHours":6000},
 ]
-````
+```
 
 You can even provide multiple virtual ID mappings, for example to return virtual node IDs
 `-100` and `-200` and virtual source IDs `PV` and `LOAD` you might have these query parameters:

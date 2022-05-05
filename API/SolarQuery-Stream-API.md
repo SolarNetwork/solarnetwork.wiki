@@ -20,6 +20,7 @@ In addition the responses can be compressed with the `gzip` compressor by adding
 | `GET` | [`/datum/stream/datum`](#datum-stream-datum-list) | Query raw or aggregate data by time, node, source, or stream. |
 | `GET` | [`/datum/stream/reading`](#datum-stream-reading-list) | Query for data at specific dates or the difference between two dates. |
 
+
 # Datum stream datum list
 
 This method returns datum stream values, either raw data or aggregated if the `aggregation`
@@ -72,10 +73,11 @@ the following properties:
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `meta`   | object | An array of [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata), one element for every stream returned in the result data. |
-| `data`   | array  | An array of [datum stream data](#datum-stream-datum-data) arrays for each datum matching the request criteria. |
+| `data`   | array  | An array of [datum stream datum](SolarQuery-API-global-objects#datum-stream-datum) arrays for each datum matching the request criteria. |
 
-An example response object looks like this (see [datum stream datum data](#datum-stream-datum-data)
-for more detailed information):
+An example response object for a **non-aggregate query** looks like this (see
+[datum stream datum](SolarQuery-API-global-objects#datum-stream-datum) for more
+detailed information):
 
 ```json
 {
@@ -112,38 +114,33 @@ for more detailed information):
 }
 ```
 
-## Datum stream datum data
-
-Each datum that matches the request criteria is represented as an array with the following items:
-
- * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
-   associated with this datum. The metadata defines the property names and their order within 
-   the datum array, as well as the node/location/source/stream IDs associated with the datum stream.
- * Datum timestamp
- * Instantaneous datum properties, as individual array elements
- * Accumulating datum properties, as individual array elements
- * Status datum properties, as individual array elements
- * Tags, as individual array elements
- 
-More formally, the datum data array structure looks like this:
-
-| Index | Type | Description |
-|:------|:-----|:------------|
-| 0     | integer | The 0-based index in the `meta` array of the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) associated with this datum. |
-| 1     | integer | The datum timestamp, in millisecond epoch format. |
-| 2..x                          | decimal | The instantaneous datum property values, ordered by the `meta.i` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
-| (2+`iLen`)..`x`               | decimal | The accumulating datum property values, ordered by the `meta.a` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
-| (2+`iLen`+`aLen`)..`x`        | string  | The status datum property values, ordered by the `meta.s` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
-| (2+`iLen`+`aLen`+`sLen`)..`x` | string  | The tag values, if any tags available. |
-
-The `iLen`, `aLen`, and `sLen` variables represent the number of instantaneous, accumulating, and
-status datum properties (respectively) included in the metadata associated with the datum. `null`
-will be inserted for any property defined in the metadata that the datum does not have.
-
-Take the example datum data array shown previously:
+An example response object for an **aggregate query** looks like this (see
+[datum stream aggregate](SolarQuery-API-global-objects#datum-stream-aggregate) for more
+detailed information):
 
 ```json
-[
+{
+  "success" : true,
+  "meta": [
+    {
+      "streamId": "7714f762-2361-4ec2-98ab-7e96807b32a6",
+      "zone": "Pacific/Auckland",
+      "kind": "n",
+      "objectId": 123,
+      "sourceId": "/power/1",
+      "i": [
+        "watts",
+        "current",
+        "voltage",
+        "frequency"
+      ],
+      "a": [
+        "wattHours"
+      ]
+    }
+  ],
+  "data": [
+    [
       0,
       1650667326308,
       12326,
@@ -151,20 +148,11 @@ Take the example datum data array shown previously:
       230.19719,
       50.19501,
       6472722
-]
+    ]
+  ]
+}
 ```
 
-The elements of the array represent:
-
-| Index | Value | Description |
-|:------|:------|:------------|
-| 0     | `0`   | the first [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) returned in the `meta` array, i.e. stream `7714f762-2361-4ec2-98ab-7e96807b32a6` |
-| 1     | `1650667326308` | the timestamp in millisecond epoch form, i.e. Saturday, April 23, 2022 10:42:06.308 AM in the `Pacific/Auckland` time zone given in the stream metadata. |
-| 2     | `12326` | the `watts` instantaneous property |
-| 3     | `null`  | the `current` instantaneous property (missing in datum) |
-| 4     | `230.19719` | the `voltage` instantaneous property |
-| 5     | `50.19501`  | the `frequency` instantaneous property |
-| 6     | `6472722`   | the `wattHours` instantaneous property |
 
 # Datum stream reading list
 
@@ -209,12 +197,12 @@ the following properties:
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `meta`   | object | An array of [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata), one element for every stream returned in the result data. |
-| `data`   | array  | An array of either [datum stream data](#datum-stream-datum-data) **or** [datum stream reading data](#datum-stream-reading-data) arrays for each datum matching the request criteria. |
+| `data`   | array  | An array of either [datum stream datum](SolarQuery-API-global-objects#datum-stream-datum) **or** [datum stream aggregate](SolarQuery-API-global-objects#datum-stream-aggregate) arrays for each datum matching the request criteria. |
 
-The `CalculatedAt` reading type will return [datum stream data](#datum-stream-datum-data) data while
-all other types will return [datum stream reading data](#datum-stream-reading-data).
+The `CalculatedAt` reading type will return [datum stream datum](SolarQuery-API-global-objects#datum-stream-datum) while
+all other types will return [datum stream aggregate](SolarQuery-API-global-objects#datum-stream-aggregate) results.
 
-An example response object looks like this (see [datum stream reading data](#datum-stream-reading-data)
+An example response object looks like this (see [datum stream aggregate](SolarQuery-API-global-objects#datum-stream-aggregate)
 for more detailed information):
 
 ```json
@@ -264,71 +252,3 @@ for more detailed information):
   ]
 }
 ```
-
-## Datum stream reading data
-
-Each datum that matches the request criteria is represented as an array with 
-
- * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
-   associated with this datum. The metadata defines the property names and their order within 
-   the datum array, as well as the node/location/source/stream IDs associated with the datum stream
- * A 2-element array with the reading start and end timestamps, as millisecond epoch numbers
- * Instantaneous datum properties, each as 4-element arrays representing the average value,
-   count of values, minimum value, and maximum value.
- * Accumulating datum properties, each as 3-element arrays representing the difference between the
-   ending and starting values, the starting value, and the ending value
- 
-**Note** only the `CalculatedAt` reading type returns instantaneous values; all other types will
-return `null` values for the instantaneous properties.
-   
-More formally, the datum reading data array structure looks like this:
-
-| Index | Type | Description |
-|:------|:-----|:------------|
-| 0     | integer | The 0-based index in the `meta` array of the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) associated with this datum. |
-| 1     | array&lt;integer&gt;   | 2-element array representing the start and end reading timestamps, in millisecond epoch format. :warning: **Note** for aggregate results the end timestamp will be `null`, as the value is implied as the start timestamp plus the requested `aggregation` period. |
-| 2..x                          | array&lt;decimal&gt; | The instantaneous datum property values, each as a 4-element array representing the average value, count of values, minimum value, and maximum value, ordered by the `meta.i` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). :warning: **Note** that not all queries returns instantaneous values; if they are not supported the results will have `null` instead of a 4-element array. |
-| (2+`iLen`)..`x`               | array&lt;decimal&gt; | The accumulating datum property values, each as a 3-element array representing the difference between the ending and starting values, the starting value, and the ending value, ordered by the `meta.a` array of the associated [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). |
-
-The `iLen` variable represents the number of instantaneous datum properties included in the metadata
-associated with the datum. `null` will be inserted for any property defined in the metadata that the
-datum does not have, or for reading types that do not support instantaneous properties.
-
-Take the example datum data array shown previously:
-
-```json
-[
-      0,
-      [
-        1650945600000,
-        1651032000000
-      ],
-      [
-        3.6,
-        2,
-        0,
-        7.2
-      ],
-      [
-        19.1,
-        2,
-        18.1,
-        20.1
-      ],
-      [
-        1.422802,
-        1138.446687,
-        1139.869489
-      ]
-]
-```
-
-The elements of the array represent:
-
-| Index | Value | Description |
-|:------|:------|:------------|
-| 0     | `0`   | the first [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) returned in the `meta` array, i.e. stream `5514f762-2361-4ec2-98ab-7e96807b3255` |
-| 1     | `[1650945600000,1651032000000]` | the start/end timestamps in millisecond epoch form, i.e. midnight Saturday, Tuesday April 26, 2022 - Wednesday April 27, 2022  in the `America/New_York` time zone given in the stream metadata. |
-| 2     | `[3.6,2,0,7.2]` | the `irradiance` instantaneous property: average of `3.6` from `2` datum that ranged in value from `0` to `7.2` |
-| 3     | `[19.1,2,18.1,20.1]`  | the `temperature` instantaneous property: average of `19.1` from `2` datum that ranged in value from `18.1` to `20.1` |
-| 4     | `[1.422802,1138.446687,1139.869489]`   | the `irradianceHours` accumulating property that changed by `1.422802` from `1138.446687` to `1139.869489` |
