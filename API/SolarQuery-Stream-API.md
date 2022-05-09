@@ -181,8 +181,8 @@ parameter is provided.
    example, providing `localStartDate` and `endDate` parameters is not supported.
  * When `aggregation` is provided, results for the specified aggregation are returned. For example,
    if the date range is specified as `2000-01-01` to `2001-01-01` and `Month` aggregation is used,
-   12 results will be returned _per node and source combination_, one for each month. Each month's
-   results shows the reading values for just that month.
+   12 results will be returned _per stream_, one for each month. Each month's results shows the
+   reading values for just that month.
  * If no datum exists before a given start date, either because there simply isn't any
    data or there isn't any data within the `tolerance` range of the start date, the queries will
    include the first available datum _within_ the given start/end dates. This can happen if datum are
