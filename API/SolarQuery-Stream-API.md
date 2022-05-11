@@ -21,6 +21,34 @@ In addition the responses can be compressed with the `gzip` compressor by adding
 | `GET` | [`/datum/stream/reading`](#datum-stream-reading-list) | Query for data at specific dates or the difference between two dates. |
 
 
+# JavaScript SDK
+
+The [solarnetwork-api-core][solarnetwork-api-core-js] package provides support for working with the
+[datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) and 
+[datum stream datum](SolarQuery-API-global-objects#datum-stream-datum) returned by the SolarQuery
+Stream API endpoints. For example:
+
+ * The [DatumStreamMetadataRegistry][DatumStreamMetadataRegistry] class helps you parse the `meta`
+   array of [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) into a
+   mapping of [DatumStreamMetadata][DatumStreamMetadata] objects so you can work with the stream's
+   time zone and property names. See the 
+   [`fromJsonEncoding()`](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-util-DatumStreamMetadataRegistry.html#.fromJsonEncoding__anchor)
+   and [`fromJsonObject()`](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-util-DatumStreamMetadataRegistry.html#.fromJsonObject__anchor) methods,
+   and this [example unit test](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/util/datumStreamMetadataRegistryTests.js#L104-L112)
+   for starting points.
+ * The [datumForStreamData(data, meta)](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-util.html#~streamDatumForData__anchor)
+   function can decode a datum stream datum array object into a [Datum][Datum] or
+   [AggregateDatum][AggregateDatum] object. See examples in the unit tests
+   [here](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/util/streamDatumUtilsTests.js#L57)
+   and [here](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/util/streamDatumUtilsTests.js#L103-L114) for starting points.
+ * The [Datum][Datum] and [AggregateDatum][AggregateDatum] objects support a 
+   [`toObject()`](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-domain-StreamDatumMetadataMixin.html#toObject__anchor)
+   method that turn them into plain “generic datum” objects like what is returned from the
+   non-stream APIs. See examples in the unit tests
+   [here](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/domain/streamDatumMetadataMixinTests.js#L54-L73)
+   and [here](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/domain/streamDatumMetadataMixinTests.js#L90-L116).
+
+
 # Datum stream datum list
 
 This method returns datum stream values, either raw data or aggregated if the `aggregation`
@@ -252,3 +280,9 @@ for more detailed information):
   ]
 }
 ```
+
+[AggregateDatum]: https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-domain-AggregateDatum.html
+[Datum]: https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-domain-Datum.html
+[DatumStreamMetadata]: https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-domain-DatumStreamMetadata.html
+[DatumStreamMetadataRegistry]: https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-util-DatumStreamMetadataRegistry.html
+[solarnetwork-api-core-js]: https://www.npmjs.com/package/solarnetwork-api-core
