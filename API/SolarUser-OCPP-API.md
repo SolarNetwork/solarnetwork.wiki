@@ -3,8 +3,9 @@ times are represented in the Gregorian calendar system. All requests must provid
 authentication token. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for
 information on how to use authentication tokens.
 
-See the [SolarUser OCPP API - Instructions](SolarUser-OCPP-API-instructions) document for details
-on sending OCPP messages to chargers.
+For general information about OCPP support in SolarNetwork see the [OCPP](OCPP) guide. See the 
+[SolarUser OCPP API - Instructions](SolarUser-OCPP-API-instructions) document for details on sending
+OCPP messages to chargers.
 
 # Endpoints
 
