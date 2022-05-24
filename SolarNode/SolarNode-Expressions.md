@@ -66,6 +66,29 @@ expressions:
 
 Some functions are provided to help with datum-related expressions.
 
+### Bit functions
+
+The following functions help with bitwise integer manipulation operations:
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `and(n1,n2)` | `Number`, `Number` | `Number` | Bitwise and, i.e. `(n1 & n2)`  |
+| `andNot(n1,n2)` | `Number`, `Number` | `Number` | Bitwise and-not, i.e. `(n1 & ~n2)`  |
+| `narrow(n,s)` | `Number`, `Number` | `Number` | Return `n` as a reduced-size but equivalent number of a minimum power-of-two byte size `s` |
+| `narrow8(n)` | `Number` | `Number` | Return `n` as a reduced-size but equivalent number narrowed to a minimum of 8-bits |
+| `narrow16(n)` | `Number` | `Number` | Return `n` as a reduced-size but equivalent number narrowed to a minimum of 16-bits |
+| `narrow32(n)` | `Number` | `Number` | Return `n` as a reduced-size but equivalent number narrowed to a minimum of 32-bits |
+| `narrow64(n)` | `Number` | `Number` | Return `n` as a reduced-size but equivalent number narrowed to a minimum of 64-bits |
+| `not(n)` | `Number` | `Number` | Bitwise not, i.e. `(~n)`  |
+| `or(n1,n2)` | `Number`, `Number` | `Number` | Bitwise or, i.e. `(n1 | n2)`  |
+| `shiftLeft(n,c)` | `Number`, `Number` | `Number` | Bitwise shift left, i.e. `(n << c)`  |
+| `shiftRight(n,c)` | `Number`, `Number` | `Number` | Bitwise shift left, i.e. `(n >> c)`  |
+| `testBit(n,i)` | `Number`, `Number` | `Number` | Test if bit `i` is set in integer `n`, i.e. `((n & (1 << i)) != 0)`  |
+| `xor(n1,n2)` | `Number`, `Number` | `Number` | Bitwise xor, i.e. `(n1 ^ n2)`  |
+
+> :warning: **Note** that all number arguments will be converted to `BigInteger` values for the
+  bitwise operations, and `BigInteger` values are returned.
+
 ### Datum stream functions
 
 The following functions deal with datum streams. The `latest()` and `offset()` functions give you
