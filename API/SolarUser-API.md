@@ -30,6 +30,7 @@ tokens.
 | `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-delete) | Delete metadata for a location datum source. |
 | `GET`    | [`/nodes`](#node-list) | Get all nodes associated with an account. |
 | `GET`    | [`/nodes/archived`](#node-archived-list) | List all archived nodes associated with an account. |
+| `POST`   | [`/nodes/archived`](#node-archived-update) | Change the archived status for a set of nodes. |
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
@@ -700,11 +701,25 @@ An example response looks like:
 This method lists all archived nodes for the active account.
 
 | GET | `/solaruser/api/v1/sec/nodes/archived` |
-| :-- | :-- |
+|:----|:----|
 
 ## Node archived list response
 
 The response is the same as in [Node list](#node-list-response).
+
+
+# Node archived update
+
+This method can update the archived status of a set of nodes.
+
+| POST | `/solaruser/api/v1/sec/nodes/archived` |
+|:-----|:----|
+| `nodeIds` | Comma-delimited list of node IDs to change the archived status of. |
+| `archived` | `true` to archive or `false` to un-archive. |
+
+## Node archived list response
+
+The response data will be empty.
 
 # Queue instruction
 
