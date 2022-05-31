@@ -28,7 +28,8 @@ tokens.
 | `POST`   | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-add) | Add metadata to a location datum source. |
 | `PUT`    | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-store) | Store metadata for a location datum source. |
 | `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-delete) | Delete metadata for a location datum source. |
-| `GET`    | [`/nodes`](#list-nodes) | Get all nodes associated with an account. |
+| `GET`    | [`/nodes`](#node-list) | Get all nodes associated with an account. |
+| `GET`    | [`/nodes/archived`](#node-archived-list) | List all archived nodes associated with an account. |
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
@@ -619,7 +620,7 @@ This endpoint allows deleting entire node datum metadata documents.
 | `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
-# List nodes
+# Node list
 
 This method will return a list of all the SolarNode IDs associated with the account.
 
@@ -631,8 +632,7 @@ endpoint, but requires a user security token.
 | GET | `/solaruser/api/v1/sec/nodes` |
 | :-- | :-- |
 
-
-## List nodes response
+## Node list response
 
 The response contains a [paged results
 object](SolarQuery-API-global-objects#paged-results-object) of SolarNode objects with the following
@@ -694,6 +694,17 @@ An example response looks like:
 }
 ```
 
+
+# Node archived list
+
+This method lists all archived nodes for the active account.
+
+| GET | `/solaruser/api/v1/sec/nodes/archived` |
+| :-- | :-- |
+
+## Node archived list response
+
+The response is the same as in [Node list](#node-list-response).
 
 # Queue instruction
 
