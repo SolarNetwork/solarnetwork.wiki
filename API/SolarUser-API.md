@@ -1398,7 +1398,7 @@ query.
 
 ## User app event list
 
-This method returns [user application event](SolarNet-API-global-objects#user-applicaiton-event)
+This method returns [user application event](SolarNet-API-global-objects#user-application-event)
 records for the authenticated user.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
@@ -1411,7 +1411,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `tags` | A comma-delimited list of tags. This parameter may be also provided multiple times. Only events that include _all_ the provided tags will be returned. |
 
 The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
-of [user application event](SolarNet-API-global-objects#user-applicaiton-event) objects. An example
+of [user application event](SolarNet-API-global-objects#user-application-event) objects. An example
 response object looks like this:
 
 ```json
