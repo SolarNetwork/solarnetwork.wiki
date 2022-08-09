@@ -904,7 +904,7 @@ The possible OCPP event data properties are shown below (not all events contain 
 | `errorCode` | string | `FormationViolation` | An OCPP error code. |
 | `errorDescription` | string | `Invalid message payload.` | A description of the OCPP error. |
 | `errorDetails` | string | `The DataTransfer message was not valid.` | Details of the OCPP error. |
-| `message`   | string | `{"status":"ACCEPTED"}` | A JSON OCPP message payload. |
+| `message`   | object | `{"status":"ACCEPTED"}` | A JSON OCPP message payload. |
 | `messageId` | string | `rukjys5f` | The ID of the OCPP message. |
 
 The following table lists the possible OCPP events:
