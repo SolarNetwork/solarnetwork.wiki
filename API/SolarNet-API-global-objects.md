@@ -19,6 +19,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Security policy](#security-policy) | Rules and constraints for security tokens. |
 | [Wildcard patterns](#wildcard-patterns) | Wildcard syntax used in security policies and various queries. |
 | [Setting specifier](#setting-specifier) | API for UI metadata. |
+| [User application event](#user-application-event) | Application event associated with user accounts. |
 
 # General response
 
@@ -850,5 +851,91 @@ A single `includeHeader` setting is defined for this service. The `localizedInfo
 thus defines the title for that setting via `includeHeader.key` (_Include Header_) and a description
 via `includeHeader.desc` (_Toggle the inclusion of a CSV header row._).
 
+
+# User application event
+
+SolarNetwork generates application events related to user accounts, and adds them to a [queryable
+event stream](SolarUser-API#user-application-events). Each event contains a set of _tags_ that 
+identify the type of event, and _data_ properties related to the event. SolarNetwork maintains
+events for a minimum of 1 year before deleting them. The structure of the events is like this:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `created` | string | The event creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `eventId` | string | A unique ID for the event. |
+| `userId`  | number | The ID of the user account associated with the event. |
+| `tags`    | array\<string\> | An array of tags. |
+| `msssage` | string | Optional description of the event. |
+| `data`    | object | Optional event-specific properties. |
+
+A JSON example of a user application event looks like this:
+
+```json
+{
+  "userId": 123,
+  "created": "2022-08-09 03:03:28.533Z",
+  "eventId": "0182808e-a615-7712-bd86-80acee3b28cd",
+  "tags": [
+    "ocpp",
+    "message",
+    "received"
+  ],
+  "data": {
+    "cp": "1234ZY",
+    "action": "Heartbeat",
+    "messageId": "rukjys5f8q9fjce8x79kl4is"
+  }
+}
+```
+
+## User application event types
+
+The following tables detail the type of events SolarNetwork generates.
+
+### OCPP user application events
+
+The possible OCPP event data properties are shown below (not all events contain all properties):
+
+| Property | Type | Example | Description |
+|:---------|:-----|:--------|:------------|
+| `action`    | string | `Heartbeat` | The OCPP action (message type). |
+| `cp`        | string | `1234ZY` | A charge point identifier. |
+| `error`     | string | `Invalid syntax.` | An error description. |
+| `errorCode` | string | `FormationViolation` | An OCPP error code. |
+| `errorDescription` | string | `Invalid message payload.` | A description of the OCPP error. |
+| `errorDetails` | string | `The DataTransfer message was not valid.` | Details of the OCPP error. |
+| `message`   | string | A JSON OCPP message payload. |
+| `messageId` | string | `rukjys5f` | The ID of the OCPP message. |
+
+The following table lists the possible OCPP events:
+
+| Name | Tags | Properties | Description |
+|:-----|:-----|:-----------|:------------|
+| Charge point connected | `ocpp`, `charger`, `connected` | `cp` | A charge point has successfully connected to SolarNetwork. |
+| Charge point disconnected | `ocpp`, `charger`, `disconnected` | `cp` | A charge point has disconnected from SolarNetwork. |
+| Charge point instruction sent | `ocpp`, `instruction`, `sent` | `action`, `cp`, `message` | SolarNetwork has sent an OCPP instruction to a connected charge point. |
+| Charge point instruction error | `ocpp`, `instruction`, `error` | `error` | An error occurred sending an OCPP instruction to a charge point. |
+| OCPP message received | `ocpp`, `message`, `received` | `action`, `cp`, `message`, `messageId`| SolarNetwork received an OCPP message from a charge point. |
+| OCPP message sent | `ocpp`, `message`, `sent` | `action`, `cp`, `message`, `messageId` | SolarNetwork sent an OCPP message to a charge point. |
+| OCPP message sent error | `ocpp`, `message`, `sent`, `error` | `cp`, `error`, `errorCode`, `errorDescription`, `errorDetails`, `messageId` | SolarNetwork sent an error response to a charge point. |
+
+### Security user application events
+
+The possible security event data properties are shown below (not all events contain all properties):
+
+| Property | Type | Example | Description |
+|:---------|:-----|:--------|:------------|
+| `email`  | string | `example@example.com` | The email address associated with the authentication. |
+| `roles`  | array\<string\> | `["ROLE_BILLING","ROLE_OCPP","ROLE_USER"]` | List of security roles associated with the account. |
+| `token`  | string | `doidij40439rj4943u94094j` | The security token associated with the authentication. |
+
+The following table lists the possible OCPP events:
+
+| Name | Tags | Properties | Description |
+|:-----|:-----|:-----------|:------------|
+| Authentication success | `security`, `auth`, `success` | `email`<sup>†</sup>, `roles`, `token`<sup>†</sup> | A user has successfully authenticated to SolarNetwork. |
+| Authentication logout | `security`, `auth`, `logout` | `email`<sup>†</sup>, `roles`, `token`<sup>†</sup> | A user has successfully logged out of SolarNetwork. |
+
+_<sup>†</sup> The availability of this property depends on the nature of the event._
 
 [date-patterns]: https://docs.oracle.com/javase/8/docs/api/java/time/format/DateTimeFormatter.html#patterns

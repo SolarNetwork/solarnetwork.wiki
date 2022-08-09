@@ -44,6 +44,7 @@ tokens.
 | `PATCH`  | [`/user/auth-tokens/policy`](#security-token-policy-add) | Add new policy elements to a security token. |
 | `PUT`    | [`/user/auth-tokens/policy`](#security-token-policy-store) | Save a policy on a security token. |
 | `POST`   | [`/user/auth-tokens/status`](#security-token-update-status) | Update the status of a security token. |
+| `GET`    | [`/user/events`](#user-app-event-list) | List user-related application events. |
 | `GET`    | [`/users/meta`](#user-metadata-view) | Get metadata for the active user. |
 | `POST`   | [`/users/meta`](#user-metadata-add) | Add metadata to the active user. |
 | `PUT`    | [`/users/meta`](#user-metadata-store) | Store metadata on the active user. |
@@ -1388,3 +1389,50 @@ object, for example:
 ```
 
 The response will be the final token detail object with the given policy values.
+
+
+# User application events
+
+The SolarNetwork applications log events related to user activities into a stream that you can
+query.
+
+## User app event list
+
+This method returns [user application event](SolarNet-API-global-objects#user-applicaiton-event)
+records for the authenticated user.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+| GET | `/solaruser/api/v1/sec/user/events` |
+| :-- | :-- |
+| `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
+| `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
+| `tag` | A single tag. |
+| `tags` | A comma-delimited list of tags. This parameter may be also provided multiple times. Only events that include _all_ the provided tags will be returned. |
+
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
+of [user application event](SolarNet-API-global-objects#user-applicaiton-event) objects. An example
+response object looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "userId": 123,
+      "created": "2022-08-09 03:03:28.533Z",
+      "eventId": "0182808e-a615-7712-bd86-80acee3b28cd",
+      "tags": [
+        "ocpp",
+        "message",
+        "received"
+      ],
+      "data": {
+        "cp": "1234ZY",
+        "action": "Heartbeat",
+        "messageId": "rukjys5f8q9fjce8x79kl4is"
+      }
+    }
+  ]
+}
+```
