@@ -66,8 +66,6 @@ _month_ representing the start of a season, with seasons defined as:
  3. **Jun**, Jul, Aug: northern hemisphere summer, southern winter
  4. **Sep**, Oct, Nov: northern hemisphere autumn, southern spring
 
-> :warning: **Note** that only a single `nodeId` parameter is supported by these aggregation types.
-
 ## Day of week
 
 For the `DayOfWeek` type, the dates in returned objects will not have any meaning other than
@@ -75,7 +73,11 @@ providing the associated _day of the week_ the result represents (using a Gregor
 the `SeasonalDayOfWeek` type, the dates in returned objects will be further qualified with a _month_
 representing the start of a season, with seasons as defined previously.
 
-> :warning: **Note** that only a single `nodeId` parameter is supported by these aggregation types.
+## Week of year
+
+For the `WeekOfYear` type, the dates in returned objects will not have any meaning other than
+providing the associated _week of the year_ the result represents (using a Gregorian calendar),
+using **Monday** as the start of a week.
 
 ## Running total
 
