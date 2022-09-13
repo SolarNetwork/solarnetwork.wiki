@@ -18,3 +18,4 @@
    * [SolarUser event hook API](SolarUser-Event-Hook-API)
    * [SolarUser location request API](SolarUser-Location-Request-API)
    * [SolarUser OCPP API](SolarUser-OCPP-API)
+   * [SolarUser OSCP API](SolarUser-OSCP-API)
