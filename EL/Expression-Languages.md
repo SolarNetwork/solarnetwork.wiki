@@ -3,6 +3,9 @@ For example, some SolarNode datum source plugins allow expressions to be configu
 can be derived from other data captured from devices. Different expression languages can be used,
 so this page describes the languages supported by SolarNetwork.
 
+For detailed information on expressions in SolarNode, see the
+[SolarNode Expressions](SolarNode-Expressions) guide.
+
 # Root object
 
 When an expression is evaluated, it will be given a _root_ object that serves as the object that the
