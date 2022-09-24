@@ -37,13 +37,13 @@ $ sudo apt-get install openjdk-8-jdk
 
 ## Checkout source, switch to release tag
 
-Currently the stable release of OpenDNP3 is version **2.2.0**, so we'll use that:
+Currently the release of OpenDNP3 used in SolarNode is version **2.3.2**, so we'll use that:
 
 ```sh
 $ git clone https://github.com/dnp3/opendnp3.git
 $ cd opendnp3
+$ git checkout 2.3.2
 $ git submodule update --init
-$ git checkout 2.2.0
 ```
 
 ## Build
