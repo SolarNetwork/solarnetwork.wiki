@@ -1407,6 +1407,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | :-- | :-- |
 | `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
+| `searchFilter` | An event data filter, see [below](#user-app-event-list-search-filter) for more information. :warning: **Note** that the filter must be URI escaped, for example `(foo=bar)` would be escaped as `(foo%3Dbar)`. |
 | `tag` | A single tag. |
 | `tags` | A comma-delimited list of tags. This parameter may be also provided multiple times. Only events that include _all_ the provided tags will be returned. |
 
@@ -1430,9 +1431,30 @@ response object looks like this:
       "data": {
         "cp": "1234ZY",
         "action": "Heartbeat",
-        "messageId": "rukjys5f8q9fjce8x79kl4is"
+        "messageId": "rukjys5f8q9fjce8x79kl4is",
+        "status": 1,
+        "options": {
+          "duration": 60,
+          "errorThreshold": 3
+        }
       }
     }
   ]
 }
 ```
+
+### User app event list search filter
+
+The `searchFilter` parameter follows a similar syntax to the [Metadata Filter](SolarNet-API-global-objects#metadata-filter)
+syntax, except that key paths use a `.` delimiter instead of a `/`. It is evaluated against the 
+`data` property of events, and only events where the filter matches will be returned. Here are some
+examples, using the example event JSON shown above:
+
+| Search filter | Matches | Description |
+|:--------------|:--------|:------------|
+| `(cp=1234ZY)` | Yes | Simple equality match on the `cp` property. |
+| `(&(cp=1234ZY)(action=Heartbeat))` | Yes | Logical _AND_ match on both the `cp` and `action` properties. |
+| `(status>1)` | No | Only match events where `status` is greater than `1`. |
+| `(messageId~=^rukjys)` | Yes | Regular expression match on `messageId` properties that start with `rukjys`. |
+| `(&(cp=1234ZY)(!(messageId~=^rukjys)))` | No | Matches only when `cp` is `1234ZY` and `messageId` does _not_ start with `rukjys`. |
+| `(options.duration<=60)` | Yes | The `duration` property of the `options` object is 60 or less. |
