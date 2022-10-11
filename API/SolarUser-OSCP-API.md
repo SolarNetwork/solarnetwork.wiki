@@ -5,7 +5,9 @@ provide a valid user authentication token. See [SolarNet API
 authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
 tokens.
 
-For general information about OSCP support in SolarNetwork see the [OSCP](OSCP) guide.
+For general information about OSCP support in SolarNetwork see the [OSCP](OSCP) guide. See the 
+[SolarUser OSCP API - Instructions](SolarUser-OSCP-API-instructions) document for details on sending
+OSCP messages to Capacity Provider systems.
 
 # Endpoints
 

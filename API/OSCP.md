@@ -19,7 +19,7 @@ Within SolarNetwork, the OSCP Flexibility Provider system works like this:
    that [OCPP chargers integrated with SolarNetwork][ocpp] can be used as Flexibility Resources!
  * The [SolarUser OSCP API](SolarUser-OSCP-API) provides an API so you can manage the credentials
    and other settings required for CP and CO systems to integrate with SolarNetwork. Each system
-   integration requires both inbound and outbound credentials, as in OSCP message requests flow
+   integration requires both inbound and outbound credentials, as OSCP message requests flow
    in both directions between those systems and SolarNetwork.
  * OSCP defines its own token-based HTTP authentication scheme and a mutual registration process for
    systems to integrate with each other. SolarNetwork also supports using OAuth2 access tokens in
@@ -42,8 +42,8 @@ To connect a CP or CO system to SolarNetwork using OSCP, the following settings 
 
 # OSCP entities
 
-Within SolarNetwork, the following entities are managed via the
-[SolarUser OSCP API](SolarUser-OSCP-API):
+Within SolarNetwork, the following entities are managed via the [SolarUser OSCP
+API](SolarUser-OSCP-API):
 
 ## User Settings entity
 
