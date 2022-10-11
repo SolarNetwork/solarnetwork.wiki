@@ -139,7 +139,7 @@ Each datum will contain the following properties:
 | `created`      |          | The date associated with this time block. |
 | `duration`     | `i`      | The difference between the start and end dates of the time block, in seconds. |
 | `amount`       | `i`      | The amount associated with the time block, in `unit` units. |
-| `unit`         | `s`      | The [measurement unit](OSCP-enumerated-types#measurement-unit) (if ended). |
+| `unit`         | `s`      | The [measurement unit](OSCP-enumerated-types#measurement-unit). |
 
 ### UpdateCapacityGroupForecast forecast type source ID
 
@@ -155,7 +155,7 @@ when the phase is `All` (in which case nothing is appended).
 
 > :warning: **Note** that time blocks that share a _start_ date but differ in _phase_ **and**
 > _end_ date are not supported. The blocks will be consolidated into a single datum still, but 
-> the resolved `duration` value of the datum is undefined. If multiple phase blocks are used,
+> the resolved `duration` value of the datum is undefined. If multiple phase blocks are used
 > for a given _start_ date, they must all share the same _start_ and _end_ times.
 
 ### UpdateCapacityGroupForecast datum stream example
