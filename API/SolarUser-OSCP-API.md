@@ -81,6 +81,96 @@ system entity _must be created first)_ (i.e. via [Capacity Providers
 create](#capacity-providers-create) or [Capacity Optimizers create](#capacity-optimizers-create))
 before the OAuth credentials can be configured.
 
+# User Settings
+
+User Settings entities configure account-wide preferences for OSCP features like datum publishing.
+
+## User Settings update
+
+Create a User Settings entity. Use the [User Settings view](#user-settings-view) endpoint to view
+the saved settings.
+
+| PUT | `/solaruser/api/v1/sec/user/oscp/settings` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `nodeId` | number | The node ID to use for generated datum streams The node must be owned by the account holder. |
+| `publishToSolarIn` | boolean | `true` to publish datum to SolarIn unless overridden in a group setting. |
+| `publishToSolarFlux` | boolean | `true` to publish datum to SolarFlux unless overridden in a group setting. |
+| `sourceIdTemplate` | string | The default [source ID template](OSCP#datum-stream-source-id-templates) to use unless overridden in a group setting. |
+
+> :warning: **Note** a complete User Settings configuration must be given, as it will replace
+  the existing settings for the entity.
+
+For example:
+
+```json
+{
+    "publishToSolarIn"   : true,
+    "publishToSolarFlux" : true,
+    "nodeId"             : 2,
+    "sourceIdTemplate"   : "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
+}
+```
+
+### User Settings update response
+
+The response will be a User Settings entity object.
+
+For example:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 1,
+    "created": "2022-10-11 06:37:59.087763Z",
+    "modified": "2022-10-11 06:37:59.087763Z"
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true,
+    "nodeId": 2,
+    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+  }
+}
+```
+
+## User Settings view
+
+View a single User Settings entity.
+
+| GET | `/solaruser/api/v1/sec/user/oscp/settings` |
+| :-- | :--- |
+
+The response is a User Settings entity, for example:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 1,
+    "created": "2022-10-11 06:37:59.087763Z",
+    "modified": "2022-10-11 06:37:59.087763Z"
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true,
+    "nodeId": 2,
+    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+  }
+}
+```
+
+## User Settings delete
+
+Delete a single User Settings entity.
+
+| DELETE | `/solaruser/api/v1/sec/user/oscp/settings` |
+| :-- | :--- |
+
+The response is empty.
+
 
 # Capacity Groups
 
@@ -218,6 +308,128 @@ List the assets in a Capacity Group.
 | `groupId` | The `configId` of the Capacity Group to list the assets for. |
 
 The response is a list of asset entities, see [Assets view](#assets-view) for more information.
+
+
+# Capacity Groups Settings
+
+Capacity Group Settings entities configure group-specific preferences for OSCP features like datum
+publishing, that override any account-wide [user settings](#user-settings).
+
+## Capacity Groups Settings update
+
+Create or update a Capacity Group Settings entity.
+Use the [Capacity Group Settings view](#capacity-groups-settings-view) endpoint to view the saved settings.
+
+| PUT | `/solaruser/api/v1/sec/user/oscp/capacity-groups/{groupId}/settings` |
+| :-- | :--- |
+| `groupId` | The `configId` of the Capacity Group to update the settings for. |
+
+The request must be submitted as `application/json` with a JSON object with the following
+properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `nodeId` | number | The node ID to use for generated datum streams The node must be owned by the account holder. |
+| `publishToSolarIn` | boolean | `true` to publish datum to SolarIn unless overridden in a group setting. |
+| `publishToSolarFlux` | boolean | `true` to publish datum to SolarFlux unless overridden in a group setting. |
+| `sourceIdTemplate` | string | The default [source ID template](OSCP#datum-stream-source-id-templates) to use unless overridden in a group setting. |
+
+> :warning: **Note** a complete Capacity Group Settings configuration must be given, as it will replace
+  the existing settings for the entity.
+
+For example:
+
+```json
+{
+    "publishToSolarIn"   : true,
+    "publishToSolarFlux" : true,
+    "nodeId"             : 2,
+    "sourceIdTemplate"   : "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
+}
+```
+
+### Capacity Groups Settings update response
+
+The response will be a Capacity Group Settings entity object.
+
+For example:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 1,
+    "created": "2022-10-11 06:37:59.087763Z",
+    "modified": "2022-10-11 06:37:59.087763Z"
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true,
+    "nodeId": 2,
+    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+  }
+}
+```
+
+## Capacity Groups Settings view
+
+View a single Capacity Group Settings entity.
+
+| GET | `/solaruser/api/v1/sec/user/oscp/capacity-groups/{groupId}/settings` |
+| :-- | :--- |
+| `groupId` | The `configId` of the Capacity Group to view the settings for. |
+
+The response is a Capacity Group Settings entity, for example:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 1,
+    "created": "2022-10-11 06:37:59.087763Z",
+    "modified": "2022-10-11 06:37:59.087763Z"
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true,
+    "nodeId": 2,
+    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+  }
+}
+```
+
+## Capacity Groups Settings delete
+
+Delete a single Capacity Group Settings entity.
+
+| DELETE | `/solaruser/api/v1/sec/user/oscp/capacity-groups/{groupId}/settings` |
+| :-- | :--- |
+| `groupId` | The `configId` of the Capacity Group to delete the settings for. |
+
+The response is empty.
+
+
+## Capacity Groups Settings list
+
+List all Capacity Group Settings entities for the current account.
+
+| GET | `/solaruser/api/v1/sec/user/oscp/capacity-groups/settings` |
+| :-- | :--- |
+
+The response is a list of Capacity Group Settings entities, for example:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "userId": 1,
+      "created": "2022-10-11 06:37:59.087763Z",
+      "modified": "2022-10-11 06:37:59.087763Z"
+      "publishToSolarIn": true,
+      "publishToSolarFlux": true,
+      "nodeId": 2,
+      "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+    }
+  ]
+}
+```
 
 
 # Assets
