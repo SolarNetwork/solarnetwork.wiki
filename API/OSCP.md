@@ -224,19 +224,19 @@ The following 3 datum would be generated from this message (one for each time bl
 ```json
 [
   {
-    "created"  : "2022-10-01T00:00:00Z",
+    "created"  : "2022-10-01 00:00:00Z",
     "duration" : "28800"
     "amount"   : 1234,
     "unit"     : "kW"
   },
   {
-    "created"  : "2022-10-01T08:00:00Z",
+    "created"  : "2022-10-01 08:00:00Z",
     "duration" : "28800"
     "amount"   : 2345,
     "unit"     : "kW"
   },
   {
-    "created"  : "2022-10-01T16:00:00Z",
+    "created"  : "2022-10-01 16:00:00Z",
     "duration" : "28800"
     "amount"   : 3456,
     "unit"     : "kW"
@@ -259,29 +259,29 @@ identical in all blocks):
       "capacity"   : 1234,
       "phase"      : "ALL",
       "unit"       : "KW",
-      "start_time" : "2022-10-01T00:00:00Z",
-      "end_time"   : "2022-10-01T08:00:00Z"
+      "start_time" : "2022-10-01 00:00:00Z",
+      "end_time"   : "2022-10-01 08:00:00Z"
     },
     {
       "capacity"   : 2345,
       "phase"      : "ONE",
       "unit"       : "KW",
-      "start_time" : "2022-10-01T00:00:00Z",
-      "end_time"   : "2022-10-01T08:00:00Z"
+      "start_time" : "2022-10-01 00:00:00Z",
+      "end_time"   : "2022-10-01 08:00:00Z"
     },
     {
       "capacity"   : 3456,
       "phase"      : "TWO",
       "unit"       : "KW",
-      "start_time" : "2022-10-01T00:00:00Z",
-      "end_time"   : "2022-10-01T08:00:00Z"
+      "start_time" : "2022-10-01 00:00:00Z",
+      "end_time"   : "2022-10-01 08:00:00Z"
     },
     {
       "capacity"   : 4567,
       "phase"      : "THREE",
       "unit"       : "KW",
-      "start_time" : "2022-10-01T00:00:00Z",
-      "end_time"   : "2022-10-01T08:00:00Z"
+      "start_time" : "2022-10-01 00:00:00Z",
+      "end_time"   : "2022-10-01 08:00:00Z"
     }
   ]
 }
