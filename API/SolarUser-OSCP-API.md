@@ -15,22 +15,29 @@ For general information about OSCP support in SolarNetwork see the [OSCP](OSCP) 
 | `GET`    | [`/user/oscp/assets/{assetId}`](#assets-view) | View an Asset |
 | `PUT`    | [`/user/oscp/assets/{assetId}`](#assets-update) | Update an Asset |
 | `DELETE` | [`/user/oscp/assets/{assetId}`](#assets-delete) | Delete an Asset |
+| `GET`    | [`/user/oscp/capacity-groups`](#capacity-groups-list) | List Capacity Groups |
 | `POST`   | [`/user/oscp/capacity-groups`](#capacity-groups-create) | Create a Capacity Group |
 | `GET`    | [`/user/oscp/capacity-groups/{groupId}`](#capacity-groups-view) | View a Capacity Group |
 | `PUT`    | [`/user/oscp/capacity-groups/{groupId}`](#capacity-groups-update) | Update a Capacity Group |
 | `DELETE` | [`/user/oscp/capacity-groups/{groupId}`](#capacity-groups-delete) | Delete a Capacity Group |
 | `GET`    | [`/user/oscp/capacity-groups/{groupId}/assets`](#capacity-groups-assets-list) | List a Capacity Group's assets |
-| `GET`    | [`/user/oscp/capacity-groups`](#capacity-groups-list) | List Capacity Groups |
+| `GET`    | [`/user/oscp/capacity-groups/{groupId}/settings`](#capacity-groups-settings-view) | View a Capacity Group settings |
+| `PUT`    | [`/user/oscp/capacity-groups/{groupId}/settings`](#capacity-groups-settings-update) | Update a Capacity Group settings |
+| `DELETE` | [`/user/oscp/capacity-groups/{groupId}/settings`](#capacity-groups-settings-delete) | Delete a Capacity Group settings |
+| `GET`    | [`/user/oscp/capacity-groups/settings`](#capacity-groups-settings-list) | List Capacity Group settings. |
+| `GET`    | [`/user/oscp/capacity-optimizers`](#capacity-optimizers-list) | List Capacity Optimizers |
 | `POST`   | [`/user/oscp/capacity-optimizers`](#capacity-optimizers-create) | Create a Capacity Optimizer |
 | `GET`    | [`/user/oscp/capacity-optimizers/{optimizerId}`](#capacity-optimizers-view) | View a Capacity Optimizer |
 | `PUT`    | [`/user/oscp/capacity-optimizers/{optimizerId}`](#capacity-optimizers-update) | Update a Capacity Optimizer |
 | `DELETE` | [`/user/oscp/capacity-optimizers/{optimizerId}`](#capacity-optimizers-delete) | Delete a Capacity Optimizer |
-| `GET`    | [`/user/oscp/capacity-optimizers`](#capacity-optimizers-list) | List Capacity Optimizers |
+| `GET`    | [`/user/oscp/capacity-providers`](#capacity-providers-list) | List Capacity Providers |
 | `POST`   | [`/user/oscp/capacity-providers`](#capacity-providers-create) | Create a Capacity Provider |
 | `PUT`    | [`/user/oscp/capacity-providers/{providerId}`](#capacity-providers-update) | Update a Capacity Provider |
 | `GET`    | [`/user/oscp/capacity-providers/{providerId}`](#capacity-providers-view) | View a Capacity Provider |
 | `DELETE` | [`/user/oscp/capacity-providers/{providerId}`](#capacity-providers-delete) | Delete a Capacity Provider |
-| `GET`    | [`/user/oscp/capacity-providers`](#capacity-providers-list) | List Capacity Providers |
+| `GET`    | [`/user/oscp/settings`](#user-settings-view) | View user settings |
+| `PUT`    | [`/user/oscp/settings`](#user-settings-update) | Update user settings |
+| `DELETE` | [`/user/oscp/settings`](#user-settings-delete) | Delete user settings |
 
 
 # Date formatting
