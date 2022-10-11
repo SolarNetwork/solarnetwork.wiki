@@ -56,14 +56,14 @@ See the [User settings update](SolarUser-OSCP-API#user-settings-update) API for 
 The Capacity Provider entity contains the settings necessary for SolarNetwork to communiate with
 an external CP system, such as the URL and credentials to use.
 
-See the [Capacity Provider create](SolarUser-OSCP-API#capacity-provider-create) API for details.
+See the [Capacity Provider create](SolarUser-OSCP-API#capacity-providers-create) API for details.
 
 ## Capacity Optimizer entity
 
 The Capacity Optimizer entity contains the settings necessary for SolarNetwork to communiate with
 an external CO system, such as the URL and credentials to use.
 
-See the [Capacity Optimizer create](SolarUser-OSCP-API#capacity-optimizer-create) API for details.
+See the [Capacity Optimizer create](SolarUser-OSCP-API#capacity-optimizers-create) API for details.
 
 ## Capacity Group entity
 
@@ -71,14 +71,14 @@ The Capacity Group entity pairs a single CP entity with a single CO entity and d
 settings that define how the group operates, such as the measurement reporting frequency. A group
 also defines a set of Asset entities.
 
-See the [Capacity Group create](SolarUser-OSCP-API#capacity-group-create) API for details.
+See the [Capacity Group create](SolarUser-OSCP-API#capacity-groups-create) API for details.
 
 ## Capacity Group Settings entity
 
 The Capacity Group settings are capacity group-specific settings that override any configured 
 account-wide user settings.
 
-See the [Capacity Group settings update](SolarUser-OSCP-API#capacity-group-settings-update) API for
+See the [Capacity Group settings update](SolarUser-OSCP-API#capacity-groups-settings-update) API for
 details.
 
 ## Asset entity
@@ -86,7 +86,7 @@ details.
 The Asset entity contains the settings that define a Flexibility Resource within SolarNetwork. It
 contains settings like the node ID and source ID  of the asset's measurement datum stream.
 
-See the [Asset create](SolarUser-OSCP-API#asset-create) API for details.
+See the [Asset create](SolarUser-OSCP-API#assets-create) API for details.
 
 # Datum stream publishing
 
