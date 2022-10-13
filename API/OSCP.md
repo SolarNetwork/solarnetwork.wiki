@@ -123,6 +123,21 @@ The following general template parameters are supported:
 | `role`              | A [Role alias](OSCP-enumerated-types#role). |
 | `src`               | The `configId` value of the system entity that initiated the action, typically the entity represented by `role`. |
 
+## Heartbeat datum stream
+
+SolarNetwork turns `Heartbeat` OCSP messages received from Capacity Provider systems into datum
+streams. The timestamp for each datum is set to the time the heartbeat message is received by
+SolarNetwork.
+
+Each datum will contain the following properties:
+
+| Datum Property | Classif. | Description |
+|:---------------|:---------|:------------|
+| `nodeId`       |          | The `nodeId` property on the account's [user settings](#user-settings-entity). |
+| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [user settings](#user-settings-entity) with `/hb` appended. |
+| `created`      |          | The date the heartbeat message is received. |
+| `expires`      | `s`      | The "offline mode at" timestamp from the heartbeat message, in a `yyyy-MM-dd HH:mm:ss.SZ` format. |
+
 ## UpdateCapacityGroupForecast datum stream
 
 SolarNetwork turns `UpdateCapacityGroupForecast` OCSP messages received from Capacity Provider
@@ -135,7 +150,7 @@ Each datum will contain the following properties:
 | Datum Property | Classif. | Description |
 |:---------------|:---------|:------------|
 | `nodeId`       |          | The `nodeId` property on the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings. |
-| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings. |
+| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings, with `/{forecastType}` appended (see [below](#updatecapacitygroupforecast-forecast-type-source-id)). |
 | `created`      |          | The date associated with this time block. |
 | `duration`     | `i`      | The difference between the start and end dates of the time block, in seconds. |
 | `amount`       | `i`      | The amount associated with the time block, in `unit` units. |
