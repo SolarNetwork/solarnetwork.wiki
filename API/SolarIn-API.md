@@ -21,7 +21,8 @@ the supported methods outlined here.
 | `GET` | [`/api/v1/sec/datum/meta/{objectId}/stream/{sourceId}`](#datum-stream-metadata-view) | Get metadata for a datum stream. |
 | `GET` | [`/api/v1/sec/location`](#location-query) | Search for locations. |
 | `GET` | [`/api/v1/sec/location/{locationId}`](#location-view) | Get a location. |
-| `POST` | [`/api/v1/sec/location/update`](#location-update) | Update a node's own location. |
+| `POST` | [`/api/v1/sec/location/update`](#node-location-update) | Update a node's own location. |
+| `GET` | [`/api/v1/sec/location/view`](#node-location-view) | View a node's own location. |
 | `GET` | [`/api/v1/sec/nodes/meta`](#node-metadata-view) | Get metadata for the node. |
 | `POST` | [`/api/v1/sec/nodes/meta`](#node-metadata-add) | Add metadata for the node. |
 
@@ -797,7 +798,7 @@ The response contains a list of matching location metadata with the following pr
 | `location`   | A [location](SolarNet-API-global-objects#location) object. |
 
 
-# Location update
+# Node location update
 
 This endpoint allows a node to update its own location details.
 
@@ -817,4 +818,23 @@ An example request body looks like this:
 
 ```json
 {"latitude":51.178882,"longitude":-1.828409,"elevation":100}
+```
+
+# Node location view
+
+This endpoint allows a node to view its own location details.
+
+| GET | `/api/v1/sec/location/view` |
+| :-- | :--- |
+
+The response will be a JSON [location](SolarNet-API-global-objects#location) object with the
+location properties configured for the node.
+
+An example response looks like this:
+
+```json
+{
+  "success":true,
+  "data":{"latitude":51.178882,"longitude":-1.828409,"elevation":100}
+}
 ```
