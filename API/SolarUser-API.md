@@ -1352,7 +1352,8 @@ The response will indicate success, for example:
 
 This method allows you to add elements to a token's security policy. The posted policy values are
 **merged** into any existing policy. For example, any node IDs in the request policy will be
-**added** to any node IDs already in the token's policy.
+**added** to any node IDs already in the token's policy. Duplicate values are eliminated so that
+no duplicates will be saved in the final policy.
 
 | PATCH | `/solaruser/api/v1/sec/user/auth-tokens/policy` |
 |:----|:----|
@@ -1368,7 +1369,141 @@ object, for example:
 }
 ```
 
-The response will be the final token detail object with the final merged policy values.
+The response will be the final token detail object with the final merged policy values. Here are
+some examples of how the policy values are merged:
+
+<table>
+<tr><th>Current Policy</th><th>Add Request</th><th>Final Policy</th></tr>
+<tr>
+<td>-</td>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1,
+    2
+  ],
+  "sourceIds": [
+    "/foo",
+    "/bar"
+  ]
+}
+```
+
+</td>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1,
+    2
+  ],
+  "sourceIds": [
+    "/foo",
+    "/bar"
+  ]
+}
+```
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1
+  ]
+}
+```
+
+</td>
+<td>
+
+```json
+{
+  "nodeIds": [
+    2
+  ],
+  "sourceIds": [
+    "/foo/**",
+  ],
+  "minAggregation": "Hour"
+}
+```
+
+</td>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1,
+    2
+  ],
+  "sourceIds": [
+    "/foo/**",
+  ],
+  "minAggregation": "Hour"
+}
+```
+
+</td>
+</tr>
+
+<tr>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1,
+    2
+  ],
+  "sourceIds": [
+    "/foo",
+    "/bar"
+  ]
+}
+```
+
+</td>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1
+  ],
+  "minAggregation": "Hour"
+}
+```
+
+</td>
+<td>
+
+```json
+{
+  "nodeIds": [
+    1,
+    2
+  ],
+  "sourceIds": [
+    "/foo",
+    "/bar"
+  ],
+  "minAggregation": "Hour"
+}
+```
+
+</td>
+</tr>
+
+</table>
 
 ## Security token policy store
 
