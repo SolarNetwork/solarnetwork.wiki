@@ -74,6 +74,33 @@ system's organisation:
   settings (all service properties must be provided each time).
 
 
+# Extra HTTP header service properties
+
+The [Capacity Providers](#capacity-providers-create) and [Capacity
+Optimizer](#capacity-optimizer-create) entities can be configured with extra HTTP headers so
+SolarNetwork passes them to those systems, and if using OAuth the OAuth token URL. To enable this,
+the entity in question must be configured with a `http-headers` service property (in the
+`serviceProps` property), which must be a JSON object whose properties will be treated as the extra
+HTTP headers. All property values will be converted to strings.
+
+For example a `serviceProps` JSON object with extra HTTP headers might look like:
+
+```json
+{
+  "http-headers" : {
+    "x-api-key" : "2j9TZbnC5luyNlSj1ZsT",
+    "x-api-id"  : "98b006d1-6bf4-4d65-98b0-c54fba37799f"
+  }
+}
+```
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `oauth-token-url` | string | The URL to the system's OAuth token endpoint, e.g. `https://auth.example.com/oauth2/token`. |
+| `oauth-client-id` | string | The OAuth client ID to use, e.g. `e0diodjdl3ou3093j3jlkl`. |
+| `oauth-client-secret` | string | The OAuth client secret to use, e.g. `dlidfj4894hjdfldfhjtgh3903`. |
+
+
 # OAuth Flexibility Provider configuration
 
 To enable OAuth authentication for CP and CO systems to authenticate to SolarNetwork (instead of
