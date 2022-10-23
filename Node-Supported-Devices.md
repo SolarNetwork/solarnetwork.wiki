@@ -65,6 +65,7 @@ to have support for.
 
  * [New Zealand Metservice](http://www.metservice.com/)
  * [OpenWeatherMap](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.weather.owm)
+ * [Solcast](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.solcast)
  * [Weather Channel](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.weather.ibm.wc)
  * [Weather Underground](https://www.wunderground.com/)
  * [Yr](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.weather.yr)
