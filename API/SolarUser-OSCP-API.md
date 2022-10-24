@@ -162,7 +162,7 @@ For example:
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
     "nodeId": 2,
-    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+    "sourceIdTemplate": "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
   }
 }
 ```
@@ -186,7 +186,7 @@ The response is a User Settings entity, for example:
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
     "nodeId": 2,
-    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+    "sourceIdTemplate": "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
   }
 }
 ```
@@ -393,7 +393,7 @@ For example:
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
     "nodeId": 2,
-    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+    "sourceIdTemplate": "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
   }
 }
 ```
@@ -418,7 +418,7 @@ The response is a Capacity Group Settings entity, for example:
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
     "nodeId": 2,
-    "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+    "sourceIdTemplate": "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
   }
 }
 ```
@@ -454,7 +454,7 @@ The response is a list of Capacity Group Settings entities, for example:
       "publishToSolarIn": true,
       "publishToSolarFlux": true,
       "nodeId": 2,
-      "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
+      "sourceIdTemplate": "/oscp/{role}/{action}/{cp}/{co}/{cgIdentifier}"
     }
   ]
 }
