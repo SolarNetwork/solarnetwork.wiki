@@ -6,8 +6,9 @@ Actions represent the names of messages that occur within OSCP.
 
 | Value | Description |
 |:------|:------------|
+| `Heartbeat` | A heartbeat posted by a Capacity Provider or Capacity Optimizer. |
 | `UpdateGroupCapacityForecast` | The capacity forecast posted by a Capacity Provider. |
-| 
+
 
 # Asset Category
 
