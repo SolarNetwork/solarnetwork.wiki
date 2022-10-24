@@ -134,7 +134,7 @@ Each datum will contain the following properties:
 | Datum Property | Classif. | Description |
 |:---------------|:---------|:------------|
 | `nodeId`       |          | The `nodeId` property on the account's [user settings](#user-settings-entity). |
-| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [user settings](#user-settings-entity) with `/hb` appended. |
+| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [user settings](#user-settings-entity). See [Datum stream source ID templates](#datum-stream-source-id-templates) for more information. |
 | `created`      |          | The date the heartbeat message is received. |
 | `expires`      | `s`      | The "offline mode at" timestamp from the heartbeat message, in a `yyyy-MM-dd HH:mm:ss.SZ` format. |
 
@@ -159,7 +159,7 @@ Each datum will contain the following properties:
 | Datum Property | Classif. | Description |
 |:---------------|:---------|:------------|
 | `nodeId`       |          | The `nodeId` property on the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings. |
-| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings, with `/{forecastType}` appended (see [below](#updatecapacitygroupforecast-forecast-type-source-id)). |
+| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings, with `/{forecastType}` appended (see [below](#updatecapacitygroupforecast-forecast-type-source-id)). Also see [Datum stream source ID templates](#datum-stream-source-id-templates) for more information. |
 | `created`      |          | The date associated with this time block. |
 | `duration`     | `i`      | The difference between the start and end dates of the time block, in seconds. |
 | `amount`       | `i`      | The amount associated with the time block, in `unit` units. |
