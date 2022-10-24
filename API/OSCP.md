@@ -138,6 +138,15 @@ Each datum will contain the following properties:
 | `created`      |          | The date the heartbeat message is received. |
 | `expires`      | `s`      | The "offline mode at" timestamp from the heartbeat message, in a `yyyy-MM-dd HH:mm:ss.SZ` format. |
 
+An example datum looks like this:
+
+```json
+{
+	"created": "2022-10-19 05:12:00.221262Z",
+	"expires": "2022-10-19 05:16:00.005Z"
+}
+```
+
 ## UpdateCapacityGroupForecast datum stream
 
 SolarNetwork turns `UpdateCapacityGroupForecast` OCSP messages received from Capacity Provider
