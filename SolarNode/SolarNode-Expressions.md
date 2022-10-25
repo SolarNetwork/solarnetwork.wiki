@@ -83,7 +83,7 @@ The following functions help with bitwise integer manipulation operations:
 | `or(n1,n2)` | `Number`, `Number` | `Number` | Bitwise or, i.e. `(n1 | n2)`  |
 | `shiftLeft(n,c)` | `Number`, `Number` | `Number` | Bitwise shift left, i.e. `(n << c)`  |
 | `shiftRight(n,c)` | `Number`, `Number` | `Number` | Bitwise shift left, i.e. `(n >> c)`  |
-| `testBit(n,i)` | `Number`, `Number` | `Number` | Test if bit `i` is set in integer `n`, i.e. `((n & (1 << i)) != 0)`  |
+| `testBit(n,i)` | `Number`, `Number` | `boolean` | Test if bit `i` is set in integer `n`, i.e. `((n & (1 << i)) != 0)`  |
 | `xor(n1,n2)` | `Number`, `Number` | `Number` | Bitwise xor, i.e. `(n1 ^ n2)`  |
 
 > :warning: **Note** that all number arguments will be converted to `BigInteger` values for the
