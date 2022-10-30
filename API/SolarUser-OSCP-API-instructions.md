@@ -46,6 +46,7 @@ This section outlines the OSCP v2.0 messages most relevant to SolarNetwork.
 |:--------|:------------|
 | [`AdjustGroupCapacityForecast`](#adjustgroupcapacityforecast) | Request an adjustment to a Capacity Group's capacity forecast. |
 | [`GroupCapacityComplianceError`](#groupcapacitycomplianceerror) | Report a Capacity Group compliance error. |
+| [`Handshake`](#handshake) | Initiate a handshake. |
 
 ## AdjustGroupCapacityForecast
 
@@ -99,6 +100,35 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OSCP_v20` looks like this:
     "cgIdentifier" : "foo-group",
     "action" : "GroupCapacityComplianceError",
     "msg" : "{\"message\":\"Whoops!\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}"
+  }
+}
+```
+
+## Handshake
+
+The `Handshake` action provides a way to initiate an OSCP "handshake" protocol negotiation with the
+Capacity Provider associated with a group. See §4.3.2 of the OSCP 2.0 specification for more
+information.
+
+The following `params` values are defined for this action:
+
+| Property | Description |
+|:---------|:------------|
+| `action`       | `Handshake` |
+| `coId`         | The `configId` value of a [Capacity Optimizer entity](SolarUser-OSCP-API#capacity-optimizers-create). |
+| `cgIdentifier` | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
+| `msg`          | The OSCP 2.0 `Handshake` message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each at most 256 characters long. |
+
+An example `POST` to `/solaruser/api/v1/sec/instr/add/OSCP_v20` looks like this:
+
+```json
+{
+  "nodeId" : "1",
+  "params" : {
+    "coId" : "1",
+    "cgIdentifier" : "foo-group",
+    "action" : "Handshake",
+    "msg": "{\"required_behaviour\":{\"heartbeat_interval\":60,\"measurement_configuration\":[\"CONTINUOUS\"]}}"
   }
 }
 ```
