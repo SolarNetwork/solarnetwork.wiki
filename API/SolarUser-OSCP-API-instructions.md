@@ -17,6 +17,7 @@ For OSCP 2.0, the instruction topic must be `OSCP_v20`, e.g. the endpoint to use
 | `params.coId` | string | The `configId` value of a [Capacity Optimizer entity](SolarUser-OSCP-API#capacity-optimizers-create). |
 | `params.cgIdentifier` | string | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
 | `params.msg` | string | The OSCP 2.0 action message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each at most 256 characters long. |
+| `params.correlationId` | string | An OSCP request correlation include with the message. |
 
 Each supported OSCP v2.0 message requires a specific `params.action` value and an OSCP 2.0 JSON
 message via the `params.msg` value.
@@ -32,7 +33,8 @@ JSON):
     "coId" : "1",
     "cgIdentifier" : "foo-group",
     "action" : "GroupCapacityComplianceError",
-    "msg" : "{\"message\":\"Whoops!\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}"
+    "msg" : "{\"message\":\"Whoops!\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}",
+    "correlationId" : "sdldkj0-1lk3j389-flk4230fhfg"
   }
 }
 ```
@@ -57,10 +59,11 @@ The following `params` values are defined for this action:
 
 | Property | Description |
 |:---------|:------------|
-| `action`       | `AdjustGroupCapacityForecast` |
-| `coId`         | The `configId` value of a [Capacity Optimizer entity](SolarUser-OSCP-API#capacity-optimizers-create). |
-| `cgIdentifier` | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
-| `msg`          | The OSCP 2.0 `AdjustGroupCapacityForecast` message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each at most 256 characters long. |
+| `action`        | `AdjustGroupCapacityForecast` |
+| `coId`          | The `configId` value of a [Capacity Optimizer entity](SolarUser-OSCP-API#capacity-optimizers-create). |
+| `cgIdentifier`  | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
+| `msg`           | The OSCP 2.0 `AdjustGroupCapacityForecast` message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each at most 256 characters long. |
+| `correlationId` | The request ID of the `UpdateGroupCapacityForecast` this adjustment refers to. |
 
 An example `POST` to `/solaruser/api/v1/sec/instr/add/OSCP_v20` looks like this:
 
@@ -71,7 +74,8 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OSCP_v20` looks like this:
     "coId" : "1",
     "cgIdentifier" : "foo-group",
     "action" : "AdjustGroupCapacityForecast",
-    "msg" : "{\"group_id\":\"foo-group\",\"type\":\"CONSUMPTION\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}"
+    "msg" : "{\"group_id\":\"foo-group\",\"type\":\"CONSUMPTION\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}",
+    "correlationId" : "sdldkj0-1lk3j389-flk4230fhfg"
   }
 }
 ```
@@ -85,10 +89,11 @@ The following `params` values are defined for this action:
 
 | Property | Description |
 |:---------|:------------|
-| `action`       | `GroupCapacityComplianceError` |
-| `coId`         | The `configId` value of a [Capacity Optimizer entity](SolarUser-OSCP-API#capacity-optimizers-create). |
-| `cgIdentifier` | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
-| `msg`          | The OSCP 2.0 `GroupCapacityComplianceError` message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each at most 256 characters long. |
+| `action`        | `GroupCapacityComplianceError` |
+| `coId`          | The `configId` value of a [Capacity Optimizer entity](SolarUser-OSCP-API#capacity-optimizers-create). |
+| `cgIdentifier`  | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
+| `msg`           | The OSCP 2.0 `GroupCapacityComplianceError` message as JSON. If longer than 256 characters, will be split into multiple `msg` parameters automatically, each at most 256 characters long. |
+| `correlationId` | The request ID of the `UpdateGroupCapacityForecast` this adjustment refers to. |
 
 An example `POST` to `/solaruser/api/v1/sec/instr/add/OSCP_v20` looks like this:
 
@@ -99,7 +104,8 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OSCP_v20` looks like this:
     "coId" : "1",
     "cgIdentifier" : "foo-group",
     "action" : "GroupCapacityComplianceError",
-    "msg" : "{\"message\":\"Whoops!\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}"
+    "msg" : "{\"message\":\"Whoops!\",\"forecasted_blocks\":[{\"capacity\":123.456,\"unit\":\"KW\",\"phase\":\"ALL\",\"start_time\":\"2022-10-08T18:00:00Z\",\"end_time\":\"2022-10-08T18:15:00Z\"}]}",
+    "correlationId" : "sdldkj0-1lk3j389-flk4230fhfg"
   }
 }
 ```

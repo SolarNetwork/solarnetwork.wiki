@@ -158,12 +158,13 @@ Each datum will contain the following properties:
 
 | Datum Property | Classif. | Description |
 |:---------------|:---------|:------------|
-| `nodeId`       |          | The `nodeId` property on the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings. |
-| `sourceId`     |          | The source ID derived from the `sourceIdTemplate` property of the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings, with `/{forecastType}` appended (see [below](#updatecapacitygroupforecast-forecast-type-source-id)). Also see [Datum stream source ID templates](#datum-stream-source-id-templates) for more information. |
-| `created`      |          | The date associated with this time block. |
-| `duration`     | `i`      | The difference between the start and end dates of the time block, in seconds. |
-| `amount`       | `i`      | The amount associated with the time block, in `unit` units. |
-| `unit`         | `s`      | The [measurement unit](OSCP-enumerated-types#measurement-unit). |
+| `nodeId`             |          | The `nodeId` property on the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings. |
+| `sourceId`           |          | The source ID derived from the `sourceIdTemplate` property of the resolved [group](#capacity-group-settings-entity) or [user](#user-settings-entity) settings, with `/{forecastType}` appended (see [below](#updatecapacitygroupforecast-forecast-type-source-id)). Also see [Datum stream source ID templates](#datum-stream-source-id-templates) for more information. |
+| `created`            |          | The date associated with this time block. |
+| `duration`           | `i`      | The difference between the start and end dates of the time block, in seconds. |
+| `amount`             | `i`      | The amount associated with the time block, in `unit` units. |
+| `unit`               | `s`      | The [measurement unit](OSCP-enumerated-types#measurement-unit). |
+| `forecastIdentifier` | `s`      | The `X-Request-ID` provided by the Capacity Provider. |
 
 ### UpdateCapacityGroupForecast forecast type source ID
 
@@ -248,22 +249,25 @@ The following 3 datum would be generated from this message (one for each time bl
 ```json
 [
   {
-    "created"  : "2022-10-01 00:00:00Z",
-    "duration" : "28800"
-    "amount"   : 1234,
-    "unit"     : "kW"
+    "created"            : "2022-10-01 00:00:00Z",
+    "duration"           : "28800"
+    "amount"             : 1234,
+    "unit"               : "kW",
+    "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk"
   },
   {
-    "created"  : "2022-10-01 08:00:00Z",
-    "duration" : "28800"
-    "amount"   : 2345,
-    "unit"     : "kW"
+    "created"            : "2022-10-01 08:00:00Z",
+    "duration"           : "28800"
+    "amount"             : 2345,
+    "unit"               : "kW",
+    "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk"
   },
   {
-    "created"  : "2022-10-01 16:00:00Z",
-    "duration" : "28800"
-    "amount"   : 3456,
-    "unit"     : "kW"
+    "created"            : "2022-10-01 16:00:00Z",
+    "duration"           : "28800"
+    "amount"             : 3456,
+    "unit"               : "kW",
+    "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk"
   }
 ]
 ```
@@ -280,32 +284,36 @@ identical in all blocks):
   "type"     : "CONSUMPTION",
   "forecasted_blocks" : [
     {
-      "capacity"   : 1234,
-      "phase"      : "ALL",
-      "unit"       : "KW",
-      "start_time" : "2022-10-01 00:00:00Z",
-      "end_time"   : "2022-10-01 08:00:00Z"
+      "capacity"           : 1234,
+      "phase"              : "ALL",
+      "unit"               : "KW",
+      "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk",
+      "start_time"         : "2022-10-01 00:00:00Z",
+      "end_time"           : "2022-10-01 08:00:00Z"
     },
     {
-      "capacity"   : 2345,
-      "phase"      : "ONE",
-      "unit"       : "KW",
-      "start_time" : "2022-10-01 00:00:00Z",
-      "end_time"   : "2022-10-01 08:00:00Z"
+      "capacity"           : 2345,
+      "phase"              : "ONE",
+      "unit"               : "KW",
+      "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk",
+      "start_time"         : "2022-10-01 00:00:00Z",
+      "end_time"           : "2022-10-01 08:00:00Z"
     },
     {
-      "capacity"   : 3456,
-      "phase"      : "TWO",
-      "unit"       : "KW",
-      "start_time" : "2022-10-01 00:00:00Z",
-      "end_time"   : "2022-10-01 08:00:00Z"
+      "capacity"           : 3456,
+      "phase"              : "TWO",
+      "unit"               : "KW",
+      "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk",
+      "start_time"         : "2022-10-01 00:00:00Z",
+      "end_time"           : "2022-10-01 08:00:00Z"
     },
     {
-      "capacity"   : 4567,
-      "phase"      : "THREE",
-      "unit"       : "KW",
-      "start_time" : "2022-10-01 00:00:00Z",
-      "end_time"   : "2022-10-01 08:00:00Z"
+      "capacity"           : 4567,
+      "phase"              : "THREE",
+      "unit"               : "KW",
+      "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk",
+      "start_time"         : "2022-10-01 00:00:00Z",
+      "end_time"           : "2022-10-01 08:00:00Z"
     }
   ]
 }
@@ -317,16 +325,17 @@ generated from this message (phases consolidated):
 ```json
 [
   {
-    "created"  : "2022-10-01T00:00:00Z",
-    "duration" : "28800"
-    "amount"   : 1234,
-    "unit"     : "kW",
-    "amount_a" : 2345,
-    "unit_a"   : "kW",
-    "amount_b" : 3456,
-    "unit_b"   : "kW",
-    "amount_c" : 4567,
-    "unit_c"   : "kW"
+    "created"            : "2022-10-01T00:00:00Z",
+    "duration"           : "28800"
+    "amount"             : 1234,
+    "unit"               : "kW",
+    "forecastIdentifier" : "slkdj-dlke3jlkj-dl3e93jlk",
+    "amount_a"           : 2345,
+    "unit_a"             : "kW",
+    "amount_b"           : 3456,
+    "unit_b"             : "kW",
+    "amount_c"           : 4567,
+    "unit_c"             : "kW"
   }
 ]
 ```
