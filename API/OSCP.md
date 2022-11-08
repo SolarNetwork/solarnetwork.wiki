@@ -112,6 +112,7 @@ The following general template parameters are supported:
 | Parameter           | Description |
 |:--------------------|:------------|
 | `action`            | An [Action name](OSCP-enumerated-types#action). |
+| `actionCode`        | A shortened [Action name](OSCP-enumerated-types#action) that includes only the upper-case letters from the action name, then changed to all lowercase. For example `UpdateGroupCapacityForecast` becomes `ugcf`. Can be useful for keeping the resolved source ID within its 64 character limit. |
 | `cg`            	  | The `configId` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
 | `cgIdentifier`      | The `identifier` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
 | `cgName`            | The `name` value of a [Capacity Group entity](SolarUser-OSCP-API#capacity-groups-create). |
