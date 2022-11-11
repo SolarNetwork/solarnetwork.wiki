@@ -5,8 +5,10 @@ to have support for.
 
  * [Advantech ADAM 411x](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.advantech.adam)
    — collect data from any analogue or digital sensor supported by the ADAM 4117/4118 input module
- * [CAN Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.datum.canbus)
-   — collect data from CAN Bus devices (such as vehicles) 
+ * [BACnet](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.bacnet)
+   — collect data from BACnet/IP devices
+ * [CAN Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.canbus)
+   — collect data from CAN Bus devices (such as vehicles)
  * [Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
  * [M-Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus)
@@ -73,6 +75,8 @@ to have support for.
 # Switches and control devices
 
  * [Automation Direct ClickPLC](http://www.automationdirect.com/clickplcs/)
+ * [BACnet](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.bacnet)
+   — set arbitrary object properties on BACnet/IP devices
  * [LATA switch](http://sourceforge.net/projects/lata/)
    — toggle switches on/off
  * [LC Tech Relay](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.lctech.relay)
