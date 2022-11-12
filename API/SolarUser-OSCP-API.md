@@ -94,12 +94,41 @@ For example a `serviceProps` JSON object with extra HTTP headers might look like
 }
 ```
 
-| Property | Type | Description |
-|:---------|:-----|:------------|
-| `oauth-token-url` | string | The URL to the system's OAuth token endpoint, e.g. `https://auth.example.com/oauth2/token`. |
-| `oauth-client-id` | string | The OAuth client ID to use, e.g. `e0diodjdl3ou3093j3jlkl`. |
-| `oauth-client-secret` | string | The OAuth client secret to use, e.g. `dlidfj4894hjdfldfhjtgh3903`. |
+# Custom URL path service properties
 
+The [Capacity Providers](#capacity-providers-create) and [Capacity
+Optimizer](#capacity-optimizer-create) entities can be configured with custom OSCP action URL paths
+to override the URL paths defined in the OSCP standard. This might be useful if the external system
+exposes OSCP endpoints but cannot use the OSCP-defined URL paths for some reason. To enable this,
+the entity in question must be configured with a `url-paths` service property (in the `serviceProps`
+property), which must be a JSON object whose properties will be treated as a mapping of **names** to
+associated **URL paths**. Absolute URLs are formed by appending the custom path to the `baseUrl`
+configured on the associated Provider/Optimizer entity. All property values will be converted to
+strings.
+
+For example a `serviceProps` JSON object with custom URL paths might look like:
+
+```json
+{
+  "url-paths" : {
+    "UpdateGroupCapacityForecast" : "/capacity-forecast",
+    "Heartbeat"                   : "/hb"
+  }
+}
+```
+
+The following custom names are supported:
+
+| Name | Description |
+|:-----|:------------|
+| `AdjustGroupCapacityForecast` | The `/adjust_group_capacity_forecast` message received by Capacity Optimizers and forwarded to Capacity Providers. |
+| `GroupCapacityComplianceError` | The `/group_capacity_compliance_error` message received by Capacity Optimizers and forwarded to Capacity Providers. |
+| `HandshakeAcknowledge` | The `/handshake_acknowledge` message sent in response to a `Handshake` from a Capacity Provider or Capacity Optimizer. |
+| `Heartbeat` | The `/heartbeat` message sent to Capacity Providers and Capacity Optimizers. |
+| `Register` | The `/register` message received by Capacity Providers and forwarded to Capacity Optimizers. |
+| `UpdateGroupCapacityForecast` | The `/update_group_capacity_forecast` message received by Capacity Providers and forwarded to Capacity Optimizers. |
+| `UpdateAssetMeasurements` | The `/update_asset_measurements` message sent to Capacity Providers. |
+| `UpdateGroupMeasurements` | The `/update_group_measurements` message sent to Capacity Providers. |
 
 # OAuth Flexibility Provider configuration
 
@@ -668,7 +697,7 @@ properties:
 | `baseUrl` | string | The base absolute URL to the optimizer's OSCP API, e.g. `https://oscp.acme.example.com/oscp/cp/2.0`.  |
 | `oscpVersion` | string | The expected OSCP version to use, e.g. `2.0`. |
 | `enabled` | boolean | `true` if the the optimizer system can be used, `false` otherwise. |
-| `serviceProps` | object | An optional set of settings. Required for OAuth authentication, see [OAuth client service properties](#oauth-client-service-properties) for more information. |
+| `serviceProps` | object | An optional set of settings. Required for OAuth authentication, see [OAuth client service properties](#oauth-client-service-properties) for more information. Also see [Custom URL path service properties](#custom-url-path-service-properties) for custom URL mapping. |
 
 For example:
 
@@ -813,7 +842,7 @@ properties:
 | `baseUrl` | string | The base absolute URL to the provider's OSCP API, e.g. `https://oscp.acme.example.com/oscp/cp/2.0`.  |
 | `oscpVersion` | string | The expected OSCP version to use, e.g. `2.0`. |
 | `enabled` | boolean | `true` if the the provider system can be used, `false` otherwise. |
-| `serviceProps` | object | An optional set of settings. Required for OAuth authentication, see [OAuth client service properties](#oauth-client-service-properties) for more information. |
+| `serviceProps` | object | An optional set of settings. Required for OAuth authentication, see [OAuth client service properties](#oauth-client-service-properties) for more information. Also see [Custom URL path service properties](#custom-url-path-service-properties) for custom URL mapping. |
 
 For example:
 
