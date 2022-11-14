@@ -301,7 +301,7 @@ An example `POST` to `/solaruser/api/v1/sec/instr/add/OCPP_v16` looks like this:
   "nodeId": "1",
   "params": {
     "action": "TriggerMessage",
-    "m": "CP0001",
+    "chargerIdentifier": "CP0001",
     "msg": "{\"requestedMessage\":\"MeterValues\",\"connectorId\":1}"
   }
 }
