@@ -16,6 +16,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Sky conditions](#standard-sky-conditions) | Standarized atmospheric sky conditions enumeration. |
 | [Metadata](#metadata) | Common metadata structure associated with users, nodes, and data streams. |
 | [Metadata filter](#metadata-filter) | Common metadata search filter syntax. |
+| [Order by](#order-by-parameter) | Request parameter used for queries that support ordering of the results. |
 | [Security policy](#security-policy) | Rules and constraints for security tokens. |
 | [Wildcard patterns](#wildcard-patterns) | Wildcard syntax used in security policies and various queries. |
 | [Setting specifier](#setting-specifier) | API for UI metadata. |
@@ -641,6 +642,24 @@ some examples of wildcards using the same [example metadata](#metadata-example):
 | `/pm/hours/*`    | `/pm/hours/M-F`, `/pm/hours/Sa-Su` |
 | `/**/John`       | `/pm/managers/John` |
 | `/**/managers/*` | `/pm/managers/John`, `/pm/managers/Jane` |
+
+
+# Order By parameter
+
+Some API methods support sorting the result with an `orderBy` request parameter. This parameter is a
+comma-delimited list of _sort keys_, any of which can have a `~` character appended to make the sort
+on that key in _descending_ order. The left-to-right order of the key values define the ordering of
+the results such that the results are sorted by the left-most key first, then each subsequent key
+that follows.
+
+Each API method that supports this parameter will define the _sort key_ values that can be used in
+that method.
+
+## Example
+
+An example URL query string to sort by _id_ in ascending order then _creation_ in descending order:
+
+	?orderBy=id,creation~
 
 
 # Security Policy

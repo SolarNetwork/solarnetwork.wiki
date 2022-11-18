@@ -19,8 +19,10 @@ OCPP messages to chargers.
 | `GET`    | [`/user/ocpp/chargers`](#chargers-list) | List chargers. |
 | `GET`    | [`/user/ocpp/chargers/{id}`](#chargers-view) | Get a specific charger. |
 | `DELETE` | [`/user/ocpp/chargers/{id}`](#chargers-delete) | Delete a charger. |
+| `GET`    | [`/user/ocpp/chargers/action-status`](#charger-action-status-list) | List charger action status. |
 | `POST`   | [`/user/ocpp/chargers/settings`](#charger-settings-save) | Create or update charger settings. |
 | `GET`    | [`/user/ocpp/chargers/settings`](#charger-settings-list) | List charger settings. |
+| `GET`    | [`/user/ocpp/chargers/status`](#charger-status-list) | List charger status. |
 | `GET`    | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-view) | Get a specific charger's settings. |
 | `DELETE` | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-delete) | Delete a charger's settings. |
 | `POST`   | [`/user/ocpp/connectors`](#connectors-save) | Create or update connectors. |
@@ -487,6 +489,130 @@ is [deleted](#chargers-delete).
 
 The response will be a empty.
 
+
+# Charger status list
+
+Query for charger connectivity status entities. A status entity details when a charger's
+connectivity with SolarNetwork last changed, either by having the connection established or closed.
+This can be used to help with troubleshooting or monitoring charger connectivity. See the [Charger
+action status list](#charger-action-status-list) for help monitoring charger messaging.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers/status` |
+| :-- | :--- |
+| `startDate`      | An **inclusive** starting date to filter by the `connectedDate` value of each action, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate`        | An **exclusive** ending date to filter by the `connectedDate` value of each action, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `chargePointId`  | The ID of a single charger. |
+| `chargePointIds` | A comma-delimited list of charger IDs, or as single ID parameters provided multiple times. |
+| `orderBy`        | A comma-delimited list of sort order keys. See below for the supported values. |
+
+## Charger status list sorting
+
+Charger action status list queries support the following [`orderBy` query
+parameter](SolarNet-API-global-objects#order-by-parameter) keys:
+
+ * `charger`
+ * `created`
+ * `time` (the `connectedDate` property)
+ * `user`
+
+The default sort order, if none provided, is `user,charger`.
+
+## Charger status list response
+
+The response contains a list of charger action status entities. A charger action status contains the
+following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created`       | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `userId`        | number | The ID of the user that owns the entity. |
+| `chargePointId` | number | The charger ID. |
+| `connectedTo`   | string | An identifier of the SolarNetwork application instance the charger is connected to. If `null` or missing, then the charger is **not** connected to SolarNetwork. |
+| `connectedDate` | string | The last connection or disconnection date, in ISO 8601 timestamp format in the UTC time zone. If `connectedTo` is `null` or missing, this is when the connection was closed, otherwise this is when the connection was established. |
+
+An example response in JSON looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "created": "2022-11-18 03:15:05.659802Z",
+      "userId": 123,
+      "chargePointId": 321,
+      "connectedTo": "70cc0964",
+      "connectedDate": "2022-11-18 03:15:18.553223Z"
+    }
+  ]
+}
+```
+
+# Charger action status list
+
+Query for charger "action" status entities. An action status entity details when a charger last
+posted an OCPP message. This can be used to help with troubleshooting or monitoring charger
+activity. See the [Charger status list](#charger-status-list) for help monitoring charger
+connectivity.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers/action-status` |
+| :-- | :--- |
+| `startDate`      | An **inclusive** starting date to filter by the `timestamp` value of each action, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate`        | An **exclusive** ending date to filter by the `timestamp` value of each action, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `chargePointId`  | The ID of a single charger. |
+| `chargePointIds` | A comma-delimited list of charger IDs, or as single ID parameters provided multiple times. |
+| `connectorId`    | The ID of a single connector. |
+| `connectorIds`   | A comma-delimited list of connector IDs, or as single ID parameters provided multiple times. |
+| `action`         | A single action name. |
+| `actions`        | A comma-delimited list of action names, or as single ID parameters provided multiple times. |
+| `orderBy`        | A comma-delimited list of sort order keys. See below for the supported values. |
+
+## Charger action status list ordering
+
+Charger action status list queries support the following [`orderBy` query
+parameter](SolarNet-API-global-objects#order-by-parameter) keys:
+
+ * `action`
+ * `charger`
+ * `connector`
+ * `created`
+ * `time` (the `timestamp` property)
+ * `user`
+
+The default sort order, if none provided, is `user,charger,connector,action`.
+
+## Charger action status list response
+
+The response contains a list of charger action status entities. A charger action status contains the
+following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `created`       | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
+| `userId`        | number | The ID of the user that owns the entity. |
+| `chargePointId` | number | The charger ID. |
+| `connectorId`   | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. Can be `0` if the action is related to the charger as a whole. |
+| `action`        | string | The OCPP message name, such as `BootNotification` or `MeterValues`. |
+| `messageId`     | string | A message identifier, from the message itself. |
+| `timestamp`     | string | The date the action occurred, in ISO 8601 timestamp format in the UTC time zone. |
+
+An example response in JSON looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "created": "2022-11-18 03:15:11.062149Z",
+      "userId": 123,
+      "chargePointId": 321,
+      "connectorId": 2,
+      "action": "MeterValues",
+      "messageId": "c07f5685-5d30-4bac-95c6-523cdc80fbbb",
+      "ts": "2022-11-18 03:15:26.454872Z"
+    }
+  ]
+}
+```
 
 # Connectors save
 
