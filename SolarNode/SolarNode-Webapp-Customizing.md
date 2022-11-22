@@ -6,17 +6,17 @@ This guide describes how you can extend the built-in SolarNode web settings UI b
 
 The settings UI shows a list of configurable plug-ins:
 
-![](images/setup-resources/solarnode-components.png)
+![Component list UI](images/setup-resources/solarnode-components.png)
 
 The [SettingSpecifierProvider][SettingSpecifierProvider] API is how SolarNode plug-ins expose properties to the settings UI:
 
-![](images/setup-resources/component-settings.png)
+![Component settings UI](images/setup-resources/component-settings.png)
 
 This API allows plug-ins to return any number of [SettingSpecifier][SettingSpecifier] objects, each of which represents a property to the UI. Typically these are simple, mutable properties such as the [TextFieldSettingSpecifier][TextFieldSettingSpecifier] used for mutable string properties. The SolarNode web UI renders HTML form elements on behalf of the plug-in, and manages persisting changes to them via a [SettingsService][SettingsService] provided by the platform.
 
 As a plug-in developer, you might like to provide a more complex UI than the built-in one can provide. Let's imagine you want to show a custom button that executes some custom JavaScript when pressed:
 
-![](images/setup-resources/playpen-custom-button-ui.png)
+![Custom button UI](images/setup-resources/playpen-custom-button-ui.png)
 
 To provide a custom UI for a plug-in, a [SetupResourceSettingSpecifier][SetupResourceSettingSpecifier] can be provided:
 
@@ -63,7 +63,7 @@ Collection<SetupResource> getSetupResourcesForConsumer(String consumerType, Loca
 
 The `consumerType` in this case will be `web`, to signal to provider that resources appropriate for a webapp are needed. Notice that a `java.util.Locale` object is passed in as well, so the provider can return localized resources:
 
-![](images/setup-resources/playpen-custom-button-ui-ja.png)
+![Japanese custom button](images/setup-resources/playpen-custom-button-ui-ja.png)
 
 Here's how a typical plug-in would provide the [SetupResourceSettingSpecifier][SetupResourceSettingSpecifier]:
 
@@ -97,7 +97,7 @@ A [BasicSetupResourceSettingSpecifier][BasicSetupResourceSettingSpecifier] is re
 
 In this case, the [PatternMatchingSetupResourceProvider][PatternMatchingSetupResourceProvider] class is used, which uses a glob-like search path to find resources to expose. The files follow the same naming conventions as used by `java.util.ResourceBundle`. In this case, files matching `META-INF/settings/playpen-setting` will be provided by the plug-in:
 
-![](images/setup-resources/playpen-eclipse-project.png)
+![Eclipse project settings](images/setup-resources/playpen-eclipse-project.png)
 
 The above screenshot shows a single localized resource `playpen-setting` that matches that path:
 
@@ -139,36 +139,60 @@ This provides a way for the setting to pass runtime property values to the UI, f
 
 # Providing custom behaviors
 
-You may have noticed that the HTML in the previous example did not contain any JavaScript to actually _do_ anything when the button is pressed! Yet if you press the button, an alert appears like this:
+You may have noticed that the HTML in the previous example did not contain any JavaScript to
+actually _do_ anything when the button is pressed! Yet if you press the button, an alert appears
+like this:
 
-![](images/setup-resources/playpen-custom-button-action.png)
+![Custom UI button alert](images/setup-resources/playpen-custom-button-action.png)
 
-The setting might have included JavaScript directly in the HTML resource via a `<script>` tag, but that is often inefficient. Instead, the plug-in can expose custom JavaScript and CSS resources that get included in the overall page HTML.
+The setting might have included JavaScript directly in the HTML resource via a `<script>` tag, but
+that is often inefficient. Instead, the plug-in can expose custom JavaScript and CSS resources that
+get included in the overall page HTML.
 
-Let's start with what we want to achieve: a JavaScript file `playpen.js` should be included as a linked `<script>` in the `<head>` area of the page HTML:
+Let's start with what we want to achieve: a JavaScript file `playpen.js` should be included as a
+linked `<script>` in the `<head>` area of the page HTML:
 
 ```javascript
 $(document).ready(function() {
 	'use strict';
 
-	$('button.playpen-setting-custom-button').on('click', function(event) {
-		var btn = $(event.target),
-			foo = btn.parent().data('foo');
-		alert("Why, hello there! foo is " +foo +"!");
+	function setupPlaypen(container) {
+		container.find('button.playpen-setting-custom-button').on('click', function(event) {
+			var btn = $(event.target),
+				foo = btn.parent().data('foo');
+			alert("Why, hello there! foo is " +foo +"!");
+		});
+	}
+
+	$('body').on('sn.settings.component.loaded', function(event, container) {
+		setupPlaypen(container);
 	});
 
+	setupPlaypen($());
 });
 ```
 
-This JavaScript uses jQuery to find any `<button class="playpen-setting-custom-button">` and adds a `click` handler that shows a simple alert when the button is pressed that includes the value of the `foo` data property provided by the button's parent wrapper element.
+This JavaScript uses jQuery to find any `<button class="playpen-setting-custom-button">` and adds a
+`click` handler that shows a simple alert when the button is pressed that includes the value of the
+`foo` data property provided by the button's parent wrapper element.
 
-Our old friend [SetupResourceProvider][SetupResourceProvider] crosses our path again: any `SetupResourceProvider` registered as an OSGi service will be asked for `web` resources when the settings HTML is rendered, and `application/javascript` and `text/css` resources will be included in the HTML's `<head>` element, for example:
+> **Note** the use of the custom `sn.settings.component.loaded` event to re-apply the custom
+> initialization. This is needed because the SolarNode UI can dynamically load individual
+> components, after the main UI has loaded. This event gives you visibility into those dynamically
+> loaded components so you can integrate custom behaviors into the newly loaded component, like
+> the `click` event handler shown in this example.
+
+Our old friend [SetupResourceProvider][SetupResourceProvider] crosses our path again: any
+`SetupResourceProvider` registered as an OSGi service will be asked for `web` resources when the
+settings HTML is rendered, and `application/javascript` and `text/css` resources will be included in
+the HTML's `<head>` element, for example:
 
 ```html
 <script type="application/javascript" src="/a/rsrc/playpen.js"></script>
 ```
 
-The path pattern `/a/rsrc/{resourceUID}` is used to request localized resources from [SetupResourceProvider][SetupResourceProvider] based on their `UID`:
+The path pattern `/a/rsrc/{resourceUID}` is used to request localized resources from
+[SetupResourceProvider][SetupResourceProvider] based on their `UID`:
 
 ```java
 /**
