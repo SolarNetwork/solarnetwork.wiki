@@ -3,7 +3,7 @@ times are represented in the Gregorian calendar system. All requests must provid
 authentication token. See [SolarNet API authentication](SolarNet-API-authentication-scheme) for
 information on how to use authentication tokens.
 
-For general information about OCPP support in SolarNetwork see the [OCPP](OCPP) guide. See the 
+For general information about OCPP support in SolarNetwork see the [OCPP](OCPP) guide. See the
 [SolarUser OCPP API - Instructions](SolarUser-OCPP-API-instructions) document for details on sending
 OCPP messages to chargers.
 
@@ -34,6 +34,8 @@ OCPP messages to chargers.
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
 | `DELETE` | [`/user/ocpp/credentials/{id}`](#credentials-delete) | Delete a charger credential. |
 | `GET`    | [`/user/ocpp/credentials?username={username}`](#credentials-get-by-username) | Get a charger credential by its username. |
+| `GET`    | [`/user/ocpp/sessions`](#sessions-list) | List charge sessions. |
+| `POST`   | [`/user/ocpp/sessions/end`](#sessions-end) | End a charge session. |
 | `GET`    | [`/user/ocpp/sessions/{id}`](#sessions-view) | Get a charge session by its ID. |
 | `GET`    | [`/user/ocpp/sessions/incomplete/{chargePointId}`](#sessions-list-incomplete-for-charger) | List incomplete charge sessions for a particular charger. |
 | `POST`   | [`/user/ocpp/settings`](#settings-save) | Create or update account settings. |
@@ -234,7 +236,7 @@ For example:
 
 ## Chargers Registration Status type
 
-Chargers have a registration status that specifies if a charger has been approved for use with 
+Chargers have a registration status that specifies if a charger has been approved for use with
 SolarNetwork.
 
 | Value | Description |
@@ -340,7 +342,7 @@ more details.
 # Chargers delete
 
 Delete a specific charger entity previously submitted via the [Chargers save](#chargers-save)
-endpoint. Any associated [connectors](#connectors-save) and [settings](#charger-settings-save) 
+endpoint. Any associated [connectors](#connectors-save) and [settings](#charger-settings-save)
 will automatically deleted as well.
 
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/chargers/{id}` |
@@ -1073,6 +1075,59 @@ The `ChargeSessionEndReason` enumeration contains the following values:
 | `DeAuthorized` | The transaction was stopped because of the authorization status in a start transaction. |
 
 
+
+# Sessions list
+
+Find charge sessions matching a search criteria.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/sessions` |
+| :-- | :--- |
+| `startDate` | An **inclusive** minimum session starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** maximum session starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `chargeSessionId` | The ID of a single charge session to filter by. |
+| `chargeSessionIds` | A comma-delimited list of charge session IDs to filter by. |
+| `transactionId` | The ID of a single charge session transaction ID to filter by. |
+| `transactionIds` | A comma-delimited list of transaction IDs to filter by. |
+| `chargePointId` | The ID of a single [charger entity](#chargers-save) to filter by. |
+| `chargePointIds` | The comma-delimited list of [charger entity](#chargers-save) IDs to filter by. |
+| `identifier` | The `info.id` of a single [charger entity](#chargers-save) to filter by. |
+| `identifiers` | The comma-delimited list of [charger entity](#chargers-save) `info.id` values to filter by. |
+| `connectorId` | The ID of a single [connector entity](#connectors-save) to filter by. |
+| `connectorIds` | A comma-delimited list of [connector entity](#connectors-save) IDs to filter by. |
+| `active` | Either `true` to only include incomplete sessions or `false` to only inclue completed (ended) sessions. |
+| `endReason` | A single end reason to filter by. See [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) for possible values. |
+| `endReasons` | A comma-delimited list of end reasons to filter by. See [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) for possible values. |
+
+Session list queries support the following [sort query
+parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `DATE` - the session start date
+ * `CHARGER` - the charger ID
+ * `CONNECTOR` - the connector ID
+ * `ID` - the session ID
+
+The default sort order is `CHARGER,CONNECTOR,DATE`.
+
+## Sessions list response
+
+The response will be a list of charge session entities. See
+[Sessions view response](#sessions-view-response) for more details.
+
+
+# Sessions end
+
+| POST | `/solaruser/api/v1/sec/user/ocpp/sessions/end` |
+| :-- | :--- |
+| `id` | The ID of the session to end. |
+| `endReason` | The [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) to save. |
+| `endAuthId` | An **optional** end authorization ID to save. |
+
+## Sessions end response
+
+The response will be `true` if the session was successfully ended, or `false` if the session was
+already ended or not found.
+
+
 # Sessions list incomplete for charger
 
 List all incomplete charge sessions for a given charger. A session is considered _incomplete_ if it
@@ -1080,11 +1135,11 @@ has no `ended` value.
 
 | GET | `/solaruser/api/v1/sec/user/ocpp/sessions/incomplete/{chargePointId}` |
 | :-- | :--- |
-| `chargePointId` | number | The ID of the charger to list sessions for. |
+| `chargePointId` | The ID of the charger to list sessions for. |
 
 ## Sessions view response
 
-The response will be a list of charge session entities. See 
+The response will be a list of charge session entities. See
 [Sessions view response](#sessions-view-response) for more details.
 
 
