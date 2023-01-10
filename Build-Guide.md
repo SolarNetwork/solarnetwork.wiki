@@ -27,7 +27,7 @@ into a common parent directory and keep the repository directory named exactly a
 	+-- solarnetwork-.../
 
 > :warning: **Note** that the `solarnetwork-build` repository requires [Git LFS][lfs] support. On
-> macOS this can be installed via Homebrew with `brew install git-lfs`. On Linux most distributions 
+> macOS this can be installed via Homebrew with `brew install git-lfs`. On Linux most distributions
 > provide a `git-lfs` package you can install.
 
 ## Building an individual bundle JAR
@@ -35,48 +35,22 @@ into a common parent directory and keep the repository directory named exactly a
 To build a bundle JAR, `cd` into that bundle's project directory and execute
 
 	ant jar
-	
+
 For example, to build the **net.solarnetwork.common** bundle, you'd do the following:
 
 	$ cd solarnetwork-common/net.solarnetwork.common
 	$ ant jar
-	
+
 	Buildfile: build.xml
 
-	bh.init:
-	
-	read.manifest:
-	
-	compile.deps:
-	
-	ivy-init:
-	
-	lib-init:
-	
-	lib-resolve:
-		 [echo] [====> Resolving dependencies net.solarnetwork.common <====]
-	[ivy:resolve] :: Ivy 2.2.0 - 20100923230623 :: http://ant.apache.org/ivy/ ::
 	...
-	[ivy:resolve] :: resolution report :: resolve 1007ms :: artifacts dl 64ms
-		---------------------------------------------------------------------
-		|                  |            modules            ||   artifacts   |
-		|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
-		---------------------------------------------------------------------
-		|      default     |   43  |   0   |   0   |   1   ||  127  |   0   |
-		---------------------------------------------------------------------
-	
-	compile:
-		 [echo] [====> Compiling net.solarnetwork.common <====]
-		[mkdir] Created dir: build/ant/deps
-	
-	resource-prep:
-	
+
 	jar.classes:
 	     [echo] [====> Building JAR target/net.solarnetwork.common-1.10.0.jar <====]
 	jar.no.classes:
-	
+
 	jar:
-	
+
 	BUILD SUCCESSFUL
 	Total time: 1 second
 
@@ -113,28 +87,6 @@ $ cd net.solarnetwork.common.web.test
 $ ant jar test
 
 Buildfile: build.xml
-
-bh.init:
-
-read.manifest:
-
-compile.deps:
-
-bh.init:
-
-read.manifest:
-
-jar.dep.check:
-
-jar.dep.conditionally:
-
-jar-dep:
-
-ivy-init:
-
-lib-init:
-
-set.test.bundle.name:
 
 ...
 
@@ -173,8 +125,52 @@ complete!
 
 See the [SolarNode Build Guide](SolarNode-Build-Guide) for more information on building the SolarNode application.
 
+# Publishing to Maven Central
+
+To publish SolarNetwork plugins to Maven Central, run the `stage` task, which will publish to a
+Sonatype staging area. You can then use the [Sonatype UI][nexus-stage] to release the staged
+artifacts.
+
+## Sonatype credentials
+
+The Sonatype credentials (which are your Sonatype JIRA credentials) are configured in
+`~/.m2/settings.xml`:
+
+```xml
+<server>
+	<id>ossrh</id>
+	<username>username</username>
+	<password>PASSWORD</password>
+</server>
+```
+
+## GPG Configuration
+
+GPG must be configured in `~/.m2/settings.xml` for signing the artifacts:
+
+```xml
+<profile>
+	<id>gpg</id>
+	<properties>
+		<gpg.keyname>4BC94956</gpg.keyname>
+		<gpg.passphrase>{GAHTJ...PHR6}</gpg.passphrase>
+	</properties>
+</profile>
+```
+
+The `gpg.passphrase` value must be the encrypted password for the GPG private key, which you
+encrypt via
+
+```sh
+mvn --encrypt-password
+```
+
+See the [Maven Docs][mvn-enc] for more information.
+
 [1]: https://github.com/SolarNetwork/solarnetwork-build
 [2]: https://github.com/SolarNetwork/solarnetwork-common
 [3]: https://github.com/SolarNetwork/solarnetwork-external
 [4]: https://github.com/SolarNetwork/solarnetwork-node
 [lfs]: https://git-lfs.github.com/
+[mvn-enc]: https://maven.apache.org/guides/mini/guide-encryption.html
+[nexus-stage]: https://oss.sonatype.org/#stagingRepositories
