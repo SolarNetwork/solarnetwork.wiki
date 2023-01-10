@@ -30,22 +30,22 @@ The SolarNode code is divided into many small plug-in projects which follow a Ja
 naming convention using periods between domain names, like `net.solarnetwork.node.datum`.
 All SolarNode-specific projects start with `net.solarnetwork.node` followed by a **feature
 name** and then optionally followed by other implementation specific names. Examples of
-features are: 
+features are:
 
  * `control` - plug-ins for controlling devices
  * `datum` - plug-ins for collecting data from devices
  * `hw` - plug-ins for hardware-specific support
  * `io` - plug-ins for communication protocol implementations
- * `weather` - plug-ins for collecting weather data
- 
+ * `setup` - plug-ins for managing SolarNode itself
+
 If you are not interested in a particular feature, you can streamline your Eclipse
 workspace by closing the projects you don't need (right-click and choose **Close
 Project**).
 
 ## Runtime configuration
 
-Import the  
-**/solarnetwork-build/solarnetwork-osgi-target/defs/launch-confs/SolarNetwork-node.launch** 
+Import the
+**/solarnetwork-build/solarnetwork-osgi-target/defs/launch-confs/SolarNetwork-node.launch**
 launch configuration via _File > Import > Run/Debug > Launch Configurations_. After you import this,
 go to _Run > Debug configurations…_ and you should see a **SolarNetwork-node**
 configuration.
@@ -54,10 +54,10 @@ configuration.
 
 ## Disabling test bundles
 
-Most SolarNetwork bundles have an associated unit test fragment bundle whose name ends with 
-`.test`. For example the `net.solarnetwork.common.web` bundle has an associated 
+Most SolarNetwork bundles have an associated unit test fragment bundle whose name ends with
+`.test`. For example the `net.solarnetwork.common.web` bundle has an associated
 `net.solarnetwork.common.web.test` unit test bundle. These unit test bundles can really slow down
-the launching of the SolarNetwork platform in Eclipse, so it is a good idea to disable them so 
+the launching of the SolarNetwork platform in Eclipse, so it is a good idea to disable them so
 they are not included at runtime.
 
 You can disable test bundles on the **Bundles** tab of the launch configuration. Type `test` in the
