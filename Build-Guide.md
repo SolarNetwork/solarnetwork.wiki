@@ -139,7 +139,7 @@ The Sonatype credentials (which are your Sonatype JIRA credentials) are configur
 ```xml
 <server>
 	<id>ossrh</id>
-	<username>username</username>
+	<username>USERNAME</username>
 	<password>PASSWORD</password>
 </server>
 ```
