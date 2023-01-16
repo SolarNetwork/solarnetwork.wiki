@@ -38,9 +38,10 @@ tokens.
 | `POST`   | [`/nodes/meta`](#node-metadata-add) | Add metadata to a node. |
 | `PUT`    | [`/nodes/meta`](#node-metadata-store) | Store metadata on a node. |
 | `DELETE` | [`/nodes/meta`](#node-metadata-delete) | Remove metadata from a node. |
-| `GET`    | [`/user/auth-tokens`](#security-token-list) | List security tokens. | 
-| `DELETE` | [`/user/auth-tokens`](#security-token-delete) | Delete a security token. | 
+| `GET`    | [`/user/auth-tokens`](#security-token-list) | List security tokens. |
+| `DELETE` | [`/user/auth-tokens`](#security-token-delete) | Delete a security token. |
 | `POST`   | [`/user/auth-tokens/generate/{type}`](#security-token-add) | Create a new security token. |
+| `POST`   | [`/user/auth-tokens/info`](#security-token-update-info) | Update the name and description of a security token. |
 | `PATCH`  | [`/user/auth-tokens/policy`](#security-token-policy-add) | Add new policy elements to a security token. |
 | `PUT`    | [`/user/auth-tokens/policy`](#security-token-policy-store) | Save a policy on a security token. |
 | `POST`   | [`/user/auth-tokens/status`](#security-token-update-status) | Update the status of a security token. |
@@ -78,7 +79,7 @@ client certificate.
 | `networkId` | number | The unique ID assigned to the node. |
 | `username` | string | The SolarNetwork account email from the SolarNode invitation. |
 | `confirmationKey` | string | The confirmation key from the SolarNode invitation. |
- 
+
 
 An example XML response looks like:
 
@@ -286,7 +287,7 @@ All datum auxiliary properties are mandatory except for `notes`. The `type`, `no
 and `sourceId` properties uniquely identify the record, and any existing record based on those
 primary key values will be updated with the values provided on the request.
 
-**Note** that the `created` property may be specified as a **millisecond epoch** value or using 
+**Note** that the `created` property may be specified as a **millisecond epoch** value or using
 a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone, where the final `Z` may be omitted.
 
 
@@ -438,7 +439,7 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters). This method s
  * `node`
  * `source`
  * `start` - the stale datum aggregation date
- 
+
  The default sort order is *kind, node, source, start* all in ascending order.
 
 ## Datum maintenance aggregates stale list response
@@ -724,9 +725,9 @@ The response data will be empty.
 
 # Queue instruction
 
-This method queues an instruction for a SolarNode to execute at some point in the future. 
+This method queues an instruction for a SolarNode to execute at some point in the future.
 Node instructions have a _topic_ and an optional set of _parameters_. See
-[Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for a list of 
+[Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for a list of
 standard instruction topics and the parameters they accept.
 
 Instructions are executed in an **asynchronous** fashion. After an instruction has been submitted
@@ -740,8 +741,8 @@ types. In general an instruction's state will transition like this:
  3. `Received`
  4. `Executing`
  5. `Completed`
- 
-A node might also post a set of _result parameters_ after executing the instruction. See the 
+
+A node might also post a set of _result parameters_ after executing the instruction. See the
 [View instruction](#view-instruction) endpoint for more information.
 
 This endpoint can handle either `application/x-www-form-urlencoded` or `application/json` content, but
@@ -778,11 +779,11 @@ Or, as JSON:
 {"nodeId":123, "topic":"SetControlParameter","params":{"/switch/1":"1"}}
 ```
 
-To enqueue an `UpdatePlatform` instruction for nodes `123` and `234` to update to platform version 
+To enqueue an `UpdatePlatform` instruction for nodes `123` and `234` to update to platform version
 `000009`:
 
 	/solaruser/api/v1/sec/instr/add?nodeIds=123,234&topic=UpdatePlatform&parameters%5B0%5D.name=Version&parameters%5B0%5D.value=000009
-	
+
 Note that the JSON form cannot be used when `nodeIds` is specified (it can only be used for a single
 `nodeId` value).
 
@@ -1226,13 +1227,15 @@ properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `id`      | string  | The security token ID. |
-| `created` | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
-| `userId`  | number  | The user ID that owns the token. |
-| `status`  | string  | Either `Active` or `Disabled`. |
-| `type`    | string  | The token type. Either `ReadNodeData` or `User`. |
-| `expired` | boolean | `true` if the token has expired. |
-| `policy`  | object  | A [security policy](SolarNet-API-global-objects#security-policy). |
+| `id`          | string  | The security token ID. |
+| `created`     | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `userId`      | number  | The user ID that owns the token. |
+| `name`        | string  | A friendly name. |
+| `description` | string  | A description. |
+| `status`      | string  | Either `Active` or `Disabled`. |
+| `type`        | string  | The token type. Either `ReadNodeData` or `User`. |
+| `expired`     | boolean | `true` if the token has expired. |
+| `policy`      | object  | A [security policy](SolarNet-API-global-objects#security-policy). |
 
 An example response looks like this:
 
@@ -1244,6 +1247,8 @@ An example response looks like this:
       "id": "abcdefghijklmnop0001",
       "created": "2017-06-19 03:09:01.716Z",
       "userId": 1,
+      "name": "Test token",
+      "description": "A token for testing purposes only.",
       "status": "Active",
       "type": "User",
       "expired": false
@@ -1280,8 +1285,10 @@ An example response looks like this:
 This method generates a new security token.
 
 | POST | `/solaruser/api/v1/sec/user/auth-tokens/generate/{type}` |
-|:----|:----|
-| `type` | The token type, either `ReadNodeData` or `User`. |
+|:-----|:----|
+| `type`        | The token type, either `ReadNodeData` or `User`. |
+| `name`        | An optional friendly name. |
+| `description` | An optional description. |
 
 
 ### Security token add response
@@ -1292,13 +1299,15 @@ saved in a safe place. The token object will contain the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `id`      | string  | The security token ID. |
-| `authSecret` | string | The security token secret. :warning: You must store this in a safe place, it cannot be retrieved after this point. |
-| `created` | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
-| `userId`  | number  | The user ID that owns the token. |
-| `status`  | string  | Either `Active` or `Disabled`. |
-| `type`    | string  | The token type requested. |
-| `expired` | boolean | Will start off as `false`. |
+| `id`          | string  | The security token ID. |
+| `authSecret`  | string  | The security token secret. :warning: You must store this in a safe place, it cannot be retrieved after this point. |
+| `created`     | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `userId`      | number  | The user ID that owns the token. |
+| `name`        | string  | A friendly name. |
+| `description` | string  | A description. |
+| `status`      | string  | Either `Active` or `Disabled`. |
+| `type`        | string  | The token type requested. |
+| `expired`     | boolean | Will start off as `false`. |
 
 ```json
 {
@@ -1307,6 +1316,8 @@ saved in a safe place. The token object will contain the following properties:
     "id": "abcdefghijklmnop0001",
     "created": "2022-03-16 21:04:48.218599Z",
     "userId": 147,
+    "name": "Personal",
+    "description": "Personal use only.",
     "authSecret": "abcdefghijklmnopqrstuvwxyz",
     "status": "Active",
     "type": "ReadNodeData",
@@ -1315,14 +1326,32 @@ saved in a safe place. The token object will contain the following properties:
 }
 ```
 
+## Security token update info
+
+This method allows you to change the name and description of a specific token.
+
+| POST | `/solaruser/api/v1/sec/user/auth-tokens/info` |
+|:-----|:----|
+| `tokenId`     | The token to update the status for. |
+| `name`        | The desired name. |
+| `description` | The desired description. |
+
+The response will indicate success, for example:
+
+```json
+{
+  "success": true
+}
+```
+
 ## Security token update status
 
 This method allows you to change the status of a specific token.
 
 | POST | `/solaruser/api/v1/sec/user/auth-tokens/status` |
-|:----|:----|
+|:-----|:----|
 | `tokenId` | The token to update the status for. |
-| `status` | The desired status, either `Active` or `Disabled`. |
+| `status`  | The desired status, either `Active` or `Disabled`. |
 
 The response will indicate success, for example:
 
@@ -1337,7 +1366,7 @@ The response will indicate success, for example:
 This method allows you to change the status of a specific token.
 
 | DELETE | `/solaruser/api/v1/sec/user/auth-tokens` |
-|:----|:----|
+|:-------|:----|
 | `tokenId` | The token to remove. |
 
 The response will indicate success, for example:
@@ -1581,7 +1610,7 @@ response object looks like this:
 ### User app event list search filter
 
 The `searchFilter` parameter follows a similar syntax to the [Metadata Filter](SolarNet-API-global-objects#metadata-filter)
-syntax, except that key paths use a `.` delimiter instead of a `/`. It is evaluated against the 
+syntax, except that key paths use a `.` delimiter instead of a `/`. It is evaluated against the
 `data` property of events, and only events where the filter matches will be returned. Here are some
 examples, using the example event JSON shown above:
 
