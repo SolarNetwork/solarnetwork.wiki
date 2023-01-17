@@ -19,6 +19,7 @@ tokens.
 | `PUT`    | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Store metadata for a node datum source. |
 | `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Delete metadata for a node datum source. |
 | `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node and source ID associations with datum stream metadata. |
+| `GET`    | [`/instr`](#list-instructions) | List instructions matching a search filter. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
@@ -877,6 +878,63 @@ When the `nodeIds` request parameter is used:
 ```
 
 
+# List instructions
+
+List instructions that match a search filter. At least one node ID parameter must be provided.
+
+| GET | `/solaruser/api/v1/sec/instr` |
+|:----|:---|
+| `endDate`        | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `instructionIds` | A comma-delimited list of instruction IDs to view. |
+| `nodeId`         | The ID of the SolarNode to view the active (queued) instructions for. |
+| `nodeIds`        | A comma-delimited list of SolarNode IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
+| `startDate`      | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `state`          | A single [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type) to match. |
+| `states`         | A comma-delimited list of [instruction states](SolarUser-API-enumerated-types#node-instruction-state-type) to match (instructions with any matching state will be returned). This takes precedence over the `state` parameter. |
+
+## List instructions response
+
+The response contains an array of instruction objects, as detailed in
+[View instruction](#view-instruction-response).
+
+For example:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": 4316529,
+      "created": "2015-02-26 21:00:00.000Z",
+      "nodeId": 11,
+      "topic": "SetControlParameter",
+      "instructionDate": "2015-02-26 21:00:00.000Z",
+      "state": "Completed",
+      "parameters": [
+        {
+          "name": "/power/switch/1",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": 4316530,
+      "created": "2015-02-26 22:00:00.000Z",
+      "nodeId": 11,
+      "topic": "SetControlParameter",
+      "instructionDate": "2015-02-26 22:00:00.000Z",
+      "state": "Queued",
+      "parameters": [
+        {
+          "name": "/power/switch/1",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}
+```
+
 # View instruction
 
 Obtain details on either a single instruction or list of instructions by their unique IDs.
@@ -942,6 +1000,10 @@ for one or more nodes.
 | `nodeId` | The ID of the SolarNode to view the active (queued) instructions for. |
 | `nodeIds` | A comma-delimited list of SolarNode IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
 
+> *Note* that a maximum of 2,000 values will be returned by this method. You can use the
+> [/instr/list](#list-instructions) method with `state=Queued` to list all available active
+> instructions without this limit.
+
 ## View active instructions response
 
 The response contains an array of instruction objects, as detailed in [View
@@ -998,6 +1060,10 @@ explanation of the state types.
 | :-- | :-- |
 | `nodeId` | The ID of the SolarNode to view the pending (unfinished) instructions for. |
 | `nodeIds` | A comma-delimited list of SolarNode IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
+
+> *Note* that a maximum of 2,000 values will be returned by this method. You can use the
+> [/instr/list](#list-instructions) method with `states=Queued,Received,Executing` to list all
+> available pending instructions without this limit.
 
 ## View pending instructions response
 
