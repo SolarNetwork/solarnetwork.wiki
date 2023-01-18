@@ -108,14 +108,14 @@ to follow, especially for larger deployment of nodes with many source IDs:
  * Use as short as possible IDs, for example `Meter1` is better than `Schneider ION6200 Meter - Main Building`.
  * Use a path-like structure to encode a logical hierarchy, in least specific to most specific
    order. For example `/S1/B1/M1` could imply the first meter in the first building on the first site.
- * The `+` and `#` characters **should not be used**. This is actually a constraint in the MQTT 
-   protocol used in parts of SolarNetwork, where the MQTT topic name includes the source ID. These 
+ * The `+` and `#` characters **should not be used**. This is actually a constraint in the MQTT
+   protocol used in parts of SolarNetwork, where the MQTT topic name includes the source ID. These
    characters are MQTT topic filter wildcards, and cannot be used in topic names.
  * Avoid using [wildcard](#wildcard-patterns) special characters.
 
 The path-like structure becomes useful in places where [wildcard patterns](#wildcard-patterns) are
-used, like [security policies](#security-policy) or [datum queries](SolarQuery-API#datum-list). It is 
-generally worthwhile to spend some time planning on a source ID scheme to use when starting a new 
+used, like [security policies](#security-policy) or [datum queries](SolarQuery-API#datum-list). It is
+generally worthwhile to spend some time planning on a source ID scheme to use when starting a new
 project with SolarNetwork.
 
 
@@ -308,7 +308,7 @@ Now we can merge that record with the original datum stream, resulting in a "spl
 | 2014-03-01 21:02:30 | 44555 | 44555 |
 | 2014-03-01 19:53:18 | 44567 | 12 |
 
-Adding up the **Difference Prev** column of both portions of the split stream yields 
+Adding up the **Difference Prev** column of both portions of the split stream yields
 
 ```
 0 + 14 + 496 + 0 + 44,555 + 12 = 45,077 Wh
@@ -324,7 +324,7 @@ by the combination of an _object ID_ and a _source ID_. An _object ID_ can be ei
 a location ID. Each stream is assigned a unique _stream ID_ by SolarNetwork, the first time a datum
 is stored with an object and source ID combination that does not exist in SolarNetwork yet.
 
-Over time, some SolarNetwork APIs have been developed to make use of datum streams for more 
+Over time, some SolarNetwork APIs have been developed to make use of datum streams for more
 efficient use of resources, such as reducing the bandwidth required to post datum to SolarIn.
 
 ## Datum stream kind
@@ -395,7 +395,7 @@ the meaning of the data.
 | 5     | Array\<String\> | The status property values, or `null`. |
 | 6     | Array\<String\> | The tags, or `null`. |
 
-Here's an example stream datum using the same `a66e3344-3791-4113-afff-22b44eb3c833` stream 
+Here's an example stream datum using the same `a66e3344-3791-4113-afff-22b44eb3c833` stream
 example shown in the [metadata](#datum-stream-metadta) section, in JSON form. Note the stream ID
 values are shown in **unsigned** form:
 
@@ -828,7 +828,7 @@ The `Toggle` setting specifier is designed for on/off or yes/no type form elemen
 
 The `trueValue` and `falseValue` properties are often literal boolean `true` and `false` values.
 However that might be specified as numbers (e.g. `1` and `0`) or strings (e.g. `"yes"` and `"no"`).
-When posting toggle setting values with a form submission, the values specified in the setting 
+When posting toggle setting values with a form submission, the values specified in the setting
 must be used.
 
 ## Localized setting specifiers
@@ -874,13 +874,13 @@ via `includeHeader.desc` (_Toggle the inclusion of a CSV header row._).
 # User application event
 
 SolarNetwork generates application events related to user accounts, and adds them to a [queryable
-event stream](SolarUser-API#user-application-events). Each event contains a set of _tags_ that 
+event stream](SolarUser-API#user-application-events). Each event contains a set of _tags_ that
 identify the type of event, and _data_ properties related to the event. SolarNetwork maintains
 events for a minimum of 1 year before deleting them. The structure of the events is like this:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `created` | string | The event creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `created` | string | The event creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. :warning: **Note** that the `SSS` fractional seconds supports microsecond precision (up to 6 decimal digits). |
 | `eventId` | string | A unique ID for the event. |
 | `userId`  | number | The ID of the user account associated with the event. |
 | `tags`    | array\<string\> | An array of tags. |
@@ -892,7 +892,7 @@ A JSON example of a user application event looks like this:
 ```json
 {
   "userId": 123,
-  "created": "2022-08-09 03:03:28.533Z",
+  "created": "2022-08-09 03:03:28.533452Z",
   "eventId": "0182808e-a615-7712-bd86-80acee3b28cd",
   "tags": [
     "ocpp",

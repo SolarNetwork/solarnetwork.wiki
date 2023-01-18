@@ -1635,11 +1635,15 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 
 | GET | `/solaruser/api/v1/sec/user/events` |
 | :-- | :-- |
-| `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
-| `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
+| `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. |
 | `searchFilter` | An event data filter, see [below](#user-app-event-list-search-filter) for more information. :warning: **Note** that the filter must be URI escaped, for example `(foo=bar)` would be escaped as `(foo%3Dbar)`. |
 | `tag` | A single tag. |
 | `tags` | A comma-delimited list of tags. This parameter may be also provided multiple times. Only events that include _all_ the provided tags will be returned. |
+
+> **Note** for the `startDate` and `endDate` parameters the entire time component is optional.
+> If time is specified, a `T` delimiter may be used instead of a space character, and the seconds
+> and millisecond values are optional.
 
 The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
 of [user application event](SolarNet-API-global-objects#user-application-event) objects. An example
@@ -1651,7 +1655,7 @@ response object looks like this:
   "data": [
     {
       "userId": 123,
-      "created": "2022-08-09 03:03:28.533Z",
+      "created": "2022-08-09 03:03:28.533452Z",
       "eventId": "0182808e-a615-7712-bd86-80acee3b28cd",
       "tags": [
         "ocpp",
