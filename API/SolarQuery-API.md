@@ -357,7 +357,7 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
 **Notes:**
 
- * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
    providing `localStartDate` and `endDate` parameters is not supported.
 
 ## Datum list response
@@ -647,6 +647,7 @@ the datum being queried.
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. |
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note the `*Minute` types enforce a maximum date range of **5 weeks**. |
+| `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
 
 Location datum queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
@@ -661,7 +662,7 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
 **Notes:**
 
- * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
    providing `localStartDate` and `endDate` parameters is not supported.
 
 
@@ -1083,7 +1084,7 @@ Here's an example response with 2 results:
 Query for node [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) IDs. This
 can be used to list the stream metadata for a given set of stream IDs, or list the metadata IDs
 matching a set of node IDs and/or source IDs. This endpoint is similar to [Datum stream metadata
-list](#datum-stream-metadata-list) but it omits the datum property names, and executes more 
+list](#datum-stream-metadata-list) but it omits the datum property names, and executes more
 quickly and returns a smaller amount of information in the response, omitting all non-identifying
 properties.
 
