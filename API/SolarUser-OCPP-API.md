@@ -505,6 +505,8 @@ action status list](#charger-action-status-list) for help monitoring charger mes
 | `endDate`        | An **exclusive** ending date to filter by the `connectedDate` value of each action, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `chargePointId`  | The ID of a single charger. |
 | `chargePointIds` | A comma-delimited list of charger IDs, or as single ID parameters provided multiple times. |
+| `identifier`     | A single session ID. |
+| `identifiers`    | A comma-delimited list of session IDs, or as single ID parameters provided multiple times. |
 | `orderBy`        | A comma-delimited list of sort order keys. See below for the supported values. |
 
 ## Charger status list sorting
@@ -530,6 +532,7 @@ following properties:
 | `userId`        | number | The ID of the user that owns the entity. |
 | `chargePointId` | number | The charger ID. |
 | `connectedTo`   | string | An identifier of the SolarNetwork application instance the charger is connected to. If `null` or missing, then the charger is **not** connected to SolarNetwork. |
+| `sessionId`     | string | An identifier of the connection the charger is connected with. If `null` or missing, then the charger is **not** connected to SolarNetwork. |
 | `connectedDate` | string | The last connection or disconnection date, in ISO 8601 timestamp format in the UTC time zone. If `connectedTo` is `null` or missing, this is when the connection was closed, otherwise this is when the connection was established. |
 
 An example response in JSON looks like this:
@@ -543,6 +546,7 @@ An example response in JSON looks like this:
       "userId": 123,
       "chargePointId": 321,
       "connectedTo": "70cc0964",
+      "sessionId": "883c009d-420d-4ff0-72bb-b6c54b3a09c3",
       "connectedDate": "2022-11-18 03:15:18.553223Z"
     }
   ]
