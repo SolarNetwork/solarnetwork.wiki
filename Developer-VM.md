@@ -6,11 +6,12 @@ SolarNetwork development, as all the required software will be available in the 
 
   1. Ubuntu host with minimal X window manager
   2. Postgres server for SolarNet development
-  3. pgAdmin4 Postgres GUI
-  4. Eclipse IDE
-  5. Firefox web browser
-  6. Cloned SolarNetwork git repositories
-  7. Basic developer configuration
+  3. VerneMQ server for SolarQueue development (SolarNode <-> SolarNet MQTT integration)
+  4. pgAdmin Postgres GUI
+  5. Eclipse IDE
+  6. Firefox web browser
+  7. Cloned SolarNetwork git repositories
+  8. Basic developer configuration
 
 ![Screen shot of SolarNetwork Developer VM](images/dev-vm/solarnet-developer-vm.png)
 
@@ -399,6 +400,67 @@ collected data (change the `nodeId=1` to match the ID if your development node i
 
 See the [API Guide](API-Developer-Guide) for more information on the available web services.
 
+# Installation summary
+
+Here is a summary of what is installed in the virtual machine.
+
+## User accounts
+
+ * The `solardev` user account's home directory is `/home/solardev` and is the main development
+   account for running Eclipse.
+ * The `vagrant` user account's home directory is `/home/vagrant` and can become `root` by
+   running `sudo su -`. You can access this account by running `vagrant ssh` from the
+   `solarnetwork-dev/vagrant/solarnet-dev` directory on your host machine.
+
+## Desktop menu
+
+Right-click on the desktop to access a menu with shortcuts to the most useful development tools.
+Select **Exit** to shut down the OS GUI and either log out or return to the console command line.
+
+![Screen shot of the desktop menu](images/dev-vm/fluxbox-desktop-menu.png)
+
+## Git repositories
+
+All the SolarNetwork git repositories have been cloned into `~solardev/git`:
+
+	/home/solardev/git/
+	├── solarnetwork-build
+	├── solarnetwork-central
+	├── solarnetwork-common
+	├── solarnetwork-external
+	└── solarnetwork-node
+
+## Eclipse
+
+Eclipse is installed in `~solardev/eclipse`, and set to automatically launch with the workspace
+location `~solardev/workspace` when launching the OS GUI (when you run `startx`).
+
+## Firefox
+
+Firefox is installed for web browsing.
+
+## Postgres database
+
+[Postgres](https://www.postgresql.org/) 12 is installed with the following settings:
+
+ * Listening on the standard `5432` port for `localhost` access only
+ * Configuration is in `/etc/postgresql/12/main`
+ * Data directory is `/var/lib/postgresql/12/main`
+ * systemd service is `postgresql@12-main` (for example: `systemctl status postgresql@12-main`)
+ * `solardev` user has `sudo` access to run `psql` as the `postgres` superuser account by running
+   `sudo -u postgres - psql`
+
+The [pgAdmin](https://www.pgadmin.org/) Postgres GUI administration tool is installed.
+
+## VerneMQ MQTT broker
+
+[VerneMQ](https://vernemq.com/) 1.12.6.2 is installed with the following settings:
+
+ * Listening on the standard `1883` port for non-TLS access
+ * Configuration is in `/etc/vernemq`; the `vmq.passwd` and `vmq.acl` files control permissions
+ * Data directory is `/var/lib/vernemq`
+
+
 # Parting thoughts
 
 If you only want to work on SolarNet development, you can streamline your workspace by closing all
@@ -412,9 +474,6 @@ SolarNode projects enabled, which can slow your environment down. You can select
 you know you don't need, such as the various `net.solarnetwork.node.datum.*` projects you are not
 working on. See the [SolarNode Development Guide](SolarNode-Development-Guide) for more information,
 keeping in mind the VM has already been configured with the various settings described there.
-
-All the SolarNetwork Git repositories are in the `~solardev/git` directory, in case you want to
-review what is there.
 
 That's it for this guide. Happy coding!
 
