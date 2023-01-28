@@ -1,5 +1,3 @@
-# Building SolarNetwork applications
-
 There are two build systems used in SolarNetwork, one for [SolarNode](#building-solarnode) and one
 for [SolarNet](#building-solarnet).
 
