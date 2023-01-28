@@ -3,10 +3,10 @@ for [SolarNet](#building-solarnet).
 
 # Building SolarNode
 
-For SolarNode, which is merely collections of OSGi bundles, building any one application involves
-building the individual bundles that application requires and then deploying them into the
-appropriate OSGi container environment. This guide will detail how individual bundles are built,
-along with some details on specific SolarNetwork applications.
+For SolarNode, which is merely collections of [OSGi][osgi] bundles (otherwise known as "plugins"),
+building any one application involves building the individual bundles that application requires and
+then deploying them into the appropriate OSGi container environment. This guide will detail how
+individual bundles are built, along with some details on specific SolarNetwork applications.
 
 ## SolarNode build requirements
 
@@ -344,4 +344,5 @@ See the [SolarNet Development Guide](SolarNet-Development-Guide) for more inform
 [5]: https://github.com/SolarNetwork/solarnetwork-central
 [lfs]: https://git-lfs.github.com/
 [mvn-enc]: https://maven.apache.org/guides/mini/guide-encryption.html
+[osgi]: https://www.osgi.org/resources/what-is-osgi/
 [nexus-stage]: https://oss.sonatype.org/#stagingRepositories
