@@ -254,8 +254,13 @@ as a new user. Fill in the form and submit it.
 
 When you submit the registration, SolarNet will send a confirmation email to the address provided
 with a confirmation URL in the message body. The development environment is set up to simply log
-outbound email messages, so look in the Eclipse console and you should see the confirmation URL
-there. Is will take the form of
+outbound email messages, so look in the Eclipse **SolarUserApp** console and you should see the
+confirmation URL there. Since SolarIn was the last application you launched, you will have to switch
+to the SolarUser console, using the switcher button in Eclipse:
+
+![Screen shot of Eclipse console switcher](images/eclipse/eclipse-console-switcher.png)
+
+The logged email message will have a URL that takes the form of
 
 	http://localhost:9081/solaruser/register/confirm.do?...
 
