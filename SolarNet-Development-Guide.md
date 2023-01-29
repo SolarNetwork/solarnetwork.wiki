@@ -1,10 +1,14 @@
 # SolarNet Development Guide
 
 This guide explains how to setup a development environment for contributing to or modifying the
-SolarNet application code. If you haven't already read the general [SolarNetwork Build
-Guide](Build-Guide) then quickly go read that, especially the [SolarNet
-section](Build-Guide#building-solarnet) which explains how to get the SolarNet code and database
-setup scripts.
+SolarNet application code. If you haven't already read the general [Build Guide](Build-Guide) then
+quickly go read that, especially the [SolarNet section](Build-Guide#building-solarnet) which
+explains how to get the SolarNet code and database setup scripts.
+
+> :warning: **Note** the [Developer VM](Developer-VM) guide provides a more streamlined way to get
+> a SolarNetwork development environment set up, using a pre-configured virtual machine. This guide
+> is useful if you would like to use Eclipse on your native development machine, instead of relying
+> on a virtual machine.
 
 The SolarNet project consists of a set of applications:
 

@@ -1,6 +1,11 @@
 This guide explains how to setup a development environment for contributing or modifying
 the SolarNode application code.
 
+> :warning: **Note** the [Developer VM](Developer-VM) guide provides a more streamlined way to get
+> a SolarNetwork development environment set up, using a pre-configured virtual machine. This guide
+> is useful if you would like to use Eclipse on your native development machine, instead of relying
+> on a virtual machine.
+
 The SolarNode project consists of a set of OSGi bundle projects that, when combined and
 run in an OSGi container, form a complete SolarNode application. Each OSGi bundle comes
 configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as
