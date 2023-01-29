@@ -1,5 +1,3 @@
-# SolarNet Development Guide
-
 This guide explains how to setup a development environment for contributing to or modifying the
 SolarNet application code. If you haven't already read the general [Build Guide](Build-Guide) then
 quickly go read that, especially the [SolarNet section](Build-Guide#building-solarnet) which
