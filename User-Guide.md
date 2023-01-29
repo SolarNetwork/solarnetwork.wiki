@@ -10,7 +10,7 @@ provide is your name, email, and password. Once registered you can [log in to So
 SolarNode is the distributed "edge" component of the SolarNetwork platform that collects data from
 solar inverters, energy meters, building management systems, and more. SolarNode typically runs on
 small, low-power devices such as a [Raspberry Pi][rpi]. The fastest way to get started is to
-download a [ready-to-go operating system image](Node-Prebuilt-Image) for the device you plan to use
+download a [ready-to-go operating system image](Node-Prebuilt-Images) for the device you plan to use
 for your SolarNode.
 
 # Add a SolarNode
