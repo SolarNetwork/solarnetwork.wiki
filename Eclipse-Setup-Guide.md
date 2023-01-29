@@ -1,18 +1,31 @@
-This guide explains how to setup a development environment for contributing to or modifying SolarNetwork code using the popular [Eclipse IDE][1]. Although Eclipse is not actually required to work with SolarNetwork code, it is a very good option and the remainder of this guide will describe setting up Eclipse for viewing and running the code for development purposes.
+This guide explains how to setup a development environment for contributing to or modifying
+SolarNetwork code using the popular [Eclipse IDE][1]. Although Eclipse is not actually required to
+work with SolarNetwork code, it is a very good option and the remainder of this guide will describe
+setting up Eclipse for viewing and running the code for development purposes.
 
-The SolarNetwork projects consists of many small [OSGi](http://en.wikipedia.org/wiki/OSGi) bundle projects that, when combined and run in an OSGi container, form a complete application such as SolarNode or SolarNet. Each OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles as "plug-ins" and its OSGi development tools are collectively known as the Eclipse _Plugin Development Environment_ or just _PDE_.
+> :warning: **Note** the [Developer VM](Developer-VM) guide provides a more streamlined way to get
+> a SolarNetwork development environment set up, using a pre-configured virtual machine. This guide
+> is useful if you would like to use Eclipse on your native development machine, instead of relying
+> on a virtual machine.
+
+The SolarNode platform consists of many small [OSGi](http://en.wikipedia.org/wiki/OSGi) bundle
+projects that, when combined and run in an OSGi container, form a complete SolarNode platform. Each
+OSGi bundle comes configured as an [Eclipse IDE][1] plug-in project (Eclipse refers to OSGi bundles
+as "plug-ins" and its OSGi development tools are collectively known as the Eclipse _Plugin
+Development Environment_ or just _PDE_.
+
+The SolarNet platform consists of several Spring Boot applications that, when run together, form a
+complete SolarNet platform.
 
 # Eclipse Setup
 
-Download a recent version of the Eclipse IDE from <http://www.eclipse.org/downloads/>. The **Eclipse IDE for Java EE Developers** edition is usually the best option.
+Download a recent version of the Eclipse IDE from <http://www.eclipse.org/downloads/>. The **Eclipse
+IDE for Java EE Developers** edition is usually the best option.
 
-Most likely you will want to start with a new workspace for SolarNetwork development. When you launch Eclipse it might ask you for a workspace location, at which time you can point it at a new directory, or once Eclipse is running you can choose **File > Switch Workspace > Other...** to create a new one.
-
-## Eclipse Git support
-
-Older versions of Eclipse (before Eclipse Mars) did not come with Git support by default. If you are using an older version, once you have Eclipse installed and running you'll need to install support for Git, via the **EGit** plug-in. Navigate to **Help > Eclipse Marketplace** and search for _egit_. Install the **EGit - Git Team Provider** plug-in.
-
-![](images/eclipse-egit-install.png)
+Most likely you will want to start with a new workspace for SolarNetwork development. When you
+launch Eclipse it might ask you for a workspace location, at which time you can point it at a new
+directory, or once Eclipse is running you can choose **File > Switch Workspace > Other...** to
+create a new one.
 
 ## Git LFS support
 
@@ -39,7 +52,7 @@ enter/confirm a passphrase. Do not forget your passphrase as you'll need it late
 
 The SolarNetwork platform is broken up into multiple Git repositories. You will need to clone a few
 of them to work on _any_ SolarNetwork application. You can clone a Git repository by going to
-**Window > Open Perspective > Git Repository Exploring** (you may need to choose **Open 
+**Window > Open Perspective > Git Repository Exploring** (you may need to choose **Open
 Perspective > Other...** if Git does not appear there).
 
 ## Clone solarnetwork-build
@@ -86,9 +99,9 @@ this:
 
 ## Import projects from solarnetwork-build
 
-Once the clone completes, we can import the projects into Eclipse by selecting 
+Once the clone completes, we can import the projects into Eclipse by selecting
 **File > Import > Git > Projects from Git**. Click **Next** and choose **Exisiting local repository**.
-The `solarnetwork-build` repository you just cloned should be listed. Select that, then simply 
+The `solarnetwork-build` repository you just cloned should be listed. Select that, then simply
 choose **Next** where it already has **Import existing Eclipse projects** selected:
 
 ![](images/eclipse/eclipse-import-git-wizard.png)
@@ -104,13 +117,13 @@ Eclipse project).
 
 ![](images/eclipse/eclipse-import-git-solarnetwork-build-projects.png)
 
-Click the **Finish** button to import the projects. 
+Click the **Finish** button to import the projects.
 
 # Clone common and external repositories
 
 Next you need to clone a couple more repositories. The general steps are the same as in the previous
 section, except that this time you'll want to import all projects after cloning. You can do either by
-selecting the **Import existing Eclipse projects** option when cloning or by importing them 
+selecting the **Import existing Eclipse projects** option when cloning or by importing them
 afterwards like you did previously.
 
 The list of repositories you must clone is:
@@ -232,7 +245,6 @@ SolartNetwork applications to get started working on what you're interested in:
 
   1. For **SolarNode** development: go to the [SolarNode Development Guide][21]
   2. For **SolarNet** development: go to the [SolarNet Development Guide][22]
-  3. For **SolarDRAS** development: go to the [SolarDRAS Development Guide][23]
 
   [1]: http://www.eclipse.org/
   [4]: http://springide.org/
