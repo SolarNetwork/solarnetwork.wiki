@@ -42,8 +42,6 @@ started.
 * Alternatively the [Build Guide](Build-Guide) will guide you through manually downloading the
   SolarNetwork code and setting up your developer environment for building the SolarNetwork
   applications.
-* [Debugging SolarNetwork with Eclipse][10] shows how to run and debug SolarNetwork applications inside Eclipse
-* [Building SolarNetwork applications][11] describes how to build applications (without using Eclipse)
 
 ## SolarNode Development
 
@@ -71,8 +69,6 @@ environment set up, here are some resources to help with developing SolarNet app
 [6]: SolarNet-Development-Guide
 [7]: Developer-PKI
 [8]: SolarDRAS-Development-Guide
-[10]: Debugging-In-Eclipse
-[11]: Build-Guide
 [12]: SolarNode-Build-Guide
 [13]: Datum-Capture-Part-1
 [dev-vm]: Developer-VM

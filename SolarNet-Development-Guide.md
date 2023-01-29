@@ -203,6 +203,5 @@ Here is a screen shot of debugging the SolarQuery app in Eclipse:
 
 [1]: http://www.eclipse.org/
 [2]: Eclipse-Setup-Guide
-[3]: Debugging-In-Eclipse
 [app-launch-configs]: https://github.com/SolarNetwork/solarnetwork-dev/tree/master/eclipse
 [solarnetwork-dev]: https://github.com/SolarNetwork/solarnetwork-dev/
