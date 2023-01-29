@@ -123,12 +123,3 @@ or if you have SolarQueue (MQTT) configured:
 	01:44:15 INFO  MqttUploadService - Uploaded datum via MQTT: Datum{kind=Node,sourceId=Mock Energy Meter,ts=2023-01-29T01:44:15.003176Z,data={i={voltage=230.0, frequency=50.0, phaseVoltage=263.14713, current=26.314713, reactivePower=1, realPower=5289, apparentPower=5289, watts=6924, powerFactor=0.99999995}, a={wattHours=6877718}}}
 
 If you see messages like that, you're good to go!
-
-  [eclipse-setup]: Eclipse-Setup-Guide
-  [eclipse-debug]: Debugging-In-Eclipse
-  [node-setup]: SolarNode-Development-Guide
-  [central-setup]: SolarNet-Development-Guide
-  [google-ca-openssl]: http://www.google.com/search?q=certification+authority+with+openssl
-  [openssl-pki-1]: http://www.octaldream.com/~scottm/talks/ssl/opensslca.html
-  [openssl-pki-2]: http://www.area536.com/projects/be-your-own-certificate-authority-with-openssl/
-  [portecle]: http://portecle.sourceforge.net/
