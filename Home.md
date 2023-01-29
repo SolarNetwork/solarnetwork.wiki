@@ -1,15 +1,29 @@
-Welcome to the solarnetwork wiki!  If you are new to the SolarNetwork, please check out our project [home page](http://solarnetwork.github.io/index.html) for an introduction.
+Welcome to the SolarNetwork wiki!  If you are new to SolarNetwork, please check out our project
+[home page](http://solarnetwork.github.io/index.html) for an introduction.
 
-If you are a **user** of SolarNetwork, for example you have a SolarNode device you want to get started with, see the [User Guide](User-Guide).
+# I want to capture data from a solar system
 
-If you are an **application developer** interested in using the SolarNet web service API, see the [API Developer Guide](API-Developer-Guide).
+See the [User Guide](User-Guide) if you would like to collect data from a solar system, energy
+meter, BMS, or anything else SolarNetwork supports. You'll create a SolarNetwork account and then
+deploy a SolarNode device to collect the data.
 
-If you are a **developer** interested in contributing to the SolarNode or SolarNet codebase itself, a good place to start is the [Developer Guide](Developer-Guide).
+# I want to make an app that uses the SolarNetwork API
 
-If you are a user with questions, comments or feedback on the SolarNetwork platform, please start a discussion on the community mailing list hosted on sourceforge or add specific feedback to the SolarNetwork JIRA account:
+See the [API Developer Guide](API-Developer-Guide).
 
+# I want to contribute to the SolarNetwork codebase
+
+See the [Developer Guide](Developer-Guide) if you are a **developer** interested in viewing or
+contributing to the SolarNode or SolarNet codebase itself.
+
+# I have questions
+
+If you have questions, comments or feedback on the SolarNetwork platform:
+
+* Join our [Slack][slack] workspace
 * Join the [community mailing list][maillist-dev]
 * Submit [bug reports][bugs] and new feature suggestions
 
-  [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
-  [bugs]: https://dev.solarnetwork.net/jira
+[slack]: (https://solarnetwork-f8n.slack.com/
+[maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
+[bugs]: https://dev.solarnetwork.net/jira
