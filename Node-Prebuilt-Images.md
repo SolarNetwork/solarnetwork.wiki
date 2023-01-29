@@ -13,9 +13,9 @@ device families:
  * [Beagle Bone][bbone]
  * [Android Mini PC][minipc]
 
-# Copying an image to a SD card
+# Copying an image to an SD card
 
- A tool like [Etcher][etcher] makes it pretty easy to copy the image to a SD card. The images files
+ A tool like [Etcher][etcher] makes it pretty easy to copy the image to an SD card. The images files
  are compressed using `xz` (which Etcher supports). Alternatively, most POSIX systems include the
  `xz` and `dd` command line tools and those can be used to copy the image.
 
