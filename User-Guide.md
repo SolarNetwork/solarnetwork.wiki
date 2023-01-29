@@ -2,8 +2,15 @@ This page describes how to make use of SolarNetwork.
 
 # Create a SolarNetwork account
 
-You will need to [create an account with SolarNetwork][register] to get started. All you need to 
+You will need to [create an account with SolarNetwork][register] to get started. All you need to
 provide is your name, email, and password. Once registered you can [log in to SolarNetwork][login].
+
+# Deploy a SolarNode device
+
+SolarNode is the distributed "edge" component of the SolarNetwork platform, and typically runs on
+small, low-power devices such as a [Raspberry Pi][rpi]. The fastest way to get started is to
+download a [ready-to-go operating system image](Node-Prebuilt-Image) for the device you plan to
+use for your SolarNode.
 
 # Add a SolarNode
 
@@ -17,4 +24,5 @@ collects will be accessible via the [SolarNetwork API][api].
 [associate]: SolarNode-Associate
 [login]: https://data.solarnetwork.net/solaruser/login.do
 [my-nodes]: https://data.solarnetwork.net/solaruser/u/sec/my-nodes
+[rpi]: https://www.raspberrypi.com/
 [register]: https://data.solarnetwork.net/solaruser/register.do
