@@ -42,15 +42,34 @@ If you are not interested in a particular feature, you can streamline your Eclip
 workspace by closing the projects you don't need (right-click and choose **Close
 Project**).
 
-## Runtime configuration
+# Running or debugging the SolarNode application
 
-Import the
-**/solarnetwork-build/solarnetwork-osgi-target/defs/launch-confs/SolarNetwork-node.launch**
-launch configuration via _File > Import > Run/Debug > Launch Configurations_. After you import this,
-go to _Run > Debug configurations…_ and you should see a **SolarNetwork-node**
-configuration.
+Launch SolarNode by going to **Run > Run Configurations...**. Under the **OSGi Framework** section
+on the left, two example launch configurations named **SolarNode (Java 11 Example)** and **SolarNode
+(Java 8 Example)** will be present. Duplicate one of those by right-clicking on it and choosing
+**Duplicate**. Then make changes to that configuration (like rename it) as you see fit. For example
+you can disable all `*.test` bundles or disable bundles you are not interested in.
 
-![SolarNode launch configuration](images/eclipse/eclipse-launch-config-node.png)
+![SolarNode OSGi launch configurations](images/eclipse/eclipse-launch-solarnode.png)
+
+You do not need to run the SolarNet application if you **include** the
+`net.solarnetwork.node.setup.developer` and `net.solarnetwork.node.upload.mock` bundles in your
+launch configuration and **omit** the other `net.solarnetwork.node.setup.upload.*` bundles. Once you
+launch the platform, SolarNode will be available at [http://localhost:8080](http://localhost:8080):
+
+![SolarNode welcome screen](images/solarnode/solarnode-welcome.png)
+
+When using the `net.solarnetwork.node.setup.developer` bundle, the login credentials are
+
+| Username | Password |
+|:---------|:---------|
+| `-11`    | `solar`  |
+
+![SolarNode developer login screen](images/solarnode/solarnode-login-developer.png)
+
+After logging in, you should see all available configurable bundles show up on the **Settings** tab:
+
+![SolarNode settings screen](images/solarnode/solarnode-settings.png)
 
 ## Disabling test bundles
 
@@ -71,30 +90,7 @@ For unit tests, a different log configuration from the platform runtime is used.
 **net.solarnetwork.node.test** project, **copy** the `environment/example/*.properties` files into
 `environment/local`. You can then edit the ones in `local` as needed, as they are ignored by Git.
 
-# Running or debugging the SolarNode application
 
-See the [Debugging SolarNetwork with Eclipse][6] page for information on running SolarNetwork
-applications within Eclipse. You don't need to run the SolarNet application if you **include** the
-`net.solarnetwork.node.setup.developer` and `net.solarnetwork.node.upload.mock` bundles in your
-launch configuration and **omit** the other `net.solarnetwork.node.setup.upload.*` bundles. Once you
-launch the platform, SolarNode will be available at http://localhost:8080:
-
-![SolarNode welcome screen](images/solarnode/solarnode-welcome.png)
-
-When using the `net.solarnetwork.node.setup.developer` bundle, the login credentials are
-
-| Username | Password |
-|:---------|:---------|
-| `-11`    | `solar`  |
-
-![SolarNode developer login screen](images/solarnode/solarnode-login-developer.png)
-
-After logging in, you should see all available configurable bundles show up on the **Settings** tab:
-
-![SolarNode settings screen](images/solarnode/solarnode-settings.png)
-
-
-  [1]: http://www.eclipse.org/
-  [2]: Eclipse-Setup-Guide
-  [3]: SolarNodeDevGuideOsgiLocalEnvironment
-  [6]: Debugging-In-Eclipse
+[1]: http://www.eclipse.org/
+[2]: Eclipse-Setup-Guide
+[3]: SolarNodeDevGuideOsgiLocalEnvironment

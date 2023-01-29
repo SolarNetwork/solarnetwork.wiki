@@ -363,7 +363,9 @@ These are all required to make the runtime settings work properly.
 
 # Start up SolarNode
 
-Now we're ready to start up the SolarNode application in Eclipse. If you haven't read through the [Debuging in Eclipse][debug-in-eclipse] guide, read that now and then return here. To simplify things, close all `net.solarnetwork.node.*` projects in Eclipse _except_ the following:
+Now we're ready to start up the SolarNode application in Eclipse. If you haven't read through the
+[Build Guide](Build-Guide) guide, read that now and then return here. To simplify things, close all
+`net.solarnetwork.node.*` projects in Eclipse _except_ the following:
 
  * `net.solarnetwork.node`
  * `net.solarnetwork.node.dao.jdbc`
@@ -445,7 +447,6 @@ In [Part 3][part-three] we will refine the bundle to support localized messages 
   [spring-xml-config]: http://docs.spring.io/spring/docs/3.2.0.RELEASE/spring-framework-reference/html/xsd-config.html
   [eclipse-gemini-blueprint]: https://eclipse.org/gemini/blueprint/
   [config-admin]: http://blog.osgi.org/2010/06/how-to-use-config-admin.html
-  [debug-in-eclipse]: Debugging-In-Eclipse
   [eclipse-project-explorer]: images/datum-capture/eclipse-node-project-explorer.png
   [setup-gui-hello]: images/datum-capture/solarnode-setup-gui-hello.png
   [setup-gui-foobar-component-start]: images/datum-capture/solarnode-gui-settings-foobar-component-start.png
