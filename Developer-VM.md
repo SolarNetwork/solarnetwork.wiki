@@ -6,7 +6,7 @@ SolarNetwork development, as all the required software will be available in the 
 
   1. Ubuntu host with minimal X window manager
   2. Postgres server for SolarNet development
-  3. VerneMQ server for SolarQueue development (SolarNode <-> SolarNet MQTT integration)
+  3. VerneMQ server for SolarQueue development (SolarNode ⇌ SolarNet MQTT integration)
   4. pgAdmin Postgres GUI
   5. Eclipse IDE
   6. Firefox web browser
