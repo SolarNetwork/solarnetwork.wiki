@@ -7,6 +7,7 @@ This page documents structures used throughout the SolarQuery API.
 | [Paged query parameters](#paged-query-parameters) | Standard request parameters used for queries that support paginated results. |
 | [Paged results object](#paged-results-object) | A response structure used for paginated query results. |
 | [Sort query parameters](#sort-query-parameters) | Standard request parameters used for queries that support ordering of the results. |
+| [Source ID resolving](#source-id-resolving) | Process by which source ID query parameters are resolved against security token policies. |
 | [Virtual ID queries](#virtual-ID-queries) | Standard request parameters used for queries that support "virtual" node/source ID results. |
 
 # Datum stream datum
@@ -17,14 +18,14 @@ methods. They are a compact encoding of a datum, without any property names.
 Each datum that matches the request criteria is represented as an array with the following items:
 
  * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
-   associated with this datum. The metadata defines the property names and their order within 
+   associated with this datum. The metadata defines the property names and their order within
    this array, as well as the node/location/source/stream IDs associated with the datum stream.
  * Datum timestamp
  * Instantaneous datum properties, as individual array elements
  * Accumulating datum properties, as individual array elements
  * Status datum properties, as individual array elements
  * Tags, as individual array elements
- 
+
 An example datum stream datum looks like this:
 
 ```json
@@ -56,7 +57,7 @@ The `iLen`, `aLen`, and `sLen` variables represent the number of instantaneous, 
 status datum properties (respectively) included in the metadata associated with the datum. `null`
 will be inserted for any property defined in the metadata that the datum does not have.
 
-Take the example datum stream datum array shown previously, in the context of a full response with 
+Take the example datum stream datum array shown previously, in the context of a full response with
 associated metadata:
 
 ```json
@@ -122,7 +123,7 @@ Each aggregate datum that matches the request criteria is represented as an arra
 following items:
 
  * A reference to the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata)
-   associated with this datum. The metadata defines the property names and their order within 
+   associated with this datum. The metadata defines the property names and their order within
    the datum array, as well as the node/location/source/stream IDs associated with the datum stream
  * A 2-element array with the aggregate start and end timestamps, as millisecond epoch numbers.
    For queries where the aggregate period is a fixed value, the end timestamp will be set to `null`
@@ -329,6 +330,29 @@ An example URL query string to sort by creation in descending order:
 	?sorts%5B0%5D.sortKey=created&sorts%5B0%5D.descending=true
 
 
+# Source ID resolving
+
+In queries like [/datum/list](SolarQuery-API#datum-list) that accept `sourceId` or `sourceIds`
+parameters of a [source ID](SolarNet-API-global-objects#datum-source-ids) value or
+[pattern](SolarNet-API-global-objects#wildcard-patterns) (or list thereof), a [security
+policy](SolarNet-API-global-objects#security-policy) associated with a security token that has a
+source ID policy can influence the actual source IDs used in query:
+
+ 1. Non-pattern query source IDs that do not match a policy ID (either exactly or from a policy
+    source ID pattern) will be removed from the query.
+ 2. Query source ID patterns will be removed from the query and then resolved against the policy
+    IDs, with any policy IDs that match added to the query.
+
+Here are some examples to help visualize these rules:
+
+| Query Sources | Policy Sources | Resolved Sources | Description |
+|:--------------|:---------------|:-----------------|:------------|
+| `a`, `b`, `c` | `b`, `c`, `d` | `b`, `c` | `a` is removed because it is not in the policy. |
+| `*` | `a`, `b` | `a`, `b` | A pattern query parameter resolves to all matching policy IDs. |
+| `/a/**` | `/a/1`, `/a/2`, `/b/1` | `/a/1`, `/a/2` | A pattern query parameter resolves to matching policy IDs. |
+| `/a/1`, `/b/**` | `/a/1`, `/a/2`, `/b/**` | `/a/1`, `/b/**` | Exact matches (simple and pattern) are preserved. |
+| `/a/1`, `/b/**` | `/a/1`, `/a/2`, `/b/1`, `/b/2` | `/a/1`, `/b/1`, `/b/2` | `/b/**` is resolved to matching policy IDs. |
+
 # Virtual ID queries
 
 Virtual ID queries are queries where real node or source ID values are combined into results using a
@@ -430,5 +454,5 @@ order is defined by the order of the real IDs defined in each `nodeIdMaps` and `
 parameter value. For example, for these query parameters:
 
 	?combiningType=Difference&sourceIdMaps=SelfUse:PvGeneration,GridExport&withoutTotalResultsCount=true
-	
+
 defines a subtraction operation like `SelfUse = PvGeneration - GridExport`.
