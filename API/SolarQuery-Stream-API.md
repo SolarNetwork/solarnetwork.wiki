@@ -1,4 +1,4 @@
-The SolarQuery Stream API provides methods to query the data collected by SolarNodes, in an 
+The SolarQuery Stream API provides methods to query the data collected by SolarNodes, in an
 efficient datum stream format. The methods in this API do not limit the number of returned results
 by default, so your client must be prepared to handle potentially large results.
 
@@ -24,14 +24,14 @@ In addition the responses can be compressed with the `gzip` compressor by adding
 # JavaScript SDK
 
 The [solarnetwork-api-core][solarnetwork-api-core-js] package provides support for working with the
-[datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) and 
+[datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) and
 [datum stream datum](SolarQuery-API-global-objects#datum-stream-datum) returned by the SolarQuery
 Stream API endpoints. For example:
 
  * The [DatumStreamMetadataRegistry][DatumStreamMetadataRegistry] class helps you parse the `meta`
    array of [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) into a
    mapping of [DatumStreamMetadata][DatumStreamMetadata] objects so you can work with the stream's
-   time zone and property names. See the 
+   time zone and property names. See the
    [`fromJsonEncoding()`](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-util-DatumStreamMetadataRegistry.html#.fromJsonEncoding__anchor)
    and [`fromJsonObject()`](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-util-DatumStreamMetadataRegistry.html#.fromJsonObject__anchor) methods,
    and this [example unit test](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/util/datumStreamMetadataRegistryTests.js#L104-L112)
@@ -41,7 +41,7 @@ Stream API endpoints. For example:
    [AggregateDatum][AggregateDatum] object. See examples in the unit tests
    [here](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/util/streamDatumUtilsTests.js#L57)
    and [here](https://github.com/SolarNetwork/sn-api-core-js/blob/1.0.0/test/util/streamDatumUtilsTests.js#L103-L114) for starting points.
- * The [Datum][Datum] and [AggregateDatum][AggregateDatum] objects support a 
+ * The [Datum][Datum] and [AggregateDatum][AggregateDatum] objects support a
    [`toObject()`](https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-domain-StreamDatumMetadataMixin.html#toObject__anchor)
    method that turn them into plain “generic datum” objects like what is returned from the
    non-stream APIs. See examples in the unit tests
@@ -65,7 +65,7 @@ parameter is provided.
 | `partialAggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) for partial aggregation results to be included. See the [partial aggregation](SolarNet-aggregation#list-partial-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
-| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
@@ -75,7 +75,7 @@ parameter is provided.
 
 **Notes:**
 
- * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
    providing `localStartDate` and `endDate` parameters is not supported.
 
 ### Datum stream datum list sorting
@@ -197,7 +197,7 @@ parameter is provided.
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If provided, then individual aggregate results covering the time range between the start/end dates will be returned, instead of just one result for the overall range. Only `Hour`, `Day`, and `Month` values are supported. Only the `Difference` reading type is supported. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
-| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
