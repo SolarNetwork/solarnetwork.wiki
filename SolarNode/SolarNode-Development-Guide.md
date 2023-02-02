@@ -95,6 +95,59 @@ For unit tests, a different log configuration from the platform runtime is used.
 **net.solarnetwork.node.test** project, **copy** the `environment/example/*.properties` files into
 `environment/local`. You can then edit the ones in `local` as needed, as they are ignored by Git.
 
+# Closing unused projects
+
+The SolarNode platform is made up of a large number of plugin projects, but you probably do not need
+many of those plugins while working on the SolarNode codebase. To streamline your Eclipse workspace
+and make running SolarNode faster, you can close the unnecessary projects, and then even hide them
+from the Project Explorer.
+
+## Identify unnecessary projects
+
+First you must identify which projects are "unnecessary" for the development you intend to do. Some
+good places to start looking are:
+
+ * the `net.solarnetwork.node.control.*` plugins, which are generally `NodeControlProvider` plugins
+   for specific devices or protocols
+ * the `net.solarnetwork.node.datum.*` plugins, which are generally `DatumDataSource` plugins for
+   specific devices or protocols
+ * the `net.solarnetwork.node.hw.*` plugins, which are generally low-level support plugins for
+   specific devices
+ * the `net.solarnetwork.node.io.*` plugins, which are generally low-level protocol support plugins
+
+
+## Close unnecessary projects
+
+Select the projects you would like to close, and then either use the **Project > Close Project**
+menu or right-click and choose **Close Projects**. The closed projects change so you can no longer
+see their contents. When you then launch the SolarNode platform, those plugins will no longer be
+part of the SolarNode runtime, so SolarNode will be able to start up faster.
+
+Here is a screen shot showing many closed projects and one open project:
+
+![Screen shot of Eclipse Project Explorer with closed projects](images/eclipse/eclipse-project-explorer-closed-projects.png)
+
+## Hide closed projects
+
+You can streamline the Eclipse Project Explorer by hiding closed projects. This can help so you do not
+have to scroll around so much when there are many closed projects. In the Project Explorer there is
+a small funnel icon. Click on that and you can then select the **Closed projects** filter to hide
+all closed projects:
+
+![Screen shot of selecting the "Closed projects" filter in the Eclipse Project Explorer](images/eclipse/eclipse-project-explorer-filter-closed-projects.png)
+
+To un-hide the closed projects, un-select the **Closed projects** filter.
+
+## Use the Navigator view to manage closed projects
+
+If you find yourself needing to hide/un-hide projects many times, you might like to make use of the
+**Navigator** view along side the Project Explorer. You can add this view by going to **Window >
+Show View > Navigator**. This view will not hide any projects you close in the Project Explorer, so
+you can keep the **Closed projects** filter active in Project Explorer while using the Navigator to
+open/close projects:
+
+![Screen shot of closed projects in the Eclipse Navigator](images/eclipse/eclipse-navigator-with-closed-projects.png)
+
 
 [1]: http://www.eclipse.org/
 [2]: Eclipse-Setup-Guide
