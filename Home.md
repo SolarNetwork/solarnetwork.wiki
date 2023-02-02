@@ -24,6 +24,6 @@ If you have questions, comments or feedback on the SolarNetwork platform:
 * Join the [community mailing list][maillist-dev]
 * Submit [bug reports][bugs] and new feature suggestions
 
-[slack]: (https://solarnetwork-f8n.slack.com/
+[slack]: https://solarnetwork-f8n.slack.com/
 [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
 [bugs]: https://dev.solarnetwork.net/jira
