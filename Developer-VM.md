@@ -68,6 +68,11 @@ You should see output similar to this:
 	!! NOTE: If X fails to start on tty1, login on tty2 (Alt-F2) and run `startx`
 	!! to start X and have Eclipse launch automatically.
 
+> :warning: **Note** you should take a moment before continuing to review all the script output for
+> problems. Some parts of the script might fail, for example due to network problems that prevent
+> software from downloading successfully. If any problems do occur, try running `vagrant provision`
+> to execute the scripts again.
+
 Follow the instructions to restart the VM:
 
 ```sh
@@ -275,7 +280,10 @@ registration process, and you should then log in. That will land you on the _My 
 
 Now you are ready to set up your development SolarNode. Start by clicking on the **Invite New
 SolarNode** button on the _My Nodes_ page you landed on after logging in. Fill in and submit the
-form that appears:
+form that appears.
+
+> :warning: **Note** to fill in the required Time Zone, simply click on the appropriate area of the
+> map.
 
 ![Screen shot of SolarUser node invitation form](images/dev-vm/solaruser-invite-node-form.png)
 
@@ -442,7 +450,9 @@ location `~solardev/workspace` when launching the OS GUI (when you run `startx`)
 
 ## Firefox
 
-Firefox is installed for web browsing.
+Firefox is installed for web browsing. Some handy bookmarks will be configured as well:
+
+![Screen shot of Firefox default bookmarks](images/dev-vm/firefox-default-bookmarks.png)
 
 ## Postgres database
 
@@ -452,10 +462,20 @@ Firefox is installed for web browsing.
  * Configuration is in `/etc/postgresql/12/main`
  * Data directory is `/var/lib/postgresql/12/main`
  * systemd service is `postgresql@12-main` (for example: `systemctl status postgresql@12-main`)
- * `solardev` user has `sudo` access to run `psql` as the `postgres` superuser account by running
-   `sudo -u postgres - psql`
 
-The [pgAdmin](https://www.pgadmin.org/) Postgres GUI administration tool is installed.
+The [pgAdmin](https://www.pgadmin.org/) Postgres GUI administration tool is installed. To connect
+via the command use the `psql` tool. The `solardev` user can connect as the `solarnet` database
+owner like:
+
+```sh
+psql -U solarnet -d solarnetwork
+```
+
+To connect as the `postgres` database administrator run:
+
+```sh
+sudo -u postgres psql
+```
 
 ## VerneMQ MQTT broker
 
@@ -465,6 +485,37 @@ The [pgAdmin](https://www.pgadmin.org/) Postgres GUI administration tool is inst
  * Configuration is in `/etc/vernemq`; the `vmq.passwd` and `vmq.acl` files control permissions
  * Data directory is `/var/lib/vernemq`
 
+A helper tool `solarqueue-tail` is also installed for easily viewing the messages posted to the
+SolarQueue  MQTT broker. Pass an MQTT topic filter to subscribe to. For example, to subscribe to all
+node messages:
+
+```sh
+solarqueue-tail node/#
+```
+
+Each message that is posted will be decoded from CBOR into JSON and printed, for example:
+
+```
+Thu Feb  2 03:56:55 UTC 2023 node/1/datum [ 1675310215001, -404849988206902096, -5993097785230245033, [ "4([0, 1010])", "4([-6, 10050955])", "4([-1, 2300])", "4([-1, 500])", "4([0, 5289])", "4([-8, 99999995])", "4([-5, 10050955])", "4([0, 5289])", "4([0, 1])" ], [ "4([0, 6885176])" ], null, null ]
+Thu Feb  2 03:57:33 UTC 2023 node/1/datum [ 1675310253001, -3010941099974638936, -8249437777732963913, [ "4([0, 100])" ], null, [ "100" ], null ]
+Thu Feb  2 03:57:33 UTC 2023 node/1/datum [ 1675310253001, -5598950462836224681, -5482446926411541645, null, null, [ "0" ], null ]
+Thu Feb  2 03:57:33 UTC 2023 node/1/datum [ 1675310253001, 3452134440566082527, -9028603012390098324, null, null, [ "1" ], null ]
+```
+
+# Forwarded ports
+
+The following ports are forwarded to the VM, so you can access the services running there easily:
+
+| Host Port | VM Port | Service |
+:-----------|:--------|:--------|
+| 11883     | 1883    | MQTT (SolarQueue); admin login is `admin` password `admin` |
+| 15432     | 5432    | Postgres; login `solarnet` password `solarnet` database `solarnetwork` |
+| 18080     | 8080    | SolarNode [(ui)](http://localhost:18080/) |
+| 19080     | 9080    | SolarJobs [(ping)](http://localhost19080/solarjobs/ping) |
+| 19081     | 9081    | SolarUser [(ping)](http://localhost:19081/solaruser/ping) [(ui)](http://localhost:19081/solaruser/) |
+| 19082     | 9082    | SolarQuery [(ping)](http://localhost:19092/solarquery/ping) |
+| 19083     | 9083    | SolarIn [(ping)](http://localhost:19083/solarin/ping) |
+| 19483     | 9483    | SolarIn SSL |
 
 # Parting thoughts
 
