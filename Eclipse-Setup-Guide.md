@@ -111,10 +111,6 @@ On the next project selection screen, you should **deselect** all projects **exc
  * `solarnetwork-osgi-lib`
  * `solarnetwork-osgi-target`
 
-You can import the other projects if desired, **except** the
-`net.solarnetwork.external.org.apache.log4j.config` project that appears (which is actually not an
-Eclipse project).
-
 ![](images/eclipse/eclipse-import-git-solarnetwork-build-projects.png)
 
 Click the **Finish** button to import the projects.
@@ -182,21 +178,6 @@ applied automatically when files are saved. Go to **Java > Editor > Save Actions
 ![][eclipse-save-actions]
 
 
-# Configure logging
-
-The SolarNetwork code makes extensive use of logging to aid monitoring what the application is doing
-while running. For development, all logging is configured in the
-**net.solarnetwork.org.apache.log4j.config** bundle project, which is part of the
-**solarnetwork-external** repository. Open that project up and **copy** the
-`example/log4j.properties` file to the root of the project. Make any changes to the copied file in
-the root of the project, as that file is ignored by Git.
-
-![](images/logging-project.png)
-
-You can then modify the root-level file, which is ignored by Git. Consult the [log4j][24]
-documentation for help on configuring logging. The example file will log everything to the Eclipse
-console.
-
 # Configure runtime environment
 
 In order to run the SolarNetwork platform within Eclipse, you must configure the OSGi runtime
@@ -261,7 +242,6 @@ SolartNetwork applications to get started working on what you're interested in:
   [21]: SolarNode-Development-Guide
   [22]: SolarNet-Development-Guide
   [23]: SolarDRAS-Development-Guide
-  [24]: http://logging.apache.org/log4j/1.2/apidocs/org/apache/log4j/PropertyConfigurator.html#doConfigure%28java.lang.String,%20org.apache.log4j.spi.LoggerRepository%29
   [eclipse-code-formatting]: images/eclipse-code-formatting.png
   [eclipse-save-actions]: images/eclipse-save-actions.png
   [eclipse-libra]: https://www.eclipse.org/libra/
