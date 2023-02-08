@@ -27,7 +27,7 @@ small, low-power computers. Here are some resources to help you deploy SolarNode
  * Learn to [debug SolarNode running on a device](SolarNode-Debugging)
  * Interact with the [OSGi shell](SolarNode-OSGi-Shell) to inspect OSGi services, install new
    plugins, and more
- * Create a [customized SolarNodeOS](SolarNodeOS-Managed-Deploy) image for your organization
+ * Create a [customized SolarNodeOS](SolarNodeOS-Managed-Deploy-Guide) image for your organization
 
 # SolarNetwork Platform Development
 
