@@ -624,15 +624,15 @@ objectKeyPrefix = solarnode-backups/basic/
 Finally the `/etc/solarnode/services/net.solarnetwork.node.backup.DefaultBackupManager.cfg` file
 can be used to make S3 Backup the default backup service. The contents of this file should be:
 
+```
+preferredBackupServiceKey = net.solarnetwork.node.backup.s3.S3BackupService
+```
+
 > :warning: **Note** that all nodes that include the same S3 Backup configuration will have access
 > to all backups created by itself _and all other nodes sharing the same configuration_. You must
 > use different `bucketName` and/or `objectKeyPrefix` values to partition sets of nodes from one
 > another, if needed.
 
-
-```
-preferredBackupServiceKey = net.solarnetwork.node.backup.s3.S3BackupService
-```
 
 ## S3 Backup package
 
