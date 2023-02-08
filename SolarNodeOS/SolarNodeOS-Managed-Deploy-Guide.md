@@ -2,17 +2,17 @@
 
 [SolarNodeOS](SolarNodeOS) is a [Debian][debian]-based operating system tailored specifically for
 SolarNode devices. SolarNetwork Foundation maintains a Debian package repository with core packages
-needed by a SolarNode device. When deploying a fleet of nodes, you will need to consider the 
+needed by a SolarNode device. When deploying a fleet of nodes, you will need to consider the
 following:
 
- 1. What node plugin(s) will you be using, that you could have installed in each node? For example 
+ 1. What node plugin(s) will you be using, that you could have installed in each node? For example
     you might know in advance that all your nodes will need to integrate with modbus devices, and
     thus would need the [Modbus Device][modbus-ds] plugin installed.
  2. What standardized plugin configuration would be helpful, that you could have auto-configured
     in each node? For example you might be integrating with a known modbus device that would
     require a known configuration.
 
-This guide will describe how you can create a customized SolarNodeOS, possibly with custom OS 
+This guide will describe how you can create a customized SolarNodeOS, possibly with custom OS
 packages, that you can then easily deploy to as many nodes as needed.
 
 > :warning: **Note** that when following the recommendations in this guide, you should _not_
@@ -20,12 +20,12 @@ packages, that you can then easily deploy to as many nodes as needed.
 > is because the Plugins manager won't know that plugins have been installed via OS packages, and
 > you could end up with a broken SolarNode system. In practice this is not much of an inconvenience,
 > as it is easier and more consistent in the long run to maintain nodes using packages as outlined
-> in this guide. 
+> in this guide.
 
 # General requirements
 
-This guide assumes you have access to a Debian-based Linux workstation. This could be an actual 
-Linux workstation, a virtual machine such as VMWare or Virtual Box, or even Windows Subsystem for 
+This guide assumes you have access to a Debian-based Linux workstation. This could be an actual
+Linux workstation, a virtual machine such as VMWare or Virtual Box, or even Windows Subsystem for
 Linux (WSL) on Windows can work. Any Debian-based Linux distribution should work, such as Ubuntu.
 This guide has been written with Debian 10 (Buster) in mind. You should be familiar and comfortable
 with using shell commands.
@@ -34,7 +34,7 @@ At a minimum, the following tools are required:
 
  * Git, and Git LFS
  * Java version 8 or higher
- 
+
 Typically these can be installed like:
 
 ```sh
@@ -81,19 +81,19 @@ sudo apt install bc binfmt-support btrfs-progs e2fsprogs qemu qemu-user-static \
 
 ## Download "vanilla" SolarNodeOS image
 
-Download the image you want to use as the starting point for your custom SolarNodeOS image, and 
-save that to the `~/Documents/SolarNodeOS` directory. In this guide, we'll customize the 
+Download the image you want to use as the starting point for your custom SolarNodeOS image, and
+save that to the `~/Documents/SolarNodeOS` directory. In this guide, we'll customize the
 `solarnodeos-deb10-pi-2GB-20210303.img.xz` Raspberry PI image.
 
 ## The `customize.sh` script
 
-The `solarnode-os-images/debian/bin/customize.sh` script is what will drive the customization 
+The `solarnode-os-images/debian/bin/customize.sh` script is what will drive the customization
 process. This script will take an image file as input and then performs these basic steps:
 
  1. Start up a light-weight virtual environment from the input image.
  2. Either run a customization script or launch an interactive shell for you to customize manually.
  3. Save the customized environment as a new image.
- 
+
 The `customize.sh` script has some other helpful tricks up its sleeve, such as the ability to grow
 the image filesystem if you need to install a fair bit of custom software.
 
@@ -174,7 +174,7 @@ signal an error condition and `customize.sh` will clean up without creating the 
 
 **Note** that you must still provide a customization script to `customize.sh`. That script will
 be copied into the SolarNodeOS virtual environment as a script named `customize`. This makes it
-convenient for troubleshooting your script, as you can then run it manually to see what 
+convenient for troubleshooting your script, as you can then run it manually to see what
 problems there are. For example:
 
 ```
@@ -216,14 +216,14 @@ Deleted /tmp/img-tIpFI
 
 # Create SolarNode plugin bundle package
 
-A good way to manage SolarNode deployments with a known set of SolarNode plugins on them is to 
-create OS packages out of the set of SolarNode plugins you want to include on your nodes. The 
+A good way to manage SolarNode deployments with a known set of SolarNode plugins on them is to
+create OS packages out of the set of SolarNode plugins you want to include on your nodes. The
 [SolarNetwork/solarnetwork-build][solarnetwork-build] project contains support for you to do just
 that. How it works is that you'll use the SolarNetwork build system to select the plugins you
 want to deploy and download them all into a directory structure suitable for copying to a SolarNode
-device. 
+device.
 
-From there you can use your OS packaging tool of choice to create the package. For this guide, 
+From there you can use your OS packaging tool of choice to create the package. For this guide,
 we'll use the standard `make` tool along with [fpm][fpm] to create the package.
 
 ## Package software requirements
@@ -260,9 +260,9 @@ ln -s ../../../solarnetwork-build
 
 ### Plugin configuration
 
-Now we'll create an Ivy XML configuration that defines which plugins we want installed. The available 
+Now we'll create an Ivy XML configuration that defines which plugins we want installed. The available
 plugins maintained by SolarNetwork Foundation can be seen [here][solarnode-obr]. For this guide,
-let's install support for Modbus devices. For that, we need a few plugins, which show up as 
+let's install support for Modbus devices. For that, we need a few plugins, which show up as
 `<dependency>` elements in the XML. Create an `ivy-my-main.xml` file with the following content:
 
 ```xml
@@ -347,7 +347,7 @@ deb : app-core table
 	-d 'solarnode-app-core (>= 1.12.0)' \
 	var
 
-clean : 
+clean :
 	rm $(NAME)_$(VERSION)_all.deb
 
 app-core :
@@ -360,7 +360,7 @@ table :
 		"$(SN_BUILD_ROOT)/solarnode-deploy/generic/build/deb"
 ```
 
-This build script will run the build and download the latest version of each required plugin, and 
+This build script will run the build and download the latest version of each required plugin, and
 then print out a handy Markdown-formatted table of all the plugins that are included in the package,
 like this:
 
@@ -376,7 +376,7 @@ The package will be named `my-solarnode-app-core_1.0.0-1_all.deb` and you can in
 with `dpkg -c` like this:
 
 ```
-$ dpkg -c my-solarnode-app-core_1.0.0-1_all.deb 
+$ dpkg -c my-solarnode-app-core_1.0.0-1_all.deb
 drwxr-xr-x 0/0               0 2021-04-11 15:35 ./
 drwxr-xr-x 0/0               0 2021-04-11 15:35 ./usr/
 drwxr-xr-x 0/0               0 2021-04-11 15:35 ./usr/share/
@@ -398,9 +398,9 @@ drwxr-xr-x 0/0               0 2021-04-11 15:35 ./var/lib/solarnode/app/main/
 # Customize SolarNodeOS image with custom package
 
 This section shows how you can combine the steps you took in the previous two sections to customize
-a SolarNodeOS image by installing your own custom plugin package. This time when we run the 
+a SolarNodeOS image by installing your own custom plugin package. This time when we run the
 `customize.sh` script we'll make our `~/Documents/SolarNodeOS/packages` directory available to the
-virtual environment as `/tmp/packages`. That is done by passing an additional 
+virtual environment as `/tmp/packages`. That is done by passing an additional
 `~/Documents/SolarNodeOS/packages:/tmp/packages` argument. Knowing that directory will be available,
 we can then update our `my-cust.sh` script to install the `my-solarnode-app-core_1.0.0-1_all.deb`
 package for us. Change the `my-cust.sh` script to this:
@@ -450,10 +450,10 @@ Maintaining an S3 Debian package repository is outside the scope of this guide. 
 available for doing this, such as [aptly][aptly]. Once you have the package repository available on
 S3, you'll need:
 
- 1. An S3 access token and secret with read-only access to the S3 bucket hosting the 
+ 1. An S3 access token and secret with read-only access to the S3 bucket hosting the
 repository.
  2. The public GPG key used to sign the packages on the S3 repo, in a GPG keyring file.
- 
+
 ## S3 package repository package
 
 To make it easy to configure the S3 package repository into your customized SolarNodeOS image,
@@ -517,7 +517,7 @@ deb :
 	--deb-no-default-config-files \
 	$(PATHS)
 
-clean : 
+clean :
 	rm $(NAME)_$(VERSION)_all.deb
 ```
 
@@ -547,7 +547,7 @@ echo "!!! Finished my SolarNodeOS customizations."
 # Custom SolarNode initial settings
 
 This section will outline how you can supply custom SolarNode plugin configuration that is applied
-when SolarNode first starts up. This allows you to have components configured with settings that 
+when SolarNode first starts up. This allows you to have components configured with settings that
 you know in advance will be used by your nodes. For example, you might know that your nodes will
 be integrated with a modbus-based temperature sensor via a specific serial port.
 
@@ -564,20 +564,20 @@ Here's an example auto settings file that could be saved as
 `/etc/solarnode/auto-settings.d/db-sensor.csv` and would serve to configure the following:
 
  1. A [Modbus serial port][modbus-io] `/dev/ttyS2` named **db Sensor Port**.
- 2. A [Modbus Device][modbus-ds] data source using the modbus port named **db Sensor Port** that 
-    collects a datum stream `/DB/1` from the default unit ID (1) with a single property `loudness` 
+ 2. A [Modbus Device][modbus-ds] data source using the modbus port named **db Sensor Port** that
+    collects a datum stream `/DB/1` from the default unit ID (1) with a single property `loudness`
     read from the default register (0) as a 16-bit unsigned integer value multiplied by `0.1`.
 
 ```
 net.solarnetwork.node.io.modbus.1,serialParams.portName,/dev/ttyS2,0,2020-08-27 00:00:00
 net.solarnetwork.node.io.modbus.1,uid,db Sensor Port,0,2020-08-27 00:00:00
 net.solarnetwork.node.io.modbus.FACTORY,1,1,0,2020-08-27 00:00:00
-net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].modbusNetwork.propertyFilters['UID'],db Sensor Port,0,2020-08-27 00:00:00
-net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].sourceId,/DB/1,0,2020-08-27 00:00:00
-net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigsCount,1,0,2020-08-27 00:00:00
-net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigs[0].name,loudness,0,2020-08-27 00:00:00
-net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigs[0].dataTypeKey,u16,0,2020-08-27 00:00:00
-net.solarnetwork.node.datum.modbus.1,jobDetail.jobDataMap['datumDataSource'].propConfigs[0].unitMultiplier,0.1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobService.datumDataSource.modbusNetwork.propertyFilters['uid'],db Sensor Port,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobService.datumDataSource.sourceId,/DB/1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobService.datumDataSource.propConfigsCount,1,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobService.datumDataSource.propConfigs[0].name,loudness,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobService.datumDataSource.propConfigs[0].dataTypeKey,u16,0,2020-08-27 00:00:00
+net.solarnetwork.node.datum.modbus.1,jobService.datumDataSource.propConfigs[0].unitMultiplier,0.1,0,2020-08-27 00:00:00
 net.solarnetwork.node.datum.modbus.FACTORY,1,1,0,2020-08-27 00:00:00
 ```
 
@@ -627,7 +627,7 @@ can be used to make S3 Backup the default backup service. The contents of this f
 > :warning: **Note** that all nodes that include the same S3 Backup configuration will have access
 > to all backups created by itself _and all other nodes sharing the same configuration_. You must
 > use different `bucketName` and/or `objectKeyPrefix` values to partition sets of nodes from one
-> another, if needed. 
+> another, if needed.
 
 
 ```
@@ -672,7 +672,7 @@ where you had the configuration files arranged in an `etc` directory, like:
             └── net.solarnetwork.node.backup.s3.S3BackupService.cfg
 ```
 
-Once you create this package, you can integrate the package into your custom SolarNodeOS image in 
+Once you create this package, you can integrate the package into your custom SolarNodeOS image in
 the [same way as outlined previously](#customize-solarnodeos-image-with-custom-package).
 
 # S3 Setup
@@ -685,7 +685,7 @@ nodes can be configured to
 
  1. automatically download and install the newest setup package version the first time the node
     starts up
- 2. respond to [UpdatePlatform][update-platform-instr] SolarNetwork 
+ 2. respond to [UpdatePlatform][update-platform-instr] SolarNetwork
     [instructions][solaruser-instr-queue] to download and install specific setup package versions
 
 Conceptually, you can think of a _setup package_ as a set of resources to be installed together.
@@ -695,15 +695,15 @@ For example, you could define a version `1` setup package to contain:
  * the `solarnode-app-core` OS package version `1.14.0`
  * the `my-solarnode-app-core` OS package version `1.0.0`
 
-When a new node configured to use S3 Setup starts up the first time, it would find that setup 
-package and download/install the 3 OS packages specified there. If a node was sent an 
+When a new node configured to use S3 Setup starts up the first time, it would find that setup
+package and download/install the 3 OS packages specified there. If a node was sent an
 `UpdatePlatform` instruction with a `Version=1` parameter, it would likewise download/install those
 same 3 OS packages.
 
 ## S3 Setup configuration
 
 S3 Setup requires S3 Backup to also be configured, and it shares the S3 credentials defined there.
-The S3 object key prefix setting required, which can be set in the 
+The S3 object key prefix setting required, which can be set in the
 `/etc/solarnode/services/net.solarnetwork.node.setup.s3.S3SetupManager.cfg` file. For example:
 
 ```
@@ -718,7 +718,7 @@ that defines all attributes of the package. See the [S3 Setup configuration][s3-
 [metadata structure][s3-setup-meta] docs for more details.
 
 Here is an example version `1` metadata file `solarnode-setup/basic/setup-meta/000001.json`, that
-installs the `my-solarnode-app-core` OS package available in S3 and the `solarnode-base` and 
+installs the `my-solarnode-app-core` OS package available in S3 and the `solarnode-base` and
 `solarnode-app-core` OS packages from OS-configured package repositories:
 
 ```json
