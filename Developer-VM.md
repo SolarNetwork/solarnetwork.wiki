@@ -36,10 +36,39 @@ to install the plugin.
 
 Download the [solarnetwork-dev](https://github.com/SolarNetwork/solarnetwork-dev/archive/master.zip)
 repository, or clone it via `https://github.com/SolarNetwork/solarnetwork-dev.git`. Once downloaded
-or cloned, perform the following:
+or cloned if you can afford to give the VM more RAM and/or CPU cores to work with, the VM will run
+much more smoothly. You can adjust the RAM/CPU count by creating a `Vagrantfile.local` file, like
+this:
 
-	cd solarnetwork-dev/vagrant/solarnet-dev
-	vagrant up
+```sh
+cd solarnetwork-dev/vagrant/solarnet-dev
+
+# give the VM 6GB of RAM
+echo 'memory_size = 6114' >>Vagrantfile.local
+
+# give the VM 4 CPU cores
+echo 'no_of_cpus = 4' >>Vagrantfile.local
+```
+
+You will end up with a `Vagrantfile.local` like this:
+
+```ruby
+memory_size = 6114
+no_of_cpus = 4
+```
+
+> **Note** more options can be configured in `Vagrantfile.local` — see the project
+> [README](https://github.com/SolarNetwork/solarnetwork-dev/tree/master/vagrant/solarnet-dev#customization)
+> for more information.
+
+To then start the VM, run `vagrant up` like this:
+
+```sh
+# if not already in the solarnet-dev directory:
+cd solarnetwork-dev/vagrant/solarnet-dev
+
+vagrant up
+```
 
 Vagrant will download the VM image and then start configuring the SolarNetwork environment.
 
@@ -79,7 +108,7 @@ Follow the instructions to restart the VM:
 vagrant reload
 ```
 
-More details on the Vagrant setup are available on the [project's
+More details on the Vagrant setup are available on the [project
 README](https://github.com/SolarNetwork/solarnetwork-dev/#vagrant-vm).
 
 ## Tweak swap
@@ -96,18 +125,6 @@ sudo chmod 600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
 ```
-
-## VM tuning
-
-If you have sufficient RAM and CPU cores on your host machine, you might make the development
-machine a bit snappier by allocating more RAM and/or CPU cores to the VM. Allocating more RAM is
-especially useful; 2GB makes Eclipse run much more smoothly, and 3GB even more so. You can tweak any
-of the VM settings you like, you just need to shut down the VM first. An easy way to do this is to
-run `vagrant halt`, and once the VM is shut down open VirtualBox directly and modify the VM's
-settings. By default VirtualBox stores your machine files in `~/VirtualBox VMs`.
-
-**Note** that future use of `vagrant up` might reset the memory configuration of the VM back to the
-default. You can avoid that by simply opening VirtualBox directly and starting the VM there.
 
 # Log in to VM
 
@@ -149,18 +166,18 @@ You can tell X to switch to one of those resolutions by executing
 
 	xrandr --size 1400x1050
 
-(using whatever resolution you like). You can that change permanent by editing `.fluxbox/startup`
-and adding that same line to the start of that file, right after the `#!/bin/sh` line. That might
-lead to unusually large fonts in some places, however, so an alternative is to use `vagrant ssh`
-from your host environment to log in as an administrator, and then create a `10-monitor.conf`
-configuration file:
+(using whatever resolution you like). You can that change permanently by creating a
+`/etc/X11/xorg.conf.d/10-monitor.conf` file with the desired settings, like this:
 
 ```sh
+# log into the VM from your host machine, as an administrator
+vagrant ssh
 sudo mkdir /etc/X11/xorg.conf.d
 sudo nano /etc/X11/xorg.conf.d/10-monitor.conf
 ```
 
-with content like this:
+The `10-monitor.conf` file's content will look like this; note the `Modes` line where you specify
+the desired screen resolution:
 
 ```
 Section "Monitor"
@@ -182,6 +199,12 @@ EndSection
 ```
 
 Just replace the `Modes` line with the size you want from the `xrandr` output.
+
+> **Note** you can also configure Vagrant to create this file for you when it provisions the VM, by
+> adding the file to a `local-root` directory on your host machine. See the project
+> [README](https://github.com/SolarNetwork/solarnetwork-dev/tree/master/vagrant/solarnet-dev#os-customization)
+> for details. This is especially handy if you need to recreate the VM as the resolution settings
+> will be applied at the start.
 
 
 # Eclipse setup
