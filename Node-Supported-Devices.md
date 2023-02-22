@@ -1,5 +1,28 @@
-This page describes the list of devices the SolarNode framework is known
-to have support for.
+This page describes the list of devices and protocols SolarNode is known to have support for.
+
+<table>
+<tr>
+	<td>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.bacnet"><img src="images/integrations/bacnet-logo.svg" alt="BACnet logo" width="200"></a>
+	</td>
+	<td>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.canbus"><img src="images/integrations/canbus-logo.svg" alt="CAN logo" width="150"></a>
+	</td>
+	<td>
+		<a href="https://github.com/evidentlimited/solarnetwork-loxone"><img src="images/integrations/loxone-logo.svg" alt="Loxone logo" width="200"></a>
+	</td>
+</tr>
+<tr>
+	<td>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus"><img src="images/integrations/modbus-logo.svg" alt="Modbus logo" width="200"></a>
+	</td>
+	<td>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus"><img src="images/integrations/mbus-logo.svg" alt="M-Bus logo" width="200"></a>
+	</td>
+	<td>
+	</td>
+</tr>
+</table>
 
 # Multi-purpose data collection
 
@@ -13,7 +36,7 @@ to have support for.
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
  * [M-Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus)
    — collect data from any M-Bus compatible device, both wired or wireless (via M-Bus wireless transceiver)
- * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/) 
+ * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/)
    — collect data from devices connected to a Loxone miniserver
  * [OS statistics](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat)
    — collect operating statistics like CPU/RAM/disk utilization
@@ -28,8 +51,8 @@ to have support for.
  * [Electro Industries/GaugeTech Shark 100 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.eig.shark100) energy meter
  * [Elkor WattsOn](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.elkor.wattson) energy meter
  * [Hsiang Cheng](http://www.hc.com.tw/) EM 5610/5630 series Wh meters
- * Schneider Electric 
-   [iEM3255 series](https://www.schneider-electric.com/en/product/A9MEM3255/), 
+ * Schneider Electric
+   [iEM3255 series](https://www.schneider-electric.com/en/product/A9MEM3255/),
    [ION6200 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.schneider.ion6200),
    [PM3200 series](https://www.schneider-electric.com/en/product-range/61274-powerlogic-pm3000-series/),
    [PM5100 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.schneider.pm5100)
@@ -38,7 +61,7 @@ to have support for.
 
 # Solar photovoltaic electricity generation
 
- * Advanced Energy [250TX series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ae.ae250tx) 
+ * Advanced Energy [250TX series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ae.ae250tx)
    and [500NX series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.ae.ae500nx) inverters
  * [CanadianSolar 50KTL-CT series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.csi.ktl) inverters
  * [Enasolar inverter range](http://www.enasolar.net/products)
@@ -58,11 +81,11 @@ to have support for.
  * [GSS CozIR](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.gss.cozir) CO<sub>2</sub>, temperature, and humidity sensor
  * [SMA Sunny Sensorbox](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sma.webbox)
    — via an SMA WebBox
- 
+
 # Electricity grid market price
 
  * New Zealand Wholesale Information Trading System
- 
+
 # Weather observation
 
  * [New Zealand Metservice](http://www.metservice.com/)
