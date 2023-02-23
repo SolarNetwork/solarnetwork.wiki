@@ -90,11 +90,10 @@ This page describes the list of devices and protocols SolarNode is known to have
 # Weather observation
 
  * [New Zealand Metservice](http://www.metservice.com/)
- * [OpenWeatherMap](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.weather.owm)
+ * [OpenWeatherMap](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.owm)
  * [Solcast](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.solcast)
- * [Weather Channel](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.weather.ibm.wc)
- * [Weather Underground](https://www.wunderground.com/)
- * [Yr](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.weather.yr)
+ * [Weather Channel](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.ibm.wc)
+ * [Yr](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.yr)
 
 # Switches and control devices
 
