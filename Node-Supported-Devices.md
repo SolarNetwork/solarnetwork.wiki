@@ -20,6 +20,7 @@ This page describes the list of devices and protocols SolarNode is known to have
 		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus"><img src="images/integrations/mbus-logo.svg" alt="M-Bus logo" width="200"></a>
 	</td>
 	<td>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.owm"><img src="images/integrations/openweathermap-logo.svg" alt="OpenWeatherMap logo" width="200"></a>
 	</td>
 </tr>
 </table>
