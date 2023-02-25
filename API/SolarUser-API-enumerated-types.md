@@ -60,6 +60,44 @@ midnight UTC, you would include these parameters:
 | `parameters[1].name` | `Expiration` |
 | `parameters[1].value` | `1564617600000` |
 
+## LoggingSetLevel
+
+This instruction updates a node's logging verbosity by adjusting the level of one or more loggers.
+See [SolarNode Logging](SolarNode-Logging) for information about how SolarNode logging works.
+
+This instruction takes the following parameters:
+
+| Parameter | Description |
+| :-- | :-- |
+| `logger` | A comma-delimited list of logger names to update. More than one of this parameter can be provided; all loggers provided will be adjusted. |
+| `level` | The logging verbosity. See [below](#loggingsetlevel-levels) for more information. |
+
+### LoggingSetLevel levels
+
+The following levels are supported for the `level` instruction parameter:
+
+| Level | Description |
+| :-- | :-- |
+| `inherit` | Inherit the level from the logger's parent hierarchy. |
+| `trace` | The highest level of verbosity for tracing messages. Includes all other levels. |
+| `debug` | The 2nd highest level of verbosity for debugging messages. Includes `info`, `warn`, and `error` levels. |
+| `info` | A "default" level of verbosity for informational messages. Includes `warn` and `error` levels. |
+| `warn` | The 2nd most urgent level of verbosity for potential problems. Includes the `error` level. |
+| `error` | The most urgent level of verbosity for error conditions. |
+| `off` | No logging at all. |
+
+
+### LoggingSetLevel examples
+
+Here is an example using the JSON syntax to adjust the `net.solarnetwork.node.io.modbus` and
+`net.solarnetwork.node.datum.modbus` loggers to `trace` level:
+
+```
+POST /solaruser/api/v1/sec/instr/add/LoggingSetLevel
+
+{"nodeId":123,"params":{"logger":"net.solarnetwork.node.io.modbus,net.solarnetwork.node.datum.modbus","level":"trace"}}
+```
+
 ## RenewCertificate
 
 This instruction asks a node to install a renewed X.509 client certificate. It contains
@@ -71,7 +109,7 @@ the following parameters:
 
 Because instruction parameters have a limited supported length, the instruction might
 split the certificate data into more than one `Certificate` parameter. The client must
-join all returned `Certificate` parameters together, in the order received, to 
+join all returned `Certificate` parameters together, in the order received, to
 access the certificate data.
 
 ## SetControlParameter
@@ -122,7 +160,7 @@ For example, to shed **1 kW** from the `/power/1` control, you'd include these p
 
 ## Signal
 
-This instruction provides a way to send a named signal to a specific control. Signal names are 
+This instruction provides a way to send a named signal to a specific control. Signal names are
 defined by the control that supports this instruction. At a minimum the following parameters are
 expected:
 
