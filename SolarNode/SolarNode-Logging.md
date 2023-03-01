@@ -47,13 +47,28 @@ We could turn on `TRACE` logging for one of them like this:
 ```
 
 That would also turn on `TRACE` for any other loggers in the `net.solarnetwork.node.io.modbus.serial`
-namespace. You can limit the configuration all the way down to a full logger name if you like, for 
+namespace. You can limit the configuration all the way down to a full logger name if you like, for
 example:
 
 ```xml
 <Logger name="net.solarnetwork.node.io.modbus"                            level="debug"/>
 <Logger name="net.solarnetwork.node.io.modbus.serial.SerialModbusNetwork" level="trace"/>
 ```
+
+# Logging UI
+
+The SolarNode UI supports configuring logger levels dynamically, without having to change the
+logging configuration file.
+
+> :warning: When SolarNode restarts all changes made in the Logger UI will be lost and the logger
+> configuration will revert to whatever is configured in the logging configuration file.
+
+<img alt="SolarNode Logger UI" src="images/solarnode/solarnode-logging-ui.png" width="779">
+
+The Logging page lists all the configured logger levels and lets you add new loggers and edit the
+existing ones using a simple form.
+
+<img alt="SolarNode Logger level edit UI" src="images/solarnode/solarnode-logging-ui-edit-logger.png" width="555">
 
 # Storage constraints
 
@@ -91,7 +106,7 @@ easy location to use is `/var/lib/solarnode/var/log`, like this:
     filePattern="/var/lib/solarnode/var/log/solarnode-%i.log">
 ```
 
-> :warning: **Note** that this configuration can add a lot of stress to the node's storage medium, 
+> :warning: **Note** that this configuration can add a lot of stress to the node's storage medium,
   typically an SD card. Use of this configuration should be used with caution.
 
 # Logging to SD card, with filter and MQTT trace logging to separate files
@@ -168,19 +183,19 @@ needs):
     <Logger name="org.eclipse.gemini.blueprint.context.support" level="warn"/>
     <Logger name="org.eclipse.gemini.blueprint.service.importer.support" level="warn"/>
     <Logger name="org.springframework.beans.factory" level="warn"/>
-    
+
     <Logger name="net.solarnetwork.node.datum.filter" level="trace" additivity="false">
       <AppenderRef ref="Filter"/>
     </Logger>
-    
+
     <Logger name="net.solarnetwork.mqtt.queue" level="trace" additivity="false">
       <AppenderRef ref="MQTT"/>
     </Logger>
-    
+
     <Logger name="net.solarnetwork.mqtt.influx" level="trace" additivity="false">
       <AppenderRef ref="Flux"/>
     </Logger>
-    
+
     <Root level="info">
       <AppenderRef ref="File"/>
     </Root>
