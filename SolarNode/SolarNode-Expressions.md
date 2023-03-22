@@ -1,4 +1,4 @@
-# SolarNode Expressions (Spel)
+# SolarNode Expressions (SpEL)
 
 Many SolarNode components support a general [expressions][expressions] framework that can be used to
 derive property values out of the raw values captured from the device the data source captures data
@@ -26,7 +26,7 @@ datum properties directly as expression variables, and provides some helpful fun
 
 ## Datum property variables
 
-All datum properties with _simple_ names can be referred to directly as variables. Here _simple_ 
+All datum properties with _simple_ names can be referred to directly as variables. Here _simple_
 just means a name that is also a [legal variable name][expression-variable-names]. The [property
 classifications][datum-prop-class] do not matter in this context: the expression will look for
 properties in all classifications.
@@ -51,7 +51,7 @@ The expression can use the variables `watts`, `wattHours`, and `mode`.
 
 ## Other variables
 
-A basic data source will provide a root object which has the following variables available to 
+A basic data source will provide a root object which has the following variables available to
 expressions:
 
 | Property | Type | Description |
@@ -197,7 +197,7 @@ been collected with these properties (the classifications have been omitted for 
 ```json
 {
 	"amps" 		: 3.1,
-	"volts" 	: 241.0, 
+	"volts" 	: 241.0,
 	"reading" 	: 38009130,
 	"state" 	: "Ok"
 }
@@ -261,7 +261,7 @@ examples:
 # Datum metadata
 
 Some functions return [`DatumMetadataOperations`][DatumMetadataOperations] objects. These objects
-provide [metadata][sn-metadata] for things like a specific source ID on SolarNode. 
+provide [metadata][sn-metadata] for things like a specific source ID on SolarNode.
 
 ## Datum metadata properties
 
@@ -322,5 +322,5 @@ The following functions available on datum metadata objects support access to bo
 [sn-metadata-path]: SolarNet-API-global-objects#metadata-filter-key-paths
 [sn-placeholders]: SolarNode-Placeholders
 [spel]: Spring-Expression-Language
-[spel-math]: https://docs.spring.io/spring-framework/docs/4.3.x/spring-framework-reference/html/expressions.html#expressions-operators-mathematical
+[spel-math]: https://docs.spring.io/spring-framework/docs/5.3.x/reference/html/core.html#expressions-operators-mathematical
 [wildcards]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#wildcard-patterns
