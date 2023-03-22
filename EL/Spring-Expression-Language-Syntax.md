@@ -5,8 +5,9 @@ data properties and performing simple operations using a simple syntax. This gui
 [official language reference][ref], simplified for SolarNetwork users of the language.
 
 This guide will detail just the _syntax_ of the SpEL language. It will not provide information about
-properties or functions are available to your expressions. See the [SolarNode Expressions][sn-exp]
-guide for information about the properties and functions available in SolarNode.
+what properties or functions are available to your expressions. See the [SolarNode
+Expressions][sn-exp] guide for information about the properties and functions available in
+SolarNode.
 
 * [Introduction](#introduction) — brief overview
 * [Cheat Sheet](#cheat-sheet) — quick overview of main language synax
