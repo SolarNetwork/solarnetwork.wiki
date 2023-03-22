@@ -80,7 +80,7 @@ eq ne lt le gt ge
 and or not
 
 // ternary if-then-else, Elvis shortcut
-val > 0 ? 'positive' : 'not positive'; name ?: 'Unknown
+val > 0 ? 'positive' : 'not positive'; name ?: 'Unknown'
 
 // property navigation, safe navigation
 obj.prop; obj?.prop
