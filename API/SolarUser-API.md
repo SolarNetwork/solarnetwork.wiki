@@ -811,6 +811,53 @@ Here's an example of setting multiple setting values, as JSON:
 ]}
 ```
 
+## Deferred instruction
+
+An instruction's execution can be deferred to a specific (future) date by providing an
+`executionDate` parameter. The value of this parameter must be either:
+
+ 1. a Unix millisecond epoch integer, for example `1680030000000`
+ 2. an ISO 8601 instant, for example `2023-03-28T19:00:00Z`
+
+Here's an example of setting a control parameter with a specific execution date:
+
+```json
+{"nodeId":123, "topic":"SetControlParameter","params":{
+  "/switch/1": "1",
+  "executionDate": "2023-03-28T19:00:00Z"
+}}
+```
+
+SolarNode will accept deferred instructions, save them internally in the `Received` state, and then
+execute them at the given date.
+
+### Deferred instruction notes
+
+There are a few important things to note about deferred instructions:
+
+ * SolarNode must be online and receiving instructions from SolarNetwork.
+ * SolarNode's job execution time precision is configurable, and by default has **10 second**
+   resolution. That means a deferred job could execute up to 10 seconds later than the specified date.
+ * The execution date relies on the clock of the system SolarNode is running on; an inaccurate
+   system clock will result in unexpected deferred instruction execution times.
+
+### Cancelling a deferred instruction
+
+If an instruction is in the `Queued` state, that means SolarNode has not yet received the
+instruction. It can be cancelled by changing its state to `Declined` with the
+[`/instr/updateState`](#update-instruction-state) API.
+
+If an instruction is in the `Received` state, that means SolarNode has received and saved the
+instruction. A new [CancelInstruction](SolarUser-API-enumerated-types#cancelinstruction) instruction
+can be issued to the same node to cancel such an instruction. For example:
+
+```json
+{"nodeId":123, "topic":"CancelInstruction","params":{
+  "id": "12345"
+}}
+```
+
+
 ## Queue instruction response
 
 The response contains either a single instruction object—as detailed in [View instruction response

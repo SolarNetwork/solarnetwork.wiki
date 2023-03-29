@@ -17,14 +17,47 @@ transmitted to the node, executed on the node, and finally reported as `Complete
 
 # Node instruction topics
 
-SolarNet doesn't restrict the instruction topics that can be used as instruction
-topics—it is up to the SolarNode receiving each instruction to determine how to
-execute the topic specified by the instruction. Here are some well known topics
-supported by standard SolarNode plugins.
+SolarNet does not restrict the instruction topics that can be used as instruction topics—it is up to
+the SolarNode receiving each instruction to determine how to execute the topic specified by the
+instruction. Here are some well known topics supported by standard SolarNode plugins:
 
-## DisableOperationalModes
+| Topic | Description |
+|:------|:------------|
+| [`CancelInstruction`](#cancelinstruction) | Cancel a deferred instruction |
+| [`DisableOperationalModes`](#disableoperationalmodes) | Disable an Operational Mode |
+| [`EnableOperationalModes`](#enableoperationalmodes) | Enable an Operational Mode |
+| [`LoggingSetLevel`](#loggingsetlevel) | Set a logger level |
+| [`RenewCertificate`](#renewcertificate) | Renew a node's certificate |
+| [`SetControlParameter`](#setcontrolparameter) | Set a control value |
+| [`SetOperatingState`](#setoperatingstate) | Set the operating state of a device |
+| [`ShedLoad`](#shedload) | Request a device to reduce its power consumption |
+| [`Signal`](#signal) | Send a "signal" message to a control or device component |
+| [`StartRemoteSsh`](#startremotessh) | Start a SolarSSH remote management session |
+| [`StopRemoteSsh`](#stopremotessh) | Stop a SolarSSH remote management session |
+| [`SystemReboot`](#systemreboot) | Reboot the device SolarNode is running on |
+| [`SystemRestart`](#systemrestart) | Restart the SolarNode service |
+| [`UpdatePlatform`](#updateplatform) | Update the S3 Setup-based SolarNode platform |
 
-This instructions asks a node to activate one or more [operational modes][op-modes]. This
+## `CancelInstruction`
+
+This instruction asks a node to cancel a previously-received instruction, by changing its state
+from `Received` to `Declined`. This is designed to work with
+[deferred instructions](SolarUser-API#deferred-instruction).
+
+| Parameter | Description |
+| :-- | :-- |
+| `id` | The ID of the deferred instruction to cancel. |
+
+For example, to set the state of instruction `12345` to `Declined`, you would include these parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `id` |
+| `parameters[0].value` | `12345` |
+
+## `DisableOperationalModes`
+
+This instruction asks a node to activate one or more [operational modes][op-modes]. This
 instruction takes the following parameters:
 
 | Parameter | Description |
@@ -38,9 +71,9 @@ For example, to disable an `inverters-off` mode, you would include these paramet
 | `parameters[0].name` | `OpMode` |
 | `parameters[0].value` | `inverters-off` |
 
-## EnableOperationalModes
+## `EnableOperationalModes`
 
-This instructions asks a node to activate one or more [operational modes][op-modes]. This
+This instruction asks a node to activate one or more [operational modes][op-modes]. This
 instruction takes the following parameters:
 
 This instruction takes the following parameters:
@@ -60,7 +93,7 @@ midnight UTC, you would include these parameters:
 | `parameters[1].name` | `Expiration` |
 | `parameters[1].value` | `1564617600000` |
 
-## LoggingSetLevel
+## `LoggingSetLevel`
 
 This instruction updates a node's logging verbosity by adjusting the level of one or more loggers.
 See [SolarNode Logging](SolarNode-Logging) for information about how SolarNode logging works.
@@ -98,7 +131,7 @@ POST /solaruser/api/v1/sec/instr/add/LoggingSetLevel
 {"nodeId":123,"params":{"logger":"net.solarnetwork.node.io.modbus,net.solarnetwork.node.datum.modbus","level":"trace"}}
 ```
 
-## RenewCertificate
+## `RenewCertificate`
 
 This instruction asks a node to install a renewed X.509 client certificate. It contains
 the following parameters:
@@ -112,7 +145,7 @@ split the certificate data into more than one `Certificate` parameter. The clien
 join all returned `Certificate` parameters together, in the order received, to
 access the certificate data.
 
-## SetControlParameter
+## `SetControlParameter`
 
 This instruction sets the value of a hardware control on the SolarNode to a
 specific value. You must provide a single parameter where the *name* is the
@@ -125,7 +158,7 @@ parameters:
 | `parameters[0].name` | `/power/switch/1` |
 | `parameters[0].value` | `1` |
 
-## SetOperatingState
+## `SetOperatingState`
 
 This instruction requests the node to update the [operating state](SolarNet-API-global-objects#standard-device-operating-states)
 of a device. For example this can be used to turn a device on or off.
@@ -141,7 +174,7 @@ For example, to set the state of `/power/inverter/1` to `Shutdown` (off), you'd 
 | `parameters[0].name` | `/power/inverter/1` |
 | `parameters[0].value` | `Shutdown` |
 
-## ShedLoad
+## `ShedLoad`
 
 This instruction requests the node to reduce the power of a device managed by a specific control by
 a specific amount. The actual meaning of _reduce_ is flexible, in that in some systems a "reduction"
@@ -158,7 +191,7 @@ For example, to shed **1 kW** from the `/power/1` control, you'd include these p
 | `parameters[0].name` | `/power/1` |
 | `parameters[0].value` | `1000` |
 
-## Signal
+## `Signal`
 
 This instruction provides a way to send a named signal to a specific control. Signal names are
 defined by the control that supports this instruction. At a minimum the following parameters are
@@ -177,7 +210,7 @@ example, to request an image capture from the `/camera/1` control, you might inc
 | `parameters[0].name` | `/camera/1` |
 | `parameters[0].value` | `snapshot` |
 
-## StartRemoteSsh
+## `StartRemoteSsh`
 
 This instruction requests the node to establish a SSH connection to a specific
 host for the purposes of system administration. It contains the following
@@ -210,22 +243,22 @@ parameters:
 	</tr>
 </table>
 
-## StopRemoteSsh
+## `StopRemoteSsh`
 
 This instruction requests the node to disconnect a SSH connection, presumably
 previously started via the <code>StartRemoteSsh</code> instruction. It contains
 the same parameters as <code>StartRemoteSsh</code>, so the connection can be
 uniquely identified by the parameters.
 
-## SystemReboot
+## `SystemReboot`
 
 This instruction requests the node to reboot the device SolarNode is running on.
 
-## SystemRestart
+## `SystemRestart`
 
 This instruction requests the node to restart the SolarNode service.
 
-## UpdatePlatform
+## `UpdatePlatform`
 
 This instruction is supported by the [S3 Setup][s3-setup] SolarNode plugin, and can
 be used to request a node to download and install either the latest or a specific version
@@ -239,7 +272,7 @@ of a S3 Setup package. It supports the following parameters:
 	</tr>
 </table>
 
-## UpdateSetting
+## `UpdateSetting`
 
 This instruction requests the node to update a configurable runtime setting value. If the setting
 does not exist, it should be added.
