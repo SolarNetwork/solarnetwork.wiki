@@ -143,7 +143,14 @@ detailed information):
 }
 ```
 
-An example response object for an **aggregate query** looks like this (see
+That same example as CSV looks like this:
+
+```csv
+ts,streamId,objectId,sourceID,watts,current,voltage,frequency,wattHours,tags
+2022-04-22T22:42:06.308Z,7714f762-2361-4ec2-98ab-7e96807b32a6,123,/power/1,12326,,230.19719,50.19501,6472722,
+```
+
+An example JSON response object for an **aggregate query** looks like this (see
 [datum stream aggregate](SolarQuery-API-global-objects#datum-stream-aggregate) for more
 detailed information):
 
@@ -171,15 +178,44 @@ detailed information):
   "data": [
     [
       0,
-      1650667326308,
-      12326,
+      [
+        1650667326308,
+        null
+      ],
+      [
+        12326,
+        600,
+        8290,
+        14222
+      ],
       null,
-      230.19719,
-      50.19501,
-      6472722
+      [
+        230.19719,
+        600,
+        228.2922,
+        233.12324
+      ],
+      [
+        50.19501,
+        600,
+        49.94322,
+        50.20012
+      ],
+      [
+        6472722,
+        2819093834849,
+        2819100307571
+      ]
     ]
   ]
 }
+```
+
+That same example as CSV looks like this:
+
+```csv
+ts_start,ts_end,streamId,objectId,sourceID,watts,watts_count,watts_min,watts_max,current,current_count,current_min,current_max,voltage,voltage_count,voltage_min,voltage_max,frequency,frequency_count,frequency_min,frequency_max,wattHours,wattHours_start,wattHours_end,tags
+2022-04-22T22:42:06.308Z,,7714f762-2361-4ec2-98ab-7e96807b32a6,123,/power/1,12326,600,8290,14222,,,,,230.19719,600,228.2922,233.12324,50.19501,600,49.94322,50.20012,6472722,2819093834849,2819100307571,
 ```
 
 
@@ -280,6 +316,13 @@ for more detailed information):
     ]
   ]
 }
+```
+
+That same example as CSV looks like this:
+
+```csv
+ts_start,ts_end,streamId,objectId,sourceID,irradiance,irradiance_count,irradiance_min,irradiance_max,temperature,temperature_count,temperature_min,temperature_max,irradianceHours,irradianceHours_start,irradianceHours_end,tags
+2022-04-26T04:00:00Z,2022-04-27T04:00:00Z,7714f762-2361-4ec2-98ab-7e96807b32a6,123,/pyrometer/1,3.6,2, 0,7.2,19.1,2,18.1,20.1, 1.422802,1138.446687, 1139.869489,
 ```
 
 [AggregateDatum]: https://solarnetwork.github.io/docs/api/js/solarnetwork-api-core/1.0.0/module-domain-AggregateDatum.html
