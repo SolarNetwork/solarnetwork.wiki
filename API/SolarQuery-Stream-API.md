@@ -9,6 +9,7 @@ HTTP header used in the request. The supported `Accept` header values are:
 
  * `application/cbor` - [CBOR](https://en.wikipedia.org/wiki/CBOR)
  * `application/json` - [JSON](https://en.wikipedia.org/wiki/JSON)
+ * `text/csv` - [CSV](https://en.wikipedia.org/wiki/Comma-separated_values)
 
 In addition the responses can be compressed with the `gzip` compressor by adding an
 `Accept-Encoding: gzip` HTTP header to the request.
