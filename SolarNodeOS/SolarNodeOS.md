@@ -136,7 +136,7 @@ SolarNode. In general these packages install SolarNode plugins into the
 | [solarnode-app-io-serial-pjc](#solarnode-app-io-serial-pjc) | PureJavaComm implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-pjc/debian) |
 | [solarnode-app-io-serial-rxtx](#solarnode-app-io-serial-rxtx) | RxTx implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-rxtx/debian) |
 | [solarnode-app-protobuf](#solarnode-app-protobuf) | Protobuf support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-protobuf/debian) |
-| [solarnode-app-stomp-setup](#solarnode-app-stomp-setup) | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-stomp-setup/debian) |
+| [solarnode-app-stomp-setup](#solarnode-app-stomp-setup) | STOMP setup server | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-stomp-setup/debian) |
 
 ## solarnode-app-core
 
