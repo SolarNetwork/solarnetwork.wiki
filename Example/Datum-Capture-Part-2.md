@@ -208,8 +208,8 @@ Eclipse editor, you can change the version range:
 
 ## Implement `SettingSpecifierProvider`
 
-Now open up the `FoobarDatumDataSource` class and add make it extend the `SettingSpecifierProvider`
-API:
+Now open up the `FoobarDatumDataSource` class and add make it implement the
+`SettingSpecifierProvider` API:
 
 ```java
 public class FoobarDatumDataSource extends DatumDataSourceSupport
