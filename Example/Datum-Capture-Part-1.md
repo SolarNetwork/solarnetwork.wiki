@@ -12,13 +12,13 @@ The [code for this example is available][repo-tag] as well.
 
 # Eclipse Setup
 
-If you haven't already set up your SolarNetwork development environment, either go through the
+If you have not already set up your SolarNetwork development environment, either go through the
 [SolarNode Developement Guide][solarnode-dev-guide] or the [Developer VM][developer-vm] guide first,
 and then return here.
 
 # Create new Plug-in project for Foobar Power
 
-The SolarNode runtime is based on [OSGi][osgi] and when you build a SolarNode plug-in you're
+The SolarNode runtime is based on [OSGi][osgi] and when you build a SolarNode plug-in you are
 actually building an [OSGi bundle][osgi-bundle], which can be thought of as a normal [Java JAR][jar]
 archive with some additional metadata stored in the `MANIFEST.MF` file included in the JAR.
 
@@ -27,7 +27,7 @@ as the **Plug-in Development Environment**, or **PDE**. Create a new _Plug-in pr
 **File > New > Project...**. From the dialog window that appears, select **Plug-in Project** and
 click **Next**.
 
-In the next screen, fill in some details for the new project. We'll be following SolarNode naming
+In the next screen, fill in some details for the new project. We will be following SolarNode naming
 conventions to create a bundle that collects power generation data from a fictional Foobar solar
 inverter. The project name will mirror our OSGi bundle name:
 `net.solarnetwork.node.example.datum-capture`. Fill in the following details:
@@ -197,7 +197,7 @@ referred to as _data sources_. Those APIs are defined by these interfaces:
 These APIs are very simple: they expose the _type_ of `NodeDatum` they can produce and they return new
 datum instances of that type when asked. The general idea is that SolarNode will periodically query
 the data source for new data, so all we need to do is provide a `NodeDatum` when asked. To keep things
-simple, we'll implement just `net.solarnetwork.node.service.DatumDataSource`, which looks like this:
+simple, we will implement just `net.solarnetwork.node.service.DatumDataSource`, which looks like this:
 
 ```java
 public interface DatumDataSource extends Identifiable, DeviceInfoProvider {
@@ -220,9 +220,9 @@ public interface DatumDataSource extends Identifiable, DeviceInfoProvider {
 }
 ```
 
-You'll notice that `DatumDataSource` extends `net.solarnetwork.service.Identifiable`, which is
+You will notice that `DatumDataSource` extends `net.solarnetwork.service.Identifiable`, which is
 another pretty simple API used by the SolarNode framework to support selecting specific service
-instances for specific tasks. We won't worry much about this API for the purpose of this guide, but
+instances for specific tasks. We will not worry much about this API for the purpose of this guide, but
 the API looks like this:
 
 ```java
@@ -304,12 +304,12 @@ should look like this:
 
 > :point_up: Note that the actual version numbers may differ from shown; that is OK.
 
-You'll notice that all the values you filled in when you first created the project show up here,
-like the plugin name and version.
+You will notice that all the values you filled in when you first created the project show up here,
+like the plug-in name and version.
 
 ## Create `DatumDataSource` class
 
-Now we're ready to create our `DatumDataSource` implementation. We'll follow SolarNode conventions
+Now we are ready to create our `DatumDataSource` implementation. We will follow SolarNode conventions
 and create our class within a package named after our bundle ID (and Eclipse project name):
 `net.solarnetwork.node.example.datum_capture.FoobarDatumDataSource`. Right-click on the project in
 Eclipse and select **New > Class**. Fill in the appropriate package and name, set the superclass to
@@ -318,7 +318,7 @@ Eclipse and select **New > Class**. Fill in the appropriate package and name, se
 
 <img alt="Eclipse New Class dialog" src="images/datum-capture/eclipse-new-datumdatasource-class.png" width="586">
 
-Eclipse will create stubs for the methods you're required to implement. Many methods are already
+Eclipse will create stubs for the methods you are required to implement. Many methods are already
 implemented for you by the `DatumDataSourceSupport` class. The `getDatumType()` should simply return
 the `SimpleAcDcEnergyDatum` class, so after writing that line the class should look like this:
 
@@ -402,7 +402,7 @@ deployed on your SolarNode, minimizing the footprint on the node.
 
 Start by creating a new fragment project in Eclipse by selecting **File > New > Project...**.
 
-<img alt="Eclipse create fragment plugin project dialog" src="images/datum-capture/eclipse-start-fragment-plugin-project.png" width="586">
+<img alt="Eclipse create fragment plug-in project dialog" src="images/datum-capture/eclipse-start-fragment-plug-in-project.png" width="586">
 
 From the dialog window that appears, select **Fragment Plug-in Project** and click **Next**. In the
 next screen, fill in the following details:
@@ -417,7 +417,7 @@ Click the **Next >** button, and on the next screen fill in the OSGi bundle info
 important field is the **Host Plug-in ID** which should be set to
 `net.solarnetwork.node.example.datum-capture`:
 
-<img alt="Eclipse dialogs for creating new test fragment plugin project" src="images/datum-capture/eclipse-new-test-project.png" width="1172">
+<img alt="Eclipse dialogs for creating new test fragment plug-in project" src="images/datum-capture/eclipse-new-test-project.png" width="1172">
 
 Finally click the **Finish** button and Eclipse will create the project and open the project's
 manifest editor. We will be unit testing with JUnit 4 and making use of the
@@ -439,9 +439,9 @@ Right-click on the project in Eclipse and select **New > Class** to create our u
 
 <img alt="Eclipse create new test class dialog" src="images/datum-capture/eclipse-new-test-class.png" width="586">
 
-For the implementation, we'll add a setup method to configure an instance of the
+For the implementation, we will add a setup method to configure an instance of the
 `FoobarDatumDataSource` class, and a method that verifies the data source produces data as expected.
-We'll use standard JUnit 4 annotations `@Before` and `@Test`:
+We will use standard JUnit 4 annotations `@Before` and `@Test`:
 
 ```java
 public class FoobarDatumDataSourceTests {
@@ -469,8 +469,8 @@ public class FoobarDatumDataSourceTests {
 		// the source ID should be what we configured in setup()
 		Assert.assertEquals("Source ID", TEST_SOURCE_ID, d.getSourceId());
 
-		// the watts and watt hours values should not be null, but we don't know
-		// exactly what they'll be because they produce random data
+		// the watts and watt hours values should not be null, but we do not know
+		// exactly what they will be because they produce random data
 		Assert.assertNotNull("Watts", d.getWatts());
 		Assert.assertNotNull("Watt hours", d.getWattHourReading());
 		Assert.assertTrue("Watt range", d.getWatts() >= 0 && d.getWatts() <= 1000);
@@ -486,7 +486,7 @@ run and complete without errors.
 
 Now let's add another unit test method that verifies that the watt hour reading does not decrease
 each time we call `readCurrentDatum()`, to give us confidence the class is modeling a real inverter
-sensibly. We'll also add a debug log statement, to see how logging can be used. Add this following
+sensibly. We will also add a debug log statement, to see how logging can be used. Add this following
 method:
 
 ```java
@@ -530,7 +530,7 @@ default. Re-run the unit tests, and you should see output similar to this:
 
 # Continue...
 
-You have got some working code now, but it still isn't integrated into SolarNode. Continue to [part
+You have got some working code now, but it still is not integrated into SolarNode. Continue to [part
 two][part-two] to see how that works.
 
 [eclipse-ide]: http://www.eclipse.org/
