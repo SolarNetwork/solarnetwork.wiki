@@ -486,7 +486,7 @@ default login username is **-11** and password **solar**):
 
 Click on the **Manage** link next to **Foobar Power** and you will come to the configuration screen for the `FoobarDatumDataSource`, which should look like this:
 
-<img alt="" src="images/datum-capture/solarnode-gui-settings-foobar-component-start.png" width="756">
+<img alt="Foobar component shown on main settings screen in the SolarNode GUI" src="images/datum-capture/solarnode-gui-settings-foobar-component-start.png" width="756">
 
 Click on the **Add new Foobar Power** button and then click the **Add** button in the dialog that
 appears. The screen will refresh, and then it should look like this:
