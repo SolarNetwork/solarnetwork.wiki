@@ -133,7 +133,7 @@ Yay, that worked! The resulting JAR is shown at the end, it will appear as
 # Conclusion
 
 That's the end of this guide. You will find many, many example datum data source (and other)
-plug-ins in the [SolarNode repositroy][node-repo]. Happy coding!
+plug-ins in the [SolarNode repository][node-repo]. Happy coding!
 
 :tada:
 
