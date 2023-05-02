@@ -1,5 +1,9 @@
 This page describes how to make use of SolarNetwork.
 
+> :star: We are working hard on a new [SolarNode Handbook][handbook], packed full of helpful
+> information on how to get starting using SolarNode. It is an ongoing effort, but check it out
+> for the most up-to-date information.
+
 # Create a SolarNetwork account
 
 You will need to [create an account with SolarNetwork][register] to get started. All you need to
@@ -23,6 +27,7 @@ collects will be accessible via the [SolarNetwork API][api].
 
 [api]: API-Developer-Guide
 [associate]: SolarNode-Associate
+[handbook]: https://solarnetwork.github.io/solarnode-handbook/users/
 [login]: https://data.solarnetwork.net/solaruser/login.do
 [my-nodes]: https://data.solarnetwork.net/solaruser/u/sec/my-nodes
 [rpi]: https://www.raspberrypi.com/

@@ -29,6 +29,11 @@ small, low-power computers. Here are some resources to help you deploy SolarNode
    plugins, and more
  * Create a [customized SolarNodeOS](SolarNodeOS-Managed-Deploy-Guide) image for your organization
 
+> :star: We are working hard on a new [SolarNode Handbook][handbook], packed full of helpful
+> information on how to get starting using SolarNode. It is an ongoing effort, but check it out
+> for the most up-to-date information.
+
+
 # SolarNetwork Platform Development
 
 If you want to develop the SolarNetwork platform itself, there are many resources to help you get
@@ -73,6 +78,7 @@ environment set up, here are some resources to help with developing SolarNet app
 [13]: Datum-Capture-Part-1
 [dev-vm]: Developer-VM
 [eclipse-setup]: Eclipse-Setup-Guide
+[handbook]: https://solarnetwork.github.io/solarnode-handbook/
 [local-storage]: SolarNode-Local-Storage
 [push-data]: SolarNode-Pushing-Data-To-SolarNet
 [receive-instr]: SolarNode-Receive-Instructions-From-SolarNet
