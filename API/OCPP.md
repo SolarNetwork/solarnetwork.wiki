@@ -2,30 +2,62 @@ SolarNetwork provides an OCPP 1.6J service that OCPP compliant chargers can be c
 with. This OCPP integration provides the following features:
 
  * Chargers are associated with SolarNode IDs, which must be owned by your SolarNetwork account. A
-   SolarNode need not be physically deployed to work with OCPP; you can create a certificate-only 
+   SolarNode need not be physically deployed to work with OCPP; you can create a certificate-only
    SolarNode in SolarNetwork and use the ID for OCPP. Any number of chargers can be associated with
    a single SolarNode.
  * The [SolarUser OCPP API](SolarUser-OCPP-API) provides an API so you can manage the credentials
    and other settings required for chargers to connect to SolarNetwork.
- * Charge session (transaction) data is translated into time-series [datum 
-   streams](#charge-session-datum-stream), using the node ID associated with the charger and a 
-   source ID that you configure in your [account-wide OCPP 
-   settings](SolarUser-OCPP-API#settings-save) or [charger-specific 
+ * Charge session (transaction) data is translated into time-series [datum
+   streams](#charge-session-datum-stream), using the node ID associated with the charger and a
+   source ID that you configure in your [account-wide OCPP
+   settings](SolarUser-OCPP-API#settings-save) or [charger-specific
    settings](SolarUser-OCPP-API#charger-settings-save).
 
 # Charger connection
 
-To connect a charger to SolarNetwork using OCPP, the following settings must be used:
+Two connection profiles are supported by SolarNetwork:
+
+ * [HTTP Basic authentication](#http-basic-authentication)
+ * [URL path authentication](#url-path-authentication)
+
+> :point_up: Note that HTTP Basic authentication is the preferred connection method.
+
+## HTTP Basic authentication
+
+To connect a charger to SolarNetwork using OCPP with HTTP Basic authentication, the following
+settings must be used:
 
 | Setting   | Value | Description |
 |:----------|:------|:------------|
 | URL       | wss://in.solarnetwork.net/ocpp/j/v16 | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](SolarUser-OCPP-API#chargers-save). |
-| Auth type | Basic | HTTP basic authentication is required. |
+| Auth type | Basic | HTTP Basic authentication is required. |
 | Username  |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
 | Password  |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
 
-This connection configuration matches the _TLS with Basic Authentication Profile - 2_ security 
+This connection configuration matches the _TLS with Basic Authentication Profile - 2_ security
 profile as defined in section 2.4 of the OCPP 1.6 Security specification.
+
+## URL path authentication
+
+If a charger is unable to use the [HTTP Basic authentication connection method](#http-basic-authentication)
+then the charger credentials can be provided in the URL itself, using the following
+settings:
+
+| Setting   | Value | Description |
+|:----------|:------|:------------|
+| URL       | wss://in.solarnetwork.net/ocpp/j/v16u/{username}/{password} | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](SolarUser-OCPP-API#chargers-save). |
+| `{username}`  |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
+| `{password}`  |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
+
+The `{username}` and `{password}` parts of the URL must be replaced by the charger's actual username
+and password credentials. For example, if a charger's username is `ch1` and password `pass123` then
+the URL to use would be `wss://in.solarnetwork.net/ocpp/j/v16u/ch1/pass123`.
+
+> :fire: Note the [HTTP Basic authentication](#http-basic-authentication) method is preferred, as
+> URLs will be captured in SolarNetwork log files. The credentials are still encrypted in transit
+> (between the charger and SolarNetwork). The URL path authentication method should only be used if
+> a charger cannot support HTTP Basic authentication. Be sure to use unique credentials that are
+> not shared with other services.
 
 # Charge session datum stream
 
