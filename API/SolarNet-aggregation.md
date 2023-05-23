@@ -21,7 +21,7 @@ SolarNet treats these classifications in the following ways when aggregating dat
 | :------------- | :---------- |
 | instantaneous | average of samples within time window |
 | accumulating | sum of differences over time, projected across time window boundaries |
-| status | last value seen |
+| status | most frequently seen value |
 
 Time windows are equal in length to the aggregation level being queried, and include everything **on
 and after** the start date **up to but not including** the end date. You might think of that logic
@@ -81,7 +81,7 @@ look like this:
 
 | Date | Speed (km/h) | Odometer (km) | Message |
 | :--- | :---- | :------- | :------ |
-| 2000-01-01 00:00 | 35.83 | 48 | |
+| 2000-01-01 00:00 | 35.83 | 48 | Check oil |
 
 
 # List partial aggregation
@@ -109,7 +109,7 @@ The results will include 3 result time ranges:
 | 2        | `2020-02-01` | `2020-02-29` |
 | 3        | `2020-03-01` | `2020-03-14` |
 
-If the `partialAggregation` parameter had **not** been provided, the results would include only 
+If the `partialAggregation` parameter had **not** been provided, the results would include only
 _full month_ results like this:
 
 | Result # | Start Date   | End Date     |
