@@ -242,6 +242,8 @@ The `datumFilter` object supports the following properties:
 | `combiningType` | string | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine raw results into virtual ones. Specifying a  type here requires some combintation of `nodeIdMaps` and `sourceIdMaps` parameters also be provided. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `nodeIdMaps` | array | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of each value is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `sourceIdMaps` | array | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of each value is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `readingType` | string | Export reading-style data by specifying the type of reading to perform. See [Datum reading types](SolarQuery-API-enumerated-types#datum-reading-types) for possible values. If used with `aggregation` then only `Hour`, `Day`, and `Month` aggregation values and only the `Difference` reading type is supported. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
+
 
 An example data configuration object that includes non-aggregate data for node ID `123`, source ID
 `/Meter/1` for the year 2011 (UTC) looks like this:
