@@ -9,16 +9,21 @@ This page describes the list of devices and protocols SolarNode is known to have
 		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.canbus"><img src="images/integrations/canbus-logo.svg" alt="CAN logo" width="150"></a>
 	</td>
 	<td>
-		<a href="https://github.com/evidentlimited/solarnetwork-loxone"><img src="images/integrations/loxone-logo.svg" alt="Loxone logo" width="200"></a>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.dnp3"><img src="images/integrations/dnp-logo.svg" alt="DNP logo" width="200"></a>
 	</td>
 </tr>
 <tr>
+	<td>
+		<a href="https://github.com/evidentlimited/solarnetwork-loxone"><img src="images/integrations/loxone-logo.svg" alt="Loxone logo" width="200"></a>
+	</td>
 	<td>
 		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus"><img src="images/integrations/modbus-logo.svg" alt="Modbus logo" width="200"></a>
 	</td>
 	<td>
 		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus"><img src="images/integrations/mbus-logo.svg" alt="M-Bus logo" width="200"></a>
 	</td>
+</tr>
+<tr>
 	<td>
 		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.owm"><img src="images/integrations/openweathermap-logo.svg" alt="OpenWeatherMap logo" width="200"></a>
 	</td>
@@ -33,8 +38,12 @@ This page describes the list of devices and protocols SolarNode is known to have
    — collect data from BACnet/IP devices
  * [CAN Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.canbus)
    — collect data from CAN Bus devices (such as vehicles)
+ * [DNP3 Server (Outstation)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.dnp3)
+   — publish data collected by other plugins and controls as a DNP3 Outstation, for DNP3 clients to connect to and control
  * [Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
+ * [Modbus Server](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus.server)
+   — publish data collected by other plugins and controls as a Modbus TCP Server, for Modbus clients to connect to and control
  * [M-Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus)
    — collect data from any M-Bus compatible device, both wired or wireless (via M-Bus wireless transceiver)
  * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/)
@@ -100,6 +109,8 @@ This page describes the list of devices and protocols SolarNode is known to have
  * [Automation Direct ClickPLC](http://www.automationdirect.com/clickplcs/)
  * [BACnet](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.bacnet)
    — set arbitrary object properties on BACnet/IP devices
+ * [DNP3 Server (Outstation)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.dnp3)
+   — publish data collected by other plugins and controls as a DNP3 Outstation, for DNP3 clients to connect to and control
  * [LATA switch](http://sourceforge.net/projects/lata/)
    — toggle switches on/off
  * [LC Tech Relay](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.lctech.relay)
@@ -108,6 +119,8 @@ This page describes the list of devices and protocols SolarNode is known to have
    — set Loxone control values
  * [Modbus control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.modbus)
    — set arbitrary Modbus register string/number values
+ * [Modbus Server](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus.server)
+   — publish data collected by other plugins and controls as a Modbus TCP Server, for Modbus clients to connect to and control
  * [Modbus switch](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.modbus.toggle)
    — toggle a Modbus _coil_ type register on/off
  * [Motion camera detection](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.camera.motion)
