@@ -25,6 +25,9 @@ This page describes the list of devices and protocols SolarNode is known to have
 </tr>
 <tr>
 	<td>
+		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.gpiod"><img src="images/integrations/gpio.png" alt="GPIO" width="194"></a>
+	</td>
+	<td>
 		<a href="https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.owm"><img src="images/integrations/openweathermap-logo.svg" alt="OpenWeatherMap logo" width="200"></a>
 	</td>
 </tr>
