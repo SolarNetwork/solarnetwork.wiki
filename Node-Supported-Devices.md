@@ -40,12 +40,16 @@ This page describes the list of devices and protocols SolarNode is known to have
    — collect data from CAN Bus devices (such as vehicles)
  * [DNP3 Server (Outstation)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.dnp3)
    — publish data collected by other plugins and controls as a DNP3 Outstation, for DNP3 clients to connect to and control
+ * [GPIO](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.gpiod)
+   — read and write digital general-purpose I/O lines
  * [Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus)
    — collect data from any Modbus compatible device, over RS-485 (RTU) or TCP/IP
  * [Modbus Server](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus.server)
    — publish data collected by other plugins and controls as a Modbus TCP Server, for Modbus clients to connect to and control
  * [M-Bus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus)
    — collect data from any M-Bus compatible device, both wired or wireless (via M-Bus wireless transceiver)
+ * [Numato USB GPIO](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.numato.usbgpio)
+   — read and write analog and digital general-purpose I/O lines
  * [Loxone Miniserver](https://github.com/evidentlimited/solarnetwork-loxone/)
    — collect data from devices connected to a Loxone miniserver
  * [OS statistics](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat)
@@ -111,6 +115,8 @@ This page describes the list of devices and protocols SolarNode is known to have
    — set arbitrary object properties on BACnet/IP devices
  * [DNP3 Server (Outstation)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.dnp3)
    — publish data collected by other plugins and controls as a DNP3 Outstation, for DNP3 clients to connect to and control
+ * [GPIO](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.gpiod)
+   — read and write digital general-purpose I/O lines
  * [LATA switch](http://sourceforge.net/projects/lata/)
    — toggle switches on/off
  * [LC Tech Relay](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.lctech.relay)
@@ -125,6 +131,8 @@ This page describes the list of devices and protocols SolarNode is known to have
    — toggle a Modbus _coil_ type register on/off
  * [Motion camera detection](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.camera.motion)
    — detect motion from a video camera as image snapshots, and take snapshots on demand
+ * [Numato USB GPIO](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.numato.usbgpio)
+   — read and write analog and digital general-purpose I/O lines
  * [SMA Power Control Module](http://www.sma-australia.com.au/en_AU/products/accessories.html)
    — control the maximum power output of SMA inverters
  * [Stabiliti 30C Power Control System](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.control.stabiliti30c)
