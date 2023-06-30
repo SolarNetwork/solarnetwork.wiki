@@ -1,5 +1,5 @@
 SolarNetwork is managed and hosted by the non-profit charity [SolarNetwork Foundation][snf]. The
-service aims to be free to use for non-commercial purposes. Funding is done via low-cost 
+service aims to be free to use for non-commercial purposes. Funding is done via low-cost
 monthly subscriptions. If you'd like to support SolarNetwork, or wish to use the service for
 commercial purposes, please get in touch via email at info@solarnetwork.net.
 
@@ -14,8 +14,9 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 | [SolarIn MQTT][solarin-mqtt] | mqtts://queue.solarnetwork.net:8883 | MQTT access for SolarNode <-> SolarIn integration. |
 | [SolarQuery][solarquery] | https://data.solarnetwork.net/solarquery | API access to data posted by SolarNodes. |
 | [SolarQuery Proxy][solarquery-proxy] | https://query.solarnetwork.net/solarquery | Caching proxy API access to data posted by SolarNodes. |
-| [SolarSSH Direct][solarssh-direct] | ssh.solarnetwork.net:9022 | Direct SSH access to SolarSSH. |
-| [SolarSSH Websocket][solarssh-web] | https://ssh.solarnetwork.net:8022 | Websocket access to SolarSSH. |
+| [SolarSSH Client Direct][solarssh-direct] | ssh.solarnetwork.net:9022 | Direct SSH client access for SolarSSH. |
+| [SolarSSH Client Websocket][solarssh-web] | https://ssh.solarnetwork.net:8433 | Websocket client access to SolarSSH. |
+| SolarSSH Node | ssh.solarnetwork.net:8022 | SSH access for SolarNode <-> SolarSSH integration. |
 | [SolarUser][solaruser] | https://data.solarnetwork.net/solaruser | SolarNetwork [account management][solaruser-mgmt], and API access for to account management. |
 
 
