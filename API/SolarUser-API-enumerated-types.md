@@ -34,6 +34,7 @@ instruction. Here are some well known topics supported by standard SolarNode plu
 | [`Signal`](#signal) | Send a "signal" message to a control or device component |
 | [`StartRemoteSsh`](#startremotessh) | Start a SolarSSH remote management session |
 | [`StopRemoteSsh`](#stopremotessh) | Stop a SolarSSH remote management session |
+| [`SystemConfiguration`](#systemconfiguration) | Get configuration for a service. |
 | [`SystemReboot`](#systemreboot) | Reboot the device SolarNode is running on |
 | [`SystemRestart`](#systemrestart) | Restart the SolarNode service |
 | [`UpdatePlatform`](#updateplatform) | Update the S3 Setup-based SolarNode platform |
@@ -249,6 +250,24 @@ This instruction requests the node to disconnect a SSH connection, presumably
 previously started via the <code>StartRemoteSsh</code> instruction. It contains
 the same parameters as <code>StartRemoteSsh</code>, so the connection can be
 uniquely identified by the parameters.
+
+## `SystemConfiguration`
+
+This instruction requests the node to get configuration for a service. The nature
+of the returned configuration is service-specific. It supports the following
+core parameters:
+
+| Parameter | Description |
+|:----------|:------------|
+| `service` | The ID of the service to get the configuration of. |
+
+### Standard system configuration services
+
+The following `service` values represent some standard services supported in SolarNode:
+
+| Service | Description |
+|:--------|:------------|
+| `net.solarnetwork.node.controls` | Will return a comma-delimited list of all available control IDs in a `result` parameter. An optional `filter` instruction parameter can be provided, as a [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) to restrict the returned control IDs to those that match the pattern. |
 
 ## `SystemReboot`
 
