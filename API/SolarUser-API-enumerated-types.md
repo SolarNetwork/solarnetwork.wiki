@@ -268,6 +268,350 @@ The following `service` values represent some standard services supported in Sol
 | Service | Description |
 |:--------|:------------|
 | `net.solarnetwork.node.controls` | Will return a comma-delimited list of all available control IDs in a `result` parameter. An optional `filter` instruction parameter can be provided, as a [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) to restrict the returned control IDs to those that match the pattern. |
+| `net.solarnetwork.node.settings` | Will return a JSON string of runtime settings, see [below](#systemconfiguration-settings) for more information. |
+
+#### SystemConfiguration Settings
+
+The `net.solarnetwork.node.settings` service can return the configuration (settings) for any
+configurable component and component factory available in the SolarNode runtime. This can be used
+to discover the configuration of a node. The result is returned as a JSON string on the `result`
+result parameter. The additional parameters supported by this instruction are:
+
+| Parameter | Description |
+|:----------|:------------|
+| `uid`      | This **required** parameter represents the unique ID of the component you are interested in. |
+| `id`       | This optional parameter represents the instance ID of the factory component you are interested in, implying that `uid` is the ID of a factory component. |
+| `compress` | This optional parameter, when `true`, requests the JSON result to be gzip-compressed and encoded as a Base64 string. This can be helpful when working with complex components with many configurable settings, where the JSON result can be large. |
+| `spec`     | This optional parameter, when `true`, causes [specification objects](#systemconfiguration-settings---specification-mode) to be returned instead of setting values. This can be used by tools to understand what settings are available. |
+
+The presence of the `id` parameter, along with a special `*` value for both the `uid` and `id`
+parameters, determines the result output according to the following table:
+
+| `uid` | `id` | Operation |
+|:------|:-----|:----------|
+| `*` |  | [List providers](#systemconfiguration-settings---list-providers) |
+| _{settingUid}_ |  | [List settings](#systemconfiguration-settings---list-settings) |
+| `*` | `*` | [List factories](#systemconfiguration-settings---list-factories) |
+| _{factoryUid}_ | `*` | [List factory instances](#systemconfiguration-settings---list-factory-instances) |
+| _{settingUid}_ | _{instanceId}_ | [List factory instance settings](#systemconfiguration-settings---list-factory-instance-settings) |
+
+##### SystemConfiguration Settings - List providers
+
+Pass a `uid` value of `*` to generate a JSON array of objects, each object representing a setting
+component. Each component object contains the following properties:
+
+| Property | Description |
+|:---------|:------------|
+| `id`     | The provider ID. |
+| `title`  | A description of the provider. |
+
+For example:
+
+```json
+{
+  "result":"[{\"id\":\"net.solarnetwork.node.backup.DefaultBackupManager\",\"title\":\"Backup Manager\"},{\"id\":\"net.solarnetwork.node.backup.s3.S3BackupService\",\"title\":\"S3 Backup Service\"},{\"id\":\"net.solarnetwork.node.control.bacnet.csv\",\"title\":\"BACnet Control CSV Configurer\"},{\"id\":\"net.solarnetwork.node.control.modbus.csv\",\"title\":\"Modbus Control CSV Configurer\"}]"
+}
+```
+
+Parsing the `result` value as JSON you can see the result structure more clearly:
+
+```json
+[
+  {"id":"net.solarnetwork.node.backup.DefaultBackupManager","title":"Backup Manager"},
+  {"id":"net.solarnetwork.node.backup.s3.S3BackupService","title":"S3 Backup Service"},
+  {"id":"net.solarnetwork.node.control.bacnet.csv","title":"BACnet Control CSV Configurer"},
+  {"id":"net.solarnetwork.node.control.modbus.csv","title":"Modbus Control CSV Configurer"}
+]
+```
+
+##### SystemConfiguration Settings - List settings
+
+Pass a `uid` value of the non-factory setting component ID to generate a JSON array of setting
+objects for that component. Each setting object contains the following properties:
+
+| Property | Description |
+|:---------|:------------|
+| `key`     | The setting key. |
+| `value`   | The setting value. |
+| `default` | If present, a boolean value that, when `true`, indicates the `value` is a node-provided default, not a user-configured value. |
+
+For example:
+
+```json
+{
+  "result":"[{\"key\":\"job.instructionAcknowledgementUploader.cron\",\"value\":\"35 * * * * ?\",\"default\":true},{\"key\":\"job.instructionCleaner.cron\",\"value\":\"50 * * * * ?\",\"default\":true},{\"key\":\"job.instructionExecution.cron\",\"value\":\"10 * * * * ?\"}]"
+}
+```
+
+Parsing the `result` value as JSON you can see the result structure more clearly:
+
+```json
+[
+  {"key":"job.instructionAcknowledgementUploader.cron","value":"35 * * * * ?","default":true},
+  {"key":"job.instructionCleaner.cron","value":"50 * * * * ?","default":true},
+  {"key":"job.instructionExecution.cron","value":"10 * * * * ?"}
+]
+```
+
+> **Note** that the `spec` instruction parameter, if `true`, causes [specification
+> objects](#systemconfiguration-settings---specification-mode) to be returned instead of setting
+> objects.
+
+##### SystemConfiguration Settings - List factories
+
+Pass a `uid` value of `*` **and** an `id` value of `*` to generate a JSON array of objects, each
+object representing a setting factory component. Each factory component has the same properties as
+shown in the [List providers](#systemconfiguration-settings---list-providers) section.
+
+For example:
+
+```json
+{
+  "result":"[{\"id\":\"net.solarnetwork.node.control.bacnet\",\"title\":\"BACnet Control\"},{\"id\":\"net.solarnetwork.node.control.gpiod\",\"title\":\"GPIO Control\"},{\"id\":\"net.solarnetwork.node.control.modbus\",\"title\":\"Modbus Control\"},{\"id\":\"net.solarnetwork.node.datum.bacnet\",\"title\":\"BACnet Device\"}]"
+}
+```
+
+Parsing the `result` value as JSON you can see the result structure more clearly:
+
+```json
+[
+  {"id":"net.solarnetwork.node.control.bacnet","title":"BACnet Control"},
+  {"id":"net.solarnetwork.node.control.gpiod","title":"GPIO Control"},
+  {"id":"net.solarnetwork.node.control.modbus","title":"Modbus Control"},
+  {"id":"net.solarnetwork.node.datum.bacnet","title":"BACnet Device"}
+]
+```
+
+##### SystemConfiguration Settings - List factory instances
+
+Pass a `uid` value of a factory component ID **and** an `id` value of `*` to generate a JSON array
+of strings, each representing a setting factory component instance ID for the given factory. For
+example:
+
+```json
+{
+  "result":"[\"Meter\",\"Inverter\",\"Pyrometer\",\"Weather\"]"
+}
+```
+
+Parsing the `result` value as JSON you can see the result structure more clearly:
+
+```json
+["Meter","Inverter","Pyrometer","Weather"]
+```
+
+##### SystemConfiguration Settings - List factory instance settings
+
+Pass a `uid` value of a factory component ID **and** an `id` value of an associated instance ID to
+generate a JSON array of setting objects for the given factory instance. Each setting object has the
+same properties as shown in the [List settings](#systemconfiguration-settings---list-settings)
+section. For example:
+
+```json
+{
+  "result":"[{\"key\":\"schedule\",\"value\":\"6000\"},{\"key\":\"jobService.datumDataSource.uid\",\"value\":\"\",\"default\":true},{\"key\":\"jobService.datumDataSource.groupUid\",\"value\":\"\",\"default\":true},{\"key\":\"jobService.datumDataSource.publishDeviceInfoMetadata\",\"value\":true,\"default\":true},{\"key\":\"jobService.datumDataSource.sourceId\",\"value\":\"/power/1\"},{\"key\":\"jobService.datumDataSource.voltage\",\"value\":\"230.0\",\"default\":true},{\"key\":\"jobService.datumDataSource.frequency\",\"value\":\"50.0\",\"default\":true},{\"key\":\"jobService.datumDataSource.resistance\",\"value\":\"10.0\",\"default\":true},{\"key\":\"jobService.datumDataSource.inductance\",\"value\":\"10.0\",\"default\":true},{\"key\":\"jobService.datumDataSource.randomness\",\"value\":\"true\"},{\"key\":\"jobService.datumDataSource.voltdev\",\"value\":\"3\"},{\"key\":\"jobService.datumDataSource.freqdev\",\"value\":\"0.1\"},{\"key\":\"jobService.datumDataSource.resistanceDeviation\",\"value\":\"5.0\"},{\"key\":\"jobService.datumDataSource.inductanceDeviation\",\"value\":\"2.0\"}]"
+}
+```
+
+Parsing the `result` value as JSON you can see the result structure more clearly:
+
+```json
+[
+  {"key":"schedule","value":"6000"},
+  {"key":"jobService.datumDataSource.uid","value":"","default":true},
+  {"key":"jobService.datumDataSource.groupUid","value":"","default":true},
+  {"key":"jobService.datumDataSource.publishDeviceInfoMetadata","value":true,"default":true},
+  {"key":"jobService.datumDataSource.sourceId","value":"/power/1"},
+  {"key":"jobService.datumDataSource.voltage","value":"230.0","default":true},
+  {"key":"jobService.datumDataSource.frequency","value":"50.0","default":true},
+  {"key":"jobService.datumDataSource.resistance","value":"10.0","default":true},
+  {"key":"jobService.datumDataSource.inductance","value":"10.0","default":true},
+  {"key":"jobService.datumDataSource.randomness","value":"true"},
+  {"key":"jobService.datumDataSource.voltdev","value":"3"},
+  {"key":"jobService.datumDataSource.freqdev","value":"0.1"},
+  {"key":"jobService.datumDataSource.resistanceDeviation","value":"5.0"},
+  {"key":"jobService.datumDataSource.inductanceDeviation","value":"2.0"}
+]
+```
+
+> **Note** that the `spec` instruction parameter, if `true`, causes [specification
+> objects](#systemconfiguration-settings---specification-mode) to be returned instead of setting
+> objects.
+
+##### SystemConfiguration Settings - Specification Mode
+
+If the `spec` instruction parameter has the value `true` then the structure of the
+[List settings](#systemconfiguration-settings---list-settings) and
+[List factory instance settings](#systemconfiguration-settings---list-factory-instance-settings)
+results change into _specification objects_ instead of setting objects. Each specification object
+has a minimum of a `type` property that represents the type of setting. Different setting types
+provide other properties.
+
+Here is an example specification result decoded to JSON:
+
+```json
+[
+    {
+        "key": "string",
+        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier",
+        "defaultValue": "simple"
+    },
+    {
+        "key": "password",
+        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier",
+        "secureTextEntry": true
+    },
+    {
+        "key": "integer",
+        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier",
+        "defaultValue": "42"
+    },
+    {
+        "key": "toggle",
+        "type": "net.solarnetwork.settings.ToggleSettingSpecifier",
+        "defaultValue": false,
+        "falseValue": false,
+        "trueValue": true
+    },
+    {
+        "key": "slide",
+        "type": "net.solarnetwork.settings.SliderSettingSpecifier",
+        "defaultValue": 5.0,
+        "minimumValue": 0.0,
+        "maximumValue": 10.0,
+        "step": 0.5
+    },
+    {
+        "key": "radio",
+        "type": "net.solarnetwork.settings.RadioGroupSettingSpecifier",
+        "defaultValue": "One",
+        "valueTitles": {
+            "One": "One",
+            "Two": "Two",
+            "Three": "Three"
+        }
+    },
+    {
+        "key": "menu",
+        "type": "net.solarnetwork.settings.MultiValueSettingSpecifier",
+        "defaultValue": "Option 1",
+        "valueTitles": {
+            "Option 1": "Option 1",
+            "Option 2": "Option 2",
+            "Option 3": "Option 3"
+        }
+    },
+    {
+        "key": "locationKey",
+        "type": "net.solarnetwork.node.settings.LocationLookupSettingSpecifier",
+        "defaultValue": 11536821,
+        "locationTypeKey": "price"
+    },
+    {
+        "key": "weatherLocationKey",
+        "type": "net.solarnetwork.node.settings.LocationLookupSettingSpecifier",
+        "defaultValue": 11536821,
+        "locationTypeKey": "weather"
+    },
+    {
+        "key": "textAreaDirect",
+        "type": "net.solarnetwork.settings.TextAreaSettingSpecifier",
+        "direct": true
+    },
+    {
+        "key": "textArea",
+        "type": "net.solarnetwork.settings.TextAreaSettingSpecifier"
+    },
+    {
+        "key": "file",
+        "type": "net.solarnetwork.node.settings.FileSettingSpecifier",
+        "acceptableFileTypeSpecifiers": [
+            ".txt",
+            "text/*"
+        ]
+    },
+    {
+        "key": "textFiles",
+        "type": "net.solarnetwork.node.settings.FileSettingSpecifier",
+        "acceptableFileTypeSpecifiers": [
+            ".txt",
+            "text/*"
+        ],
+        "multiple": true
+    },
+    {
+        "type": "net.solarnetwork.node.settings.SetupResourceSettingSpecifier",
+        "setupResourceProperties": {"foo": "bar"}
+    },
+    {
+        "type": "net.solarnetwork.settings.GroupSettingSpecifier",
+        "dynamic": true,
+        "groupSettings": [
+            {
+                "key": "listString[0]",
+                "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+            }
+        ]
+    },
+    {
+        "type": "net.solarnetwork.settings.GroupSettingSpecifier",
+        "dynamic": true,
+        "groupSettings": [
+            {
+                "type": "net.solarnetwork.settings.GroupSettingSpecifier",
+                "dynamic": false,
+                "groupSettings": [
+                    {
+                        "key": "listComplex[0].firstName",
+                        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+                    },
+                    {
+                        "key": "listComplex[0].lastName",
+                        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+                    },
+                    {
+                        "key": "listComplex[0].genderValue",
+                        "type": "net.solarnetwork.settings.MultiValueSettingSpecifier",
+                        "defaultValue": "Other",
+                        "valueTitles": {
+                            "Male": "Male",
+                            "Female": "Female",
+                            "Other": "Other"
+                        }
+                    },
+                    {
+                        "key": "listComplex[0].phone",
+                        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+                    },
+                    {
+                        "key": "listComplex[0].age",
+                        "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+                    },
+                    {
+                        "key": "listComplex[0].enabled",
+                        "type": "net.solarnetwork.settings.ToggleSettingSpecifier",
+                        "defaultValue": true,
+                        "falseValue": false,
+                        "trueValue": true
+                    }
+                ]
+            }
+        ]
+    }
+]
+```
+
+###### SystemConfiguration Settings - Group Specification
+
+The `net.solarnetwork.settings.GroupSettingSpecifier` specification `type` represents a group of
+other specifications. This object will include a `dynamic` boolean property, that, when `true`,
+represents a dynamic-sized list of settings. The `groupSettings` property will be an array of
+other specification objects.
+
+###### SystemConfiguration Settings - Other Specifications
+
+Most other specification objects provide a `key` property that represents the unique identifier
+for the setting.
 
 ## `SystemReboot`
 
