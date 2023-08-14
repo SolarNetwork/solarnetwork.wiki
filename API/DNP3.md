@@ -79,7 +79,21 @@ The Server Control entity defines a single DNP3 writable data point.
 
 See the [Server Control save](SolarUser-DNP3-API#server-control-save) API for details.
 
+# Server data point CSV configuration
+
+The Measurement and Control entities configured for a Server can be defined using a simple
+comma separated values (CSV) formatted file. The
+[Server CSV import](SolarUser-DNP3-API#server-csv-import) API accepts the CSV and configures the
+Server's Measurement and Control entities accordingly. The
+[Server CSV export](SolarUser-DNP3-API#server-csv-export) API allows you to download a Server's
+configuration as CSV. The [Server CSV Example](SolarUser-DNP3-API#server-csv-example) API allows
+you to download a CSV or XLSX example to start with.
+
+You can also see our [example Google Sheet][example-csv] to use as a starting point.
+
+<img alt="Example SolarNetworK DNP3 CSV worksheet" src="images/solardnp3-example-csv-configuration@2x.png" width="790">
 
 [dnp3]: https://en.wikipedia.org/wiki/DNP3
 [datum-stream]: SolarNet-API-global-objects#datum-stream
+[example-csv]: https://docs.google.com/spreadsheets/d/1_K8eh7mg5rnXrv8njbjWP5l3zQJWCDaOp8-wF9nu_bg/edit
 [instructions]: SolarUser-API#queue-instruction
