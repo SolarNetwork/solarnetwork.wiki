@@ -24,6 +24,9 @@ For general information about DNP3 support in SolarNetwork see the [DNP3](DNP3) 
 | `DELETE` | [`/user/dnp3/servers/{serverId}/auths/{identifier}`](#server-authorization-save) | Delete Server Authorization |
 | `GET`    | [`/user/dnp3/servers/auths`](#server-authorizations-list) | List Server Authorizations |
 | `POST`   | [`/user/dnp3/servers/auths/enabled/{enabled}`](#server-authorization-update-enabled) | Update Server Authorization enabled status |
+| `GET`    | [`/user/dnp3/servers/csv-example`](#server-data-points-csv-view-example) | View Server data points CSV example |
+| `POST`   | [`/user/dnp3/servers/{serverId}/csv`](#server-data-points-csv-import) | Import Server data points CSV |
+| `GET`    | [`/user/dnp3/servers/{serverId}/csv`](#server-data-points-csv-export) | Export Server data points CSV |
 | `POST`   | [`/user/dnp3/servers/{serverId}/measurements/{index}`](#server-measurement-save) | Save Server Measurement |
 | `GET`    | [`/user/dnp3/servers/{serverId}/measurements/{index}`](#server-measurement-view) | View Server Measurement |
 | `DELETE` | [`/user/dnp3/servers/{serverId}/measurements/{index}`](#server-measurement-save) | Delete Server Measurement |
@@ -292,7 +295,7 @@ Outstation instance based on a Server entity.
 This method creates or updates a Server Authorization entity. An `application/json` request body
 must be provided with the details to save.
 
-| POST | `/user/dnp3/servers/{serverId}/auths/{identifier}` |
+| POST | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths/{identifier}` |
 | :-- | :--- |
 | `serverId`   | The ID of the Server to save the entity for. |
 | `identifier` | The subject distinguished name (DN) of the client X.509 certificate that is allowed to connect. |
@@ -403,6 +406,152 @@ to `/solaruser/api/v1/sec/user/dnp3/servers/auths/enabled/false` with the follow
 {"serverId":2}
 ```
 
+# Server Data Points CSV
+
+The Server Data Points CSV API is designed to make it easy to maintain the
+[Measurement](#server-measurements) and [Control](#server-controls) data points for Server entities.
+You can see our [example Google Sheet][example-csv] to use as a starting point, or use the
+[download API](#server-data-points-csv-view-example) to download a CSV or XLSX example document.
+
+<img alt="Example SolarNetworK DNP3 CSV worksheet" src="images/solardnp3-example-csv-configuration@2x.png" width="790">
+
+## Server Data Points CSV structure
+
+The Server Data Points CSV format contains the following columns:
+
+| # | Name | Type | Description |
+|:--|:-----|:-----|:------------|
+| A | Node ID       | Number  | The node ID of the [datum stream][datum-stream] the DNP3 data point value comes from. |
+| B | Source ID     | Text    | The source ID of the [datum stream][datum-stream] the DNP3 data point value comes from. For `Control*` types this is also the node control ID. |
+| C | Property      | Text    | The name of the property within the [datum stream][datum-stream] the DNP3 data point value comes from. For `Control*` types this is optional; if not specified then SolarNetwork will look for a `val` or `value` property, and if not found use the first-available status property in the datum stream. |
+| D | DNP3 Type     | Text    | The [DNP3 Type](#server-data-points-csv-dnp3-type). |
+| E | Enabled       | Boolean | A flag to indicate if the data point should be included in the server or not. |
+| F | Multiplier    | Number  | An optional number to multiply datum stream property values by before saving to the DNP3 server. |
+| G | Offset        | Number  | An optional number to add to datum stream property values before saving to the DNP3 server. Applied after the configured Multiplier number. |
+| H | Decimal Scale | Number  | An optional number of decimal places to round datum stream property values to before saving to the DNP3 server. |
+
+### Server Data Points CSV DNP3 Type
+
+The DNP3 Type column must be one of the following values:
+
+| Value | Description |
+|:------|:------------|
+| `AnalogInput` | Analog input. |
+| `AnalogOutputStatus` | Analog output status. |
+| `BinaryInput` | Binary input. |
+| `BinaryOutputStatus` | Binary output status. |
+| `Counter` | Counter. |
+| `DoubleBitBinaryInput` | Double bit binary input. |
+| `FrozenCounter` | Frozen counter. |
+| `ControlAnalog` | Analog control. |
+| `ControlBinary` | Binary control. |
+
+## Server Data Points CSV view example
+
+Use this method to download an example Server Data Points CSV or XLSX document. The XLSX example
+includes handy features like a drop-down menus for the DNP3 Type column and a checkbox for the
+Enabled column.
+
+| GET | `/solaruser/api/v1/sec/user/dnp3/servers/csv-example` |
+| :-- | :--- |
+
+You must provide an `Accept` HTTP header with one of these supported values:
+
+| Accept | Description |
+|:-------|:------------|
+| `text/csv` | Download a comma separated values (CSV) example. |
+| `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` | Download an Excel example. |
+
+## Server Data Points CSV import
+
+This method accepts a [Server Data Points CSV](#server-data-points-csv-structure) file as input and
+configures the [Measurement](#server-measurements) and [Control](#server-controls) entities for a
+[Server](#servers). The measurement and controls will configured with the same order as the rows
+of the CSV data.
+
+> :warning: **Note** that **all** measurements and controls for the given server will be replaced by
+> this method.
+
+| POST | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/csv` |
+| :-- | :--- |
+| `serverId` | The ID of the Server to save the data points for. |
+
+The request must be submitted as `multipart/form-data` with a `file` part that contains the CSV
+resource to import.
+
+The response will be a JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `measurementConfigs` | Array&lt;Object&gt; | A list of the imported [Measurement](#server-measurement-view-response) entities. |
+| `controlConfigs`     | Array&lt;Object&gt; | A list of the imported [Control](#server-control-view-response)  entities. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "measurementConfigs": [
+      {
+        "userId": 1,
+        "serverId": 2,
+        "index": 0,
+        "created": "2023-08-12 20:03:04.828356Z",
+        "modified": "2023-08-12 20:03:04.828356Z",
+        "enabled": true,
+        "nodeId": 179,
+        "sourceId": "/power/1",
+        "property": "watts",
+        "multiplier": 0.001,
+        "scale": 3,
+        "type": "AnalogInput",
+        "valid": true
+      },
+      ...
+    ],
+    "controlConfigs": [
+      {
+        "userId": 1,
+        "serverId": 2,
+        "index": 0,
+        "created": "2023-08-12 20:03:04.828356Z",
+        "modified": "2023-08-12 20:03:04.828356Z",
+        "enabled": true,
+        "nodeId": 1,
+        "controlId": "switch/1",
+        "type": "Binary",
+        "valid": true
+      },
+      ...
+    ]
+  }
+}
+```
+
+## Server Data Points CSV export
+
+This method generates a [Server Data Points CSV](#server-data-points-csv-structure) file from the
+[Measurement](#server-measurements) and [Control](#server-controls) entities configured on a
+[Server](#servers).
+
+| GET | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/csv` |
+| :-- | :--- |
+| `serverId` | The ID of the Server to save the data points for. |
+
+An example HTTP response looks like this:
+
+```
+HTTP/1.1 200
+Content-Disposition: attachment; filename="solarnet-dnp3-server-2.csv"
+
+Node ID,Source ID,Property,DNP3 Type,Enabled,Multiplier,Offset,Decimal Scale
+1,/power/1,watts,AnalogInput,true,0.001,,3
+1,/power/2,watts,AnalogInput,true,0.001,,3
+1,/power/1,voltage,AnalogInput,true,,,1
+1,/power/2,voltage,AnalogInput,true,,,1
+```
+
 # Server Measurements
 
 Server Measurement entities represent DNP3 read-only data points. Each data point includes an
@@ -429,7 +578,7 @@ by also starting from `0` and increasing by one for each additional Measurement.
 This method creates or updates a Server Measurement entity. An `application/json` request body
 must be provided with the details to save.
 
-| POST | `/user/dnp3/servers/{serverId}/measurements/{index}` |
+| POST | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/measurements/{index}` |
 | :-- | :--- |
 | `serverId` | The ID of the Server to save the entity for. |
 | `index`    | A unique sort order of the entity (lower to higher order). |
@@ -596,7 +745,7 @@ index values must be unique within a given server, but can be any integer value.
 This method creates or updates a Server Control entity. An `application/json` request body
 must be provided with the details to save.
 
-| POST | `/user/dnp3/servers/{serverId}/controls/{index}` |
+| POST | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/controls/{index}` |
 | :-- | :--- |
 | `serverId` | The ID of the Server to save the entity for. |
 | `index`    | A unique sort order of the entity (lower to higher order). |
@@ -607,7 +756,7 @@ The request body accepts a JSON Server Control object with the following propert
 |:---------|:-----|:------------|
 | `nodeId`     | Number  | The node ID of the [datum stream][datum-stream] the DNP3 data point value comes from. |
 | `controlId`  | String  | The control ID of the node control, as well as the source ID of the [datum stream][datum-stream] the DNP3 data point value comes from. |
-| `property`   | String  | The name of the property within the [datum stream][datum-stream] the DNP3 data point value comes from. |
+| `property`   | String  | The name of the property within the [datum stream][datum-stream] the DNP3 data point value comes from. If not specified then SolarNetwork will look for a `val` or `value` property, and if not found use the first-available status property in the datum stream. |
 | `index`      | Number  | The sort order of the entity. Must be unique within the associated Server. |
 | `type`       | String  | The [Control Type](#control-type) to use. |
 | `multiplier` | Number  | An optional number to multiply datum stream property values by before saving to the DNP3 server. |
@@ -741,3 +890,4 @@ to `/solaruser/api/v1/sec/user/dnp3/servers/controls/enabled/false` with the fol
 
 [datum-stream]: SolarNet-API-global-objects#datum-stream
 [dnp3]: https://en.wikipedia.org/wiki/DNP3
+[example-csv]: https://docs.google.com/spreadsheets/d/1_K8eh7mg5rnXrv8njbjWP5l3zQJWCDaOp8-wF9nu_bg/edit
