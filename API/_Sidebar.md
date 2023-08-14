@@ -17,5 +17,6 @@
    * [SolarUser datum import API](SolarUser-Datum-Import-API)
    * [SolarUser event hook API](SolarUser-Event-Hook-API)
    * [SolarUser location request API](SolarUser-Location-Request-API)
+   * [SolarUser DNP3 API](SolarUser-DNP3-API)
    * [SolarUser OCPP API](SolarUser-OCPP-API)
    * [SolarUser OSCP API](SolarUser-OSCP-API)
