@@ -12,6 +12,7 @@ For general information about DNP3 support in SolarNetwork see the [DNP3](DNP3) 
 |:---------|:---------|:------------|
 | `POST`   | [`/user/dnp3/trusted-issuer-certs`](#trusted-issuer-certificate-import) | Import Trusted Issuer Certificates |
 | `GET`    | [`/user/dnp3/trusted-issuer-certs`](#trusted-issuer-certificate-list) | List Trusted Issuer Certificates |
+| `DELETE` | [`/user/dnp3/trusted-issuer-certs/{identifier}`](#trusted-issuer-certificate-delete) | Delete Trusted Issuer Certificate |
 | `POST`   | [`/user/dnp3/trusted-issuer-certs/enabled/{enabled}`](#trusted-issuer-certificate-update-enabled) | Update Trusted Issuer Certificate enabled status |
 | `POST`   | [`/user/dnp3/servers`](#server-create) | Create Server |
 | `GET`    | [`/user/dnp3/servers`](#server-list) | List Servers |
@@ -131,6 +132,14 @@ For example:
   ]
 }
 ```
+
+## Trusted Issuer Certificate delete
+
+This method will delete a Trusted Issuer Certificate entity.
+
+| DELETE | `/solaruser/api/v1/sec/user/dnp3/trusted-issuer-certs/{identifier}` |
+| :-- | :--- |
+| `identifier` | The subject distinguished name of the certificate to delete. |
 
 ## Trusted Issuer Certificate update enabled
 
