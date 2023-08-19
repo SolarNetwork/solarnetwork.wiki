@@ -11,18 +11,19 @@ For general information about DNP3 support in SolarNetwork see the [DNP3](DNP3) 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
 | `POST`   | [`/user/dnp3/trusted-issuer-certs`](#trusted-issuer-certificate-import) | Import Trusted Issuer Certificates |
+| `POST`   | [`/user/dnp3/trusted-issuer-certs`](#trusted-issuer-certificate-update-enabled) | Update Trusted Issuer Certificate enabled status |
 | `GET`    | [`/user/dnp3/trusted-issuer-certs`](#trusted-issuer-certificate-list) | List Trusted Issuer Certificates |
-| `DELETE` | [`/user/dnp3/trusted-issuer-certs/{identifier}`](#trusted-issuer-certificate-delete) | Delete Trusted Issuer Certificate |
-| `POST`   | [`/user/dnp3/trusted-issuer-certs/enabled/{enabled}`](#trusted-issuer-certificate-update-enabled) | Update Trusted Issuer Certificate enabled status |
+| `DELETE` | [`/user/dnp3/trusted-issuer-certs`](#trusted-issuer-certificate-delete) | Delete Trusted Issuer Certificate |
+| `POST`   | [`/user/dnp3/trusted-issuer-certs/enabled/{enabled}`](#trusted-issuer-certificate-update-enabled-multi) | Update Trusted Issuer Certificate enabled status |
 | `POST`   | [`/user/dnp3/servers`](#server-create) | Create Server |
 | `GET`    | [`/user/dnp3/servers`](#server-list) | List Servers |
 | `PUT`    | [`/user/dnp3/servers/{serverId}`](#server-update) | Update Server |
 | `GET`    | [`/user/dnp3/servers/{serverId}`](#server-view) | View Server |
 | `DELETE` | [`/user/dnp3/servers/{serverId}`](#server-delete) | Delete Server |
 | `POST`   | [`/user/dnp3/servers/enabled/{enabled}`](#server-update-enabled) | Update Server enabled status |
-| `POST`   | [`/user/dnp3/servers/{serverId}/auths/{identifier}`](#server-authorization-save) | Save Server Authorization |
-| `GET`    | [`/user/dnp3/servers/{serverId}/auths/{identifier}`](#server-authorization-view) | View Server Authorization |
-| `DELETE` | [`/user/dnp3/servers/{serverId}/auths/{identifier}`](#server-authorization-save) | Delete Server Authorization |
+| `POST`   | [`/user/dnp3/servers/{serverId}/auths`](#server-authorization-save) | Save Server Authorization |
+| `GET`    | [`/user/dnp3/servers/{serverId}/auths`](#server-authorization-view) | View Server Authorization |
+| `DELETE` | [`/user/dnp3/servers/{serverId}/auths`](#server-authorization-delete) | Delete Server Authorization |
 | `GET`    | [`/user/dnp3/servers/auths`](#server-authorizations-list) | List Server Authorizations |
 | `POST`   | [`/user/dnp3/servers/auths/enabled/{enabled}`](#server-authorization-update-enabled) | Update Server Authorization enabled status |
 | `GET`    | [`/user/dnp3/servers/csv-example`](#server-data-points-csv-view-example) | View Server data points CSV example |
@@ -84,6 +85,32 @@ The response will be a list of Trusted Issuer Certificate entity objects. See
 [Trusted Issuer Certificate list response](#trusted-issuer-certificate-list-response) for more
 information.
 
+## Trusted Issuer Certificate update enabled
+
+This method updates the enabled status of a specific Trusted Issuer Certificate entity. An
+`application/json` request body must be included to specify the entity to update and the enabled
+state to update it to.
+
+| POST | `/solaruser/api/v1/sec/user/dnp3/trusted-issuer-certs` |
+| :-- | :--- |
+
+The request body accepts a JSON search filter object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `subjectDn` | String | The subject distinguished name of the certificate to update. |
+| `enabled` | Boolean | The desired enable state to update the certificate to. |
+
+For example, to disable certificate, make a `POST` request to `/user/dnp3/trusted-issuer-certs` with
+the following body:
+
+```json
+{
+  "subjectDn":"CN=Example Root CA,OU=Example Certification Authority,O=Example Dot Com",
+  "enabled"  : false
+}
+```
+
 ## Trusted Issuer Certificate list
 
 This method allows you to upload a file containing one or more PEM-encoded X.509 certificates.
@@ -135,13 +162,14 @@ For example:
 
 ## Trusted Issuer Certificate delete
 
-This method will delete a Trusted Issuer Certificate entity.
+This method will delete a Trusted Issuer Certificate entity. The subject distinguished name
+must be provided by a `subjectDn` query parameter.
 
-| DELETE | `/solaruser/api/v1/sec/user/dnp3/trusted-issuer-certs/{identifier}` |
+| DELETE | `/solaruser/api/v1/sec/user/dnp3/trusted-issuer-certs?subjectDn={subjectDn}` |
 | :-- | :--- |
-| `identifier` | The subject distinguished name of the certificate to delete. |
+| `subjectDn` | The subject distinguished name of the certificate to delete. |
 
-## Trusted Issuer Certificate update enabled
+## Trusted Issuer Certificate update enabled multi
 
 This method updates the enabled status of a set of Trusted Issuer Certificate entities. An
 `application/json` request body may be included to narrow the entities the update applies to. If no
@@ -304,17 +332,17 @@ Outstation instance based on a Server entity.
 This method creates or updates a Server Authorization entity. An `application/json` request body
 must be provided with the details to save.
 
-| POST | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths/{identifier}` |
+| POST | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths` |
 | :-- | :--- |
 | `serverId`   | The ID of the Server to save the entity for. |
-| `identifier` | The subject distinguished name (DN) of the client X.509 certificate that is allowed to connect. |
 
 The request body accepts a JSON Server Authorization object with the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `name`    | String | A display name. |
-| `enabled` | Boolean | The desired enabled state of the Server Authorization. |
+| `identifier` | String  | The subject distinguished name (DN) of the client X.509 certificate that is allowed to connect. |
+| `name`       | String  | A display name. |
+| `enabled`    | Boolean | The desired enabled state of the Server Authorization. |
 
 The response will be a Server Authorization entity object. See [Server Authorization view
 response](#server-authorization-view-response) for more information.
@@ -323,7 +351,7 @@ response](#server-authorization-view-response) for more information.
 
 This method displays a Server Authorization entity.
 
-| GET | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths/{identifier}` |
+| GET | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths?identifier={identifier}` |
 | :-- | :--- |
 | `serverId`   | The ID of the Server Authorization to view. |
 | `identifier` | The identifier of the Server Authorization to view. |
@@ -363,7 +391,7 @@ An example response looks like:
 
 This method deletes a Server Authorization entity.
 
-| DELETE | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths/{identifier}` |
+| DELETE | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}/auths?identifier={identifier}` |
 | :-- | :--- |
 | `serverId`   | The ID of the Server Authorization to delete. |
 | `identifier` | The identifier of the Server Authorization to delete. |
