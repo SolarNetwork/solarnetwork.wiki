@@ -875,6 +875,7 @@ For example, when the `nodeId` request parameter is used:
     "topic": "SetControlParameter",
     "instructionDate": "2015-02-26 21:00:00.000Z",
     "state": "Queued",
+    "statusDate": "2015-02-26 21:00:00.000Z",
     "parameters": [
       {
         "name": "/switch/1",
@@ -898,6 +899,7 @@ When the `nodeIds` request parameter is used:
 	  "topic": "SetControlParameter",
 	  "instructionDate": "2017-10-30 01:08:10.051Z",
 	  "state": "Queued",
+	  "statusDate": "2017-10-30 01:08:10.051Z",
 	  "parameters": [
 		{
 		  "name": "/switch/1",
@@ -912,6 +914,7 @@ When the `nodeIds` request parameter is used:
 	  "topic": "SetControlParameter",
 	  "instructionDate": "2017-10-30 01:08:10.101Z",
 	  "state": "Queued",
+	  "statusDate": "2017-10-30 01:08:10.101Z",
 	  "parameters": [
 		{
 		  "name": "/switch/1",
@@ -957,6 +960,7 @@ For example:
       "topic": "SetControlParameter",
       "instructionDate": "2015-02-26 21:00:00.000Z",
       "state": "Completed",
+      "statusDate": "2015-02-26 21:00:00.000Z",
       "parameters": [
         {
           "name": "/power/switch/1",
@@ -971,6 +975,7 @@ For example:
       "topic": "SetControlParameter",
       "instructionDate": "2015-02-26 22:00:00.000Z",
       "state": "Queued",
+      "statusDate": "2015-02-26 22:00:00.000Z",
       "parameters": [
         {
           "name": "/power/switch/1",
@@ -1005,6 +1010,7 @@ parameter is used). Each instruction object contains the following properties:
 | `topic`            | string | The requested instruction topic. |
 | `instructionDate`  | string | The date of the instruction, in `YYYY-MM-dd HH:mm:ss.SSSZ` format in GMT. |
 | `state`            | string | The [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type) value. |
+| `statusDate`       | string | The last modification date of the instruction, in `YYYY-MM-dd HH:mm:ss.SSSZ` format in GMT. |
 | `parameters`       | array  | An array of parameter objects, which all have `name` and `value` string properties. |
 | `resultParameters` | object | Holds parameters reported back by the node that executed the instruction. It is a JSON object with arbitrary string keys and associated values. Two standard keys are `code` to represent an error state and `message` to represent a message, such as an error message. |
 
@@ -1022,6 +1028,7 @@ For example:
     "topic": "SetControlParameter",
     "instructionDate": "2015-02-26 21:00:00.000Z",
     "state": "Declined",
+    "statusDate": "2015-02-26 21:01:00.000Z",
     "parameters": [
       {
         "name": "/power/switch/1",
@@ -1068,6 +1075,7 @@ For example:
       "topic": "SetControlParameter",
       "instructionDate": "2015-02-26 21:00:00.000Z",
       "state": "Queued",
+      "statusDate": "2015-02-26 21:00:00.000Z",
       "parameters": [
         {
           "name": "/power/switch/1",
@@ -1082,6 +1090,7 @@ For example:
       "topic": "SetControlParameter",
       "instructionDate": "2015-02-26 22:00:00.000Z",
       "state": "Queued",
+      "statusDate": "2015-02-26 22:00:00.000Z",
       "parameters": [
         {
           "name": "/power/switch/1",
