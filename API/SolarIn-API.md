@@ -616,7 +616,7 @@ An example XML response is:
 This method allows a node's X.509 client certificate to be renewed. This method can be
 called either as a normal form post, or as a `multipart/form-data` request. The renewal
 process is asynchronous, and this method will return before completing the renewal process.
-Once the certificate has been renewed, SolarNetwork will issue a 
+Once the certificate has been renewed, SolarNetwork will issue a
 [`RenewCertificate` instruction](SolarUser-API-enumerated-types#renewcertificate) for
 the node, which will contain the renewed certificate for SolarNode to install.
 
@@ -725,6 +725,7 @@ This endpoint returns the node [metadata](SolarNet-API-global-objects#metadata).
 | :-- | :--- |
 | `objectId` | The node or location ID to get metadata for. |
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123/stream?sourceId=Foo`. |
+| `kind`     | An _optional_ query parameter for the datum stream kind, one of `Node` or `Location`. If not provided then a `Node` kind will be looked up first, and if not found a `Location` kind will be assumed. |
 
 This endpoint returns the [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) for a specific
 node/location and source.
