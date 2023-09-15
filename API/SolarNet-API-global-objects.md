@@ -135,12 +135,11 @@ obtained for a datum. A datum sample is a collection of named properties, for ex
 
 ## Datum property classifications
 
-Internally, the properties are further organized into three classifications: `i`
-for instantaneous, `a` for accumulating, and `s` for status. These
-classifications help SolarNetwork understand how to aggregate the datum samples
-over time. When SolarNode uploads a datum to SolarNetwork, the sample will
-include the classification groups. The previous example would thus more
-accurately be represented like this:
+Internally, the properties are further organized into three classifications: `i` for instantaneous,
+`a` for accumulating, and `s` for status. These classifications help SolarNetwork understand how to
+aggregate the datum samples over time. When SolarNode uploads a datum to SolarNetwork, the sample
+will include the classification groups. The previous example would thus more accurately be
+represented like this:
 
 ```json
 {
@@ -152,15 +151,17 @@ accurately be represented like this:
 	},
 	"s": {
 		"mode": "auto"
-	}
+	},
+	"t": [
+		"online"
+	]
 }
 ```
 
-Normally you won't have to deal with these classifications, however, as
-SolarNetwork hides them when returning datum data through the SolarQuery API.
-You might come across them in some SolarNode plugins that allow configuring
-dynamic sample properties to collect, when SolarNode can't implicitly know which
-classification to use. Some APIs do, however, require fully classified sample objects,
+Normally you won't have to deal with these classifications, however, as SolarNetwork hides them when
+returning datum data through the SolarQuery API. You might come across them in some SolarNode
+plugins that allow configuring dynamic sample properties to collect, when SolarNode can't implicitly
+know which classification to use. Some APIs do, however, require fully classified sample objects,
 like those dealing with [datum auxiliary](#datum-auxiliary) objects.
 
 ## Standard property names
@@ -395,9 +396,9 @@ the meaning of the data.
 | 5     | Array\<String\> | The status property values, or `null`. |
 | 6     | Array\<String\> | The tags, or `null`. |
 
-Here's an example stream datum using the same `a66e3344-3791-4113-afff-22b44eb3c833` stream
-example shown in the [metadata](#datum-stream-metadta) section, in JSON form. Note the stream ID
-values are shown in **unsigned** form:
+Here's an example stream datum using the same `a66e3344-3791-4113-afff-22b44eb3c833` stream example
+shown in the [datum stream metadata](#datum-stream-metadata) section, in JSON form. Note the stream
+ID values are shown in **unsigned** form:
 
 ```json
 [
@@ -425,8 +426,8 @@ Here's that same stream datum, this time showing the stream ID values as **signe
 ]
 ```
 
-When combined with the example [metadata](#datum-stream-metadta), this stream datum can be expressed
-as a general datum in JSON form like this:
+When combined with the example [datum stream metadata](#datum-stream-metadata), this stream datum
+can be expressed as a general datum in JSON form like this:
 
 ```json
 {
