@@ -670,13 +670,15 @@ permissive by default, and are configured with rules that restrict access. A pol
 the following items:
 
 | Parameter | Type | Description |
-|-----------|------|-------------|
-| `nodeIds` | array of numbers | A list of node IDs the policy restricts access to. If not specified, **all** nodes associated with the token's account are allowed. |
-| `sourceIds` | array of strings | A list of datum source IDs the policy restricts access to. [Wildcard patterns](#wildcard-patterns) are permitted. Access to a datum source implies access to any associated datum source metadata.  If not specified, **all** source IDs associated with the token's account are allowed. |
-| `minAggregation` | string | A minimum datum [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) to restrict access to. If not specified, **all** levels of aggregate data are allowed, including raw data. |
-| `nodeMetadataPaths` | array of strings | A list of **node** metadata paths to restrict access to. [Wildcard patterns](#wildcard-patterns) are permitted. The metadata structure is treated like a path using object keys as path segment names. If not specified, **all** node metadata is allowed. |
-| `userMetadataPaths` | array of strings | A list of **user** metadata paths to restrict access to. [Wildcard patterns](#wildcard-patterns) are permitted. The metadata structure is treated like a path using object keys as path segment names. If not specified, **all** user metadata is allowed. |
+|:----------|:-----|:------------|
 | `apiPaths` | array of strings | A list of API URL paths to restrict access to. API paths represent SolarNetwork API URL paths, starting after the `/pub` or `/sec` path segment.  [Wildcard patterns](#wildcard-patterns) are permitted. Access to a particular API is allowed as long as **some** path pattern matches. A path can start with `!` to negate the path so that paths that do _not_ match are allowed. If not specified, **all** paths are allowed. |
+| `minAggregation` | string | A minimum datum [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) to restrict access to. If not specified, **all** levels of aggregate data are allowed, including raw data. |
+| `nodeIds` | array of numbers | A list of node IDs the policy restricts access to. If not specified, **all** nodes associated with the token's account are allowed. |
+| `nodeMetadataPaths` | array of strings | A list of **node** metadata paths to restrict access to. [Wildcard patterns](#wildcard-patterns) are permitted. The metadata structure is treated like a path using object keys as path segment names. If not specified, **all** node metadata is allowed. |
+| `notAfter` | string | A timestamp in ISO 8601 timestamp format in the UTC time zone, after which the token is not valid, for example `2020-02-01 20:12:34`. |
+| `refreshAllowed` | boolean | If refreshing this token is allowed, then applications given a **signing key** rather than the token's private password can [refresh](SolarQuery-API##refresh-token) the key as long as the token has not expired. |
+| `sourceIds` | array of strings | A list of datum source IDs the policy restricts access to. [Wildcard patterns](#wildcard-patterns) are permitted. Access to a datum source implies access to any associated datum source metadata.  If not specified, **all** source IDs associated with the token's account are allowed. |
+| `userMetadataPaths` | array of strings | A list of **user** metadata paths to restrict access to. [Wildcard patterns](#wildcard-patterns) are permitted. The metadata structure is treated like a path using object keys as path segment names. If not specified, **all** user metadata is allowed. |
 
 # Wildcard patterns
 
