@@ -75,7 +75,7 @@ See the [Capacity Group create](SolarUser-OSCP-API#capacity-groups-create) API f
 
 ## Capacity Group Settings entity
 
-The Capacity Group settings are capacity group-specific settings that override any configured 
+The Capacity Group settings are capacity group-specific settings that override any configured
 account-wide user settings.
 
 See the [Capacity Group settings update](SolarUser-OSCP-API#capacity-groups-settings-update) API for
@@ -172,15 +172,18 @@ Each datum will contain the following properties:
 The source ID derived from the `sourceIdTemplate` of the resolved settings will automatically have
 `/{forecastType}` appended, where `{forecastType}` is a [Forecast Type alias](OSCP-enumerated-types#forecast-type).
 
-### UpdateCapacityGroupForecast phase-based property names 
+> :fire: **Note** that SolarNetwork will include an `X-SN-SOURCE-ID` HTTP header with the resolved
+> source ID value when posting the `UpdateCapacityGroupForecast` message to the CO.
 
-Multiple blocks with the same _start_ date and differing _phase_ values will be consolidated into 
+### UpdateCapacityGroupForecast phase-based property names
+
+Multiple blocks with the same _start_ date and differing _phase_ values will be consolidated into
 a single output datum. The `duration`, `amount`, and `unit` values will have `_{phase}` appended
 to each property name, where `{phase}` is a [phase alias](OSCP-enumerated-types#phase), **except**
-when the phase is `All` (in which case nothing is appended). 
+when the phase is `All` (in which case nothing is appended).
 
 > :warning: **Note** that time blocks that share a _start_ date but differ in _phase_ **and**
-> _end_ date are not supported. The blocks will be consolidated into a single datum still, but 
+> _end_ date are not supported. The blocks will be consolidated into a single datum still, but
 > the resolved `duration` value of the datum is undefined. If multiple phase blocks are used
 > for a given _start_ date, they must all share the same _start_ and _end_ times.
 
@@ -242,7 +245,7 @@ then the resolved source ID would be:
 /oscp/cp/UpdateCapacityGroupForecast/123/234/g1/c
 ```
 
-> :warning: **Note** the `/c` forecast type appended to the source ID! This comes from the 
+> :warning: **Note** the `/c` forecast type appended to the source ID! This comes from the
 > `"type" : "CONSUMPTION"` part of the OSCP message.
 
 The following 3 datum would be generated from this message (one for each time block):
@@ -275,8 +278,8 @@ The following 3 datum would be generated from this message (one for each time bl
 
 ### UpdateCapacityGroupForecast datum stream example with phases
 
-Here is an example OSCP 2.0 `UpdateCapacityGroupForecast` message with 4 blocks that define 
-different phase amounts for a single 8-hour period (notice how the start and end times are 
+Here is an example OSCP 2.0 `UpdateCapacityGroupForecast` message with 4 blocks that define
+different phase amounts for a single 8-hour period (notice how the start and end times are
 identical in all blocks):
 
 ```json
