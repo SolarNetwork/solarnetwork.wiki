@@ -43,6 +43,7 @@ associated **Accept** header values, are:
 | `GET` | [`/nodes`](#reportable-nodes) | Get the available node IDs for the authenticated token. |
 | `GET` | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
 | `GET` | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a single node. |
+| `GET` | [`/nodes/sources`](#reportable-node-sources) | Get the available node and source IDs for the authenticated token. |
 | `GET` | [`/range/interval`](#reportable-interval) | Get the available date range for data sets. |
 | `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
 | `GET` | [`/users/meta/{userId}`](#user-metadata-view) | Get metadata for a single user. |
@@ -126,6 +127,11 @@ An example response looks like:
 
 This method returns the available *source ID* values for a given node, or all *source ID* values matching
 a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
+
+> :fire: **Note** this method is similar to the [/nodes/sources](#reportable-node-sources)
+> method. However, this method requires node IDs to be specified and does not support as many
+> search criteria.
+
 
 | GET | `/solarquery/api/v1/{pub,sec}/range/sources` |
 | :-- | :--- |
@@ -254,6 +260,62 @@ An example response looks like:
   ]
 }
 ```
+
+
+# Reportable node sources
+
+This method returns the available *node ID* and *source ID* combinations matching various search
+criteria. **All criteria are optional**, and all provided criteria must match for a value to be
+returned.
+
+> :fire: **Note** this method is similar to the [/range/sources?withNodeIds=true](#reportable-sources)
+> method. However, this method supports more search criteria options and does not require any node
+> IDs be specified.
+
+| GET | `/solarquery/api/v1/sec/nodes/sources` |
+| :-- | :--- |
+| `nodeId` | The node ID to match. |
+| `nodeIds` | A comma-delimited list of node IDs, or multiple parameters, to limit the results to. |
+| `sourceId` | A [source ID wildcard](SolarNet-API-global-objects#wildcard-patterns) pattern to limit the results to. |
+| `sourceIds` | A comma-delimited list of source ID patterns, or multiple parameters, to limit the results to. |
+| `startDate` | A minimum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, that a source must have associated datum available after. The date must be provided in the UTC time zone. |
+| `endDate` | A maximum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, that a source must have associated datum available before. The date must be provided in the UTC time zone. |
+| `localStartDate` | A minimum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, that a source must have associated datum available after. The time zone will be specific to the node associated with the source. |
+| `localEndDate` | A maximum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, that a source must have associated datum available before. The time zone will be specific to the node associated with the source. |
+| `metadataFilter` | A datum stream [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
+| `propertyName` | A datum property name that a source must include (instantaneous, accumulating, or status). |
+| `propertyNames` | A comma-delimited list of datum property names that a source must include at least one of (instantaneous, accumulating, or status). |
+| `instantaneousPropertyName` | A datum instantaneous property name that a source must include. |
+| `instantaneousPropertyNames` | A comma-delimited list of datum instantaneous property names that a source must include. |
+| `accumulatingPropertyName` | A datum accumulating property name that a source must include. |
+| `accumulatingPropertyNames` | A comma-delimited list of datum accumulating property names that a source must include. |
+| `statusPropertyName` | A datum status property name that a source must include. |
+| `statusPropertyNames` | A comma-delimited list of datum status property names that a source must include. |
+
+
+## Reportable node sources response
+
+The response consists of an array of objects with `nodeId` and `sourceId` properties, for example:
+
+```json
+{
+  "success": true,
+  "data": [
+    {"nodeId":1, "sourceId":"Main"},
+    {"nodeId":2, "sourceId":"Main"},
+    {"nodeId":2, "sourceId":"Main1"}
+  ]
+}
+```
+
+## Reportable node sources examples
+
+Here are some example search criteria for various scenarios:
+
+* **Sources matching solar inverters `/**/INV/*`**: `sourceId=%2F**%2FINV%2F*`
+* **Sources that posted datum in a specific week**: `startDate=2024-01-01&endDate=2024-01-07`
+* **Sources with `watts` and `wattHours` properties**: `instantaneousPropertyName=watts&accumulatingPropertyName=wattHours`
+* **Sources from devices manufactured by Accuenergy**: `metadataFilter=(%2Fpm%2FdeviceInfo%2Fmanufacturer%3DACCUENERGY)`
 
 
 # Most recent datum
