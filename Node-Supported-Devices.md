@@ -58,7 +58,7 @@ This page describes the list of devices and protocols SolarNode is known to have
  * [OS statistics](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat)
    — collect operating statistics like CPU/RAM/disk utilization
 
-# Electricity monintoring
+# Electricity monitoring
 
  * Owl CM160 wireless amp meter, via RFXCOM's RFXtrx433 USB transceiver
  * [Carrel-Electrade watt meters](https://www.carrel-electrade.co.nz/metering.htm)
