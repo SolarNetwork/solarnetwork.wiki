@@ -36,7 +36,7 @@ node/2/datum
 ## Datum message format
 
 A MQTT datum message must be [CBOR][cbor] encoded, either a [General Datum
-encoding](#general-datum-encoding) using as a map or a [Stream Datum
+encoding](#general-datum-encoding) using a map or a [Stream Datum
 encoding](#stream-datum-encoding) using an array.
 
 ### General Datum encoding
