@@ -74,6 +74,7 @@ This page describes the list of devices and protocols SolarNode is known to have
    [PM3200 series](https://www.schneider-electric.com/en/product-range/61274-powerlogic-pm3000-series/),
    [PM5100 series](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.schneider.pm5100)
    energy meters
+ * [Tesla Powerwall](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.tesla.powerwall) battery
  * [SunSpec Modbus](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.meter) compatible energy meters
 
 # Solar photovoltaic electricity generation
@@ -98,6 +99,7 @@ This page describes the list of devices and protocols SolarNode is known to have
  * [GSS CozIR](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.gss.cozir) CO<sub>2</sub>, temperature, and humidity sensor
  * [SMA Sunny Sensorbox](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sma.webbox)
    — via an SMA WebBox
+ * [WeatherFlow Tempest](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.weatherflow.tempest) weather station
 
 # Electricity grid market price
 
@@ -109,6 +111,7 @@ This page describes the list of devices and protocols SolarNode is known to have
  * [OpenWeatherMap](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.owm)
  * [Solcast](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.solcast)
  * [Weather Channel](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.ibm.wc)
+ * [WeatherFlow Tempest](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.weatherflow.tempest) weather station
  * [Yr](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.yr)
 
 # Switches and control devices
