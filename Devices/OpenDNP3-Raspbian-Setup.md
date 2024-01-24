@@ -29,7 +29,7 @@ $ sudo apt-get install git gcc g++ libc-dev cmake make patch libssl1.0.2 libssl1
 ```
 
 **Note** on other Debian systems, the `openjdk-8-jdk` (Debian 8) or `openjdk-11-jdk` (Debian 10)
-package should be installed as well:
+or `openjdk-17-jdk` (Debian 12) package should be installed as well:
 
 ```sh
 $ sudo apt-get install openjdk-8-jdk
@@ -44,6 +44,24 @@ $ git clone https://github.com/dnp3/opendnp3.git
 $ cd opendnp3
 $ git checkout 2.3.2
 $ git submodule update --init
+```
+
+## Debian 12 patch
+
+The 2.3.2 source fails to compile on Debian 12 (GCC 12), without the following change in the
+`cpp/libs/src/opendnp3/master/TypedCommandHeader.h` file. Change the `#include` lines from
+
+```cpp
+#include <>
+#include <>
+```
+
+to
+
+```cpp
+#include <>
+#include <limits>
+#include <>
 ```
 
 ## Build
