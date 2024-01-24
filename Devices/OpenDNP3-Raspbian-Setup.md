@@ -111,7 +111,7 @@ $ tar czf opendnp3-debian9-armhf-2.2.0.tgz -C local/usr lib
 
 Then build the Java bindings.
 
-**Note** if trying to build the **2.3.0-M01** release, it fails to build. See 
+**Note** if trying to build the **2.3.0-M01** release, it fails to build. See
 [#262](https://github.com/automatak/dnp3/issues/262). To work around, manually fix the
 `bindings/src/main/java/com/automatak/dnp3/enums/IndexQualifierMode.java` file by replacing the
 `<= 255` with `&lt;= 255`.
@@ -125,7 +125,7 @@ $ cd ../../java
 $ mvn versions:set -DnewVersion=2.3.2
 
 # May need to set JAVA_HOME
-$ export JAVA_HOME=/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt 
+$ export JAVA_HOME=/usr/lib/jvm/jdk-8-oracle-arm32-vfp-hflt
 
 $ mvn install
 ```
@@ -137,7 +137,7 @@ so it has been wrapped into the [net.solarnetwork.external.opendnp3-bindings][sn
 ## Runtime
 
 The OpenDNP3 libraries must be available to SolarNode. They can be copied into the `~solar/lib`
-directory, or have them installed into a standard OS library location like `/usr/lib`. 
+directory, or have them installed into a standard OS library location like `/usr/lib`.
 Copy the tarball created previously to those nodes, SSH to that node as the `solar`
 user, and extract it. Then make sure the `libssl1.0.2` package is installed:
 
