@@ -29,7 +29,6 @@ SolarNode is configured to post data [via MQTT](SolarIn-MQTT).
 | 80      | TCP | raspbian.raspberrypi.org | HTTP packages (Raspberry Pi based nodes) |
 | 80, 443 | TCP | debian.repo.solarnetwork.org.nz | HTTP packages (Debian based nodes) |
 | 123     | UDP | 0.debian.pool.ntp.org, 1.debian.pool.ntp.org, 2.debian.pool.ntp.org, 3.debian.pool.ntp.org | NTP time synchronisation (Debian based nodes) |
-| 443     | TCP | debian.repo.solarnetwork.org.nz | HTTP packages (Debian based nodes) |
 | 443     | TCP | in.solarnetwork.net | HTTP posting of data |
 | 8022    | TCP | ssh.solarnetwork.net | SSH node management |
 | 8883    | TCP | queue.solarnetwork.net | MQTT posting of data |
