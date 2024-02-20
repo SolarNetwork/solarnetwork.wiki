@@ -17,7 +17,7 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 | [SolarSSH Client Direct][solarssh-direct] | ssh.solarnetwork.net:9022 | Direct SSH client access for SolarSSH. |
 | [SolarSSH Client Websocket][solarssh-web] | https://ssh.solarnetwork.net:8433 | Websocket client access to SolarSSH. |
 | SolarSSH Node | ssh.solarnetwork.net:8022 | SSH access for SolarNode <-> SolarSSH integration. |
-| [SolarUser][solaruser] | https://data.solarnetwork.net/solaruser | SolarNetwork [account management][solaruser-mgmt], and API access for to account management. |
+| [SolarUser][solaruser] | https://data.solarnetwork.net/solaruser | SolarNetwork [account management][solaruser-mgmt], and API access for account management. |
 
 
 [snf]: https://solarnetwork.org.nz/
