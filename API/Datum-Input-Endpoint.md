@@ -80,13 +80,12 @@ The transform will be provided with the following input parameters, which you ca
 | `transform-id` | integer | The ID of the Transform configuration being used. |
 | `preview` | boolean | Will be `true` if the transform is for preview purposes. |
 
-# Datum Input entities
+# Datum Input Endpoint entities
 
 Within SolarNetwork, the following entities are managed via the [SolarUser Datum Input Endpoint
 API](SolarUser-DIN-API):
 
 <img alt="SolarDIN entity relationship diagram" src="images/solardin-erd@2x.png" width="463">
-
 
 ## Credential entity
 
