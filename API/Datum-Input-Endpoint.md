@@ -1,6 +1,7 @@
 SolarNetwork provides a fully-managed Datum Input Endpoint (DIN) HTTP integration layer that allows
-arbitrary real-time measurements to be ingested as a SolarNetwork datum stream. This can be used
-to integrate measurement directly from devices without using SolarNode to collect the measurements.
+arbitrary real-time measurements to be ingested as a SolarNetwork datum stream. This can be used to
+integrate measurements posted directly from devices without using SolarNode to collect the
+measurements.
 
 The system works like this:
 
