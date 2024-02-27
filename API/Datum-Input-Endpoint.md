@@ -22,7 +22,7 @@ stylesheet that can convert arbitrary XML or JSON data into a SolarNetwork datum
 # Transform Services
 
 A Transform Service is responsible for converting measurement data into native SolarNetwork
-[datum][datum]. Native SolarNetwork datum  looks like this, in JSON form:
+[datum][datum]. Native SolarNetwork datum look like this, in JSON form:
 
 ```json
 {
