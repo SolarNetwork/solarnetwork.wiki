@@ -7,8 +7,7 @@ The system works like this:
 
  * You create a [Transform](#transform-entity) configuration that specifies a Transform Service
    supported by SolarNetwork. A [Transform Service](#transform-services) is responsible for
-   taking some input measurement data and converting it to native SolarNetwork
-   [datum JSON][datum].
+   taking some input measurement data and converting it to native SolarNetwork [datum][datum].
  * You create an [Endpoint](#endpoint-entity) configuration that specifies attributes like the
    node ID and source ID to apply to the converted datum, and the Transform configuration to use.
    The Endpoint will define a unique Endpoint ID that becomes part of the HTTP URL used to post
@@ -23,7 +22,7 @@ stylesheet that can convert arbitrary XML or JSON data into a SolarNetwork datum
 # Transform Services
 
 A Transform Service is responsible for converting measurement data into native SolarNetwork
-[datum JSON][datum]. Native SolarNetwork datum JSON looks like this:
+[datum][datum]. Native SolarNetwork datum  looks like this, in JSON form:
 
 ```json
 {
@@ -65,7 +64,7 @@ and accepts the following service properties:
 
 | Property | Description |
 |:---------|:------------|
-| `xslt`   | The XSLT stylesheet. If the input data is JSON then an XSLT input parameter `input-json` will be provided with the JSON string value. You can use the XSLT 3 function `json-to-xml($input-json)` to transform that into XML, and then use normal XSLT templates to perform the conversion to native SolarNetwork datum JSON. |
+| `xslt`   | The XSLT stylesheet that produces datum JSON from the input data. If the input data is JSON then an XSLT input parameter `input-json` will be provided with the JSON string value. You can use the XSLT 3 function `json-to-xml($input-json)` to transform that into XML, and then use normal XSLT templates to perform the conversion to native SolarNetwork datum JSON. |
 | `cache-seconds` | An optional templates cache period, in seconds. Typically you do not need to specify this. |
 
 ### XSLT Transform input parameters
