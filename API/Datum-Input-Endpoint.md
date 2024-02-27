@@ -85,6 +85,9 @@ The transform will be provided with the following input parameters, which you ca
 Within SolarNetwork, the following entities are managed via the [SolarUser Datum Input Endpoint
 API](SolarUser-DIN-API):
 
+<img alt="SolarDIN entity relationship diagram" src="images/solardin-erd@2x.png" width="463">
+
+
 ## Credential entity
 
 Username and password details that can be associated with [Endpoint Authorizations](#endpoint-authorization-entity).
