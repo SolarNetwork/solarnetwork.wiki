@@ -11,12 +11,24 @@ Endpoint](Datum-Input-Endpoint) guide.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `POST`   | [`/user/din/credentials`](#credential-create) | Create credentials |
+| `POST`   | [`/user/din/credentials`](#credential-create) | Create credential |
 | `GET`    | [`/user/din/credentials`](#credential-list) | List credentials |
 | `GET`    | [`/user/din/credentials/{credentialId}`](#credential-view) | View credential |
 | `PUT`    | [`/user/din/credentials/{credentialId}`](#credential-update) | Update credential |
 | `DELETE` | [`/user/din/credentials/{credentialId}`](#credential-delete) | Delete credential |
 | `POST`   | [`/user/din/credentials/{credentialId}/enabled/{enabled}`](#credential-update-enabled) | Update credential enabled status |
+| `POST`   | [`/user/din/transforms`](#transform-create) | Create transform |
+| `GET`    | [`/user/din/transforms`](#transform-list) | List transforms |
+| `GET`    | [`/user/din/transforms/{transformId}`](#transform-view) | View transform |
+| `PUT`    | [`/user/din/transforms/{transformId}`](#transform-update) | Update transform |
+| `DELETE` | [`/user/din/transforms/{transformId}`](#transform-delete) | Delete transform |
+| `POST`   | [`/user/din/transforms/{transformId}/enabled/{enabled}`](#transform-update-enabled) | Update transform enabled status |
+| `POST`   | [`/user/din/endpoints`](#endpoint-create) | Create endpoint |
+| `GET`    | [`/user/din/endpoints`](#endpoint-list) | List endpoints |
+| `GET`    | [`/user/din/endpoints/{endpointId}`](#endpoint-view) | View endpoint |
+| `PUT`    | [`/user/din/endpoints/{endpointId}`](#endpoint-update) | Update endpoint |
+| `DELETE` | [`/user/din/endpoints/{endpointId}`](#endpoint-delete) | Delete endpoint |
+| `POST`   | [`/user/din/endpoints/{endpointId}/enabled/{enabled}`](#endpoint-update-enabled) | Update endpoint enabled status |
 
 
 # Date formatting
@@ -116,7 +128,7 @@ An example response looks like:
 {
   "success": true,
   "data": {
-    "userId": 147,
+    "userId": 123,
     "credentialId": 2,
     "created": "2024-02-26 04:09:40.498708Z",
     "modified": "2024-02-26 04:09:40.498708Z",
@@ -156,3 +168,273 @@ This method updates the enabled status of a Credential entity.
 | :-- | :--- |
 | `credentialId` | The ID of the Credential to update. |
 | `enabled` | The desired enabled state to set. |
+
+
+# Transforms
+
+Transform entities define raw measurement data conversions, by configuring a [Transform
+Service][xform-service] along with any settings supported by that service. A Transform entity can
+associated with any number of [Endpoints](#endpoints).
+
+## Transform create
+
+This method creates a new Transform entity. An `application/json` request body must be provided with
+the transform details to create.
+
+| POST | `/solaruser/api/v1/sec/user/din/transforms` |
+| :-- | :--- |
+
+The request body accepts a Transform JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled` | Boolean | The desired enabled state of the entity. |
+| `name`    | String | A display name. |
+| `serviceIdentifier` | String | The Service ID of the [Transform Service][xform-service] to use. |
+| `serviceProperties` | Object | Transform Service-specific settings to use. |
+
+For example:
+
+```json
+{
+  "name": "Meter XML",
+  "enabled": "true",
+  "serviceIdentifier": "net.solarnetwork.central.din.XsltTransformService",
+  "serviceProperties": {
+    "xslt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><xsl:stylesheet xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" xmlns:math=\"http://www.w3.org/2005/xpath-functions/math\" exclude-result-prefixes=\"xs math\" version=\"3.0\"><xsl:output method=\"text\"/><!-- Support both a root-level <data/> element or a nested list like <array><data/><data/></array> --><xsl:template match=\"/\"><xsl:if test=\"count(//data) gt 1\">[</xsl:if><xsl:apply-templates select=\"//data\"/><xsl:if test=\"count(//data) gt 1\">]</xsl:if></xsl:template><xsl:template match=\"data\"><xsl:if test=\"position() gt 1\">,</xsl:if><!-- Always generate a \"created\" property so it is easier to generate all subsequent properties with a leading comma character. --><xsl:text>{\"created\":\"</xsl:text><xsl:value-of select=\"if (exists(@ts)) then @ts else current-dateTime()\"/><xsl:text>\"</xsl:text><xsl:choose><xsl:when test=\"number(@node) eq number(@node)\"><xsl:text>,\"nodeId\":</xsl:text><xsl:value-of select=\"@node\"/></xsl:when><xsl:when test=\"number(@location) eq number(@location)\"><xsl:text>,\"locationId\":</xsl:text><xsl:value-of select=\"@location\"/></xsl:when></xsl:choose><xsl:if test=\"exists(@source)\"><xsl:text>,\"sourceId\":\"</xsl:text><xsl:value-of select=\"@source\"/><xsl:text>\"</xsl:text></xsl:if><!-- Convert all <prop> values that are numbers into instantaneous datum properties. --><xsl:variable name=\"instantaneous\" select=\"prop[number() eq number()]\"/><xsl:if test=\"count($instantaneous) gt 0\"><xsl:text>,\"i\":{</xsl:text><xsl:apply-templates select=\"$instantaneous\"/><xsl:text>}</xsl:text></xsl:if><xsl:variable name=\"status\" select=\"./prop[number() ne number()]\"/><xsl:if test=\"count($status) gt 0\"><xsl:text>,\"s\":{</xsl:text><xsl:apply-templates select=\"$status\"/><xsl:text>}</xsl:text></xsl:if><xsl:text>}</xsl:text></xsl:template><xsl:template match=\"prop\"><xsl:if test=\"position() gt 1\"><xsl:text>,</xsl:text></xsl:if><xsl:text>\"</xsl:text><xsl:value-of select=\"@name\"/><xsl:text>\":</xsl:text><xsl:variable name=\"isNumber\" select=\"number() eq number()\"/><xsl:if test=\"not($isNumber)\"><xsl:text>\"</xsl:text></xsl:if><xsl:value-of select=\".\"/><xsl:if test=\"not($isNumber)\"><xsl:text>\"</xsl:text></xsl:if></xsl:template></xsl:stylesheet>"
+  }
+}
+```
+
+The response will be a Transform entity object that provides the ID assigned to the new Transform.
+See [Transform view response](#transform-view-response) for more information. In addition a
+`Location` HTTP header will be returned with the path to view the entity, for example:
+
+```
+Location: /solaruser/api/v1/sec/user/din/transforms/1
+```
+
+## Transform list
+
+This method returns a list of Transform entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/din/transforms` |
+| :-- | :--- |
+
+The request body accepts a search filter JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `transformId`  | Number              | The ID of a transform to match. |
+| `transformIds` | Array&lt;Number&gt; | A list of transform IDs to match (logical OR). |
+
+The response will be a list of Transform entity objects. See the
+[Transform view response](#transform-view-response) for details.
+
+## Transform view
+
+This method returns a Transform entity.
+
+| GET | `/solaruser/api/v1/sec/user/din/transforms/{transformId}` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to view. |
+
+### Transform view response
+
+The response will be a Transform entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity. |
+| `transformId` | Number  | A unique ID assigned to the entity. |
+| `created`     | String  | The creation [date](#date-formatting). |
+| `modified`    | String  | The modification [date](#date-formatting). |
+| `enabled`     | Boolean | Enabled status indicator. Only enabled entities will be considered during authorization. |
+| `name`        | String  | The display name. |
+| `serviceIdentifier` | String | The Service ID of the [Transform Service][xform-service] to use. |
+| `serviceProperties` | Object | Transform Service-specific settings to use. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "transformId": 1,
+    "created": "2024-02-23 05:34:52.307385Z",
+    "modified": "2024-02-23 05:34:52.307385Z",
+    "enabled": true,
+    "name": "JSON Meter",
+    "serviceIdentifier": "net.solarnetwork.central.din.XsltTransformService",
+    "serviceProperties": {
+      "xslt": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<xsl:stylesheet xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\"\n    xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"\n    xpath-default-namespace=\"http://www.w3.org/2005/xpath-functions\" version=\"3.0\">\n\n    <xsl:param name=\"input-json\">\n        {\n            \"ts\": \"2024-02-22T12:00:00Z\",\n            \"node\": 123,\n            \"source\": \"test/1\",\n            \"props\": {\n                \"foo\": 123,\n                \"bim\": 234,\n                \"msg\": \"Hello\"\n            }\n        }\n    </xsl:param>\n\n    <xsl:mode on-no-match=\"deep-skip\"/>\n    <xsl:output method=\"text\"/>\n\n    <xsl:variable name=\"input-xml\" select=\"json-to-xml($input-json)\"/>\n    \n    <!--\n       The XML form in $input-xml looks like this:\n       \n        <map xmlns=\"http://www.w3.org/2005/xpath-functions\">\n        \t<string key=\"ts\">2024-02-22T12:00:00Z</string>\n        \t<number key=\"node\">123</number>\n        \t<string key=\"source\">test/1</string>\n        \t<map key=\"props\">\n        \t\t<number key=\"foo\">123</number>\n        \t\t<number key=\"bim\">234</number>\n        \t\t<string key=\"msg\">Hello</string>\n        \t</map>\n        </map>\n    -->\n\n    <xsl:template match=\"/\">\n        <xsl:apply-templates select=\"$input-xml/*\"/>\n    </xsl:template>\n\n    <xsl:template match=\"map[not(exists(@key))]\">\n        <xsl:text>{\"created\":\"</xsl:text>\n        <xsl:value-of select=\"\n                if (exists(string[@key = 'ts'])) then\n                    string[@key = 'ts']\n                else\n                    current-dateTime()\"/>\n        <xsl:text>\"</xsl:text>\n        <xsl:if test=\"exists(number[@key = 'node'])\">\n            <xsl:text>,\"nodeId\":</xsl:text>\n            <xsl:value-of select=\"number[@key = 'node']\"/>\n        </xsl:if>\n        <xsl:if test=\"exists(string[@key = 'source'])\">\n            <xsl:text>,\"sourceId\":\"</xsl:text>\n            <xsl:value-of select=\"string[@key = 'source']\"/>\n            <xsl:text>\"</xsl:text>\n        </xsl:if>\n        <!--\n            Convert all <map key=\"props\"><number> values into instantaneous datum properties.\n        -->\n        <xsl:variable name=\"instantaneous\" select=\"map[@key = 'props']/number\"/>\n        <xsl:if test=\"count($instantaneous) gt 0\">\n            <xsl:text>,\"i\":{</xsl:text>\n            <xsl:apply-templates select=\"$instantaneous\"/>\n            <xsl:text>}</xsl:text>\n        </xsl:if>\n        <!--\n            Convert all <map key=\"props\"><string> values into instantaneous datum properties.\n        -->\n        <xsl:variable name=\"status\" select=\"map[@key = 'props']/string\"/>\n        <xsl:if test=\"count($status) gt 0\">\n            <xsl:text>,\"s\":{</xsl:text>\n            <xsl:apply-templates select=\"$status\"/>\n            <xsl:text>}</xsl:text>\n        </xsl:if>\n        <xsl:text>}</xsl:text>\n    </xsl:template>\n\n    <xsl:template match=\"map[@key = 'props']/number\">\n        <xsl:if test=\"position() gt 1\">,</xsl:if>\n        <xsl:text>\"</xsl:text>\n        <xsl:value-of select=\"@key\"/>\n        <xsl:text>\":</xsl:text>\n        <xsl:value-of select=\".\"/>\n    </xsl:template>\n\n    <xsl:template match=\"map[@key = 'props']/string\">\n        <xsl:if test=\"position() gt 1\">,</xsl:if>\n        <xsl:text>\"</xsl:text>\n        <xsl:value-of select=\"@key\"/>\n        <xsl:text>\":\"</xsl:text>\n        <xsl:value-of select=\".\"/>\n        <xsl:text>\"</xsl:text>\n    </xsl:template>\n\n</xsl:stylesheet>"
+    }
+  }
+}
+```
+
+## Transform update
+
+This method updates an existing Transform entity. An `application/json` request body must be
+provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/din/transforms/{transformId}` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to update. |
+
+
+The request body accepts a Transform JSON object as specified in the
+[Transform create](#transform-create) method.
+
+## Transform delete
+
+This method deletes a Transform entity. All Endpoint Authorization entities associated with the
+entity will be deleted as well.
+
+| DELETE | `/solaruser/api/v1/sec/user/din/transforms/{transformId}` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to delete. |
+
+## Transform update enabled
+
+This method updates the enabled status of a Transform entity.
+
+| POST | `/solaruser/api/v1/sec/user/din/transforms/{transformId}/enabled/{enabled}` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to update. |
+| `enabled` | The desired enabled state to set. |
+
+
+# Endpoints
+
+Endpoint entities define a unique data input URL, with an associated [Transform](#transform-entity)
+to use for converting the input measurement data to SolarNetwork native datum, and node and
+source ID values to assign to the converted datum.
+
+## Endpoint create
+
+This method creates a new Endpoint entity. An `application/json` request body must be provided with
+the endpoint details to create.
+
+| POST | `/solaruser/api/v1/sec/user/din/endpoints` |
+| :-- | :--- |
+
+The request body accepts a Endpoint JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled`    | Boolean | The desired enabled state of the entity. |
+| `name`       | String | A display name. |
+| `nodeId`     | Number | The node ID to assign to converted datum. Omit if the transform itself generates the node ID. |
+| `sourceId`   | Number | The source ID to assign to converted datum. Omit if the transform itself generates the node ID. |
+| `transformId`| Number | The ID of the [Transform](#transforms) entity to use for converting the input data. |
+
+For example:
+
+```json
+{"name":"Meter XML","nodeId":1,"sourceId":"meter/1","transformId":1,"enabled":true}
+```
+
+The response will be a Endpoint entity object that provides the ID assigned to the new Endpoint.
+See [Endpoint view response](#endpoint-view-response) for more information. In addition a
+`Location` HTTP header will be returned with the path to view the entity, for example:
+
+```
+Location: /solaruser/api/v1/sec/user/din/endpoints/1
+```
+
+## Endpoint list
+
+This method returns a list of Endpoint entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/din/endpoints` |
+| :-- | :--- |
+
+The request body accepts a search filter JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `endpointId`  | Number              | The ID of a endpoint to match. |
+| `endpointIds` | Array&lt;Number&gt; | A list of endpoint IDs to match (logical OR). |
+| `enabled`     | Boolean             | The desired enabled state to match. |
+
+The response will be a list of Endpoint entity objects. See the
+[Endpoint view response](#endpoint-view-response) for details.
+
+## Endpoint view
+
+This method returns a Endpoint entity.
+
+| GET | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}` |
+| :-- | :--- |
+| `endpointId` | The ID of the Endpoint to view. |
+
+### Endpoint view response
+
+The response will be a Endpoint entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`     | Number  | The SolarNetwork account ID that owns the entity. |
+| `endpointId` | Number  | A unique ID assigned to the entity. |
+| `created`    | String  | The creation [date](#date-formatting). |
+| `modified`   | String  | The modification [date](#date-formatting). |
+| `enabled`    | Boolean | Enabled status indicator. Only enabled entities will be considered during authorization. |
+| `name`       | String | A display name. |
+| `nodeId`     | Number | The node ID to assign to converted datum. Omit if the transform itself generates the node ID. |
+| `sourceId`   | Number | The source ID to assign to converted datum. Omit if the transform itself generates the node ID. |
+| `transformId`| Number | The ID of the [Transform](#transforms) entity to use for converting the input data. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "endpointId": "d4f3d589-31fd-4005-b780-b0593f943910",
+    "created": "2024-02-23 05:28:38.268362Z",
+    "modified": "2024-02-23 05:28:38.268362Z",
+    "enabled": true,
+    "name": "Meter XML",
+    "nodeId": 1,
+    "sourceId": "meter/1",
+    "transformId": 1
+  }
+}
+```
+
+## Endpoint update
+
+This method updates an existing Endpoint entity. An `application/json` request body must be
+provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}` |
+| :-- | :--- |
+| `endpointId` | The ID of the Endpoint to update. |
+
+
+The request body accepts a Endpoint JSON object as specified in the
+[Endpoint create](#endpoint-create) method.
+
+## Endpoint delete
+
+This method deletes a Endpoint entity. All Endpoint Authorization entities associated with the
+entity will be deleted as well.
+
+| DELETE | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}` |
+| :-- | :--- |
+| `endpointId` | The ID of the Endpoint to delete. |
+
+## Endpoint update enabled
+
+This method updates the enabled status of a Endpoint entity.
+
+| POST | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}/enabled/{enabled}` |
+| :-- | :--- |
+| `endpointId` | The ID of the Endpoint to update. |
+| `enabled` | The desired enabled state to set. |
+
+
+[xform-service]: Datum-Input-Endpoint#trarnsform-services
