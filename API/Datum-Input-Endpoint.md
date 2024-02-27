@@ -102,7 +102,36 @@ The native SolarNetwork [datum][datum] JSON object that the XSLT must produce lo
 {
   "created": "2024-02-22T12:00:00Z",
   "nodeId": 123,
-  "sourceId": "meter/1"
+  "sourceId": "meter/1",
+  "samples": {
+    "i": {
+      "watts": 123,
+      "frequency": 50.1,
+      "voltage": 244
+    },
+    "a": {
+      "wattHours": 987654321
+    },
+    "s": {
+      "mode": "auto"
+    },
+    "t": [
+      "online"
+    ]
+  }
+}
+```
+
+> :point_up: **Note** that the `nodeId` and `sourceId` values are not needed in the JSON output if
+> the [Endpoint](#endpoint-entity) defines those values.
+
+The `samples` object properties can instead be included directly, like this:
+
+```json
+{
+  "created": "2024-02-22T12:00:00Z",
+  "nodeId": 123,
+  "sourceId": "meter/1",
   "i": {
     "watts": 123,
     "frequency": 50.1,
@@ -127,23 +156,27 @@ A JSON array of [datum][datum] is also supported, for example like this:
   {
     "created": "2024-02-22T12:00:00Z",
     "nodeId": 123,
-    "sourceId": "meter/1"
-    "i": {
-      "watts": 123,
-    },
-    "a": {
-      "wattHours": 987654321
+    "sourceId": "meter/1",
+    "samples": {
+      "i": {
+        "watts": 123,
+      },
+      "a": {
+        "wattHours": 987654321
+      }
     }
   },
   {
     "created": "2024-02-22T12:01:00Z",
     "nodeId": 123,
-    "sourceId": "meter/1"
-    "i": {
-      "watts": 99,
-    },
-    "a": {
-      "wattHours": 987654387
+    "sourceId": "meter/1",
+    "samples": {
+      "i": {
+        "watts": 99,
+      },
+      "a": {
+        "wattHours": 987654387
+      }
     }
   }
 ]
