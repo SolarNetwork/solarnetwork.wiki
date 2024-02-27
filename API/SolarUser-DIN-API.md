@@ -94,8 +94,10 @@ The request body accepts a search filter JSON object with the following properti
 | `credentialId`  | Number              | The ID of a credential to match. |
 | `credentialIds` | Array&lt;Number&gt; | A list of credential IDs to match (logical OR). |
 | `enabled`       | Boolean             | The desired enabled state to match. |
+| `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
+| `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
 
-The response will be a list of Credential entity objects. See the
+The response will be a [paged results][paged-results] list of Credential entity objects. See the
 [Credential view response](#credential-view-response) for details.
 
 ## Credential view
@@ -227,8 +229,10 @@ The request body accepts a search filter JSON object with the following properti
 |:---------|:-----|:------------|
 | `transformId`  | Number              | The ID of a transform to match. |
 | `transformIds` | Array&lt;Number&gt; | A list of transform IDs to match (logical OR). |
+| `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
+| `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
 
-The response will be a list of Transform entity objects. See the
+The response will be a [paged results][paged-results] list of Transform entity objects. See the
 [Transform view response](#transform-view-response) for details.
 
 ## Transform view
@@ -358,8 +362,10 @@ The request body accepts a search filter JSON object with the following properti
 | `endpointId`  | Number              | The ID of a endpoint to match. |
 | `endpointIds` | Array&lt;Number&gt; | A list of endpoint IDs to match (logical OR). |
 | `enabled`     | Boolean             | The desired enabled state to match. |
+| `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
+| `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
 
-The response will be a list of Endpoint entity objects. See the
+The response will be a [paged results][paged-results] list of Endpoint entity objects. See the
 [Endpoint view response](#endpoint-view-response) for details.
 
 ## Endpoint view
@@ -437,4 +443,5 @@ This method updates the enabled status of a Endpoint entity.
 | `enabled` | The desired enabled state to set. |
 
 
+[paged-results]: SolarQuery-API-global-objects#paged-results-object
 [xform-service]: Datum-Input-Endpoint#trarnsform-services
