@@ -7,7 +7,7 @@ tokens.
 For general information about DIN support in SolarNetwork see the [Datum Input
 Endpoint](Datum-Input-Endpoint) guide.
 
-# Endpoints
+# API Endpoints
 
 The following endpoint paths are all relative to the base path `/solaruser/api/v1/sec/user/din`:
 
