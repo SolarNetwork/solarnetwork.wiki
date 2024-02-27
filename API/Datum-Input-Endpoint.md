@@ -91,21 +91,21 @@ API](SolarUser-DIN-API):
 
 Username and password details that can be associated with [Endpoint Authorizations](#endpoint-authorization-entity).
 
-See the [Credential create](SolarUser-DIN-API#credential-create) API for details.
+See the [Credential](SolarUser-DIN-API#credentials) API for details.
 
 ## Transform entity
 
 Transform Service configuration, which is specific to the [Transform Service](#transform-services)
 configured.
 
-See the [Transform create](SolarUser-DIN-API#transform-create) API for details.
+See the [Transform](SolarUser-DIN-API#transforms) API for details.
 
 ## Endpoint entity
 
 Defines a unique data input endpoint, with the [Transform](#transform-entity) to use and node and
 source ID values to assign to the converted datum.
 
-See the [Endpoint create](SolarUser-DIN-API#endpoint-create) API for details.
+See the [Endpoint](SolarUser-DIN-API#endpoints) API for details.
 
 ## Endpoint Authorization entity
 
@@ -115,7 +115,7 @@ Authorization entities can be associated with a given Endpoint, and a given Cred
 associated with any number of Endpoint Authorizations. Or put another way, you can use the same
 credentials across different endpoints, and configure multiple credentials on a single endpoint.
 
-See the [Endpoint Authorization create](SolarUser-DIN-API#endpoint-authorization-create) API for
+See the [Endpoint Authorization](SolarUser-DIN-API#endpoint-authorizations) API for
 details.
 
 
