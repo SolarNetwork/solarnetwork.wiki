@@ -246,7 +246,7 @@ The response will be a list of Server entity objects. See the
 ## Server update
 
 This method updates an existing Server entity. An `application/json` request body must be provided
-with the complete server details to create.
+with the complete server details to save.
 
 | PUT | `/solaruser/api/v1/sec/user/dnp3/servers/{serverId}` |
 | :-- | :--- |
