@@ -9,26 +9,33 @@ Endpoint](Datum-Input-Endpoint) guide.
 
 # Endpoints
 
+The following endpoint paths are all relative to the base path `/solaruser/api/v1/sec/user/din`:
+
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `POST`   | [`/user/din/credentials`](#credential-create) | Create credential |
-| `GET`    | [`/user/din/credentials`](#credential-list) | List credentials |
-| `GET`    | [`/user/din/credentials/{credentialId}`](#credential-view) | View credential |
-| `PUT`    | [`/user/din/credentials/{credentialId}`](#credential-update) | Update credential |
-| `DELETE` | [`/user/din/credentials/{credentialId}`](#credential-delete) | Delete credential |
-| `POST`   | [`/user/din/credentials/{credentialId}/enabled/{enabled}`](#credential-update-enabled) | Update credential enabled status |
-| `POST`   | [`/user/din/transforms`](#transform-create) | Create transform |
-| `GET`    | [`/user/din/transforms`](#transform-list) | List transforms |
-| `GET`    | [`/user/din/transforms/{transformId}`](#transform-view) | View transform |
-| `PUT`    | [`/user/din/transforms/{transformId}`](#transform-update) | Update transform |
-| `DELETE` | [`/user/din/transforms/{transformId}`](#transform-delete) | Delete transform |
-| `POST`   | [`/user/din/transforms/{transformId}/enabled/{enabled}`](#transform-update-enabled) | Update transform enabled status |
-| `POST`   | [`/user/din/endpoints`](#endpoint-create) | Create endpoint |
-| `GET`    | [`/user/din/endpoints`](#endpoint-list) | List endpoints |
-| `GET`    | [`/user/din/endpoints/{endpointId}`](#endpoint-view) | View endpoint |
-| `PUT`    | [`/user/din/endpoints/{endpointId}`](#endpoint-update) | Update endpoint |
-| `DELETE` | [`/user/din/endpoints/{endpointId}`](#endpoint-delete) | Delete endpoint |
-| `POST`   | [`/user/din/endpoints/{endpointId}/enabled/{enabled}`](#endpoint-update-enabled) | Update endpoint enabled status |
+| `POST`   | [`/credentials`](#credential-create) | Create credential |
+| `GET`    | [`/credentials`](#credential-list) | List credentials |
+| `GET`    | [`/credentials/{credentialId}`](#credential-view) | View credential |
+| `PUT`    | [`/credentials/{credentialId}`](#credential-update) | Update credential |
+| `DELETE` | [`/credentials/{credentialId}`](#credential-delete) | Delete credential |
+| `POST`   | [`/credentials/{credentialId}/enabled/{enabled}`](#credential-update-enabled) | Update credential enabled status |
+| `POST`   | [`/transforms`](#transform-create) | Create transform |
+| `GET`    | [`/transforms`](#transform-list) | List transforms |
+| `GET`    | [`/transforms/{transformId}`](#transform-view) | View transform |
+| `PUT`    | [`/transforms/{transformId}`](#transform-update) | Update transform |
+| `DELETE` | [`/transforms/{transformId}`](#transform-delete) | Delete transform |
+| `POST`   | [`/transforms/{transformId}/enabled/{enabled}`](#transform-update-enabled) | Update transform enabled status |
+| `POST`   | [`/endpoints`](#endpoint-create) | Create endpoint |
+| `GET`    | [`/endpoints`](#endpoint-list) | List endpoints |
+| `GET`    | [`/endpoints/{endpointId}`](#endpoint-view) | View endpoint |
+| `PUT`    | [`/endpoints/{endpointId}`](#endpoint-update) | Update endpoint |
+| `DELETE` | [`/endpoints/{endpointId}`](#endpoint-delete) | Delete endpoint |
+| `POST`   | [`/endpoints/{endpointId}/enabled/{enabled}`](#endpoint-update-enabled) | Update endpoint enabled status |
+| `GET`    | [`/endpoints/auths`](#endpoint-authorization-list) | List endpoint authorizations |
+| `GET`    | [`/endpoints/{endpointId}/auths/{credentialId}`](#endpoint-authorization-view) | View endpoint authorization |
+| `PUT`    | [`/endpoints/{endpointId}/auths/{credentialId}`](#endpoint-authorization-save) | Save endpoint authorization |
+| `DELETE` | [`/endpoints/{endpointId}/auths/{credentialId}`](#endpoint-authorization-delete) | Delete endpoint authorization |
+| `POST`   | [`/endpoints/{endpointId}/auths/{credentialId}/enabled/{enabled}`](#endpoint-authorization-update-enabled) | Update endpoint authorization enabled status |
 
 
 # Date formatting
@@ -324,7 +331,7 @@ the endpoint details to create.
 | POST | `/solaruser/api/v1/sec/user/din/endpoints` |
 | :-- | :--- |
 
-The request body accepts a Endpoint JSON object with the following properties:
+The request body accepts an Endpoint JSON object with the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
@@ -340,7 +347,7 @@ For example:
 {"name":"Meter XML","nodeId":1,"sourceId":"meter/1","transformId":1,"enabled":true}
 ```
 
-The response will be a Endpoint entity object that provides the ID assigned to the new Endpoint.
+The response will be an Endpoint entity object that provides the ID assigned to the new Endpoint.
 See [Endpoint view response](#endpoint-view-response) for more information. In addition a
 `Location` HTTP header will be returned with the path to view the entity, for example:
 
@@ -359,7 +366,7 @@ The request body accepts a search filter JSON object with the following properti
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `endpointId`  | Number              | The ID of a endpoint to match. |
+| `endpointId`  | Number              | The ID of an endpoint to match. |
 | `endpointIds` | Array&lt;Number&gt; | A list of endpoint IDs to match (logical OR). |
 | `enabled`     | Boolean             | The desired enabled state to match. |
 | `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
@@ -370,7 +377,7 @@ The response will be a [paged results][paged-results] list of Endpoint entity ob
 
 ## Endpoint view
 
-This method returns a Endpoint entity.
+This method returns an Endpoint entity.
 
 | GET | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}` |
 | :-- | :--- |
@@ -378,7 +385,7 @@ This method returns a Endpoint entity.
 
 ### Endpoint view response
 
-The response will be a Endpoint entity object with the following properties:
+The response will be an Endpoint entity object with the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
@@ -421,12 +428,12 @@ provided with the **complete entity details** to save.
 | `endpointId` | The ID of the Endpoint to update. |
 
 
-The request body accepts a Endpoint JSON object as specified in the
+The request body accepts an Endpoint JSON object as specified in the
 [Endpoint create](#endpoint-create) method.
 
 ## Endpoint delete
 
-This method deletes a Endpoint entity. All Endpoint Authorization entities associated with the
+This method deletes an Endpoint entity. All Endpoint Authorization entities associated with the
 entity will be deleted as well.
 
 | DELETE | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}` |
@@ -435,13 +442,122 @@ entity will be deleted as well.
 
 ## Endpoint update enabled
 
-This method updates the enabled status of a Endpoint entity.
+This method updates the enabled status of an Endpoint entity.
 
 | POST | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}/enabled/{enabled}` |
 | :-- | :--- |
 | `endpointId` | The ID of the Endpoint to update. |
 | `enabled` | The desired enabled state to set. |
 
+
+# Endpoint Authorizations
+
+Endpoint Authorization entities associate a [Credential](#credential-entity) with an
+[Endpoint](#endpoint-entity), defining the credentials allowed to post data to the endpoint.
+Authorizations for any number of unique credentials can be a created for a given endpoint. A given
+credential can be associated with any number of endpoints.
+
+## Endpoint Authorization list
+
+This method returns a list of Endpoint Authorization entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/din/endpoints/auths` |
+| :-- | :--- |
+
+The request body accepts a search filter JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `endpointId`    | Number              | The ID of an endpoint to match. |
+| `endpointIds`   | Array&lt;Number&gt; | A list of endpoint IDs to match (logical OR). |
+| `credentialId`  | Number              | The ID of a credential to match. |
+| `credentialIds` | Array&lt;Number&gt; | A list of credential IDs to match (logical OR). |
+| `enabled`       | Boolean             | The desired enabled state to match. |
+| `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
+| `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Endpoint Authorization entity objects.
+See the [Endpoint Authorization view response](#endpoint-authorization-view-response) for details.
+
+## Endpoint Authorization view
+
+This method returns an Endpoint Authorization entity.
+
+| GET | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}/auths/{credentialId}` |
+| :-- | :--- |
+| `endpointId`   | The endpoint ID of the Endpoint Authorization to view. |
+| `credentialId` | The credential ID of the Endpoint Authorization to view. |
+
+### Endpoint Authorization view response
+
+The response will be an Endpoint Authorization entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`       | Number  | The SolarNetwork account ID that owns the entity. |
+| `endpointId`   | String  | The ID of the associated endpoint entity. |
+| `credentialId` | Number  | The ID of the associated credential entity. |
+| `created`      | String  | The creation [date](#date-formatting). |
+| `modified`     | String  | The modification [date](#date-formatting). |
+| `enabled`      | Boolean | Enabled status indicator. Only enabled entities will be considered during authorization. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "endpointId": "d4f3d589-31fd-4005-b780-b0593f943910",
+    "credentialId": 1,
+    "created": "2024-02-23 05:36:03.447153Z",
+    "modified": "2024-02-26 06:51:19.787894Z",
+    "enabled": true
+  }
+}
+```
+
+## Endpoint Authorization save
+
+This method **creates or updates** an existing Endpoint Authorization entity. An `application/json`
+request body must be provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}/auths/{credentialId}` |
+| :-- | :--- |
+| `endpointId`   | The endpoint ID of the Endpoint Authorization to update. |
+| `credentialId` | The credential ID of the Endpoint Authorization to update. |
+
+The request body accepts an Endpoint Authorization JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled`    | Boolean | The desired enabled state of the entity. |
+
+For example:
+
+```json
+{"enabled":true}
+```
+
+## Endpoint Authorization delete
+
+This method deletes an Endpoint Authorization entity. All Endpoint Authorization Authorization entities associated with the
+entity will be deleted as well.
+
+| DELETE | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}/auths/{credentialId}` |
+| :-- | :--- |
+| `endpointId`   | The endpoint ID of the Endpoint Authorization to delete. |
+| `credentialId` | The credential ID of the Endpoint Authorization to delete. |
+
+## Endpoint Authorization update enabled
+
+This method updates the enabled status of an Endpoint Authorization entity.
+
+| POST | `/solaruser/api/v1/sec/user/din/endpoints/{endpointId}/auths/{credentialId}/enabled/{enabled}` |
+| :-- | :--- |
+| `endpointId`   | The endpoint ID of the Endpoint Authorization to update. |
+| `credentialId` | The credential ID of the Endpoint Authorization to update. |
+| `enabled`      | The desired enabled state to set. |
 
 [paged-results]: SolarQuery-API-global-objects#paged-results-object
 [xform-service]: Datum-Input-Endpoint#trarnsform-services
