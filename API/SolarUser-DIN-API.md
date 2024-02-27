@@ -5,7 +5,7 @@ authentication](SolarNet-API-authentication-scheme) for information on how to us
 tokens.
 
 For general information about DIN support in SolarNetwork see the [Datum Input
-Endpoint](DatumInputEndpoint) guide.
+Endpoint](Datum-Input-Endpoint) guide.
 
 # Endpoints
 
