@@ -7,6 +7,7 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 
 | Service | URL | Description |
 |------|----------|-------------|
+| [SolarDIN][solardin] | https://din.solarnetwork.net | Datum Input Endpoint API for non-native data ingestion. |
 | [SolarFlux WebSocket][solarflux] | wss://flux.solarnetwork.net | MQTT over WebSocket access to SolarNode data. |
 | [SolarFlux][solarflux] | mqtts://fluxion.solarnetwork.net:8885 | MQTT access to SolarNode data. |
 | [SolarFlux Input][solarflux] | mqtts://influx.solarnetwork.net:8884 | MQTT access for SolarNode <-> SolarFlux integration. |
@@ -21,6 +22,7 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 
 
 [snf]: https://solarnetwork.org.nz/
+[solardin]: Datum-Input-Endpoint
 [solarin]: SolarIn-API
 [solarin-mqtt]: SolarIn-MQTT
 [solarflux]: SolarFlux-API

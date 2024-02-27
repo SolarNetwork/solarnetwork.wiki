@@ -12,45 +12,142 @@ The system works like this:
    node ID and source ID to apply to the converted datum, and the Transform configuration to use.
    The Endpoint will define a unique Endpoint ID that becomes part of the HTTP URL used to post
    the measurement data to SolarNetwork.
- * You create a [Credential](#credential) configuration that defines a username and password that
+ * You create a [Credential](#credential-entity) configuration that defines a username and password that
    must be included when posting the measurement data to SolarNetwork.
+ * You create an [Endpoint Authorization](#endpoint-authorization-entity) configuration that
+   associates the Credential with the Endpoint.
 
-For example, the [XSLT Transform Service](#xslt-transform-service) allows you to configure an XSLT
-stylesheet that can convert arbitrary XML or JSON data into a SolarNetwork datum stream.
+The [XSLT Transform Service](#xslt-transform-service) is one example of a Transform Service; it
+allows you to configure an XSLT stylesheet that can convert arbitrary XML or JSON data into a
+SolarNetwork datum stream.
 
+
+# Posting data
+
+Once an [Endpoint](#endpoint-entity) is configured with at least one
+[Endpoint Authorization](#endpoint-authorization-entity), measurement data can be sent to the
+endpoint via HTTP POST, to a URL in this form:
+
+
+| POST | `https://din.solarnetwork.net/api/v1/endpoint/{endpointId}/datum` |
+| :-- | :--- |
+| `endpointId`   | The endpoint ID of the Endpoint to post to. |
+
+HTTP [basic authorization][basic-auth] must be included with an `Autorization: Basic` HTTP header,
+using any valid credentials associated with the endpoint.
+
+An example HTTP POST request looks like this:
+
+```
+POST /api/v1/endpoint/d4f3d589-31fd-4005-b780-b0593f943910/datum HTTP/1.1
+Authorization: Basic Zm9vYmFyOnNlY3JldA==
+Accept: application/json
+Content-Type: application/json
+Host: din.solarnetwork.net:443
+Content-Length: 73
+
+{"ts":"2024-02-22T12:00:00Z","props":{"foo":123,"bim":234,"msg":"Hello"}}
+```
+
+## Request body compression
+
+The request body can be compressed using the gzip compression scheme. Include a `Content-Encoding`
+HTTP header, like this:
+
+```
+Content-Encoding: gzip
+```
+
+## Posting data response
+
+The response will be a list of datum ID objects of all successfully converted datum. Each object
+has the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `kind`     | String  | Will be `Node`. |
+| `objectId` | Number  | The node ID of the datum. |
+| `sourceId` | String  | The source ID of the datum. |
+| `timestamp`| String  | The timestamp of the datum. |
+
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "kind": "Node",
+      "objectId": 123,
+      "sourceId": "meter/1",
+      "timestamp": "2024-02-22 12:00:00Z"
+    }
+  ]
+}
+```
 
 # Transform Services
 
 A Transform Service is responsible for converting measurement data into native SolarNetwork
-[datum][datum]. Native SolarNetwork datum look like this, in JSON form:
-
-```json
-{
-	"created": "2024-02-22T12:00:00Z",
-	"nodeId": 123,
-	"sourceId": "meter/1"
-	"i": {
-		"watts": 123,
-		"frequency": 50.1,
-		"voltage": 244
-	},
-	"a": {
-		"wattHours": 987654321
-	},
-	"s": {
-		"mode": "auto"
-	},
-	"t": [
-		"online"
-	]
-}
-```
+[datum][datum].
 
 ## XSLT Transform Service
 
 The **XSLT Transform Service** uses XSLT (that you provide) to transform XML or JSON measurement
 data into native SolarNetwork datum JSON. It can thus handle a wide variety of input data forms and
 is a good choice when no other more specific Transform Service is available.
+
+The native SolarNetwork [datum][datum] JSON object that the XSLT must produce looks like this:
+
+```json
+{
+  "created": "2024-02-22T12:00:00Z",
+  "nodeId": 123,
+  "sourceId": "meter/1"
+  "i": {
+    "watts": 123,
+    "frequency": 50.1,
+    "voltage": 244
+  },
+  "a": {
+    "wattHours": 987654321
+  },
+  "s": {
+    "mode": "auto"
+  },
+  "t": [
+    "online"
+  ]
+}
+```
+
+A JSON array of [datum][datum] is also supported, for example like this:
+
+```json
+[
+  {
+    "created": "2024-02-22T12:00:00Z",
+    "nodeId": 123,
+    "sourceId": "meter/1"
+    "i": {
+      "watts": 123,
+    },
+    "a": {
+      "wattHours": 987654321
+    }
+  },
+  {
+    "created": "2024-02-22T12:01:00Z",
+    "nodeId": 123,
+    "sourceId": "meter/1"
+    "i": {
+      "watts": 99,
+    },
+    "a": {
+      "wattHours": 987654387
+    }
+  }
+]
+```
 
 XSLT up to version 3 is supported. The XSLT stylesheet you provide will not be allowed to resolve
 external entities or resources, so things like `<xsl:import>` are not supported.
@@ -120,4 +217,5 @@ details.
 
 
 
+[basic-auth]: https://en.wikipedia.org/wiki/Basic_access_authentication
 [datum]: SolarNet-API-global-objects#datum
