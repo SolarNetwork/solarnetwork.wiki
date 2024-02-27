@@ -25,6 +25,7 @@ The following endpoint paths are all relative to the base path `/solaruser/api/v
 | `PUT`    | [`/transforms/{transformId}`](#transform-update) | Update transform |
 | `DELETE` | [`/transforms/{transformId}`](#transform-delete) | Delete transform |
 | `POST`   | [`/transforms/{transformId}/enabled/{enabled}`](#transform-update-enabled) | Update transform enabled status |
+| `POST`   | [`/transforms/{transformId}/preview`](#transform-preview) | Preview transform conversion |
 | `POST`   | [`/endpoints`](#endpoint-create) | Create endpoint |
 | `GET`    | [`/endpoints`](#endpoint-list) | List endpoints |
 | `GET`    | [`/endpoints/{endpointId}`](#endpoint-view) | View endpoint |
@@ -316,6 +317,69 @@ This method updates the enabled status of a Transform entity.
 | `transformId` | The ID of the Transform to update. |
 | `enabled` | The desired enabled state to set. |
 
+
+## Transform preview
+
+This method allows you to simulate the data conversion process using a given Transform entity.
+
+| POST | `/solaruser/api/v1/sec/user/din/transforms/{transformId}/preview` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to execute. |
+
+The request body accepts either JSON or XML content, and must be in a form expected by the
+[Transform Service](Datum-Input-Endpoint#transform-services) configured on the specified
+Transform entity.
+
+The body can be compressed using `gzip` if you include a `Content-Encoding: gzip` HTTP header.
+
+The response will be a Transform Output object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datum`           | Array&lt;Object&gt;  | A list of the successfully converted native SolarNetwork datum. |
+| `transformOutput` | String  | Intermediate output of the transform service, if the service generates one (for example the JSON output of the [XSLT Transform Service](Datum-Input-Endpoint#xslt-transform-service)). |
+| `message`         | String  | An error message, if an error occurred. |
+
+An example response for a preview using the [XSLT Transform Service](Datum-Input-Endpoint#xslt-transform-service)
+looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "datum": [
+      {
+        "created": "2024-02-22 12:00:00Z",
+        "sourceId": "test/1",
+        "i": {
+          "foo": 123
+        }
+      },
+      {
+        "created": "2024-02-22 12:01:00Z",
+        "nodeId": 124,
+        "sourceId": "test/2",
+        "i": {
+          "bim": 234
+        }
+      }
+    ],
+    "transformOutput": "[{\"created\":\"2024-02-22T12:00:00Z\",\"sourceId\":\"test/1\",\"i\":{\"foo\":123}},{\"created\":\"2024-02-22T12:01:00Z\",\"nodeId\":124,\"sourceId\":\"test/2\",\"i\":{\"bim\":234}}]"
+  }
+}
+```
+
+Another example showing an error result looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "transformOutput": "",
+    "message": "External resources are not allowed (common-templates.xsl)."
+  }
+}
+```
 
 # Endpoints
 
