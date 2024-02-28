@@ -20,7 +20,7 @@ Before diving in the formal syntax of cron expressions, here are some common exa
 # Formal syntax
 
 Cron expressions define a precise repeating period at which a task should be executed. The
-expressions are defined by 6 required fields plus 1 optional field separated by spaces:
+expressions are defined by 6 required fields separated by spaces:
 
 |   | Field           | Values          | Special        |
 |---|-----------------|-----------------|----------------|
@@ -30,7 +30,6 @@ expressions are defined by 6 required fields plus 1 optional field separated by 
 | 4 | Day of month    | 1-31            | , - * ? / L W  |
 | 5 | Month           | 1-12 or JAN-DEC | , - * /        |
 | 6 | Day of week     | 1-7 or SUN-SAT  | , - * ? / L #  |
-| 7 | Year (optional) | empty or 1970+  | , - * /        |
 
 The **special** column shows some additional values that can be used in place of a normal value:
 
@@ -46,5 +45,21 @@ The **special** column shows some additional values that can be used in place of
 | `LW` | The `L` and `W` characters can be combined for the _day of month_ expression to specify "the last weekday of the month". |
 | `#` |  Used to specify "the nth" XXX day of the month. For example, the value of `6#3` in the _day of week_ field means "the third Friday of the month" (day 6 = Friday and "#3" = the 3rd one in the month). If you specify `#5` and there is not 5 of the given weekday in the month, then no firing will occur that month. The `#` character cannot be used with an expression list. |
 
+# Randomized seconds
+
+By default SolarNode will **randomize** the cron seconds field if it is a **plain integer** value.
+This is to help spread the reading of many data sources across a given minute to avoid timeouts that
+might occur when reading from slow network connections, like a serial port.
+
+For example, imagine you configure a cron expression of `0 * * * * *`, which literally means _"run
+every minute at exactly 0 seconds after the minute"_ (that is, at the start of each minute). SolarNode
+will re-write the schedule with a **random second** field value when it schedules the job, so it
+might end up like `13 * * * * *`, which means "_run every minute at 13 seconds after the minute"_.
+
+If you would like to disable the second-level field randomization, just configure a repeating second
+field value, like `0/60 * * * * *`. That literally means _"run every minute repeating every 60
+second interval after the minute_. Effectively that gives you the original `0 * * * * *`
+schedule. You can spread multiple jobs across time manually by adjusting the repeating offset, like
+`5/60 * * * * *` would effectively mean `5 * * * * *`.
 
   [cron]: https://en.wikipedia.org/wiki/Cron#CRON_expression
