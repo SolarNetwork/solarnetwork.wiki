@@ -26,6 +26,7 @@ The following endpoint paths are all relative to the base path `/solaruser/api/v
 | `DELETE` | [`/transforms/{transformId}`](#transform-delete) | Delete transform |
 | `POST`   | [`/transforms/{transformId}/enabled/{enabled}`](#transform-update-enabled) | Update transform enabled status |
 | `POST`   | [`/transforms/{transformId}/preview`](#transform-preview) | Preview transform conversion |
+| `POST`   | [`/transforms/{transformId}/preview/{endpointId}`](#transform-endpoint-preview) | Preview transform conversion with endpoint settings |
 | `POST`   | [`/endpoints`](#endpoint-create) | Create endpoint |
 | `GET`    | [`/endpoints`](#endpoint-list) | List endpoints |
 | `GET`    | [`/endpoints/{endpointId}`](#endpoint-view) | View endpoint |
@@ -380,6 +381,27 @@ Another example showing an error result looks like:
   }
 }
 ```
+
+## Transform endpoint preview
+
+This method is similar to the [Transform preview](#transform-preview) method, where you can simulate
+the data conversion process using a given Transform entity. This method adds an
+[Endpoint](#endpoints) ID to the operation, so settings like the Endpoint's `nodeId` and `sourceId`
+properties can be applied to the generated datum, just like would happen if the data was actually
+posted to the real Endpoint URL.
+
+| POST | `/solaruser/api/v1/sec/user/din/transforms/{transformId}/preview/{endpointId}` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to execute. |
+| `endpointId`  | The ID of an endpoint to use. |
+
+> :point_up: **Note** that the actual Transform configured on the specified Endpoint **is not
+> used** for the transform: the Transform for `transformId` specified on this method is used. This
+> allows you to test different transform scenarios on a given Endpoint.
+
+Other than the addition of the Endpoint settings, this method works in the same way as the
+[Transform preview](#transform-preview) method; see that method for more information.
+
 
 # Endpoints
 
