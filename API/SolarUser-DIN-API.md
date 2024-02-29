@@ -96,12 +96,12 @@ This method returns a list of Credential entities matching an optional search fi
 | GET | `/solaruser/api/v1/sec/user/din/credentials` |
 | :-- | :--- |
 
-The request body accepts a search filter JSON object with the following properties:
+The request body accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `credentialId`  | Number              | The ID of a credential to match. |
-| `credentialIds` | Array&lt;Number&gt; | A list of credential IDs to match (logical OR). |
+| `credentialIds` | Array&lt;Number&gt; | A comma-delimited list of credential IDs to match (logical OR). |
 | `enabled`       | Boolean             | The desired enabled state to match. |
 | `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
 | `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
@@ -129,6 +129,8 @@ The response will be a Credential entity object with the following properties:
 | `modified`     | String  | The modification [date](#date-formatting). |
 | `enabled`      | Boolean | Enabled status indicator. Only enabled entities will be considered during authorization. |
 | `username`     | String  | The username. |
+| `expires`      | String  | The optional expiration [date](#date-formatting). |
+| `expired`      | Boolean | `true` if the `expires` date is defined and is before the current date. |
 
 > :warning: **Note** that the `password` provided when the Credential was created or updated will
 > **not** be returned.
@@ -144,7 +146,8 @@ An example response looks like:
     "created": "2024-02-26 04:09:40.498708Z",
     "modified": "2024-02-26 04:09:40.498708Z",
     "enabled": true,
-    "username": "test"
+    "username": "test",
+    "expired": false
   }
 }
 ```
@@ -232,12 +235,12 @@ This method returns a list of Transform entities matching an optional search fil
 | GET | `/solaruser/api/v1/sec/user/din/transforms` |
 | :-- | :--- |
 
-The request body accepts a search filter JSON object with the following properties:
+The request body accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `transformId`  | Number              | The ID of a transform to match. |
-| `transformIds` | Array&lt;Number&gt; | A list of transform IDs to match (logical OR). |
+| `transformIds` | Array&lt;Number&gt; | A comma-delimited list of transform IDs to match (logical OR). |
 | `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
 | `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
 
@@ -448,15 +451,15 @@ This method returns a list of Endpoint entities matching an optional search filt
 | GET | `/solaruser/api/v1/sec/user/din/endpoints` |
 | :-- | :--- |
 
-The request body accepts a search filter JSON object with the following properties:
+The request body accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `endpointId`  | Number              | The ID of an endpoint to match. |
-| `endpointIds` | Array&lt;Number&gt; | A list of endpoint IDs to match (logical OR). |
+| `endpointIds` | Array&lt;Number&gt; | A comma-delimited list of endpoint IDs to match (logical OR). |
 | `enabled`     | Boolean             | The desired enabled state to match. |
-| `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
-| `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
+| `offset`      | Number              | Optional starting result offset. Defaults to `0`. |
+| `max`         | Number              | Optional maximum result count, or unlimited if not provided. |
 
 The response will be a [paged results][paged-results] list of Endpoint entity objects. See the
 [Endpoint view response](#endpoint-view-response) for details.
@@ -550,14 +553,14 @@ This method returns a list of Endpoint Authorization entities matching an option
 | GET | `/solaruser/api/v1/sec/user/din/endpoints/auths` |
 | :-- | :--- |
 
-The request body accepts a search filter JSON object with the following properties:
+The request body accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `endpointId`    | Number              | The ID of an endpoint to match. |
-| `endpointIds`   | Array&lt;Number&gt; | A list of endpoint IDs to match (logical OR). |
+| `endpointIds`   | Array&lt;Number&gt; | A comma-delimited list of endpoint IDs to match (logical OR). |
 | `credentialId`  | Number              | The ID of a credential to match. |
-| `credentialIds` | Array&lt;Number&gt; | A list of credential IDs to match (logical OR). |
+| `credentialIds` | Array&lt;Number&gt; | A comma-delimited list of credential IDs to match (logical OR). |
 | `enabled`       | Boolean             | The desired enabled state to match. |
 | `offset`        | Number              | Optional starting result offset. Defaults to `0`. |
 | `max`           | Number              | Optional maximum result count, or unlimited if not provided. |
