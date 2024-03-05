@@ -780,6 +780,7 @@ The response contains a connector entity. Connector entities have the following 
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `chargePointId` | number | The ID of the charger associated with the connector. |
+| `evseId` | number | The ID of the EVSE associated with the connector (OCPP 2 only). |
 | `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
 | `userId` | number | The ID of the user that owns the entity. |
 | `created` | string | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
@@ -798,10 +799,12 @@ An example response looks like:
   "success": true,
   "data": {
     "chargePointId": 2,
+    "evseId": 0,
     "connectorId": 1,
     "userId": 1,
     "created": "2020-03-02T23:02:42.244548Z",
     "info": {
+      "evseId": 0,
       "connectorId": 1,
       "timestamp": "2020-03-02T23:02:42.244548Z",
       "status": "Available",
@@ -1033,11 +1036,15 @@ The response contains a charge session entity. Sessions have the following prope
 | `created` | timestamp | The date the entity was created, in ISO 8601 timestamp format in the UTC time zone. |
 | `authId` | number | The authorization ID that started the session. |
 | `chargePointId` | number | The unique ID of the [charger entity](#chargers-save). |
+| `evseId` | number | The EVSE ID value of the [connector entity](#connectors-save) (OCPP 2 only). |
 | `connectorId` | number | The connector ID value of the [connector entity](#connectors-save). |
-| `transactionId` | number | The ID charge session transaction. |
+| `transactionId` | string | The ID charge session transaction. |
 | `ended` | timestamp | If provided, the date the charge session finished, in ISO 8601 timestamp format in the UTC time zone. |
 | `endAuthId` | number | If provided, the authorization ID that ended the session. |
 | `endReason` | [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) | If not `Unknown` the reason the session ended. See [`ChargeSessionEndReason`](#chargesessionendreason-enumeration) for possible values. |
+
+> :warning: **Note** that in OCPP 1.6 `transactionId` values will be generated as **numbers**, and
+> must be treated as such in OCPP 1.6 messages. In OCPP 2 the values are **strings**.
 
 An example response looks like:
 
@@ -1049,8 +1056,9 @@ An example response looks like:
     "created": "2020-12-14 03:13:14Z",
     "authId": "E10F2832",
     "chargePointId": 2,
+    "evseId": 0,
     "connectorId": 1,
-    "transactionId": 3,
+    "transactionId": "3",
     "ended": "2020-12-14 03:24:36Z",
     "endAuthId": "E10F2832",
     "endReason": "Local",
