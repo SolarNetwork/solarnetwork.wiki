@@ -49,6 +49,20 @@ Content-Length: 73
 {"ts":"2024-02-22T12:00:00Z","props":{"foo":123,"bim":234,"msg":"Hello"}}
 ```
 
+## Request query parameters
+
+URL query parameters may be provided, and they will be passed to the Transform configured on the
+endpoint. In addition, the `nodeId` and `sourceId` parameters can be used to provide the node and
+source ID values to use for the generated datum stream. This can be useful so a single Endpoint can
+process input data from many identical devices, each with their own node or source ID values.
+
+For example, a URL path that specifies node `123` and source `meter` looks like this (the
+`https://din.solarnetwork.net` prefix is omitted for brevity):
+
+```
+/api/v1/endpoint/d4f3d589-31fd-4005-b780-b0593f943910/datum?nodeId=123&sourceId=meter1
+```
+
 ## Request body compression
 
 The request body can be compressed using the gzip compression scheme. Include a `Content-Encoding`
