@@ -7,6 +7,10 @@ tokens.
 For general information about DIN support in SolarNetwork see the [Datum Input
 Endpoint](Datum-Input-Endpoint) guide.
 
+> :warning: **Note** that some changes made to these entities may not reflect immediately in
+> endpoints actively processing data. Please wait up to 10 minutes for the changes to propagate
+> fully.
+
 # API Endpoints
 
 The following endpoint paths are all relative to the base path `/solaruser/api/v1/sec/user/din`:
@@ -433,7 +437,15 @@ The request body accepts an Endpoint JSON object with the following properties:
 For example:
 
 ```json
-{"name":"Meter XML","nodeId":1,"sourceId":"meter/1","transformId":1,"enabled":true}
+{
+  "name": "Meter XML",
+  "nodeId": 1,
+  "sourceId": "meter/1",
+  "transformId": 1,
+  "enabled": true,
+  "publishToSolarFlux": true,
+  "previousInputTracking": false
+}
 ```
 
 The response will be an Endpoint entity object that provides the ID assigned to the new Endpoint.
@@ -487,6 +499,8 @@ The response will be an Endpoint entity object with the following properties:
 | `nodeId`     | Number | The node ID to assign to converted datum. Omit if the transform itself generates the node ID. |
 | `sourceId`   | Number | The source ID to assign to converted datum. Omit if the transform itself generates the node ID. |
 | `transformId`| Number | The ID of the [Transform](#transforms) entity to use for converting the input data. |
+| `publishToSolarFlux` | Boolean | `true` to also publish datum to [SolarFlux](SolarFlux-API). |
+| `previousInputTracking` | Boolean | `true` to keep track of posted data, and provide the previously posted data to each transform, along with the current data. |
 
 An example response looks like:
 
@@ -502,7 +516,9 @@ An example response looks like:
     "name": "Meter XML",
     "nodeId": 1,
     "sourceId": "meter/1",
-    "transformId": 1
+    "transformId": 1,
+    "publishToSolarFlux": true,
+    "previousInputTracking": false
   }
 }
 ```
