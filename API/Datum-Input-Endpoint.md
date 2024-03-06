@@ -72,6 +72,11 @@ HTTP header, like this:
 Content-Encoding: gzip
 ```
 
+## Data length limit
+
+The measurement data must be no more than **8 KB** in length, otherwise an error will be returned.
+This limit applies to the **uncompressed** data, if HTTP `gzip` encoding is used.
+
 ## Posting data response
 
 The response will be a list of datum ID objects of all successfully converted datum. Each object
