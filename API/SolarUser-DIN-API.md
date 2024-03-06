@@ -31,6 +31,7 @@ The following endpoint paths are all relative to the base path `/solaruser/api/v
 | `POST`   | [`/transforms/{transformId}/enabled/{enabled}`](#transform-update-enabled) | Update transform enabled status |
 | `POST`   | [`/transforms/{transformId}/preview`](#transform-preview) | Preview transform conversion |
 | `POST`   | [`/transforms/{transformId}/preview/{endpointId}`](#transform-endpoint-preview) | Preview transform conversion with endpoint settings |
+| `POST`   | [`/transforms/{transformId}/preview/{endpointId}/params`](#transform-endpoint-params-preview) | Preview transform conversion with additional parameters |
 | `POST`   | [`/endpoints`](#endpoint-create) | Create endpoint |
 | `GET`    | [`/endpoints`](#endpoint-list) | List endpoints |
 | `GET`    | [`/endpoints/{endpointId}`](#endpoint-view) | View endpoint |
@@ -405,6 +406,37 @@ posted to the real Endpoint URL.
 > :point_up: **Note** that the actual Transform configured on the specified Endpoint **is not
 > used** for the transform: the Transform for `transformId` specified on this method is used. This
 > allows you to test different transform scenarios on a given Endpoint.
+
+Other than the addition of the Endpoint settings, this method works in the same way as the
+[Transform preview](#transform-preview) method; see that method for more information.
+
+
+## Transform endpoint parameters preview
+
+This method is similar to the [Transform endpoint preview](#transform-endpoint-preview) method, where you can simulate
+the data conversion process using a given Transform entity. This method takes a JSON object request
+body that supports additional options.
+
+| POST | `/solaruser/api/v1/sec/user/din/transforms/{transformId}/preview/{endpointId}/params` |
+| :-- | :--- |
+| `transformId` | The ID of the Transform to execute. |
+| `endpointId`  | The ID of an endpoint to use. |
+
+> :point_up: **Note** that the actual Transform configured on the specified Endpoint **is not
+> used** for the transform: the Transform for `transformId` specified on this method is used. This
+> allows you to test different transform scenarios on a given Endpoint.
+
+The request body accepts a JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `data`        | String | The input measurement data to transform. |
+| `contentType` | String | The input measurement data content type. |
+| `query`       | String | An optional URL query string, to simulate endpoint URL query parameters. |
+| `parameters`  | Object | Optional parameters to pass to the transform. |
+
+> :bulb: **Note** a `previous-input` parameter can be used to provide a "previous" measurement data
+> value, when an [Endpoint](#endpoint-create) is configured with `previousInputTracking: true`.
 
 Other than the addition of the Endpoint settings, this method works in the same way as the
 [Transform preview](#transform-preview) method; see that method for more information.
