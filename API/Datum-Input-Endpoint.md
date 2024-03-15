@@ -33,10 +33,14 @@ endpoint via HTTP POST, to a URL in this form:
 | :-- | :--- |
 | `endpointId`   | The endpoint ID of the Endpoint to post to. |
 
+> :point_up: **Note** the `{endpointId}` portion of the URL must be changed to the ID of an actual
+> [Endpoint](#endpoint-entity).
+
 HTTP [basic authorization][basic-auth] must be included with an `Autorization: Basic` HTTP header,
 using any valid credentials associated with the endpoint.
 
-An example HTTP POST request looks like this:
+An example HTTP POST request to an Endpoint with ID `d4f3d589-31fd-4005-b780-b0593f943910` looks
+like this:
 
 ```
 POST /api/v1/endpoint/d4f3d589-31fd-4005-b780-b0593f943910/datum HTTP/1.1
