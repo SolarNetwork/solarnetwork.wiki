@@ -442,9 +442,20 @@ It supports the following settings:
 | Setting | Type | Description |
 | :---     | :--- | :---        |
 | `path` | string | The full path to the S3 endpoint, bucket, and folder to use. For example `s3-ap-southeast-2.amazonaws.com/my-bucket/folder`. |
-| `filenameTemplate` | string | A template filename to use. This template is allowed to contain parameters in the form `{key}`, which are replaced at runtime by the value of a parameter `key`, or an empty string if no such parameter exists. The supported parameters are `{date}` and `{ext}` (file extension). |
+| `filenameTemplate` | string | A template filename to use. This template is allowed to contain parameters in the form `{key}`, which are replaced at runtime by the value of a parameter `key`, or an empty string if no such parameter exists. The supported parameters are [listed below](#s3-destination-filename-template-parameters). |
 | `accessKey` | string | The AWS access key to use for uploading the exported data. |
 | `secretKey` | string | The AWS secret key to use for uploading the exported data. |
+
+## S3 destination filename template parameters
+
+The `filenameTemplate` setting supports the following template parameters:
+
+| Parameter | Description |
+|:----------|:------------|
+| `date`    | The current date, in `2019-12-31` form. |
+| `ext`     | An appropriate filename extension, for example `csv` or `json`. |
+| `jobName` | The export job configuration name. |
+| `now`     | The export process time as a millisecond Unix epoch. |
 
 ## List destinations response
 
