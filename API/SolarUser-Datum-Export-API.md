@@ -10,6 +10,7 @@ tokens.
 |------|----------|-------------|
 | `GET` | [`/user/export/adhoc`](#list-ad-hoc-export-tasks) | List previously submitted ad hoc export tasks. |
 | `POST` | [`/user/export/adhoc`](#submit-ad-hoc-export-task) | Submit an ad hoc export task request. |
+| `POST` | [`/user/export/adhocRef`](#submit-ad-hoc-reference-export-task) | Submit an ad hoc export task request that references existing output and destination configurations. |
 | `GET` | [`/user/export/services/compression`](#list-compression-types) | List the available export compression types. |
 | `GET` | [`/user/export/services/destination`](#list-destinations) | List the available export destination types. |
 | `GET` | [`/user/export/services/output`](#list-output-formats) | List the available export output format types. |
@@ -368,6 +369,51 @@ An example response looks like:
       "localizedName": "XZ"
     }
   ]
+}
+```
+
+
+# Submit ad hoc reference export task
+
+Submit an ad hoc reference export task configuration for asynchronous execution. The "reference"
+part of this API means the ad hoc export refers to **existing output and destination
+configurations**, so they do not need to be configured in the submitted request (just referenced by
+ID). Once submitted, the export task will be executed at some point in the future. Use the
+[list](#list-ad-hoc-export-tasks) endpoint to check on the status of each task.
+
+| POST | `/solaruser/api/v1/sec/user/export/adhocRef` |
+| :-- | :--- |
+
+The request must be submitted as `application/json` as a JSON task configuration object with the
+following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `name` | string | A name for the export task. |
+| `dataConfiguration` | object | [Data configuration](#ad-hoc-data-configuration) object that defines which data to export. |
+| `outputConfigurationId` | number | The ID of an existing [Output format configuration](#ad-hoc-output-format-configuration) object that defines the format to encode the data as. |
+| `destinationConfigurationId` | number | The ID of an existing [Destination configuration](#ad-hoc-destination-configuration) object that defines where to export the data to. |
+
+For example, the following task will export node `123`, source `/Meter/1` raw data for all of 2011
+(UTC) using the output configuration with ID `123` and the destination configuration with ID `234`:
+
+```json
+{
+  "name": "Ad hoc: 2019-01-31T21:36:33+00:00",
+  "outputConfigurationId": 123,
+  "destinationConfigurationId": 234,
+  "dataConfiguration": {
+    "datumFilter": {
+      "nodeIds": [
+        123
+      ],
+      "sourceIds": [
+        "/Meter/1"
+      ],
+      "startDate": 1293840000000,
+      "endDate": 1325376000000
+    }
+  }
 }
 ```
 
