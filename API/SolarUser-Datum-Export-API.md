@@ -233,8 +233,8 @@ The `datumFilter` object supports the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
-| `startDate` | number | An **inclusive** starting date to use in the query, as milliseconds since the Unix epoch. |
-| `endDate` | number | An **exclusive** ending date to use in the query, as milliseconds since the Unix epoch. |
+| `startDate` | number | An **inclusive** starting date to use in the query, as milliseconds since the Unix epoch or an ISO 8601 instant string like `2019-01-01T00:00:00Z`. |
+| `endDate` | number | An **exclusive** ending date to use in the query, as milliseconds since the Unix epoch or an ISO 8601 instant string like `2019-01-01T00:00:00Z`. |
 | `aggregation` | string | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. |
 | `nodeId` | number | The ID of a single node. |
 | `nodeIds` | array | An array of node IDs. |
