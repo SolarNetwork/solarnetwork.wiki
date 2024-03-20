@@ -429,7 +429,93 @@ SolarNetwork supports the following destinations:
 
 | Destination | Description |
 | :---     | :---        |
+| [HTTP](#http-destination) | Upload the export result to a URL using HTTP. |
 | [S3](#s3-destination) | Upload the export result to any AWS S3 compatible server. |
+
+## HTTP destination
+
+| ID | `net.solarnetwork.central.datum.export.dest.http.HttpDatumExportDestinationService` |
+| :-- | :--- |
+
+The HTTP destination uploads the export result to a URL using HTTP. The upload can be included
+directly as the HTTP request body content, or as a `multipart/form-data` "file upload" style
+request. It supports the following settings:
+
+| Setting | Type | Description |
+| :---     | :--- | :---        |
+| `method` | string | The HTTP verb to use, such as `POST` or `PUT`. Defaults to `POST`. |
+| `url`    | string | The absolute URL to use, such as `https://example.com/upload`. Template parameters are supported in the form `{key}`, which are replaced at runtime by the value of a parameter `key`, or an empty string if no such parameter exists. The supported parameters are [listed below](#http-destination-template-parameters). |
+| `username` | string | An optional username to use with HTTP Basic authorization. The `password` setting must also be configured. |
+| `password` | string | An optional password to use with HTTP Basic authorization. The `username` setting must also be configured. |
+| `multipartFilenameTemplate` | string | An optional filename to use with a `multipart/form-data` "file upload" style request. If not provided the export data will be sent directly as the HTTP body content. Template parameters are [supported](#http-destination-template-parameters). |
+| `headers` | object | An optional object whose properties will be included as HTTP headers in the request. Template parameters are [supported](#http-destination-template-parameters) in property values (not property names). |
+| `headersValue` | string | An optional comma-delimited list of colon-delimited key-value pairs to include as HTTP headers in the request. Template parameters are [supported](#http-destination-template-parameters) in header values (not names). |
+
+### HTTP destination template parameters
+
+The `headers`, `headersValue`, `multipartFilenameTemplate`, and `url`settings support template
+parameters, so runtime export attributes can be encoded in the HTTP request. For example a `url`
+setting of `https://example.com/upload?id={id}` would include the export ID in the URL as a query
+parameter, or a `headers` settings of `{"x-id": "{id}"}` would include the export ID as a custom
+HTTP header.
+
+The supported template parameters are:
+
+| Parameter | Description |
+|:----------|:------------|
+| `date`    | The current date, in `2019-12-31` form. |
+| `ext`     | An appropriate filename extension, for example `csv` or `json`. |
+| `id`      | The export job ID. |
+| `jobName` | The export job configuration name. The value will be normalized such that sequences of non-alphanumeric characters are replaced by a single `_` character. |
+| `name`    | The export job configuration name. |
+| `now`     | The export process time as a millisecond Unix epoch. |
+
+### HTTP destination multipart
+
+If the `multipartFilenameTemplate` setting is configured, the HTTP request will be of type
+`multipart/form-data`, commonly referred to as a "file upload" style request. For example, imagine
+configuring this setting as `export-{date}-{now}.{ext}`. The HTTP request for this export would
+look something like this:
+
+```
+Content-Type: multipart/form-data; charset=ISO-8859-1; boundary=ZJXPQJRnPeHRyGnVXOSaoqbNzintPxstN_VKmNzd
+
+--ZJXPQJRnPeHRyGnVXOSaoqbNzintPxstN_VKmNzd
+Content-Disposition: form-data; name="export1"; filename="export-2024-03-20-1710959588073.csv.xz"
+Content-Type: application/x-xz
+
+...
+--ZJXPQJRnPeHRyGnVXOSaoqbNzintPxstN_VKmNzd--
+```
+
+Note the `filename` in the `Content-Disposition` multipart header, which comes from the
+`multipartFilenameTemplate` setting. The `name` value will be `export` followed by a 1-based index,
+so `export1` for the first export resource.
+
+### HTTP destination Basic authorization
+
+If both `username` and `password` are configured, the HTTP request will include a
+[Basic authorization header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Authentication#basic_authentication_scheme).
+
+### HTTP destination extra headers
+
+The `headers` and `headersValue` settings allow you to include arbitrary HTTP headers in the
+request. The configured values may contain [template parameters](#http-destination-template-parameters)
+as well. For example a `headers` setting could be defined as:
+
+```json
+{
+  "x-id": "{id}",
+  "x-something-else": "abc123"
+}
+```
+
+That same value encoded for the `headersValue` setting would be a string like this:
+
+```
+x-id: {id}, x-something-else: abc123
+```
+
 
 ## S3 destination
 
@@ -446,7 +532,7 @@ It supports the following settings:
 | `accessKey` | string | The AWS access key to use for uploading the exported data. |
 | `secretKey` | string | The AWS secret key to use for uploading the exported data. |
 
-## S3 destination filename template parameters
+### S3 destination filename template parameters
 
 The `filenameTemplate` setting supports the following template parameters:
 
@@ -454,7 +540,9 @@ The `filenameTemplate` setting supports the following template parameters:
 |:----------|:------------|
 | `date`    | The current date, in `2019-12-31` form. |
 | `ext`     | An appropriate filename extension, for example `csv` or `json`. |
-| `jobName` | The export job configuration name. |
+| `id`      | The export job ID. |
+| `jobName` | The export job configuration name. The value will be normalized such that sequences of non-alphanumeric characters are replaced by a single `_` character. |
+| `name`    | The export job configuration name. |
 | `now`     | The export process time as a millisecond Unix epoch. |
 
 ## List destinations response
