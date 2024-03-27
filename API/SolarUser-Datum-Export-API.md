@@ -429,8 +429,33 @@ SolarNetwork supports the following destinations:
 
 | Destination | Description |
 | :---     | :---        |
+| [FTP](#ftp-destination) | Upload the export result to a FTP server. |
 | [HTTP](#http-destination) | Upload the export result to a URL using HTTP. |
 | [S3](#s3-destination) | Upload the export result to any AWS S3 compatible server. |
+
+## FTP destination
+
+| ID | `net.solarnetwork.central.datum.export.dest.ftp.FtpDatumExportDestinationService` |
+| :-- | :--- |
+
+The FTP destination uploads the export result to a FTP server. TLS is supported (`ftps`,
+[see below](#ftp-destination-tls-support) for more information. It supports the following settings:
+
+| Setting | Type | Description |
+| :---     | :--- | :---        |
+| `url`    | string | The absolute URL to use, including the path and file name, such as `ftps://example.com/export-{date}.{ext}`. Use `ftps://` for [TLS encrypted connections](#ftp-destination-tls-support), `ftp://` otherwise. The default port is `21`. Include the port in the URL if anything else is required, for example `ftps://example.com:2121`. Template parameters are supported in the form `{key}`, which are replaced at runtime by the value of a parameter `key`, or an empty string if no such parameter exists. The supported parameters are [listed below](#ftp-destination-template-parameters). |
+| `username` | string | An optional username to use for authorization. The `password` setting must also be configured. |
+| `password` | string | An optional password to use for authorization. The `username` setting must also be configured. |
+| `implicitTls` | boolean | Enable to establish a TLS connection immediately on `ftps://` URLs (for example when using port `990`). When disabled, a non-TLS connection is made first, and then TLS is negotiated with the FTP server. |
+| `dataTls` | boolean | Enable to use TLS for data connections on `ftps://` URLs. Otherwise only control connections will be encrypted. |
+
+### FTP destination TLS support
+
+Encrypted TLS communication is supported (and recommended), and enabled by using a `ftps://` style
+URL. If the FTP server requires "implicit TLS" (often on port `990`) set `implicitTls` to `true`.
+FTP uses two connections: one for control messages and one for file data. Only if `dataTls` is
+`true` will the file data connection use TLS. The `dataTls` setting defaults to `true`, and we
+highly recommend you only upload to an FTP server that supports this mode.
 
 ## HTTP destination
 
