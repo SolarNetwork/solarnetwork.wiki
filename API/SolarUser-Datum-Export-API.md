@@ -438,7 +438,7 @@ SolarNetwork supports the following destinations:
 | ID | `net.solarnetwork.central.datum.export.dest.ftp.FtpDatumExportDestinationService` |
 | :-- | :--- |
 
-The FTP destination uploads the export result to a FTP server. TLS is supported (`ftps`,
+The FTP destination uploads the export result to an FTP server. TLS is supported (`ftps`,
 [see below](#ftp-destination-tls-support) for more information. It supports the following settings:
 
 | Setting | Type | Description |
