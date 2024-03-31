@@ -43,7 +43,7 @@ The following endpoint paths are all relative to the base path `/solaruser/api/v
 | `PUT`    | [`/endpoints/{endpointId}/auths/{credentialId}`](#endpoint-authorization-save) | Save endpoint authorization |
 | `DELETE` | [`/endpoints/{endpointId}/auths/{credentialId}`](#endpoint-authorization-delete) | Delete endpoint authorization |
 | `POST`   | [`/endpoints/{endpointId}/auths/{credentialId}/enabled/{enabled}`](#endpoint-authorization-update-enabled) | Update endpoint authorization enabled status |
-
+| `GET`    | [`/services/transform`](#transform-service-list) | List the available Transform services. |
 
 # Date formatting
 
@@ -193,7 +193,7 @@ This method updates the enabled status of a Credential entity.
 
 Transform entities define raw measurement data conversions, by configuring a [Transform
 Service][xform-service] along with any settings supported by that service. A Transform entity can
-associated with any number of [Endpoints](#endpoints).
+be associated with any number of [Endpoints](#endpoints).
 
 ## Transform create
 
@@ -695,6 +695,21 @@ This method updates the enabled status of an Endpoint Authorization entity.
 | `endpointId`   | The endpoint ID of the Endpoint Authorization to update. |
 | `credentialId` | The credential ID of the Endpoint Authorization to update. |
 | `enabled`      | The desired enabled state to set. |
+
+
+# Transform Service list
+
+This method will list the transform services supported by SolarNetwork.
+
+| GET | `/solaruser/api/v1/sec/user/din/services/transform` |
+| :-- | :--- |
+
+SolarNetwork supports the following transform services:
+
+| Service | Description |
+| :---     | :---        |
+| [XSLT](Datum-Input-Endpoint#xslt-transform-service) | Convert input data using an XSLT stylesheet. |
+
 
 [paged-results]: SolarQuery-API-global-objects#paged-results-object
 [xform-service]: Datum-Input-Endpoint#trarnsform-services
