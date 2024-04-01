@@ -118,13 +118,13 @@ The native JSON that the XSLT must produce looks like this:
 
 ```json
 [
-	{
-		"nodeId": 123,
-		"topic": "LatestDatum",
-		"params": {
-			"sourceIds":"meter/1,meter/2"
-		}
-	}
+  {
+    "nodeId": 123,
+    "topic": "LatestDatum",
+    "params": {
+      "sourceIds":"meter/1,meter/2"
+    }
+  }
 ]
 ```
 
@@ -135,11 +135,11 @@ A single node instruction object can be generated, like this:
 
 ```json
 {
-	"nodeId": 123,
-	"topic": "LatestDatum",
-	"params": {
-		"sourceIds":"meter/1,meter/2"
-	}
+  "nodeId": 123,
+  "topic": "LatestDatum",
+  "params": {
+    "sourceIds":"meter/1,meter/2"
+  }
 }
 ```
 
@@ -148,12 +148,12 @@ property, like this:
 
 ```json
 {
-	"nodeId": 123,
-	"topic": "LatestDatum",
-	"parameters": [
-		{"name":"sourceIds", "value":"meter/1,meter/2"},
-		{"name":"maxAge", "value":"60"},
-	]
+  "nodeId": 123,
+  "topic": "LatestDatum",
+  "parameters": [
+    {"name":"sourceIds", "value":"meter/1,meter/2"},
+    {"name":"maxAge", "value":"60"},
+  ]
 }
 ```
 
@@ -204,14 +204,14 @@ The native JSON that the XSLT must produce looks like this:
 
 ```json
 [
-	{
-		"nodeId": 123,
-		"topic": "LatestDatum",
-		"state": "Completed",
-		"params": {
-			"sourceIds":"meter/1,meter/2"
-		}
-	}
+  {
+    "nodeId": 123,
+    "topic": "LatestDatum",
+    "state": "Completed",
+    "params": {
+      "sourceIds":"meter/1,meter/2"
+    }
+  }
 ]
 ```
 
