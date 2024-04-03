@@ -29,7 +29,7 @@ Once an [Endpoint](#endpoint-entity) is configured with at least one
 endpoint via HTTP POST, to a URL in this form:
 
 
-| POST | `https://din.solarnetwork.net/api/v1/endpoint/{endpointId}/datum` |
+| POST | `https://din.solarnetwork.net/api/v1/datum/endpoint/{endpointId}` |
 | :-- | :--- |
 | `endpointId`   | The endpoint ID of the Endpoint to post to. |
 
@@ -43,7 +43,7 @@ An example HTTP POST request to an Endpoint with ID `d4f3d589-31fd-4005-b780-b05
 like this:
 
 ```
-POST /api/v1/endpoint/d4f3d589-31fd-4005-b780-b0593f943910/datum HTTP/1.1
+POST /api/v1/datum/endpoint/d4f3d589-31fd-4005-b780-b0593f943910 HTTP/1.1
 Authorization: Basic Zm9vYmFyOnNlY3JldA==
 Accept: application/json
 Content-Type: application/json
@@ -64,7 +64,7 @@ For example, a URL path that specifies node `123` and source `meter` looks like 
 `https://din.solarnetwork.net` prefix is omitted for brevity):
 
 ```
-/api/v1/endpoint/d4f3d589-31fd-4005-b780-b0593f943910/datum?nodeId=123&sourceId=meter1
+/api/v1/datum/endpoint/d4f3d589-31fd-4005-b780-b0593f943910?nodeId=123&sourceId=meter1
 ```
 
 ## Request body compression
