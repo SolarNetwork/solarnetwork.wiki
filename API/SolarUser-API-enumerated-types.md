@@ -24,6 +24,7 @@ instruction. Here are some well known topics supported by standard SolarNode plu
 | Topic | Description |
 |:------|:------------|
 | [`CancelInstruction`](#cancelinstruction) | Cancel a deferred instruction |
+| [`DatumExpression`](#datumexpression) | Execute a datum expression |
 | [`DisableOperationalModes`](#disableoperationalmodes) | Disable an Operational Mode |
 | [`EnableOperationalModes`](#enableoperationalmodes) | Enable an Operational Mode |
 | [`LoggingSetLevel`](#loggingsetlevel) | Set a logger level |
@@ -55,6 +56,68 @@ For example, to set the state of instruction `12345` to `Declined`, you would in
 | :-- | :-- |
 | `parameters[0].name` | `id` |
 | `parameters[0].value` | `12345` |
+
+## `DatumExpression`
+
+This instructions asks a node to evaluate a [datum expression][node-expr] and return the result.
+
+| Parameter | Description |
+| :-- | :-- |
+| `expression` | The expression to evaluate. |
+| `lang`       | The ID of the expression language to use. See table below for possible values. If not provided then SpEL will be assumed. |
+
+### DatumExpression supported languages
+
+Supported expression languages are:
+
+| Language | ID |
+| :-- | :-- |
+| [SpEL](Spring-Expression-Language) | `net.solarnetwork.common.expr.spel.SpelExpressionService` |
+
+Once the node executes the expression the result will be returned on a `result` instruction result
+parameter.
+
+### DatumExpression examples
+
+Here is an example using the JSON syntax to request a sum total of power across several meter
+devices:
+
+```
+POST /solaruser/api/v1/sec/instr/add/DatumExpression
+
+{
+  "nodeId": 123,
+  "params": {
+    "expression": "sum(latestMatching('/power/*').![watts * powerFactor])"
+  }
+}
+```
+
+Once the node executes the expression the result will be provided in the result parameters:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 11537648,
+    "created": "2024-04-03 17:27:41.591906Z",
+    "topic": "DatumExpression",
+    "instructionDate": "2024-04-03 17:27:41.591825Z",
+    "statusDate": "2024-04-03 17:27:41.601474Z",
+    "state": "Completed",
+    "parameters": [
+      {
+        "name": "expression",
+        "value": "sum(latestMatching('/power/*').![watts * powerFactor])"
+      }
+    ],
+    "nodeId": 123,
+    "resultParameters": {
+      "result": 12359.99964279
+    }
+  }
+}
+```
 
 ## `DisableOperationalModes`
 
@@ -716,3 +779,4 @@ state, then will transition to `Executing` and then finally `Completed`.
 
 [op-modes]: SolarNode-Operational-Modes
 [s3-setup]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.setup.s3
+[node-expr]: https://solarnetwork.github.io/solarnode-handbook/users/expressions/
