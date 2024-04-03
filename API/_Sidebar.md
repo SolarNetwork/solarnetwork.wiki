@@ -19,5 +19,6 @@
    * [SolarUser location request API](SolarUser-Location-Request-API)
    * [SolarUser DIN API](SolarUser-DIN-API)
    * [SolarUser DNP3 API](SolarUser-DNP3-API)
+   * [SolarUser ININ API](SolarUser-ININ-API)
    * [SolarUser OCPP API](SolarUser-OCPP-API)
    * [SolarUser OSCP API](SolarUser-OSCP-API)
