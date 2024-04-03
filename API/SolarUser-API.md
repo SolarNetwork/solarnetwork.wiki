@@ -22,6 +22,8 @@ tokens.
 | `GET`    | [`/instr`](#list-instructions) | List instructions matching a search filter. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
+| `POST`   | [`/instr/exec`](#execute-instruction) | Execute an instruction for one or more nodes and wait for the result. |
+| `POST`   | [`/instr/exec/{topic}`](#execute-instruction) | Execute an instruction for one or more nodes and wait for the result. |
 | `GET`    | [`/instr/view`](#view-instruction) | Get one or more instructions by their ID. |
 | `GET`    | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
 | `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
@@ -731,7 +733,8 @@ Node instructions have a _topic_ and an optional set of _parameters_. See
 [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for a list of
 standard instruction topics and the parameters they accept.
 
-Instructions are executed in an **asynchronous** fashion. After an instruction has been submitted
+Instructions are executed in an **asynchronous** fashion (see the [/instr/exec](#execute-instruction)
+method to synchronously wait for the instruction to complete). After an instruction has been submitted
 via this endpoint, the _state_ of the instruction will change over time as the node specified in the
 instruction receives and processes the instruction. See the [Node instruction state
 type](SolarUser-API-enumerated-types#node-instruction-state-type) documentation for possible state
@@ -926,6 +929,31 @@ When the `nodeIds` request parameter is used:
   ]
 }
 ```
+
+
+# Execute instruction
+
+This method is similar to [/instr/add](#queue-instruction), however SolarNetwork will wait for the
+instructions to complete before returning the response. An instruction is considered _complete_ when
+its state changes to either `Completed` or `Declined`. This method provides a way for a client to
+synchronously execute an instruction and receive the result.
+
+The `resultMaxWait` query parameter can be provided to specify the maximum number of seconds to wait
+for the results, before giving up and returning the queued instruction information the same way
+[/instr/add](#queue-instruction) would.
+
+| POST | `/solaruser/api/v1/sec/instr/exec/{topic}` |
+| :-- | :-- |
+| `topic` | The instruction to execute. This can be provided via a path parameter or as a query parameter. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
+| `nodeId` | The ID of a single node to pass the instruction to. |
+| `nodeIds` | A comma-delimited list of node IDs to pass the instruction do. This takes precedence over the `nodeId` parameter. This parameter may be also provided multiple times. **Note** that there will be one instruction queued for _each_ ID provided. |
+| `parameters[].name` | An indexed instruction parameter name, which is paired with a `parameters[].value` with the same index. Indices start at `0` and any number of `name` + `value` pairs may be included. For example the first parameter name would be written as `parameters[0].name`. |
+| `parameters[].value` | An indexed instruction parameter value, which must be paired with a `parameters[].name` with the same index. For example the first parameter value would be written as `parameters[0].value`. |
+| `resultMaxWait` | An optional maximum number of seconds to wait for the instruction(s) to complete before giving up. The maximum allowed is 60. Defaults to 60. |
+
+> :bulb: Note that the request may also be provided as a JSON body. See [/instr/add](#queue-instruction)
+> for more details.
+
 
 
 # List instructions
