@@ -157,8 +157,15 @@ property, like this:
 }
 ```
 
+### XSLT runtime
+
 XSLT up to version 3 is supported. The XSLT stylesheet you provide will not be allowed to resolve
-external entities or resources, so things like `<xsl:import>` are not supported.
+external entities or resources, so things like `<xsl:import>` are not supported. The following
+custom XPath functions are available, in the `http://solarnetwork.net/xslt` namespace:
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `random-uuid` | - | string | Generate a new v4 UUID (random UUID) as a string. |
 
 ### XSLT Request Transform Service properties
 
@@ -215,8 +222,8 @@ The native JSON that the XSLT must produce looks like this:
 ]
 ```
 
-XSLT up to version 3 is supported. The XSLT stylesheet you provide will not be allowed to resolve
-external entities or resources, so things like `<xsl:import>` are not supported.
+See the [XSLT runtime](#xslt-runtime) section of the XSLT Request Transform Service for information
+about the XSLT features available to this service.
 
 ### XSLT Response Transform Service properties
 

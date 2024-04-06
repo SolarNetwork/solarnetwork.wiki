@@ -511,6 +511,7 @@ The request body accepts an Endpoint JSON object with the following properties:
 | `requestTransformId`  | Number | The ID of the [Request Transform](#request-transforms) entity to use for converting the input message. |
 | `responseTransformId` | Number | The ID of the [Response Transform](#response-transforms) entity to use for converting the output message. |
 | `maxExecutionSeconds` | Number | The maximum number of seconds to wait for node instructions to execute before timing out. |
+| `userMetadataPath` | String | A user metadata path to extract from user metadata and provide to the transforms as a JSON string on the `user-meta` XSLT input parameter. For example `/pm/tariffs/schedule-01`.
 
 For example:
 
