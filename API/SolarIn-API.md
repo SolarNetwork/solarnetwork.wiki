@@ -696,24 +696,17 @@ This endpoint returns the node [metadata](SolarNet-API-global-objects#metadata).
 {
   "success": true,
   "data": {
-    "results": [
-      {
-        "created": "2017-02-27 04:41:17.510Z",
-        "updated": "2017-02-27 05:01:32.198Z",
-        "nodeId": 250,
-        "m": {
-          "num": 12
-        },
-        "pm": {
-          "room": {
-            "foo": "bar"
-          }
-        },
+    "created": "2017-02-27 04:41:17.510Z",
+    "updated": "2017-02-27 05:01:32.198Z",
+    "nodeId": 250,
+    "m": {
+      "num": 12
+    },
+    "pm": {
+      "room": {
+        "foo": "bar"
       }
-    ],
-    "returnedResultCount": 1,
-    "startingOffset": 0,
-    "totalResults": 1
+    }
   }
 }
 ```
