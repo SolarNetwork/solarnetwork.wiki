@@ -343,6 +343,9 @@ nodes.
    * `Month`
  * If date criteria are included, the results will be the most recent available within the date
    range constraints.
+ * If **no** `startDate` or `localStartDate` criteria are included, an implicit `startDate` value
+   equal to **90 days** before the query execution date will be assumed. Essentially the query will
+   be limited to showing sources that have posted within the past 90 days.
 
 ## Most recent datum response
 
