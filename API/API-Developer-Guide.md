@@ -31,4 +31,13 @@ the [SolarQuery API](SolarQuery-API) page for more details.
 The **SolarUser** application exposes methods for manipulating SolarNodes. See the [SolarUser
 API](SolarUser-API) page for more details.
 
+# Examples
+
+Here are some examples that demonstrate using the SolarNetwork API:
+
+| Example | Description |
+|:--------|:------------|
+| [Chart using TypeScript and Billboard.js][typescript-chart-billboard] | TypeScript project that demonstrates using the `solarnetwork-api-core` package to make authenticated API calls that drive the generation of an area chart using the billboard.js library. |
+
 [api-explorer]: https://go.solarnetwork.net/dev/api/
+[typescript-chart-billboard]: https://github.com/SolarNetwork/solarnetwork-example/tree/develop/TypeScript/chart-billboard
