@@ -6,6 +6,11 @@ that integrate with SolarNetwork.
 Use the [API Explorer][api-explorer] to try out the SolarNetwork API, which has API templates to
 help you form appropriate API calls.
 
+# JavaScript library
+
+Use the [solarnetwork-api-core][sn-api-core] JavaScript library to help you use the SolarNetwork
+API in web applications.
+
 # SolarNetwork API access
 
 For information on the URLs needed to access SolarNetwork services, see the [SolarNet API
@@ -40,4 +45,5 @@ Here are some examples that demonstrate using the SolarNetwork API:
 | [Chart using TypeScript and Billboard.js][typescript-chart-billboard] | TypeScript project that demonstrates using the `solarnetwork-api-core` package to make authenticated API calls that drive the generation of an area chart using the billboard.js library. |
 
 [api-explorer]: https://go.solarnetwork.net/dev/api/
+[sn-api-core]: https://www.npmjs.com/package/solarnetwork-api-core
 [typescript-chart-billboard]: https://github.com/SolarNetwork/solarnetwork-example/tree/develop/TypeScript/chart-billboard
