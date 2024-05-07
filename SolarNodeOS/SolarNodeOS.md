@@ -14,9 +14,321 @@ The following package groups are available in SolarNodeOS:
 
 | Group | Description |
 |:------|:------------|
-| [Platform Packages](#platform-packages) | SolarNode runtime platform packages. |
-| [Application Packages](#application-packages) | SolarNode application packages. |
+| [Application Packages](#application-packages) | SolarNode application packages. Generally these are the packages of most interest to users directly. |
+| [Application I/O Packages](#application-io-packages) | SolarNode application input/output support packages. |
+| [Platform Packages](#platform-packages) | SolarNode runtime platform packages. These are typically pulled in automatically by application packages. |
 | [System Packages](#system-packages) | Supporting system packages. |
+
+# Application Packages
+
+The following packages make up the SolarNode application and provide user-visible features like data
+sources, filters, and other services. Not all packages are required for a basic SolarNode. In
+general these packages install SolarNode plugins into the `/var/lib/solarnode/app/main` directory.
+
+> :fire: Looking for a plugin that is not currently supported in an application package?
+> [Reach out](https://solarnetwork.net/contact.html) to see if we can help with that!
+
+| Package | Description | |
+|:--------|:------------|-|
+| [solarnode-app-bacnet](#solarnode-app-bacnet) |  BACnet data source and control | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-bacnet/debian) |
+| [solarnode-app-core](#solarnode-app-core) |  Core SolarNode application | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-core/debian) |
+| [solarnode-app-datumfilters](#solarnode-app-datumfilters) |  Various datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters/debian) |
+| [solarnode-app-db-derby](#solarnode-app-db-derby) | Local database persistence using the Derby Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-derby/debian) |
+| [solarnode-app-db-h2](#solarnode-app-db-h2) | Local database persistence using the H2 Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2/debian) |
+| [solarnode-app-db-h2-nonvolatile](#solarnode-app-db-h2-nonvolatile) | Local database persistence using the H2 Database (non-volatile storage) | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2-nonvolatile/debian) |
+| [solarnode-app-enasolar](#solarnode-app-enasolar) | EnaSolar inverter data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-enasolar/debian) |
+| [solarnode-app-loxone](#solarnode-app-loxone) | Loxone Miniserver data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-loxone/debian) |
+| [solarnode-app-mbus](#solarnode-app-mbus) | M-Bus data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-mbus/debian) |
+| [solarnode-app-modbus](#solarnode-app-modbus) | Modbus data source and control | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-modbus/debian) |
+| [solarnode-app-osstat](#solarnode-app-osstat) | OS statistics data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-osstat/debian) |
+| [solarnode-app-protobuf](#solarnode-app-protobuf) | Protobuf support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-protobuf/debian) |
+| [solarnode-app-setup-wifi](#solarnode-app-setup-wifi) | WiFi setup support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-setup-wifi/debian) |
+| [solarnode-app-sma](#solarnode-app-sma) | SMA data sources | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-sma/debian) |
+| [solarnode-app-solarflux](#solarnode-app-solarflux) | SolarFlux integration | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-solarflux/debian) |
+| [solarnode-app-stomp-setup](#solarnode-app-stomp-setup) | STOMP setup server | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-stomp-setup/debian) |
+| [solarnode-app-sunspec](#solarnode-app-sunspec) | SunSpec data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-sunspec/debian) |
+| [solarnode-app-weatherflow](#solarnode-app-weatherflow) | WeatherFlow Tempest data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-weatherflow/debian) |
+
+## solarnode-app-bacnet
+
+Provides BACnet data source and control plugins. BACnet is a popular protocol in building automation and control systems.
+
+| Plugin Name         | Plugin ID              |
+|:--------------------|:-----------------------|
+| [BACnet Control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.bacnet) | `net.solarnetwork.node.control.bacnet` |
+| [BACnet Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.bacnet) | `net.solarnetwork.node.datum.bacnet` |
+
+## solarnode-app-core
+
+Provides the core SolarNode application, which consists of a set of SolarNode plugins
+that most every SolarNode device needs.
+
+## solarnode-app-datumfilters
+
+Provides various standard [datum filter](https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/)
+plugins, which provide ways to manipulate datum generated by SolarNode data sources before posting
+them to SolarNetwork.
+
+| Plugin Name              | Plugin ID                     |
+|:-------------------------|:------------------------------|
+| [Datum Filters (Standard)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.filter.standard) | `net.solarnetwork.node.datum.filter.standard` |
+| [Tariff Datum Filter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.filter.tariff)      | `net.solarnetwork.node.datum.filter.tariff`   |
+
+## solarnode-app-db-derby
+
+Provides local persistence using the [Derby Database](https://db.apache.org/derby/).
+This package can be replaced by the the [solarnode-app-db-h2](#solarnode-app-db-h2) package to use
+the H2 Database instead.
+
+## solarnode-app-db-h2
+
+Provides local persistence using the [H2
+Database](https://h2database.com/html/main.html). This package can be replaced by the
+[solarnode-app-db-derby](#solarnode-app-db-derby) package to use the Derby Database instead. It can
+also be replaced by the [solarnode-app-db-h2-nonvolatile](#solarnode-app-db-h2-nonvolatile)
+package.
+
+## solarnode-app-db-h2-nonvolatile
+
+Provides an H2 database for SolarNode that lives directly on non-volatile storage,
+instead of the default method of storing the database in RAM. This can be useful on devices with
+smaller amounts of RAM, at the expense of more wear to the persistent storage medium.
+
+This package can be replaced by the [solarnode-app-db-derby](#solarnode-app-db-derby) package to use
+the Derby Database instead, or the [solarnode-app-db-h2](#solarnode-app-db-h2) package for RAM-based
+storage.
+
+## solarnode-app-enasolar
+
+Provides a data source plugin for EnaSolar inverters.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [EnaSolar Power Datum DataSource](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.enasolar.ws) | `net.solarnetwork.node.datum.enasolar.ws` |
+
+## solarnode-app-loxone
+
+Provides a data source plugin for [Loxone](https://www.loxone.com/) Miniserver integration, along
+with a custom integration management UI.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [Loxone Miniserver](https://github.com/SolarNetwork/solarnetwork-loxone/tree/develop/net.solarnetwork.node.hw.loxone)    | `net.solarnetwork.node.hw.loxone`        |
+| [Loxone Setup Web App](https://github.com/SolarNetwork/solarnetwork-loxone/tree/develop/net.solarnetwork.node.setup.web.loxone) | `net.solarnetwork.node.setup.web.loxone` |
+
+## solarnode-app-mbus
+
+Provides a data source plugin for wired and wireless M-Bus devices.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [M-Bus Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus) | `net.solarnetwork.node.datum.mbus` |
+
+## solarnode-app-modbus
+
+Provides data source and control plugins for Modbus devices.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [Modbus Control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.modbus)      | `net.solarnetwork.node.control.modbus` |
+| [Modbus Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.modbus) | `net.solarnetwork.node.datum.modbus`   |
+
+## solarnode-app-osstat
+
+Provides a data source for OS statistics (like uptime, CPU use, RAM use, network use).
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [OS Statistics Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat) | `net.solarnetwork.node.datum.os.stat` |
+
+## solarnode-app-protobuf
+
+Provides the Protobuf library, the
+[SolarNetwork Protobuf API](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.protobuf),
+[SolarNetwork JDT Compiler Service](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.jdt),
+and [SolarNode Protobuf I/O](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.protobuf/) plugins.
+
+## solarnode-app-setup-wifi
+
+Provides a WiFi network connection management UI.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [WiFi Setup](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.setup.wifi) | `net.solarnetwork.node.setup.wifi` |
+
+## solarnode-app-sma
+
+Provides data source plugins for various SMA inverters and devices.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [SMA Core Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.sma)                     | `net.solarnetwork.node.hw.sma`            |
+| [SMA Power Datum DataSource (yasdi4j)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sma.yasdi4j) | `net.solarnetwork.node.datum.sma.yasdi4j` |
+| [SMA WebBox Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sma.webbox)               | `net.solarnetwork.node.datum.sma.webbox`  |
+| [SMA yasdi4j](https://github.com/SolarNetwork/solarnetwork-external/tree/develop/net.solarnetwork.external.yasdi4j)                         | `n.s.external.yasdi4j`    |
+| [SMA yasdi4j Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.yasdi4j)                  | `net.solarnetwork.node.io.yasdi4j`        |
+
+## solarnode-app-solarflux
+
+Provides integration with [SolarFlux](https://solarnetwork.github.io/solarnode-handbook/users/solarflux/),
+for real-time SolarNode data observation.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [SolarFlux Upload](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.flux) | `net.solarnetwork.node.upload.flux` |
+
+## solarnode-app-stomp-setup
+
+Provides a [STOMP](http://jmesnil.net/stomp-websocket/doc/)-based setup server in
+SolarNode.
+
+## solarnode-app-sunspec
+
+Provides various [SunSpec](https://sunspec.org/) Modbus data sources, to collect data from
+SunSpec-compliant inverters, meters, and more.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [SunSpec Environmental Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.environmental) | `net.solarnetwork.node.datum.sunspec.environmental` |
+| [SunSpec Inverter Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.inverter)      | `net.solarnetwork.node.datum.sunspec.inverter`      |
+| [SunSpec Power Meter Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.meter)   | `net.solarnetwork.node.datum.sunspec.meter`         |
+| [SunSpec Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.sunspec)                   | `net.solarnetwork.node.hw.sunspec`                  |
+
+## solarnode-app-weatherflow
+
+Provides a [Weatherflow Tempest](https://shop.tempest.earth/products/tempest) data source to collect weather station data.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [WeatherFlow Tempest Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.weather.weatherflow.tempest) | `net.solarnetwork.node.datum.weather.weatherflow.tempest` |
+
+# Application I/O Packages
+
+The following packages add supporting input/output protocol support to the SolarNode application.
+These are often automatically installed when other [application packages](#application-packages) are
+installed.  In general these packages install SolarNode plugins into the
+`/var/lib/solarnode/app/main` directory.
+
+| Package | Description | |
+|:--------|:------------|-|
+| [solarnode-app-io-bacnet](#solarnode-app-io-bacnet) | SolarNode BACnet API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-bacnet/debian) |
+| [solarnode-app-io-bacnet-bacnet4j](#solarnode-app-io-bacnet-bacnet4j) | BACnet4J implementation of the SolarNode BACnet API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-bacnet-bacnet4j/debian) |
+| [solarnode-app-io-mbus](#solarnode-app-io-mbus) | SolarNode M-Bus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mbus/debian) |
+| [solarnode-app-io-mbus-jmbus-jrxtx](#solarnode-app-io-mbus-jmbus-jrxtx) | jMBus + jRXTX implementation of the SolarNode M-Bus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mbus-jmbus-jrxtx/debian) |
+| [solarnode-app-io-modbus](#solarnode-app-io-modbus) | SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus/debian) |
+| [solarnode-app-io-modbus-jamod-pjc](#solarnode-app-io-modbus-jamod-pjc) | Jamod + PureJavaComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-jamod-pjc/debian) |
+| [solarnode-app-io-modbus-jamod-rxtx](#solarnode-app-io-modbus-jamod-rxtx) | Jamod + RxTx implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-jamod-rxtx/debian) |
+| [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) | Nifty Modbus + jSerialComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-nifty-jsc/debian) |
+| [solarnode-app-io-modbus-nifty-pjc](#solarnode-app-io-modbus-nifty-pjc) | Nifty Modbus + PureJavaComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-nifty-pjc/debian) |
+| [solarnode-app-io-mqtt](#solarnode-app-io-mqtt) | SolarNetwork MQTT API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mqtt/debian) |
+| [solarnode-app-io-mqtt-netty](#solarnode-app-io-mqtt-netty) | Netty implementation of the SolarNetwork MQTT API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mqtt-netty/debian) |
+| [solarnode-app-io-serial](#solarnode-app-io-serial) | SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial/debian) |
+| [solarnode-app-io-serial-jsc](#solarnode-app-io-serial-jsc) | jSerialComm implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-jsc/debian) |
+| [solarnode-app-io-serial-pjc](#solarnode-app-io-serial-pjc) | PureJavaComm implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-pjc/debian) |
+| [solarnode-app-io-serial-rxtx](#solarnode-app-io-serial-rxtx) | RxTx implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-rxtx/debian) |
+
+## solarnode-app-io-bacnet
+
+Provides the [SolarNode BACnet API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.bacnet)
+to SolarNode.
+
+> :paperclip: An implementation package of this API is also required; see
+> [solarnode-app-io-bacnet-bacnet4j](#solarnode-app-io-bacnet-bacnet4j).
+
+## solarnode-app-io-bacnet-bacnet4j
+
+Provides a [BACnet4J](https://github.com/MangoAutomation/BACnet4J) implementation of
+the SolarNode BACnet API.
+
+## solarnode-app-io-mbus
+
+Provides the [SolarNode M-Bus API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.mbus)
+to SolarNode.
+
+## solarnode-app-io-mbus-jmbus-jrxtx
+
+Provides a [jMBus](https://www.openmuc.org/m-bus/) implementation of the SolarNode M-Bus API using
+the [jRXTX](https://github.com/openmuc/jrxtx) library for serial communication.
+
+## solarnode-app-io-modbus
+
+Provides the [SolarNode Modbus API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus)
+to SolarNode.
+
+> :paperclip: An implementation package of this API is also required; see
+> [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc).
+
+## solarnode-app-io-modbus-jamod-pjc
+
+Provides a [Jamod](https://jamod.sourceforge.net/) implementation of the SolarNode
+Modbus API using the [PureJavaComm](https://github.com/nyholku/purejavacomm) library for serial
+communication.
+
+> :warning: The [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) package is
+> the recommended Modbus implementation to use for new SolarNode deployments.
+
+## solarnode-app-io-modbus-jamod-rxtx
+
+Provides a [Jamod](https://jamod.sourceforge.net/) implementation of the SolarNode
+Modbus API using the [RxTx](https://github.com/rxtx/rxtx) library for serial communication.
+
+> :warning: The [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) package is
+> the recommended Modbus implementation to use for new SolarNode deployments.
+
+## solarnode-app-io-modbus-nifty-jsc
+
+Provides a [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus) implementation
+of the SolarNode Modbus API using the [jSerialComm](https://fazecast.github.io/jSerialComm/) library
+for serial communication.
+
+## solarnode-app-io-modbus-nifty-pjc
+
+Provides a [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus) implementation
+of the SolarNode Modbus API using the [PureJavaComm](https://github.com/nyholku/purejavacomm) library
+for serial communication.
+
+> :warning: The [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) package is
+> the recommended Modbus implementation to use for new SolarNode deployments.
+
+## solarnode-app-io-mqtt
+
+Provides the [SolarNetwork MQTT API](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.mqtt)
+to SolarNode.
+
+> :paperclip: An implementation package of this API is also required; see
+> [solarnode-app-io-mqtt-netty](#solarnode-app-io-mqtt-netty).
+
+## solarnode-app-io-mqtt-netty
+
+Provides a [Netty](https://netty.io/) implementation of the SolarNetwork MQTT API.
+
+## solarnode-app-io-serial
+
+Provides the [SolarNode Serial API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.serial)
+to SolarNode.
+
+> :paperclip: An implementation package of this API is also required; see
+> [solarnode-app-io-serial-jsc](#solarnode-app-io-serial-jsc).
+
+## solarnode-app-io-serial-jsc
+
+This provides a [jSerialComm](https://fazecast.github.io/jSerialComm/) implementation of the
+SolarNode Serial API.
+
+## solarnode-app-io-serial-pjc
+
+This provides a [PureJavaComm](https://github.com/nyholku/purejavacomm) implementation of the
+SolarNode Serial API.
+
+> :warning: The [solarnode-app-io-serial-jsc](#solarnode-app-io-serial-jsc) package is
+> the recommended Serial implementation to use for new SolarNode deployments.
+
+## solarnode-app-io-serial-rxtx
+
+This provides a [RxTx](https://github.com/rxtx/rxtx) implementation of the SolarNode Serial API.
+
+> :warning: The [solarnode-app-io-serial-jsc](#solarnode-app-io-serial-jsc) package is
+> the recommended Serial implementation to use for new SolarNode deployments.
 
 # Platform Packages
 
@@ -27,12 +339,18 @@ application runs within.
 |:--------|:------------|-|
 | [solarnode-base](#solarnode-base) |  The base SolarNode runtime platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base/debian) |
 | [solarnode-base-commons-lang3](#solarnode-base-commons-lang3) | Adds Apache Commons Lang3 to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-commons-lang3/debian) |
+| [solarnode-base-derby](#solarnode-base-derby) | Adds Derby Database to the platform (deprecated). | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-derby/debian) |
 | [solarnode-base-h2](#solarnode-base-h2) | Adds H2 Database to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-h2/debian) |
 | [solarnode-base-jackson](#solarnode-base-jackson) | Adds Jackson JSON to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jackson/debian) |
-| [solarnode-base-jserialcomm](#solarnode-base-jserialcomm) | Adds jSerialComm to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jserialcomm/debian) |
+| [solarnode-base-jamod-pjc](#solarnode-base-jamod-pjc) | Adds Jamod modbus (PureJavaComm) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jamod-pjc/debian) |
+| [solarnode-base-jamod-rxtx](#solarnode-base-jamod-rxtx) | Adds Jamod modbus (RXTX) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jamod-rxtx/debian) |
+| [solarnode-base-jmbus-jrxtx](#solarnode-base-jmbus-jrxtx) | Adds jMBus M-Bus (jRXTX) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jmbus-jrxtx/debian) |
+| [solarnode-base-jserialcomm](#solarnode-base-jserialcomm) | Adds jSerialComm serial port suport to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jserialcomm/debian) |
 | [solarnode-base-log4j2-extra](#solarnode-base-log4j2-extra) | Adds support for publishing logs to EventAdmin. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-log4j2-extra/debian) |
 | [solarnode-base-netty](#solarnode-base-netty) | Adds Netty to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-netty/debian) |
-| [solarnode-base-nifty-modbus-jsc](#solarnode-base-nifty-modbus-jsc) | Adds Nifty Modbus to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-nifty-modbus-jsc/debian) |
+| [solarnode-base-nifty-modbus-jsc](#solarnode-base-nifty-modbus-jsc) | Adds Nifty Modbus (jSerialComm) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-nifty-modbus-jsc/debian) |
+| [solarnode-base-nifty-modbus-pjc](#solarnode-base-nifty-modbus-pjc) | Adds Nifty Modbus (PureJavaComm) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-nifty-modbus-pjc/debian) |
+| [solarnode-base-purejavacomm](#solarnode-base-purejavacomm) | Adds PureJavaComm serial port support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-purejavacomm/debian) |
 | [solarnode-base-reactive-streams](#solarnode-base-reactive-streams) | Adds Reactive Streams to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-reactive-streams/debian) |
 | [solarnode-base-spring](#solarnode-base-spring) | Adds Spring Framework to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-spring/debian) |
 | [solarnode-base-spring-security](#solarnode-base-spring-security) | Adds Spring Security to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-spring-security/debian) |
@@ -67,24 +385,46 @@ The integrated shell functions provide several utilities:
 
 ## solarnode-base-commons-lang3
 
-This package adds [Apache Commons Lang3](https://commons.apache.org/proper/commons-lang/) to the
+Adds [Apache Commons Lang3](https://commons.apache.org/proper/commons-lang/) to the
 SolarNode platform.
+
+## solarnode-base-derby
+
+Adds [Derby Database](https://db.apache.org/derby/) to the SolarNode platform.
+
+> :warning: This package has been replaced by the [solarnode-base-h2](#solarnode-base-h2) package.
 
 ## solarnode-base-h2
 
-This package adds [H2 Database](https://h2database.com/html/main.html) to the SolarNode platform.
+Adds [H2 Database](https://h2database.com/html/main.html) to the SolarNode platform.
 
 ## solarnode-base-jackson
 
-This package adds [Jackson JSON](https://github.com/FasterXML/jackson) to the SolarNode platform.
+Adds [Jackson JSON](https://github.com/FasterXML/jackson) to the SolarNode platform.
+
+## solarnode-base-jamod-pjc
+
+Adds [Jamod modbus](https://jamod.sourceforge.net/) to the SolarNode platform. Uses
+[PureJavaComm](https://github.com/nyholku/purejavacomm) for RTU serial modbus.
+
+## solarnode-base-jamod-rxtx
+
+Adds [Jamod modbus](https://jamod.sourceforge.net/) to the SolarNode platform. Uses
+[RXTX](https://github.com/rxtx/rxtx) for RTU serial modbus.
+
+## solarnode-base-jmbus-jrxtx
+
+Adds [jMBus](https://www.openmuc.org/m-bus/) M-Bus support to the SolarNode platform. Uses the
+[jRXTX](https://github.com/openmuc/jrxtx) library for serial port support.
 
 ## solarnode-base-jserialcomm
 
-This package adds [jSerialComm](https://fazecast.github.io/jSerialComm/) to the SolarNode platform.
+Adds [jSerialComm](https://fazecast.github.io/jSerialComm/) serial port support to the SolarNode
+platform.
 
 ## solarnode-base-log4j2-extra
 
-This package adds support for the [`EventAdmin`
+Adds support for the [`EventAdmin`
 Appender](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.log4j2#eventadmin-appender)
 for publishing logs to the the platform `EventAdmin` service, so log
 messages can then be processed by SolarNode plugins, such as publishing them as a [datum stream to
@@ -92,157 +432,36 @@ SolarFlux](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.so
 
 ## solarnode-base-netty
 
-This package adds [Netty](https://netty.io/) to the SolarNode platform.
+Adds [Netty](https://netty.io/) to the SolarNode platform.
 
 ## solarnode-base-nifty-modbus-jsc
 
-This package adds [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus) to the SolarNode platform.
+Adds [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus) to the SolarNode platform. Uses
+[jSerialComm](https://fazecast.github.io/jSerialComm/) for RTU serial modbus.
+
+## solarnode-base-nifty-modbus-pjc
+
+Adds [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus) to the SolarNode platform. Uses
+[PureJavaComm](https://github.com/nyholku/purejavacomm) for RTU serial modbus.
+
+## solarnode-base-purejavacomm
+
+Adds [PureJavaComm](https://github.com/nyholku/purejavacomm) serial port support to the SolarNode
+platform.
 
 ## solarnode-base-reactive-streams
 
-This package adds [Reactive Streams](https://www.reactive-streams.org/) to the SolarNode platform.
+Adds [Reactive Streams](https://www.reactive-streams.org/) to the SolarNode platform.
 
 ## solarnode-base-spring
 
-This package adds [Spring Framework](https://spring.io/projects/spring-framework) to the SolarNode platform.
+Adds [Spring Framework](https://spring.io/projects/spring-framework) to the SolarNode platform.
 
 ## solarnode-base-spring-security
 
-This package adds [Spring Security](https://spring.io/projects/spring-security) to the SolarNode platform.
+Adds [Spring Security](https://spring.io/projects/spring-security) to the SolarNode platform.
 
-# Application Packages
 
-The following packages make up the SolarNode application. Not all packages are required for a basic
-SolarNode. In general these packages install SolarNode plugins into the
-`/var/lib/solarnode/app/main` directory.
-
-| Package | Description | |
-|:--------|:------------|-|
-| [solarnode-app-core](#solarnode-app-core) |  Core SolarNode application | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-core/debian) |
-| [solarnode-app-db-derby](#solarnode-app-db-derby) | Local database persistence using the Derby Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-derby/debian) |
-| [solarnode-app-db-h2](#solarnode-app-db-h2) | Local database persistence using the H2 Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2/debian) |
-| [solarnode-app-db-h2-nonvolatile](#solarnode-app-db-h2-nonvolatile) | Local database persistence using the H2 Database (non-volatile storage) | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2-nonvolatile/debian) |
-| [solarnode-app-io-bacnet](#solarnode-app-io-bacnet) | SolarNode BACnet API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-bacnet/debian) |
-| [solarnode-app-io-bacnet-bacnet4j](#solarnode-app-io-bacnet-bacnet4j) | BACnet4J implementation of the SolarNode BACnet API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-bacnet-bacnet4j/debian) |
-| [solarnode-app-io-modbus](#solarnode-app-io-modbus) | SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus/debian) |
-| [solarnode-app-io-modbus-jamod-pjc](#solarnode-app-io-modbus-jamod-pjc) | Jamod + PureJavaComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-jamod-pjc/debian) |
-| [solarnode-app-io-modbus-jamod-rxtx](#solarnode-app-io-modbus-jamod-rxtx) | Jamod + RxTx implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-jamod-rxtx/debian) |
-| [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) | Nifty Modbus + jSerialComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-nifty-jsc/debian) |
-| [solarnode-app-io-mqtt](#solarnode-app-io-mqtt) | SolarNetwork MQTT API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mqtt/debian) |
-| [solarnode-app-io-mqtt-netty](#solarnode-app-io-mqtt-netty) | Netty implementation of the SolarNetwork MQTT API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mqtt-netty/debian) |
-| [solarnode-app-io-pjc](#solarnode-app-io-pjc) | The PureJavaComm library for serial communication | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-pjc/debian) |
-| [solarnode-app-io-serial](#solarnode-app-io-serial) | SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial/debian) |
-| [solarnode-app-io-serial-jsc](#solarnode-app-io-serial-jsc) | jSerialComm implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-jsc/debian) |
-| [solarnode-app-io-serial-pjc](#solarnode-app-io-serial-pjc) | PureJavaComm implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-pjc/debian) |
-| [solarnode-app-io-serial-rxtx](#solarnode-app-io-serial-rxtx) | RxTx implementation of the SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial-rxtx/debian) |
-| [solarnode-app-protobuf](#solarnode-app-protobuf) | Protobuf support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-protobuf/debian) |
-| [solarnode-app-stomp-setup](#solarnode-app-stomp-setup) | STOMP setup server | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-stomp-setup/debian) |
-
-## solarnode-app-core
-
-This package provides the core SolarNode application, which consists of a set of SolarNode plugins
-that most every SolarNode device needs.
-
-## solarnode-app-db-derby
-
-This package provides local persistence using the [Derby Database](https://db.apache.org/derby/).
-This package can be replaced by the the [solarnode-app-db-h2](#solarnode-app-db-h2) package to use
-the H2 Database instead.
-
-## solarnode-app-db-h2
-
-This package provides local persistence using the [H2
-Database](https://h2database.com/html/main.html). This package can be replaced by the
-[solarnode-app-db-derby](#solarnode-app-db-derby) package to use the Derby Database instead. It can
-also be replaced by the [solarnode-app-db-h2-nonvolatile](#solarnode-app-db-h2-nonvolatile)
-package.
-
-## solarnode-app-db-h2-nonvolatile
-
-This package provides an H2 database for SolarNode that lives directly on non-volatile storage,
-instead of the default method of storing the database in RAM. This can be useful on devices with
-smaller amounts of RAM, at the expense of more wear to the persistent storage medium.
-
-This package can be replaced by the [solarnode-app-db-derby](#solarnode-app-db-derby) package to use
-the Derby Database instead, or the [solarnode-app-db-h2](#solarnode-app-db-h2) package for RAM-based
-storage.
-
-## solarnode-app-io-bacnet
-
-This package provides the [SolarNode BACnet API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.bacnet)
-to SolarNode.
-
-## solarnode-app-io-bacnet-bacnet4j
-
-This package provides a [BACnet4J](https://github.com/MangoAutomation/BACnet4J) implementation of
-the SolarNode BACnet API.
-
-## solarnode-app-io-modbus
-
-This package provides the [SolarNode Modbus API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.modbus)
-to SolarNode.
-
-## solarnode-app-io-modbus-jamod-pjc
-
-This package provides a [Jamod](https://jamod.sourceforge.net/) implementation of the SolarNode
-Modbus API using the [PureJavaComm](https://github.com/nyholku/purejavacomm) library for serial
-communication.
-
-## solarnode-app-io-modbus-jamod-rxtx
-
-This package provides a [Jamod](https://jamod.sourceforge.net/) implementation of the SolarNode
-Modbus API using the [RxTx](https://github.com/rxtx/rxtx) library for serial communication.
-
-## solarnode-app-io-modbus-nifty-jsc
-
-This package provides a [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus) implementation
-of the SolarNode Modbus API using the [jSerialComm](https://fazecast.github.io/jSerialComm/) library
-for serial communication.
-
-## solarnode-app-io-mqtt
-
-This package provides the [SolarNetwork MQTT API](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.mqtt)
-to SolarNode.
-
-## solarnode-app-io-mqtt-netty
-
-This package provides a [Netty](https://netty.io/) implementation of the SolarNetwork MQTT API.
-
-## solarnode-app-io-pjc
-
-This package provides the [PureJavaComm](https://github.com/nyholku/purejavacomm) library for serial
-communication support.
-
-## solarnode-app-io-serial
-
-This package provides the [SolarNode Serial API](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.serial)
-to SolarNode.
-
-## solarnode-app-io-serial-jsc
-
-This provides a [jSerialComm](https://fazecast.github.io/jSerialComm/) implementation of the
-SolarNode Serial API.
-
-## solarnode-app-io-serial-pjc
-
-This provides a [PureJavaComm](https://github.com/nyholku/purejavacomm) implementation of the
-SolarNode Serial API.
-
-# solarnode-app-io-serial-rxtx
-
-This provides a [RxTx](https://github.com/rxtx/rxtx) implementation of the SolarNode Serial API.
-
-## solarnode-app-protobuf
-
-This package provides the Protobuf library, the
-[SolarNetwork Protobuf API](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.protobuf),
-[SolarNetwork JDT Compiler Service](https://github.com/SolarNetwork/solarnetwork-common/tree/develop/net.solarnetwork.common.jdt),
-and [SolarNode Protobuf I/O](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.protobuf/) plugins.
-
-## solarnode-app-stomp-setup
-
-This package provides a [STOMP](http://jmesnil.net/stomp-websocket/doc/)-based setup server in
-SolarNode.
 
 # System Packages
 
@@ -292,15 +511,15 @@ be reached from outside the node if needed. Just run `dpkg-reconfigure opendnp3`
 
 ## sn-heartbeat-log
 
-This package provides an up-time date log for auditing purposes.
+Provides an up-time date log for auditing purposes.
 
 ## sn-i2c
 
-This package provides I2C support.
+Provides I2C support.
 
 ## sn-iptables
 
-This package provides a basic filewall configuration using the `iptables` package filter available
+Provides a basic filewall configuration using the `iptables` package filter available
 in Debian 9 or earlier systems. For Debian 10 or later systems see the [sn-nftables](#sn-nftables)
 package. The firewall rules are maintained in  `/etc/iptables/iptables.rules`, which are loaded at
 system boot time via `sn-iptables.service`. Port **22** is open to allow for SSH access. Ports
@@ -325,7 +544,7 @@ This package supports the [motion](https://motion-project.github.io/) service by
 
 ## sn-nftables
 
-This package provides a basic filewall configuration using the `nftables` package filter available
+Provides a basic filewall configuration using the `nftables` package filter available
 in Debian 10 or later systems. For Debian 9 or earlier systems see the [sn-iptables](#sn-iptables)
 package. The firewall rules are maintained in `/etc/nftables.conf`, which are loaded at
 system boot time via `nftables.service`. Port **22** is open to allow for SSH access. Ports
@@ -346,7 +565,7 @@ plugin.
 
 ## sn-pi
 
-This package provides some Raspberry Pi-specific configuration.
+Provides some Raspberry Pi-specific configuration.
 
 First, the hardware watchdog is enabled in `/boot/config.txt`, and configured to restart the device
 after 14 seconds of no response from the operating system.
@@ -359,13 +578,13 @@ package dependencies the Raspbian versions require.
 
 ## sn-pi-bluetooth
 
-This package provides scripts used to enable Bluetooth support on Raspberry Pi devices.
+Provides scripts used to enable Bluetooth support on Raspberry Pi devices.
 It has been adapted from the [RPi-Distro/pi-bluetooth](https://github.com/RPi-Distro/pi-bluetooth)
 package, to remove the dependency on the `raspberrypi-sys-mods` package.
 
 ## sn-pi-can-mcp2515
 
-This package provides configuration and support for MCP2515 based CAN HATs. The goal of this package
+Provides configuration and support for MCP2515 based CAN HATs. The goal of this package
 is to configure the CAN HAT for use by SolarNode on a Raspberry Pi.
 
 ## sn-pi-mobile-shield-quectel
@@ -375,7 +594,7 @@ to configure, start, and maintain a mobile network connection on the shield's mo
 
 ## sn-pi-usb-support
 
-This package provides support for USB devices on Raspberry Pi devices.
+Provides support for USB devices on Raspberry Pi devices.
 
 ## sn-rfid-reader-tools
 
@@ -393,7 +612,7 @@ on the device.
 
 ## sn-socketcand
 
-This package provides the [socketcand](https://github.com/linux-can/socketcand) server.
+Provides the [socketcand](https://github.com/linux-can/socketcand) server.
 
 ## sn-solarbackup
 
@@ -405,12 +624,12 @@ This package
 
 ## sn-solarpkg
 
-This package provides the `/usr/share/solarnode/bin/solarpkg.sh` script, which provides support
+Provides the `/usr/share/solarnode/bin/solarpkg.sh` script, which provides support
 for SolarNode to download/install OS packages.
 
 ## sn-solarssh
 
-This package provides support for the [SolarSSH][solarssh] remote management service hosted by
+Provides support for the [SolarSSH][solarssh] remote management service hosted by
 SolarNetwork Foundation. It provides the `solarssh@` template service that can establish SSH
 connections to the SolarSSH proxy and the `solarssh-cleaner` service to shut down stale SSH
 connections. The `/usr/share/solarnode/bin/solarssh.sh` script is used by the
@@ -431,7 +650,7 @@ This package contains a lot of core system support for SolarNode.
 
 ## sn-wifi
 
-This package provides the `/etc/systemd/network/wlan.network` configuration that enables DHCP on
+Provides the `/etc/systemd/network/wlan.network` configuration that enables DHCP on
 the `wlan0` device. A `sn-wifi-bootconf` service looks for a `/boot/wpa_supplicant.conf` file
 when started, and moves that to `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf`. The
 `sn-wifi-conf@` service monitors for `wpa_supplicant-X.conf` file changes and restarts the
@@ -439,7 +658,7 @@ when started, and moves that to `/etc/wpa_supplicant/wpa_supplicant-wlan0.conf`.
 
 ## websocat
 
-This package provides the [websocat](https://github.com/vi/websocat) utility that enables CLI
+Provides the [websocat](https://github.com/vi/websocat) utility that enables CLI
 websocket use, for example for testing OCPP connections.
 
 ## yasdi
