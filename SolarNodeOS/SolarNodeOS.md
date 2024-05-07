@@ -10,6 +10,19 @@ You can get [pre-built SolarNodeOS images](Node-Prebuilt-Images) for various dev
 Pi) that come with the core set of SolarNodeOS packages already installed, and have the package
 repository already configured so you can easily install additional SolarNodeOS packages as needed.
 
+Packages can be installed in the SolarNode UI by visiting the **System > Packages** page:
+
+<img alt="SolarNode package management UI" src="images/solarnode/solarnode-ui-system-packages@2x.png" width="1022">
+
+You can also use the standard Debian CLI tools (for example `apt`) to manage these packages:
+
+```sh
+# install the BACnet data source
+sudo apt install solarnode-app-bacnet
+```
+
+# Package Groups
+
 The following package groups are available in SolarNodeOS:
 
 | Group | Description |
@@ -26,7 +39,8 @@ sources, filters, and other services. Not all packages are required for a basic 
 general these packages install SolarNode plugins into the `/var/lib/solarnode/app/main` directory.
 
 > :fire: Looking for a plugin that is not currently supported in an application package?
-> [Reach out](https://solarnetwork.net/contact.html) to see if we can help with that!
+> [Reach out](https://solarnetwork.net/contact.html) to see if we can help with that! It could just
+> be that an existing SolarNode plugin has not has a package created for it yet.
 
 | Package | Description | |
 |:--------|:------------|-|
