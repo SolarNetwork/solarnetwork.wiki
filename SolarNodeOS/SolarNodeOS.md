@@ -14,7 +14,9 @@ Packages can be installed in the SolarNode UI by visiting the **System > Package
 
 <img alt="SolarNode package management UI" src="images/solarnode/solarnode-ui-system-packages@2x.png" width="1022">
 
-You can also use the standard Debian CLI tools (for example `apt`) to manage these packages:
+You can also use the [standard Debian
+CLI](https://solarnetwork.github.io/solarnode-handbook/users/sysadmin/packages/) tools (for example
+`apt`) to manage these packages:
 
 ```sh
 # install the BACnet data source
