@@ -46,8 +46,9 @@ endpoint via HTTP POST, to a URL in this form:
 > :point_up: **Note** the `{endpointId}` portion of the URL must be changed to the ID of an actual
 > [Endpoint](#endpoint-entity).
 
-HTTP [basic authorization][basic-auth] must be included with an `Autorization: Basic` HTTP header,
-using any valid credentials associated with the endpoint.
+Either HTTP [basic authorization][basic-auth] must be included with an `Autorization: Basic` HTTP
+header **or** [OAuth client credentials](#oauth) must be included with an `Authorization: Bearer`
+HTTP header, both using any valid credentials associated with the endpoint.
 
 An example HTTP POST request to an Endpoint with ID `d4f3d589-31fd-4005-b780-b0593f943910` looks
 like this:
@@ -61,6 +62,33 @@ Host: din.solarnetwork.net:443
 Content-Length: 21
 
 {"groupId":"abc-123"}
+```
+
+## OAuth
+
+OAuth [client credentials](https://datatracker.ietf.org/doc/html/rfc6749#section-4.4) authorization
+can be configured. You may request OAuth credentials by
+[emailing us](mailto:info@solarnetwork.net?subject=OAuth%20Credentials%20request). Once you have
+obtained the credentials, you can configure the OAuth issuer URL as the **Username** on one of your
+Credential entities.
+
+## Content types
+
+The request `Accept` and `Content-Type` HTTP headers must be provided. As long as the configured
+request transform supports the provided `Content-Type` value and the response transform supports the
+provided `Accept` value, the response `Content-Type` will be set to the request `Accept` value.
+
+In the example `POST` request above, the response `Content-Type` would be `application/json` because
+of the request `Accept` value; it would look something like this:
+
+```
+HTTP/1.1 200
+Date: Wed, 08 May 2024 03:55:23 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: close
+
+{"something":"here"}
 ```
 
 ## Request query parameters
@@ -157,6 +185,15 @@ property, like this:
 }
 ```
 
+### Supported content types
+
+The following request `Content-Type` values are supported:
+
+* `application/json`
+* `application/*+json`
+* `application/*+xml`
+* `text/xml`
+
 ### XSLT runtime
 
 XSLT up to version 3 is supported. The XSLT stylesheet you provide will not be allowed to resolve
@@ -224,6 +261,10 @@ The native JSON that the XSLT must produce looks like this:
 
 See the [XSLT runtime](#xslt-runtime) section of the XSLT Request Transform Service for information
 about the XSLT features available to this service.
+
+### Supported content types
+
+This service allows any request `Accept` value.
 
 ### XSLT Response Transform Service properties
 
