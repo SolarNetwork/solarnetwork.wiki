@@ -14,6 +14,15 @@ API in web applications.
 Use the [solarnetwork-datum-loader][sn-datum-loader] JavaScript library to help you query datum
 streams using the SolarQuery API.
 
+## JavaScript examples
+
+Here are some examples that demonstrate using the SolarNetwork API:
+
+| Example | Description |
+|:--------|:------------|
+| [Chart using TypeScript and Billboard.js][typescript-chart-billboard] | TypeScript project that demonstrates using the `solarnetwork-api-core` package to make authenticated API calls that drive the generation of an area chart using the billboard.js library. |
+| [Datum Loader using TypeScript][typescript-datum-loader] | TypeScript project that demonstrates using the `solarnetwork-datum-loader` package to make authenticated API calls to fetch large data sets from SolarNetwork. |
+
 # SolarNetwork API access
 
 For information on the URLs needed to access SolarNetwork services, see the [SolarNet API
@@ -38,15 +47,6 @@ the [SolarQuery API](SolarQuery-API) page for more details.
 
 The **SolarUser** application exposes methods for manipulating SolarNodes. See the [SolarUser
 API](SolarUser-API) page for more details.
-
-# Examples
-
-Here are some examples that demonstrate using the SolarNetwork API:
-
-| Example | Description |
-|:--------|:------------|
-| [Chart using TypeScript and Billboard.js][typescript-chart-billboard] | TypeScript project that demonstrates using the `solarnetwork-api-core` package to make authenticated API calls that drive the generation of an area chart using the billboard.js library. |
-| [Datum Loader using TypeScript][typescript-datum-loader] | TypeScript project that demonstrates using the `solarnetwork-datum-loader` package to make authenticated API calls to fetch large data sets from SolarNetwork. |
 
 [api-explorer]: https://go.solarnetwork.net/dev/api/
 [sn-api-core]: https://www.npmjs.com/package/solarnetwork-api-core
