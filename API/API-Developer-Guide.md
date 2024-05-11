@@ -22,6 +22,7 @@ Here are some examples that demonstrate using the SolarNetwork API:
 |:--------|:------------|
 | [Chart using TypeScript and Billboard.js][typescript-chart-billboard] | TypeScript project that demonstrates using the `solarnetwork-api-core` package to make authenticated API calls that drive the generation of an area chart using the billboard.js library. |
 | [Datum Loader using TypeScript][typescript-datum-loader] | TypeScript project that demonstrates using the `solarnetwork-datum-loader` package to make authenticated API calls to fetch large data sets from SolarNetwork. |
+| [Datum Loader CLI][node-datum-loader] | NodeJS CLI app that demonstrates using the `solarnetwork-datum-loader` package to make authenticated API calls to fetch large data sets from SolarNetwork in a NodeJS environment. |
 
 # SolarNetwork API access
 
@@ -49,6 +50,7 @@ The **SolarUser** application exposes methods for manipulating SolarNodes. See t
 API](SolarUser-API) page for more details.
 
 [api-explorer]: https://go.solarnetwork.net/dev/api/
+[node-datum-loader]: https://github.com/SolarNetwork/solarnetwork-example-node-datum-loader/
 [sn-api-core]: https://www.npmjs.com/package/solarnetwork-api-core
 [sn-datum-loader]: https://www.npmjs.com/package/solarnetwork-datum-loader
 [typescript-chart-billboard]: https://github.com/SolarNetwork/solarnetwork-example-ts-chart-billboard/
