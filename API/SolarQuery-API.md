@@ -349,8 +349,9 @@ nodes.
 
 ## Most recent datum response
 
-The response will contain an array of datum objects, one for each matching source ID.
-All response objects have the following properties:
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) of datum objects, one for each matching
+source ID. All response objects have the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
@@ -362,25 +363,31 @@ All response objects have the following properties:
 | `tags` | array | An array of associated tag string values. |
 | _sample properties_ | varies | The [general node datum samples](SolarIn-API#general-node-datum) `a`, `i`, and `s` objects will have their properties returned _directly on the response object_. |
 
-An example response looks like (notice the inline `watts` and `wattHours` sample properties):
+An example response looks like (notice the inline sample properties):
 
 ```json
 {
   "success": true,
-  "data": [
-    {
-      "created": "2011-10-05 11:00:00.000Z",
-      "nodeId": 30,
-      "sourceId": "Main",
-      "localDate": "2011-10-06",
-      "localTime": "00:00",
-      "watts": 1065.228,
-      "wattHours": 12775.876,
-      "tags": [
-        "consumption"
-      ]
-    }
-  ]
+  "data": {
+    "totalResults": 1,
+    "startingOffset": 0,
+    "returnedResultCount": 1,
+    "results": [
+      {
+        "created": "2011-10-05 11:00:00.000Z",
+        "nodeId": 30,
+        "sourceId": "Main",
+        "localDate": "2011-10-06",
+        "localTime": "00:00",
+        "watts": 1065.228,
+        "wattHours": 12775.876,
+        "tags": [
+          "consumption"
+        ]
+      }
+    ]
+  }
+  "data":
 }
 ```
 
@@ -647,8 +654,9 @@ locations.
 
 ## Location datum most recent response
 
-The response will contain an array of datum objects, one for each matching source ID.
-All response objects have the following properties:
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) of datum objects, one for each matching
+source ID. All response objects have the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
@@ -665,26 +673,32 @@ An example response looks like (notice the inline sample properties):
 ```json
 {
   "success": true,
-  "data": [
-    {
-      "created": "2021-10-19 00:00:00Z",
-      "locationId": 11536828,
-      "sourceId": "Yr",
-      "localDate": "2021-10-19",
-      "localTime": "13:00:00",
-      "atm": 101750,
-      "rain": 0,
-      "temp": 15,
-      "wdir": 321,
-      "wspeed": 9.4,
-      "sky": "Partly cloudy",
-      "validTo": "2021-10-19T01:00:00Z",
-      "symbolVar": "03d",
-      "tags": [
-        "forecast"
-      ]
-    }
-  ]
+  "data": {
+    "totalResults": 1,
+    "startingOffset": 0,
+    "returnedResultCount": 1,
+    "results": [
+      {
+        "created": "2021-10-19 00:00:00Z",
+        "locationId": 11536828,
+        "sourceId": "Yr",
+        "localDate": "2021-10-19",
+        "localTime": "13:00:00",
+        "atm": 101750,
+        "rain": 0,
+        "temp": 15,
+        "wdir": 321,
+        "wspeed": 9.4,
+        "sky": "Partly cloudy",
+        "validTo": "2021-10-19T01:00:00Z",
+        "symbolVar": "03d",
+        "tags": [
+          "forecast"
+        ]
+      }
+    ]
+  }
+  "data":
 }
 ```
 
