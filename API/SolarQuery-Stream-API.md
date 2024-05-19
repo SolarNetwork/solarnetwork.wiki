@@ -260,6 +260,21 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters).
    posted infrequently or at the very start of a datum stream, for example when querying for datum in
    the month the stream started and the stream starts in the middle of the month.
 
+### Datum stream reading list sorting
+
+Datum stream reading queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters)
+keys:
+
+ * `created`
+ * `node`
+ * `source`
+ * `stream`
+
+The default sort order, if none provided, is (`stream`, `created`), both in ascending order.
+
+> :bulb: Sorting can be an expensive operation and slow your query down. The best-performing sort
+> is by `stream` then `created`.
+
 ## Datum stream reading list response
 
 The response contains a [general response object](SolarNet-API-global-objects#general-response) with
