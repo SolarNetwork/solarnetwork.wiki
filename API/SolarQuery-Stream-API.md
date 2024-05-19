@@ -55,6 +55,9 @@ Stream API endpoints. For example:
 This method returns datum stream values, either raw data or aggregated if the `aggregation`
 parameter is provided.
 
+This method supports [paged query
+parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
 | GET | `/solarquery/api/v1/sec/datum/stream/datum` |
 | :-- | :-- |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
@@ -223,6 +226,9 @@ ts_start,ts_end,streamId,objectId,sourceID,watts,watts_count,watts_min,watts_max
 
 This method returns datum stream reading values, either raw data or aggregated if the `aggregation`
 parameter is provided.
+
+This method supports [paged query
+parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
 | GET | `/solarquery/api/v1/sec/datum/stream/reading` |
 | :-- | :-- |
