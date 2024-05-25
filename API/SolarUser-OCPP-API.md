@@ -1233,7 +1233,7 @@ An example response looks like:
   "data": {
     "userId": 1,
     "created": "2020-03-03T03:31:39.778707Z",
-	"hid": "SkB8NBq3",
+    "hid": "SkB8NBq3",
     "publishToSolarIn": true,
     "publishToSolarFlux": true,
     "sourceIdTemplate": "/ocpp/cp/{chargerIdentifier}/{connectorId}/{location}"
