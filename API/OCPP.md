@@ -18,7 +18,9 @@ with. This OCPP integration provides the following features:
 Two connection profiles are supported by SolarNetwork:
 
  * [HTTP Basic authentication](#http-basic-authentication)
+   * [HTTP Basic authentication with HID](#http-basic-authentication-with-hid)
  * [URL path authentication](#url-path-authentication)
+   * [URL path authentication with HID](#url-path-authentication-with-hid)
 
 > :point_up: Note that HTTP Basic authentication is the preferred connection method.
 
@@ -37,6 +39,18 @@ settings must be used:
 This connection configuration matches the _TLS with Basic Authentication Profile - 2_ security
 profile as defined in section 2.4 of the OCPP 1.6 Security specification.
 
+### HTTP Basic authentication with HID
+
+If a [user settings `hid`](SolarUser-OCPP-API#settings-save) value is available, the `hid` can be included in the URL in order to have user events generated for connection failures, which can be useful when troubleshooting charger connection problems.
+
+| Setting   | Value | Description |
+|:----------|:------|:------------|
+| URL       | wss://in.solarnetwork.net/ocpp/j/v16h/{hid} | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](SolarUser-OCPP-API#chargers-save). |
+| Auth type | Basic | HTTP Basic authentication is required. |
+| `{hid}`       |  | A user settings `hid` value from the [user settings entity](SolarUser-OCPP-API#settings-save). |
+| Username  |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
+| Password  |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
+
 ## URL path authentication
 
 If a charger is unable to use the [HTTP Basic authentication connection method](#http-basic-authentication)
@@ -52,6 +66,18 @@ settings:
 The `{username}` and `{password}` parts of the URL must be replaced by the charger's actual username
 and password credentials. For example, if a charger's username is `ch1` and password `pass123` then
 the URL to use would be `wss://in.solarnetwork.net/ocpp/j/v16u/ch1/pass123`.
+
+### URL path authentication with HID
+
+If a [user settings `hid`](SolarUser-OCPP-API#settings-save) value is available, the `hid` can be included in the URL in order to have user events generated for connection failures, which can be useful when troubleshooting charger connection problems.
+
+| Setting   | Value | Description |
+|:----------|:------|:------------|
+| URL       | wss://in.solarnetwork.net/ocpp/j/v16hu/{hid}/{username}/{password} | The URL chargers must connect to. Note that chargers must append a `/{chargePointId}` path segment to the URL, where `{chargePointId}` is the `info.id` value specified on a [charger entity](SolarUser-OCPP-API#chargers-save). |
+| `{hid}`       |  | A user settings `hid` value from the [user settings entity](SolarUser-OCPP-API#settings-save). |
+| `{username}`  |  | A `username` configured on a [credentials entity](SolarUser-OCPP-API#credentials-save). |
+| `{password}`  |  | The `password` configured on the [credentials entity](SolarUser-OCPP-API#credentials-save) for `username`. |
+
 
 > :fire: Note the [HTTP Basic authentication](#http-basic-authentication) method is preferred, as
 > URLs will be captured in SolarNetwork log files. The credentials are still encrypted in transit

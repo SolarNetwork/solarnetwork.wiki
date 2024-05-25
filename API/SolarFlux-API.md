@@ -2,7 +2,7 @@ SolarFlux is a real-time publish/subscribe system based on the [MQTT][mqtt] prot
 SolarNodes can publish the data they collect to SolarFlux and then applications can
 subscribe to receive that data from SolarFlux.
 
-You can try out the [SolarFlux Demo][solarflux-demo] app to see the datum being captured 
+You can try out the [SolarFlux Demo][solarflux-demo] app to see the datum being captured
 by any of your nodes.
 
 
@@ -57,23 +57,23 @@ Here's an example datum message, expressed as JSON:
 
 ```json
 {
-  "_DatumType": "net.solarnetwork.node.domain.ACEnergyDatum", 
+  "_DatumType": "net.solarnetwork.node.domain.ACEnergyDatum",
   "_DatumTypes": [
-    "net.solarnetwork.node.domain.ACEnergyDatum", 
-    "net.solarnetwork.node.domain.EnergyDatum", 
-    "net.solarnetwork.node.domain.Datum", 
+    "net.solarnetwork.node.domain.ACEnergyDatum",
+    "net.solarnetwork.node.domain.EnergyDatum",
+    "net.solarnetwork.node.domain.Datum",
     "net.solarnetwork.node.domain.GeneralDatum"
-  ], 
-  "apparentPower": 2797, 
-  "created": 1545167905344, 
-  "current": 11.800409317016602, 
-  "phase": "PhaseB", 
-  "phaseVoltage": 409.89337158203125, 
-  "powerFactor": 1.2999000549316406, 
-  "reactivePower": -1996, 
-  "realPower": 1958, 
-  "sourceId": "Ph2", 
-  "voltage": 236.9553680419922, 
+  ],
+  "apparentPower": 2797,
+  "created": 1545167905344,
+  "current": 11.800409317016602,
+  "phase": "PhaseB",
+  "phaseVoltage": 409.89337158203125,
+  "powerFactor": 1.2999000549316406,
+  "reactivePower": -1996,
+  "realPower": 1958,
+  "sourceId": "Ph2",
+  "voltage": 236.9553680419922,
   "watts": 1958
 }
 ```
@@ -114,8 +114,8 @@ node/2/datum/d/Building1/Room1/Light1
 node/2/datum/M/Building1/Room1/Light2
 ```
 
-The messages are CBOR encoded objects in the same form as outlined for the raw datum messages 
-previously. They might contain additional aggregate properties derived from the raw data, as 
+The messages are CBOR encoded objects in the same form as outlined for the raw datum messages
+previously. They might contain additional aggregate properties derived from the raw data, as
 calculated by SolarNetwork.
 
 All aggregate datum have the following properties at a minimum:
@@ -145,9 +145,35 @@ Here's an example aggregate datum message, expressed as JSON:
 }
 ```
 
+# Publishing: User Events
+
+SolarNetwork-generated user events are published to SolarFlux, and can be subscribed to with a User security token. The MQTT topics used follow this pattern:
+
+```
+user/U/event/T
+```
+
+In this pattern `U` is a _user ID_  and `T` is an event tag. There can be any number of tags with an event, so multiple `/T` sub-topic levels can be included.
+
+For example, the MQTT topic would be `user/123/event/ocpp/charger/forbidden` for the following user event:
+
+```json
+{
+  "created" : 1716593105081,
+  "data" : {
+    "cp" : "chgr-001",
+    "error" : "HTTP Authorization header not provided (no credentials provided)."
+  },
+  "eventId" : "018facec-18b9-7afc-b722-d2f1bd371d3c",
+  "tags" : [ "ocpp", "charger", "forbidden" ],
+  "userId" : 123
+}
+```
+
+
 # Subscribing
 
-Applications wishing to subscribe to SolarFlux data can do so by using MQTT, directly or via a 
+Applications wishing to subscribe to SolarFlux data can do so by using MQTT, directly or via a
 WebSocket connection.
 
 ## Subscribing: MQTT
@@ -189,10 +215,10 @@ Replace `<<security token>>` and `<<random suffix>>` and `<<token secret>>` with
 Example output looks like:
 
 ```
-Sat 14 Dec 2019 16:54:16 NZDT user/1/node/2/datum/0/Main { "sourceId": "Main", "phase": "Total", 
-  "reactivePower": -289, "created": 1576295598681, "apparentPower": 590, 
-  "frequency": 49.967018127441406, "voltage": 238.205810546875, "current": 2.476088285446167, 
-  "effectivePowerFactor": -0.8716593384742737, "watts": 515, "realPower": 515, 
+Sat 14 Dec 2019 16:54:16 NZDT user/1/node/2/datum/0/Main { "sourceId": "Main", "phase": "Total",
+  "reactivePower": -289, "created": 1576295598681, "apparentPower": 590,
+  "frequency": 49.967018127441406, "voltage": 238.205810546875, "current": 2.476088285446167,
+  "effectivePowerFactor": -0.8716593384742737, "watts": 515, "realPower": 515,
   "wattHours": 34688636, "wattHoursReverse": 0, "powerFactor": 1.1283409595489502 }
 ```
 
@@ -245,7 +271,7 @@ headers in the signature.
 
 The final signature value must include an additional `Date=D` attribute, where `D`
 is a Unix epoch value, i.e. the number of **seconds** since 1 Jan, 1970. **Note** this is
-not specified in milliseconds, as is the default in programming languages like Java and 
+not specified in milliseconds, as is the default in programming languages like Java and
 JavaScript.
 
 An example MQTT password thus looks like this:
