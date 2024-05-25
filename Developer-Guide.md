@@ -69,6 +69,13 @@ environment set up, here are some resources to help with developing SolarNet app
 * [SolarNet Development Guide][6] describes how to set up a development environment for the SolarNet application.
 * [Developer PKI Guide][7] describes how to set up the necessary public key infrastructure to enable SolarNode to SolarNet secure communication in a development environment.
 
+# Supported by
+
+SolarNetwork development has been supported by the following products (many thanks to the comapnies and people who created them!):
+
+* The open-source [Eclipse IDE][eclipse-ide]
+* An open-source license for Atlassian [Jira][jira] for our [issue tracking system][sn-jira]
+* An open-source license for ej-technologies [JProfiler Java profiler][jprofiler]
 
 [1]: SolarNode-Development-Guide
 [6]: SolarNet-Development-Guide
@@ -77,6 +84,7 @@ environment set up, here are some resources to help with developing SolarNet app
 [12]: SolarNode-Build-Guide
 [13]: Datum-Capture-Part-1
 [dev-vm]: Developer-VM
+[eclipse-ide]: https://eclipseide.org/
 [eclipse-setup]: Eclipse-Setup-Guide
 [handbook]: https://solarnetwork.github.io/solarnode-handbook/
 [local-storage]: SolarNode-Local-Storage
@@ -84,3 +92,6 @@ environment set up, here are some resources to help with developing SolarNet app
 [receive-instr]: SolarNode-Receive-Instructions-From-SolarNet
 [custom-webapp]: SolarNode-Webapp-Customizing
 [nim]: https://data.solarnetwork.net/nim/
+[jprofiler]: https://www.ej-technologies.com/products/jprofiler/overview.html
+[jira]: https://www.atlassian.com/software/jira/
+[sn-jira]: https://dev.solarnetwork.net/jira/
