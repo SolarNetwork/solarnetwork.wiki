@@ -1,11 +1,13 @@
 Welcome to the SolarNetwork wiki!  If you are new to SolarNetwork, please check out our project
 [home page](http://solarnetwork.github.io/index.html) for an introduction.
 
-# I want to capture data from a solar system
+# I want to capture data from...
 
-See the [User Guide](User-Guide) if you would like to collect data from a solar system, energy
-meter, BMS, or anything else SolarNetwork supports. You'll create a SolarNetwork account and then
-deploy a SolarNode device to collect the data.
+...a solar system, meter, building management system, weather station, EV charger, sensor, or almost
+anything else. See the [User Guide](User-Guide) to get started. You'll create a SolarNetwork account
+and then deploy a SolarNode device to collect the data.
+
+For help using SolarNode, check out the [SolarNode Handbook][handbook].
 
 # I want to make an app that uses the SolarNetwork API
 
@@ -27,3 +29,4 @@ If you have questions, comments or feedback on the SolarNetwork platform:
 [slack]: https://join.slack.com/t/solarnetwork-f8n/shared_invite/zt-1qhses7cw-FhwcUlSiYh~3KYIDouOH4w
 [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
 [bugs]: https://dev.solarnetwork.net/jira
+[handbook]: https://solarnetwork.github.io/solarnode-handbook/users/
