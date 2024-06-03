@@ -72,7 +72,16 @@ can be configured. You may request OAuth credentials by
 obtained the credentials, you can configure the OAuth issuer URL as the **Username** on one of your
 Credential entities.
 
-## Content types
+## Request HTTP headers
+
+The following HTTP headers are required:
+
+| Header | Description |
+|:-------|:------------|
+| `Accept` | The desired response body content type. |
+| `Content-Type` | The request body content type. |
+
+### Content types
 
 The request `Accept` and `Content-Type` HTTP headers must be provided. As long as the configured
 request transform supports the provided `Content-Type` value and the response transform supports the

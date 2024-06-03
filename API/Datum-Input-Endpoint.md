@@ -53,6 +53,21 @@ Content-Length: 73
 {"ts":"2024-02-22T12:00:00Z","props":{"foo":123,"bim":234,"msg":"Hello"}}
 ```
 
+## Request HTTP headers
+
+The following HTTP headers are required:
+
+| Header | Description |
+|:-------|:------------|
+| `Accept` | The desired response body content type. |
+| `Content-Type` | The request body content type. |
+
+### Content types
+
+The request `Accept` and `Content-Type` HTTP headers must be provided. As long as the configured
+request transform supports the provided `Content-Type` value and the response transform supports the
+provided `Accept` value, the response `Content-Type` will be set to the request `Accept` value.
+
 ## Request query parameters
 
 URL query parameters may be provided, and they will be passed to the Transform configured on the
@@ -209,6 +224,17 @@ XSLT up to version 3 is supported. The XSLT stylesheet you provide will not be a
 external entities or resources, so things like `<xsl:import>` are not supported.
 
 <img alt="SolarDIN XSLT transform data flow diagram" src="images/solardin-xslt-transform-data-flow@2x.png" width="1586">
+
+### Supported content types
+
+The following request `Content-Type` HTTP header values are supported:
+
+* `application/json`
+* `application/*+json`
+* `application/*+xml`
+* `text/xml`
+
+The request `Accept` HTTP header value will be used as-is for the response `Content-Type` HTTP header.
 
 ### XSLT Transform Service properties
 
