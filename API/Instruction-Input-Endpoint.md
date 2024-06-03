@@ -74,12 +74,14 @@ Credential entities.
 
 ## Request HTTP headers
 
-The following HTTP headers are required:
+The following HTTP headers are utilized:
 
-| Header | Description |
-|:-------|:------------|
-| `Accept` | The desired response body content type. |
-| `Content-Type` | The request body content type. |
+| Header | Required | Description |
+|:-------|:---------|:------------|
+| `Accept` | Yes | The desired response body content type. |
+| `Content-Type` | Yes | The request body content type. |
+| `Accept-Encoding` | No | Can be set to `gzip` to receive a compressed response body. |
+| `Content-Encoding` | No | Can be set to `gzip` to provide a [compressed request body](#request-body-compression). |
 
 ### Content types
 
