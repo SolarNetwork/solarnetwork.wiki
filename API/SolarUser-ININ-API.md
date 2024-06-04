@@ -512,6 +512,8 @@ The request body accepts an Endpoint JSON object with the following properties:
 | `responseTransformId` | Number | The ID of the [Response Transform](#response-transforms) entity to use for converting the output message. |
 | `maxExecutionSeconds` | Number | The maximum number of seconds to wait for node instructions to execute before timing out. |
 | `userMetadataPath` | String | A user metadata path to extract from user metadata and provide to the transforms as a JSON string on the `user-meta` XSLT input parameter. For example `/pm/tariffs/schedule-01`.
+| `requestContentType` | String | An explicit HTTP request `Content-Type` value to assume on requests sent to the endpoint, overriding any value provided in the request. Leave empty to use the value provided in the request. |
+| `responseContentType` | String | An explicit HTTP response `Content-Type` value to provide to requests sent to the endpoint, overriding any value provided in the HTTP request `Accept` header and the selected by the response transform. |
 
 For example:
 
@@ -578,6 +580,8 @@ The response will be an Endpoint entity object with the following properties:
 | `requestTransformId`  | Number | The ID of the [Request Transform](#request-transforms) entity to use for converting the input message. |
 | `responseTransformId` | Number | The ID of the [Response Transform](#response-transforms) entity to use for converting the output message. |
 | `maxExecutionSeconds` | Number | The maximum number of seconds to wait for node instructions to execute before timing out. |
+| `requestContentType` | String | An explicit HTTP request `Content-Type` value to assume on requests sent to the endpoint, overriding any value provided in the request. Leave empty to use the value provided in the request. |
+| `responseContentType` | String | An explicit HTTP response `Content-Type` value to provide to requests sent to the endpoint, overriding any value provided in the HTTP request `Accept` header and the selected by the response transform. |
 
 An example response looks like:
 

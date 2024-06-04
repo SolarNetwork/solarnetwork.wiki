@@ -465,6 +465,8 @@ The request body accepts an Endpoint JSON object with the following properties:
 | `nodeId`     | Number | The node ID to assign to converted datum. Omit if the transform itself generates the node ID. |
 | `sourceId`   | Number | The source ID to assign to converted datum. Omit if the transform itself generates the node ID. |
 | `transformId`| Number | The ID of the [Transform](#transforms) entity to use for converting the input data. |
+| `includeResponseBody` | Boolean | `true` to provide a response body to requests sent to the endpoint with details on the imported datum. Set to `false` if no response body is needed. |
+| `requestContentType` | String | An explicit HTTP request `Content-Type` value to assume on requests sent to the endpoint, overriding any value provided in the request. Leave empty to use the value provided in the request. |
 
 For example:
 
@@ -533,6 +535,8 @@ The response will be an Endpoint entity object with the following properties:
 | `transformId`| Number | The ID of the [Transform](#transforms) entity to use for converting the input data. |
 | `publishToSolarFlux` | Boolean | `true` to also publish datum to [SolarFlux](SolarFlux-API). |
 | `previousInputTracking` | Boolean | `true` to keep track of posted data, and provide the previously posted data to each transform, along with the current data. |
+| `includeResponseBody` | Boolean | `true` to provide a response body to requests sent to the endpoint with details on the imported datum. Set to `false` if no response body is needed. |
+| `requestContentType` | String | An explicit HTTP request `Content-Type` value to assume on requests sent to the endpoint, overriding any value provided in the request. Leave empty to use the value provided in the request. |
 
 An example response looks like:
 
