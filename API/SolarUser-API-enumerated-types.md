@@ -337,12 +337,12 @@ The following `service` values represent some standard services supported in Sol
 #### SystemConfiguration Packages
 
 The `net.solarnetwork.node.packages` service can return information about the software packages
-installed or available to install. The result is returned as a JSON array of package objects
+installed or available to install. The result is returned as an array of package objects
 on the `result` result parameter. The additional parameters supported by this instruction are:
 
 | Parameter | Description |
 |:----------|:------------|
-| `compress` | This optional parameter, when `true`, requests the JSON result to be gzip-compressed and encoded as a Base64 string. This can be helpful when working with complex components with many configurable settings, where the JSON result can be large. If the compressed result is larger than the uncompressed JSON then the uncompressed JSON will be returned instead, unless this parameter is set to `force`. |
+| `compress` | This optional parameter, when `true`, requests the result to be return as gzip-compressed JSON and encoded as a Base64 string. This can be helpful when working with complex components with many configurable settings, where the result can be large. If the compressed result is larger than the uncompressed JSON then the original results will be returned instead, unless this parameter is set to `force`. |
 | `filter`  | An optional parameter for a regular expression to match against package names. Only package names that match the pattern will be returned in the result. If unspecified a default pattern of `(^sn-\|solarnode)` will be used (match packages whose names start with `sn-` or contain `solarnode`). |
 | `status` | An optional parameter that can be one of `Installed` (include only installed packages, the default if not specified), `Available` (include only pacakges that are not currently installed), or `All` (include both installed and available packages). |
 
