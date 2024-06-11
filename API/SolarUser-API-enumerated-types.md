@@ -331,7 +331,120 @@ The following `service` values represent some standard services supported in Sol
 | Service | Description |
 |:--------|:------------|
 | `net.solarnetwork.node.controls` | Will return a comma-delimited list of all available control IDs in a `result` parameter. An optional `filter` instruction parameter can be provided, as a [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) to restrict the returned control IDs to those that match the pattern. |
+| `net.solarnetwork.node.packages` | Will return a JSON array of package information, see [below](#systemconfiguration-packages) for more information. |
 | `net.solarnetwork.node.settings` | Will return a JSON string of runtime settings, see [below](#systemconfiguration-settings) for more information. |
+
+#### SystemConfiguration Packages
+
+The `net.solarnetwork.node.packages` service can return information about the software packages
+installed or available to install. The result is returned as a JSON array of package objects
+on the `result` result parameter. The additional parameters supported by this instruction are:
+
+| Parameter | Description |
+|:----------|:------------|
+| `compress` | This optional parameter, when `true`, requests the JSON result to be gzip-compressed and encoded as a Base64 string. This can be helpful when working with complex components with many configurable settings, where the JSON result can be large. If the compressed result is larger than the uncompressed JSON then the uncompressed JSON will be returned instead, unless this parameter is set to `force`. |
+| `filter`  | An optional parameter for a regular expression to match against package names. Only package names that match the pattern will be returned in the result. If unspecified a default pattern of `(^sn-\|solarnode)` will be used (match packages whose names start with `sn-` or contain `solarnode`). |
+| `status` | An optional parameter that can be one of `Installed` (include only installed packages, the default if not specified), `Available` (include only pacakges that are not currently installed), or `All` (include both installed and available packages). |
+
+##### SystemConfiguration Packages result
+
+The `result` result parameter will be a JSON array of package objects. Each package object
+contains the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `name`      | string | The name of the package. |
+| `version`   | string | The version of the package. |
+| `installed` | boolean | `true` if the package is currently installed. |
+
+An example instruction after completing looks like this as JSON:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 123123123,
+    "created": "2024-06-11 21:39:09.154986Z",
+    "topic": "SystemConfiguration",
+    "instructionDate": "2024-06-11 21:39:09.154867Z",
+    "statusDate": "2024-06-11 21:39:09.649036Z",
+    "state": "Completed",
+    "parameters": [
+      {
+        "name": "service",
+        "value": "net.solarnetwork.node.packages"
+      }
+    ],
+    "nodeId": 123,
+    "resultParameters": {
+      "result": [
+        {
+          "name": "sn-solarpkg",
+          "version": "1.3.0-1",
+          "installed": true
+        },
+        {
+          "name": "sn-system",
+          "version": "1.7.0-1",
+          "installed": true
+        },
+        {
+          "name": "solarnode-app-core",
+          "version": "3.20.0-1",
+          "installed": true
+        },
+        {
+          "name": "solarnode-app-db-h2",
+          "version": "2.0.1-1",
+          "installed": true
+        },
+        {
+          "name": "solarnode-app-solarflux",
+          "version": "1.1.0-1",
+          "installed": true
+        },
+        {
+          "name": "solarnode-base",
+          "version": "4.1.1-1",
+          "installed": true
+        }
+      ]
+    }
+  }
+}
+```
+
+If the `compress` parameter is used to provide compressed results, the completed instruction
+would look like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": 123123123,
+    "created": "2024-06-11 22:22:23.335316Z",
+    "topic": "SystemConfiguration",
+    "instructionDate": "2024-06-11 22:22:23.335258Z",
+    "statusDate": "2024-06-11 22:22:23.87532Z",
+    "state": "Completed",
+    "parameters": [
+      {
+        "name": "service",
+        "value": "net.solarnetwork.node.packages"
+      },
+      {
+        "name": "compress",
+        "value": "true"
+      }
+    ],
+    "nodeId": 123,
+    "resultParameters": {
+      "result": "H4sIAAAAAAAA/6WW227jIBRF/8XPxXJtVzPqr4zmATs4JcVAOZBJNOq/F9t5GE7oAI4i5b4XsM+NX38rSWdWvVaGnZU4MwJKUCPVgRGqNRmVYdVTdWYGuJL+b139s27Is/+OS7BUCHaoXq1x7PPpP6iBQoh5rvskBiSZB62EQMqXuk0r5WTpIBggrX+ktQr8j/ZO2ZA2pdQcqdqcU2pOHAwEnNbK4HWzCOZiL5H9JnVrhAY6vjuN5I2XN1ly/X5E2i57aYC3yLpdUnsFy2ak/JGz6h8+4RD16cAGJeHtkgxHqUnnVaqu2iZ9gIBxoNbNExfWQ8qTJkQN5K0NGG3xkbiKW5ORiHHO7aU/oY3tAM6DwxaVun2jkNP2HKm4UtMXojrgnXW7zrdyiOSTvZITjMixtu6KiR82DGS/yzFPIT6G9vo4C5jhVCCvdnMiLpWyhLooicdaKSSamWWFF0miBfJSBInOvNLDALNOx3psMWj5NAm3Y6iFHCdBs/EBg+9uLn3OHSKQ+2Y/z0oCEVQeO1zsJV1jpaFGXWbuSjj5gQ9efI/JnYMb5ttOWBKmDbUV5WIUbvZN3Zex7tvNjrNtnfTWVnGr8PmTccUJgYbR0fLlUmz92/mRabTyQBsuj9X+DvYPxdft6AxHrn2P+/0FUb4oXTYMAAA="
+    }
+  }
+}
+```
+
 
 #### SystemConfiguration Settings
 
