@@ -236,6 +236,7 @@ installed.  In general these packages install SolarNode plugins into the
 | [solarnode-app-io-modbus-jamod-rxtx](#solarnode-app-io-modbus-jamod-rxtx) | Jamod + RxTx implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-jamod-rxtx/debian) |
 | [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) | Nifty Modbus + jSerialComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-nifty-jsc/debian) |
 | [solarnode-app-io-modbus-nifty-pjc](#solarnode-app-io-modbus-nifty-pjc) | Nifty Modbus + PureJavaComm implementation of the SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-nifty-pjc/debian) |
+| [solarnode-app-io-modbus-server](#solarnode-app-io-modbus-server) | TCP Modbus server | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus-server/debian) |
 | [solarnode-app-io-mqtt](#solarnode-app-io-mqtt) | SolarNetwork MQTT API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mqtt/debian) |
 | [solarnode-app-io-mqtt-netty](#solarnode-app-io-mqtt-netty) | Netty implementation of the SolarNetwork MQTT API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mqtt-netty/debian) |
 | [solarnode-app-io-serial](#solarnode-app-io-serial) | SolarNode Serial API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-serial/debian) |
@@ -305,6 +306,11 @@ for serial communication.
 
 > :warning: The [solarnode-app-io-modbus-nifty-jsc](#solarnode-app-io-modbus-nifty-jsc) package is
 > the recommended Modbus implementation to use for new SolarNode deployments.
+
+## solarnode-app-io-modbus-server
+
+Provides a TCP Modbus server based on [Nifty Modbus](https://github.com/SolarNetwork/nifty-modbus).
+The server is populated by datum properties collected by any SolarNode datum data source plugin.
 
 ## solarnode-app-io-mqtt
 
