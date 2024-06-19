@@ -217,12 +217,12 @@ SolarNet uses Gradle for its build system.
 
 ## SolarNet build requirements
 
-In order to build SolarNet you need [Java](http://www.java.com/) (Java 17 minimum). This can be
+In order to build SolarNet you need [Java](http://www.java.com/) (Java 21 minimum). This can be
 installed on macOS using Homebrew:
 
 ```sh
 # macOS install using Homebrew
-brew install ant openjdk@17
+brew install ant openjdk@21
 ```
 
 Linux distributions provide a similar package.
