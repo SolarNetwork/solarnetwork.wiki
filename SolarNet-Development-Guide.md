@@ -272,9 +272,10 @@ for more details on running the applications.
 
 ## Running or debugging SolarNet applications
 
-The SolarNet applications are Spring Boot applications. To enable the `development` runtime profile,
-be sure to launch the application with a `spring.profiles.active` argument like
-`-Dspring.profiles.active=development`. The main application classes to run are:
+The SolarNet applications are [Spring Boot](https://spring.io/projects/spring-boot) applications. To
+enable the `development` runtime profile, be sure to launch the application with a
+`spring.profiles.active` argument like `-Dspring.profiles.active=development`. The main application
+classes to run are:
 
 | Application | Main Class                                     |
 | :---------- | :--------------------------------------------- |
