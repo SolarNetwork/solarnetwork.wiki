@@ -138,16 +138,16 @@ all closed projects:
 
 To un-hide the closed projects, un-select the **Closed projects** filter.
 
-## Use the Navigator view to manage closed projects
+## Helpful projects for development
 
-If you find yourself needing to hide/un-hide projects many times, you might like to make use of the
-**Navigator** view along side the Project Explorer. You can add this view by going to **Window >
-Show View > Navigator**. This view will not hide any projects you close in the Project Explorer, so
-you can keep the **Closed projects** filter active in Project Explorer while using the Navigator to
-open/close projects:
+Here are some projects worth noting in terms of being beneficial to developers:
 
-![Screen shot of closed projects in the Eclipse Navigator](images/eclipse/eclipse-navigator-with-closed-projects.png)
-
+| Project | Description |
+|:--------|:------------|
+| [n.s.n.datum.energymeter.mock](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.energymeter.mock) | A mock energy meter datum source, good for generating simulated datum streams of power and energy. |
+| [n.s.n.control.mock](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.mock) | Exposes a few mock toggle switch (boolean) controls, good for testing instruction logic. |
+| [n.s.n.hw.rfid.mock](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.rfid.mock) | Generate mock RFID events, good for simulating RFID access logic. |
+| [n.s.n.io.gpsd.mock](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.gpsd.mock) | Generage mock GPS coordinate events, good for simulating motion. |
 
 [1]: http://www.eclipse.org/
 [2]: Eclipse-Setup-Guide
