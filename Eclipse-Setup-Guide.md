@@ -140,13 +140,13 @@ into what Eclipse calls a _Target Platform_. You must configure the Target Platf
 can compile and compile and run the SolarNetwork bundles.
 
 Back in the Java EE perspective in Eclipse, open the **solarnetwork-osgi-target** project and then
-the `defs/solarnetwork-gemini.target` file.
+the `defs/solarnetwork-pax.target` file.
 
-![][12]
+<img alt="SolarNode target definition in Eclipse" src="images/eclipse/eclipse-solarnode-target-def@2x.png" width="340">
 
 Click on the **Set as Target Platform** link in the upper-right.
 
-![][13]
+<img alt="Eclipse target definition UI" src="images/eclipse/eclipse-set-target-platform@2x.png" width="717">
 
 This will create and activate the Eclipse target platform, and all Eclipse errors for all projects
 should go away. If any errors remain, select those projects and choose **Project > Clean...** to
@@ -230,8 +230,6 @@ SolartNetwork applications to get started working on what you're interested in:
   [1]: http://www.eclipse.org/
   [4]: http://springide.org/
   [11]: images/projects-checked-out.png
-  [12]: images/solarnetwork-target-definition.png
-  [13]: images/set-as-target-platform.png
   [14]: images/osgi-runtime-vmargs.png
   [15]: images/launch-config.png
   [16]: images/osgi-runtime-new.png
