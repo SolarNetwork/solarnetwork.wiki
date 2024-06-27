@@ -22,3 +22,4 @@
    * [SolarUser ININ API](SolarUser-ININ-API)
    * [SolarUser OCPP API](SolarUser-OCPP-API)
    * [SolarUser OSCP API](SolarUser-OSCP-API)
+   * [SolarUser SolarFlux API](SolarUser-SolarFlux-API)
