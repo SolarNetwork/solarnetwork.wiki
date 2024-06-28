@@ -3,7 +3,7 @@ within SolarNetwork, that manage how SolarNetwork interacts with SolarFlux.
 
 For general information about SolarFlux see the [SolarFlux](SolarFlux-API) guide.
 
-> :info: **Note** that these settings do not manage how SolarNode devices interact
+> :ledger: **Note** that these settings do not manage how SolarNode devices interact
 > with SolarFlux: that is managed in SolarNode itself.
 
 # API Endpoints
