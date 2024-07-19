@@ -47,23 +47,31 @@ general these packages install SolarNode plugins into the `/var/lib/solarnode/ap
 | Package | Description | |
 |:--------|:------------|-|
 | [solarnode-app-bacnet](#solarnode-app-bacnet) |  BACnet data source and control | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-bacnet/debian) |
+| [solarnode-app-camera-ffmpeg](#solarnode-app-camera-ffmpeg) |  Capture camera images using ffmpeg | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-camera-ffmpeg/debian) |
 | [solarnode-app-core](#solarnode-app-core) |  Core SolarNode application | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-core/debian) |
 | [solarnode-app-datumfilters](#solarnode-app-datumfilters) |  Various datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters/debian) |
 | [solarnode-app-db-derby](#solarnode-app-db-derby) | Local database persistence using the Derby Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-derby/debian) |
 | [solarnode-app-db-h2](#solarnode-app-db-h2) | Local database persistence using the H2 Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2/debian) |
 | [solarnode-app-db-h2-nonvolatile](#solarnode-app-db-h2-nonvolatile) | Local database persistence using the H2 Database (non-volatile storage) | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2-nonvolatile/debian) |
+| [solarnode-app-deson](#solarnode-app-deson) | Deson meter data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-deson/debian) |
 | [solarnode-app-enasolar](#solarnode-app-enasolar) | EnaSolar inverter data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-enasolar/debian) |
 | [solarnode-app-loxone](#solarnode-app-loxone) | Loxone Miniserver data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-loxone/debian) |
 | [solarnode-app-mbus](#solarnode-app-mbus) | M-Bus data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-mbus/debian) |
+| [solarnode-app-metrics-db-jdbc](#solarnode-app-metrics-db-jdbc) | Metric persistence| [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-metrics-db-jdbc/debian) |
+| [solarnode-app-metrics-harvester](#solarnode-app-metrics-harvester) | Metric Harvester datum filter | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-metrics-harvester/debian) |
 | [solarnode-app-modbus](#solarnode-app-modbus) | Modbus data source and control | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-modbus/debian) |
 | [solarnode-app-osstat](#solarnode-app-osstat) | OS statistics data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-osstat/debian) |
+| [solarnode-app-price-nz-grid](#solarnode-app-price-nz-grid) | New Zealand electricity grid market price data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-price-nz-grid/debian) |
 | [solarnode-app-protobuf](#solarnode-app-protobuf) | Protobuf support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-protobuf/debian) |
 | [solarnode-app-setup-wifi](#solarnode-app-setup-wifi) | WiFi setup support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-setup-wifi/debian) |
 | [solarnode-app-sma](#solarnode-app-sma) | SMA data sources | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-sma/debian) |
 | [solarnode-app-solarflux](#solarnode-app-solarflux) | SolarFlux integration | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-solarflux/debian) |
+| [solarnode-app-solcast](#solarnode-app-solcast) | Solcast atmospheric data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-solcast/debian) |
 | [solarnode-app-stomp-setup](#solarnode-app-stomp-setup) | STOMP setup server | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-stomp-setup/debian) |
+| [solarnode-app-storage-s3](#solarnode-app-storage-s3) | App storage to S3 | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-storage-s3/debian) |
+| [solarnode-app-storage-upload](#solarnode-app-storage-upload) | App storage resource upload | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-storage-upload/debian) |
 | [solarnode-app-sunspec](#solarnode-app-sunspec) | SunSpec data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-sunspec/debian) |
-| [solarnode-app-weatherflow](#solarnode-app-weatherflow) | WeatherFlow Tempest data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-weatherflow/debian) |
+| [solarnode-app-weatherflow-tempest](#solarnode-app-weatherflow-tempest) | WeatherFlow Tempest data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-weatherflow-tempest/debian) |
 
 ## solarnode-app-bacnet
 
@@ -72,7 +80,14 @@ Provides BACnet data source and control plugins. BACnet is a popular protocol in
 | Plugin Name         | Plugin ID              |
 |:--------------------|:-----------------------|
 | [BACnet Control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.bacnet) | `net.solarnetwork.node.control.bacnet` |
-| [BACnet Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.bacnet) | `net.solarnetwork.node.datum.bacnet` |
+
+## solarnode-app-camera-ffmpeg
+
+Provides a camera image control plugin using the ffmpeg library.
+
+| Plugin Name         | Plugin ID              |
+|:--------------------|:-----------------------|
+| [Camera Control via FFmpeg](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.camera.ffmpeg#instruction-support) | `net.solarnetwork.node.control.camera.ffmpeg` |
 
 ## solarnode-app-core
 
@@ -114,6 +129,15 @@ This package can be replaced by the [solarnode-app-db-derby](#solarnode-app-db-d
 the Derby Database instead, or the [solarnode-app-db-h2](#solarnode-app-db-h2) package for RAM-based
 storage.
 
+## solarnode-app-deson
+
+Provides a data source plugin for Deson SDM power meters.
+
+| Name                            | ID                      |
+|:--------------------------------|:------------------------|
+| [Deson Electric Hardware Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.deson) | `net.solarnetwork.node.hw.deson`        |
+| [Deson Electric SDM Power Meter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.deson.sdm)  | `net.solarnetwork.node.datum.deson.sdm` |
+
 ## solarnode-app-enasolar
 
 Provides a data source plugin for EnaSolar inverters.
@@ -140,6 +164,22 @@ Provides a data source plugin for wired and wireless M-Bus devices.
 |:--------------------------------|:--------------------------|
 | [M-Bus Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.mbus) | `net.solarnetwork.node.datum.mbus` |
 
+## solarnode-app-metrics-db-jdbc
+
+Provides database persistence for metrics.
+
+| Name               | ID                       |
+|:-------------------|:-------------------------|
+| [Metrics DAO (JDBC)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.metrics.dao.jdbc) | `net.solarnetwork.node.metrics.dao.jdbc` |
+
+## solarnode-app-metrics-harvester
+
+Provides a datum filter for collecting metrics from datum data source plugins.
+
+| Name              | ID                        |
+|:------------------|:--------------------------|
+| [Metrics Harvester](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.metrics.harvester) | `net.solarnetwork.node.metrics.harvester` |
+
 ## solarnode-app-modbus
 
 Provides data source and control plugins for Modbus devices.
@@ -156,6 +196,14 @@ Provides a data source for OS statistics (like uptime, CPU use, RAM use, network
 | Plugin Name                     | Plugin ID                 |
 |:--------------------------------|:--------------------------|
 | [OS Statistics Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.os.stat) | `net.solarnetwork.node.datum.os.stat` |
+
+## solarnode-app-price-nz-grid
+
+Provides a data source for New Zealand electricity grid market prices.
+
+| Name                           | ID                          |
+|:-------------------------------|:----------------------------|
+| [New Zealand Grid Market Prices](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.price.nz.wits) | `net.solarnetwork.node.datum.price.nz.wits` |
 
 ## solarnode-app-protobuf
 
@@ -193,10 +241,35 @@ for real-time SolarNode data observation.
 |:--------------------------------|:--------------------------|
 | [SolarFlux Upload](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.flux) | `net.solarnetwork.node.upload.flux` |
 
+## solarnode-app-solcast
+
+Provides support for collecting atmospheric data from the [Solcast](https://solcast.com/) API.
+
+| Name                 | ID                    |
+|:---------------------|:----------------------|
+| [Solcast Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.solcast) | `net.solarnetwork.node.datum.solcast` |
+
 ## solarnode-app-stomp-setup
 
 Provides a [STOMP](http://jmesnil.net/stomp-websocket/doc/)-based setup server in
 SolarNode.
+
+## solarnode-app-storage-s3
+
+Provides support for SolarNode to store resources in S3, such as images captured from a camera.
+
+| Name               | ID            |
+|:-------------------|:--------------|
+| [S3 Storage Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.s3) | `net.solarnetwork.node.io.s3` |
+
+## solarnode-app-storage-upload
+
+Provides support for uploading files to a SolarNode Resource Storage Service, such as provided by
+the [S3 Storage Service](#solarnode-app-storage-s3) package.
+
+| Name                   | ID                      |
+|:-----------------------|:------------------------|
+| [Storage Service Upload](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.resource) | `net.solarnetwork.node.upload.resource` |
 
 ## solarnode-app-sunspec
 
@@ -210,7 +283,7 @@ SunSpec-compliant inverters, meters, and more.
 | [SunSpec Power Meter Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.meter)   | `net.solarnetwork.node.datum.sunspec.meter`         |
 | [SunSpec Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.sunspec)                   | `net.solarnetwork.node.hw.sunspec`                  |
 
-## solarnode-app-weatherflow
+## solarnode-app-weatherflow-tempest
 
 Provides a [Weatherflow Tempest](https://shop.tempest.earth/products/tempest) data source to collect weather station data.
 
@@ -229,6 +302,7 @@ installed.  In general these packages install SolarNode plugins into the
 |:--------|:------------|-|
 | [solarnode-app-io-bacnet](#solarnode-app-io-bacnet) | SolarNode BACnet API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-bacnet/debian) |
 | [solarnode-app-io-bacnet-bacnet4j](#solarnode-app-io-bacnet-bacnet4j) | BACnet4J implementation of the SolarNode BACnet API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-bacnet-bacnet4j/debian) |
+| [solarnode-app-io-http](#solarnode-app-io-http) | HTTP Support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-http/debian) |
 | [solarnode-app-io-mbus](#solarnode-app-io-mbus) | SolarNode M-Bus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mbus/debian) |
 | [solarnode-app-io-mbus-jmbus-jrxtx](#solarnode-app-io-mbus-jmbus-jrxtx) | jMBus + jRXTX implementation of the SolarNode M-Bus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-mbus-jmbus-jrxtx/debian) |
 | [solarnode-app-io-modbus](#solarnode-app-io-modbus) | SolarNode Modbus API | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-io-modbus/debian) |
@@ -256,6 +330,11 @@ to SolarNode.
 
 Provides a [BACnet4J](https://github.com/MangoAutomation/BACnet4J) implementation of
 the SolarNode BACnet API.
+
+## solarnode-app-io-http
+
+Provides general HTTP client support through the [HTTP Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.http)
+plugin.
 
 ## solarnode-app-io-mbus
 
@@ -360,22 +439,35 @@ application runs within.
 | Package | Description | |
 |:--------|:------------|-|
 | [solarnode-base](#solarnode-base) |  The base SolarNode runtime platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base/debian) |
+| [solarnode-base-aws](#solarnode-base-aws) | Adds AWS integration to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-aws/debian) |
+| [solarnode-base-blueprint-gemini](#solarnode-base-blueprint-gemini) | Adds OSGi Blueprint to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-gemini-blueprint/debian) |
+| [solarnode-base-bouncy-castle](#solarnode-base-bouncy-castle) | Adds the Bouncy Castle cryptogrphic library to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-bouncy-castle/debian) |
 | [solarnode-base-commons-lang3](#solarnode-base-commons-lang3) | Adds Apache Commons Lang3 to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-commons-lang3/debian) |
+| [solarnode-base-console](#solarnode-base-console) | Adds an OSGi console shell to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-console/debian) |
 | [solarnode-base-derby](#solarnode-base-derby) | Adds Derby Database to the platform (deprecated). | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-derby/debian) |
 | [solarnode-base-h2](#solarnode-base-h2) | Adds H2 Database to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-h2/debian) |
+| [solarnode-base-httpclient](#solarnode-base-httpclient) | Adds Apache HttpClient to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-httpclient/debian) |
 | [solarnode-base-jackson](#solarnode-base-jackson) | Adds Jackson JSON to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jackson/debian) |
 | [solarnode-base-jamod-pjc](#solarnode-base-jamod-pjc) | Adds Jamod modbus (PureJavaComm) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jamod-pjc/debian) |
 | [solarnode-base-jamod-rxtx](#solarnode-base-jamod-rxtx) | Adds Jamod modbus (RXTX) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jamod-rxtx/debian) |
+| [solarnode-base-java11](#solarnode-base-java11) | Adds Java 11 support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-java11/debian) |
+| [solarnode-base-java17](#solarnode-base-java17) | Adds Java 17 support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-java17/debian) |
+| [solarnode-base-jaxb](#solarnode-base-jaxb) | Adds JAXB support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jaxb	/debian) |
 | [solarnode-base-jmbus-jrxtx](#solarnode-base-jmbus-jrxtx) | Adds jMBus M-Bus (jRXTX) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jmbus-jrxtx/debian) |
 | [solarnode-base-jserialcomm](#solarnode-base-jserialcomm) | Adds jSerialComm serial port suport to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-jserialcomm/debian) |
+| [solarnode-base-log4j2](#solarnode-base-log4j2) | Adds Apache Log4j2 support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-log4j2/debian) |
 | [solarnode-base-log4j2-extra](#solarnode-base-log4j2-extra) | Adds support for publishing logs to EventAdmin. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-log4j2-extra/debian) |
 | [solarnode-base-netty](#solarnode-base-netty) | Adds Netty to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-netty/debian) |
 | [solarnode-base-nifty-modbus-jsc](#solarnode-base-nifty-modbus-jsc) | Adds Nifty Modbus (jSerialComm) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-nifty-modbus-jsc/debian) |
 | [solarnode-base-nifty-modbus-pjc](#solarnode-base-nifty-modbus-pjc) | Adds Nifty Modbus (PureJavaComm) to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-nifty-modbus-pjc/debian) |
 | [solarnode-base-purejavacomm](#solarnode-base-purejavacomm) | Adds PureJavaComm serial port support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-purejavacomm/debian) |
 | [solarnode-base-reactive-streams](#solarnode-base-reactive-streams) | Adds Reactive Streams to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-reactive-streams/debian) |
+| [solarnode-base-scribejava](#solarnode-base-scribejava) | Adds OAuth support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-scribejava/debian) |
+| [solarnode-base-slf4j](#solarnode-base-slf4j) | Adds SLF4J support to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-slf4j/debian) |
 | [solarnode-base-spring](#solarnode-base-spring) | Adds Spring Framework to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-spring/debian) |
 | [solarnode-base-spring-security](#solarnode-base-spring-security) | Adds Spring Security to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-spring-security/debian) |
+| [solarnode-base-tiles](#solarnode-base-tiles) | Adds Apache Tiles to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-tiles/debian) |
+| [solarnode-base-xalan](#solarnode-base-xalan) | Adds Apache Xalan to the platform. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-base-xalan/debian) |
 
 ## solarnode-base
 
@@ -405,10 +497,27 @@ The integrated shell functions provide several utilities:
 | `sn-status` | Print out status on the SolarNode service. |
 | `sn-stop` | Stop the SolarNode service. |
 
+## solarnode-base-aws
+
+Adds a subset of the [AWS SDK](https://aws.amazon.com/sdk-for-java/) to the SolarNode platform.
+
+## solarnode-base-blueprint-gemini
+
+Adds the [Eclipse Gemini](https://projects.eclipse.org/projects/rt.gemini.blueprint) implementation
+of OSGi Blueprint to the SolarNode platform.
+
+## solarnode-base-bouncy-castle
+
+Adds the [Bouncy Castle](https://www.bouncycastle.org/) cryptograpahic library to the SolarNode platform.
+
 ## solarnode-base-commons-lang3
 
 Adds [Apache Commons Lang3](https://commons.apache.org/proper/commons-lang/) to the
 SolarNode platform.
+
+## solarnode-base-console
+
+Adds an OSGi telnet console shell to the SolarNode platform.
 
 ## solarnode-base-derby
 
@@ -419,6 +528,10 @@ Adds [Derby Database](https://db.apache.org/derby/) to the SolarNode platform.
 ## solarnode-base-h2
 
 Adds [H2 Database](https://h2database.com/html/main.html) to the SolarNode platform.
+
+## solarnode-base-h2
+
+Adds the [Apache HttpClient](https://hc.apache.org/httpcomponents-client-4.5.x/index.html) to the SolarNode platform.
 
 ## solarnode-base-jackson
 
@@ -439,10 +552,26 @@ Adds [Jamod modbus](https://jamod.sourceforge.net/) to the SolarNode platform. U
 Adds [jMBus](https://www.openmuc.org/m-bus/) M-Bus support to the SolarNode platform. Uses the
 [jRXTX](https://github.com/openmuc/jrxtx) library for serial port support.
 
+## solarnode-base-java11
+
+Adds Java 11 specific runtime configuration to the SolarNode platform.
+
+## solarnode-base-java17
+
+Adds Java 17 specific runtime configuration to the SolarNode platform.
+
+## solarnode-base-jaxb
+
+Adds [Java Architecture for XML Binding](https://docs.oracle.com/javase/tutorial/jaxb/intro/index.html) support to the SolarNode platform.
+
 ## solarnode-base-jserialcomm
 
 Adds [jSerialComm](https://fazecast.github.io/jSerialComm/) serial port support to the SolarNode
 platform.
+
+## solarnode-base-log4j2
+
+Adds [Apache log4j2](https://logging.apache.org/log4j/2.x/) to the SolarNode platform.
 
 ## solarnode-base-log4j2-extra
 
@@ -475,6 +604,14 @@ platform.
 
 Adds [Reactive Streams](https://www.reactive-streams.org/) to the SolarNode platform.
 
+## solarnode-base-scribejava
+
+Adds OAuth support through [ScribeJava](https://github.com/scribejava/scribejava/) to the SolarNode platform.
+
+## solarnode-base-slf4j
+
+Adds [Simple Logging Facade for Java](https://www.slf4j.org/) to the SolarNode platform.
+
 ## solarnode-base-spring
 
 Adds [Spring Framework](https://spring.io/projects/spring-framework) to the SolarNode platform.
@@ -483,6 +620,13 @@ Adds [Spring Framework](https://spring.io/projects/spring-framework) to the Sola
 
 Adds [Spring Security](https://spring.io/projects/spring-security) to the SolarNode platform.
 
+## solarnode-base-tiles
+
+Adds [Apache Tiles](https://tiles.apache.org/) to the SolarNode platform.
+
+## solarnode-base-xalan
+
+Adds [Apache Xalan](https://xalan.apache.org/xalan-j/) XSLT support to the SolarNode platform.
 
 
 # System Packages
