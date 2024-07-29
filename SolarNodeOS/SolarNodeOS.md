@@ -33,6 +33,7 @@ The following package groups are available in SolarNodeOS:
 | [Application I/O Packages](#application-io-packages) | SolarNode application input/output support packages. |
 | [Platform Packages](#platform-packages) | SolarNode runtime platform packages. These are typically pulled in automatically by application packages. |
 | [System Packages](#system-packages) | Supporting system packages. |
+| [Developer Packages](#developer-packages) | Development/testing packages. |
 
 # Application Packages
 
@@ -48,6 +49,7 @@ general these packages install SolarNode plugins into the `/var/lib/solarnode/ap
 |:--------|:------------|-|
 | [solarnode-app-bacnet](#solarnode-app-bacnet) |  BACnet data source and control | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-bacnet/debian) |
 | [solarnode-app-camera-ffmpeg](#solarnode-app-camera-ffmpeg) |  Capture camera images using ffmpeg | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-camera-ffmpeg/debian) |
+| [solarnode-app-control-core]() | Core SolarNode control support. |  |
 | [solarnode-app-core](#solarnode-app-core) |  Core SolarNode application | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-core/debian) |
 | [solarnode-app-datumfilters](#solarnode-app-datumfilters) |  Various datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters/debian) |
 | [solarnode-app-db-derby](#solarnode-app-db-derby) | Local database persistence using the Derby Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-derby/debian) |
@@ -71,6 +73,7 @@ general these packages install SolarNode plugins into the `/var/lib/solarnode/ap
 | [solarnode-app-storage-s3](#solarnode-app-storage-s3) | App storage to S3 | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-storage-s3/debian) |
 | [solarnode-app-storage-upload](#solarnode-app-storage-upload) | App storage resource upload | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-storage-upload/debian) |
 | [solarnode-app-sunspec](#solarnode-app-sunspec) | SunSpec data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-sunspec/debian) |
+| [solarnode-app-tou](#solarnode-app-tou) | Time-of-use tariff data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-tou/debian) |
 | [solarnode-app-weatherflow-tempest](#solarnode-app-weatherflow-tempest) | WeatherFlow Tempest data source | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-weatherflow-tempest/debian) |
 
 ## solarnode-app-bacnet
@@ -87,7 +90,16 @@ Provides a camera image control plugin using the ffmpeg library.
 
 | Plugin Name         | Plugin ID              |
 |:--------------------|:-----------------------|
-| [Camera Control via FFmpeg](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.camera.ffmpeg#instruction-support) | `net.solarnetwork.node.control.camera.ffmpeg` |
+| [Camera Control via FFmpeg](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.camera.ffmpeg) | `net.solarnetwork.node.control.camera.ffmpeg` |
+
+## solarnode-app-control-core
+
+Provide some core control-related support plugins.
+
+| Plugin Name                 | Plugin ID              |
+|:----------------------------|:-----------------------|
+| [Control Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.control)        | `net.solarnetwork.node.datum.control`  |
+| [Operational Mode Controller](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.opmode) | `net.solarnetwork.node.control.opmode` |
 
 ## solarnode-app-core
 
@@ -133,7 +145,7 @@ storage.
 
 Provides a data source plugin for Deson SDM power meters.
 
-| Name                            | ID                      |
+| Plugin Name                     | Plugin ID               |
 |:--------------------------------|:------------------------|
 | [Deson Electric Hardware Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.deson) | `net.solarnetwork.node.hw.deson`        |
 | [Deson Electric SDM Power Meter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.deson.sdm)  | `net.solarnetwork.node.datum.deson.sdm` |
@@ -168,7 +180,7 @@ Provides a data source plugin for wired and wireless M-Bus devices.
 
 Provides database persistence for metrics.
 
-| Name               | ID                       |
+| Plugin Name        | Plugin ID                |
 |:-------------------|:-------------------------|
 | [Metrics DAO (JDBC)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.metrics.dao.jdbc) | `net.solarnetwork.node.metrics.dao.jdbc` |
 
@@ -176,7 +188,7 @@ Provides database persistence for metrics.
 
 Provides a datum filter for collecting metrics from datum data source plugins.
 
-| Name              | ID                        |
+| Plugin Name       | Plugin ID                 |
 |:------------------|:--------------------------|
 | [Metrics Harvester](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.metrics.harvester) | `net.solarnetwork.node.metrics.harvester` |
 
@@ -201,7 +213,7 @@ Provides a data source for OS statistics (like uptime, CPU use, RAM use, network
 
 Provides a data source for New Zealand electricity grid market prices.
 
-| Name                           | ID                          |
+| Plugin Name                    | Plugin ID                   |
 |:-------------------------------|:----------------------------|
 | [New Zealand Grid Market Prices](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.price.nz.wits) | `net.solarnetwork.node.datum.price.nz.wits` |
 
@@ -245,7 +257,7 @@ for real-time SolarNode data observation.
 
 Provides support for collecting atmospheric data from the [Solcast](https://solcast.com/) API.
 
-| Name                 | ID                    |
+| Plugin Name          | Plugin ID             |
 |:---------------------|:----------------------|
 | [Solcast Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.solcast) | `net.solarnetwork.node.datum.solcast` |
 
@@ -258,7 +270,7 @@ SolarNode.
 
 Provides support for SolarNode to store resources in S3, such as images captured from a camera.
 
-| Name               | ID            |
+| Plugin Name        | Plugin ID     |
 |:-------------------|:--------------|
 | [S3 Storage Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.io.s3) | `net.solarnetwork.node.io.s3` |
 
@@ -267,7 +279,7 @@ Provides support for SolarNode to store resources in S3, such as images captured
 Provides support for uploading files to a SolarNode Resource Storage Service, such as provided by
 the [S3 Storage Service](#solarnode-app-storage-s3) package.
 
-| Name                   | ID                      |
+| Plugin Name            | Plugin ID               |
 |:-----------------------|:------------------------|
 | [Storage Service Upload](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.upload.resource) | `net.solarnetwork.node.upload.resource` |
 
@@ -282,6 +294,14 @@ SunSpec-compliant inverters, meters, and more.
 | [SunSpec Inverter Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.inverter)      | `net.solarnetwork.node.datum.sunspec.inverter`      |
 | [SunSpec Power Meter Data Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.sunspec.meter)   | `net.solarnetwork.node.datum.sunspec.meter`         |
 | [SunSpec Support](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.hw.sunspec)                   | `net.solarnetwork.node.hw.sunspec`                  |
+
+## solarnode-app-tou
+
+Provides a time-of-use tariff data source.
+
+| Plugin Name                     | Plugin ID                 |
+|:--------------------------------|:--------------------------|
+| [Time of Use Datum Source](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.tou)        | `net.solarnetwork.node.datum.tou` |
 
 ## solarnode-app-weatherflow-tempest
 
@@ -835,6 +855,25 @@ including a `libyasdi` package that provides the shared YASDI communication libr
 ## yasdi4j
 
 Provides the [yasdi4j](https://github.com/SolarNetwork/yasdi4j) library.
+
+
+# Developer Packages
+
+The following packages provide developer and testing support to the SolarNode application:
+
+| Package | Description | |
+|:--------|:------------|-|
+| [solarnode-app-dev-mock](#solarnode-app-dev-mock) | Simulated components such as datum sources and controls. | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/solarnode-app-dev-mock/debian) |
+
+## solarnode-app-dev-mock
+
+Provides various "mock" components, to simulate integrations with devices.
+
+| Name              | ID                             |
+|:------------------|:-------------------------------|
+| [Mock Control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.mock)      | `net.solarnetwork.node.control.mock`           |
+| [Mock Energy Meter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.energymeter.mock) | `net.solarnetwork.node.datum.energymeter.mock` |
+
 
 [debian]: https://www.debian.org/
 [hw.rfid]: https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid/def/rfid-reader
