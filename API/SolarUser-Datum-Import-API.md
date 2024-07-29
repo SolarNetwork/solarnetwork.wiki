@@ -181,7 +181,7 @@ will **either** become:
     can be [previewed](#import-task-preview) and then must be [confirmed](#import-task-confirm)
     to execute or be [cancelled](#import-task-delete).
  2. **queued** and execute at some point in the future.
- 
+
 Either way, use the [list](#import-task-list) or [view](#import-task-view) endpoints to check on
 the status of submitted tasks.
 
@@ -248,14 +248,14 @@ specifies the import task configuration.
 | `inputConfiguration` | object  | [Input format configuration](#input-format-configuration) object that defines the format to decode the data as. |
 
 The `stage` property allows you to upload the data set without actually trying to import the data.
-You can call the [preview](#import-task-preview) endpoint to see if the data will be parsed 
+You can call the [preview](#import-task-preview) endpoint to see if the data will be parsed
 correctly, and then [confirm](#import-task-confirm) or [cancel](#import-task-delete) the task
 execution.
 
 The `batchSize` controls how many datum are imported per transaction. If any error occurs during the
 import process, the datum imported within the current transaction will be discarded. Or put another
-way, all datum up to the start of the current transaction will have been committed. The 
-[result status](#import-task-view) for the import task will provide details on how many datum 
+way, all datum up to the start of the current transaction will have been committed. The
+[result status](#import-task-view) for the import task will provide details on how many datum
 were successfully imported, so you could then create a new import task with the problem corrected
 and the successfully imported datum omitted.
 
@@ -269,7 +269,7 @@ jobs so that all jobs importing datum for the same node and source ID stream sha
 `groupKey` value. Then those jobs will be imported sequentially, from oldest to newest, without
 conflicting with each other.
 
-If no `groupKey` is provided with a given import job, SolarNetwork will assign a unique value 
+If no `groupKey` is provided with a given import job, SolarNetwork will assign a unique value
 itself.
 
 ## Input format configuration
@@ -285,7 +285,7 @@ endpoint.
 | `serviceIdentifier` | string | The `id` of any supported [input format](#list-input-formats). |
 | `serviceProperties` | object | An optional object of setting keys and associated values to apply on the selected input format. |
 
-The supported `serviceProperties` are specific to each input format. Consult the 
+The supported `serviceProperties` are specific to each input format. Consult the
 [List input formats](#list-input-formats) documentation for more information.
 
 An example input configuration object that imports datum in CSV form with no header row and local
@@ -474,7 +474,7 @@ message. For example:
 }
 ```
 
-If the imported data is parsed successfully, a `200` HTTP status will be returned along with a 
+If the imported data is parsed successfully, a `200` HTTP status will be returned along with a
 limited set of the parsed datum. For example:
 
 ```json
@@ -498,7 +498,7 @@ limited set of the parsed datum. For example:
           "wattHours": 0
         }
       },
-      ...	
+      ...
     ]
   }
 }
@@ -508,7 +508,7 @@ limited set of the parsed datum. For example:
 
 Confirm a staged import task into the `Queued` state so it may execute at some point in the future.
 
-| GET      | `/solaruser/api/v1/sec/user/import/jobs/{jobId}/confirm` |
+| POST     | `/solaruser/api/v1/sec/user/import/jobs/{jobId}/confirm` |
 | :--      | :--- |
 | `jobId` | The import task job ID, returned via the [submit import task](#import-task-submit) API. |
 
