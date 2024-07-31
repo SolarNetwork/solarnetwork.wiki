@@ -871,6 +871,7 @@ Provides various "mock" components, to simulate integrations with devices.
 
 | Name              | ID                             |
 |:------------------|:-------------------------------|
+| [Mock Battery](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.battery.mock)      | `net.solarnetwork.node.datum.battery.mock`           |
 | [Mock Control](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.control.mock)      | `net.solarnetwork.node.control.mock`           |
 | [Mock Energy Meter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.energymeter.mock) | `net.solarnetwork.node.datum.energymeter.mock` |
 
