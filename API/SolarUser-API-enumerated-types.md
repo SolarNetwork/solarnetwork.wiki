@@ -27,6 +27,7 @@ instruction. Here are some well known topics supported by standard SolarNode plu
 | [`DatumExpression`](#datumexpression) | Execute a datum expression |
 | [`DisableOperationalModes`](#disableoperationalmodes) | Disable an Operational Mode |
 | [`EnableOperationalModes`](#enableoperationalmodes) | Enable an Operational Mode |
+| [`ExecuteInstructions`](#executeinstructions) | Execute a set of instructions |
 | [`LoggingSetLevel`](#loggingsetlevel) | Set a logger level |
 | [`RenewCertificate`](#renewcertificate) | Renew a node's certificate |
 | [`SetControlParameter`](#setcontrolparameter) | Set a control value |
@@ -156,6 +157,41 @@ midnight UTC, you would include these parameters:
 | `parameters[0].value` | `inverters-off` |
 | `parameters[1].name` | `Expiration` |
 | `parameters[1].value` | `1564617600000` |
+
+## `ExecuteInstructions`
+
+This instruction allows multiple arbitrary instructions to be executed as a group.
+
+This instruction takes the following parameters:
+
+| Parameter | Description |
+| :-- | :-- |
+| `failFast` | When `true` then instruction processing should stop immediately after any nested instruction fails to complete successfully. When `false` (the default) then all instructions should be executed, regardless of any individual failures. If the `successMode` is `Some` this parameter is ignored. |
+| `successMode` | Either `Every` (the default) or `Some`. When `Every` then all nested instructions must complete successfully for the `ExecuteInstructions` to end in the `Completed` state, otherwise it will end in the `Declined` state. When `Some` then at least one instruction must complete successfully for the `ExecuteInstructions` to end in the `Completed` state. An instruction is considered _successful_ if it is handled and returns a status in either `Completed` or `Executing` state. |
+| `instructions` | A JSON array of nested instruction objects. See the [`/instr/add/{topic}`](SolarUser-API.md#queue-instruction) API for details on the format of each instruction object. Note that the `nodeId` property is **not** needed on these instructions, as it is assumed to be the ID of the node executing the `ExecuteInstructions` instruction. |
+
+### ExecuteInstructions examples
+
+Here is an example using the JSON syntax to execute two `SetControlParameter` instructions with a `POST`
+to `/solaruser/api/v1/sec/instr/add/ExecuteInstructions`:
+
+```json
+{
+    "nodeId": 123,
+    "params": {
+		"instructions": "[{\"topic\":\"SetControlParameter\",\"params\":{\"/battery/rate\":\"-1500\"}},{\"topic\":\"SetControlParameter\",\"params\":{\"/grid/target\":\"-1250\"}}]"
+	}
+}
+```
+
+The two instructions in the `instructions` property look like then, when decoded into a JSON array:
+
+```json
+[
+    {"topic":"SetControlParameter","params":{"/battery/rate":"-1500"}},
+    {"topic":"SetControlParameter","params":{"/grid/target":"-1250"}}
+]
+```
 
 ## `LoggingSetLevel`
 
