@@ -50,6 +50,7 @@ Normalized set of weather conditions.
   * `DayOfWeek`
   * `SeasonalDayOfWeek`
   * `Week`
+  * `WeekOfYear`
   * `Month`
   * `Year`
   * `RunningTotal`
