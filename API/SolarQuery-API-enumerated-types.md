@@ -46,39 +46,82 @@ Normalized set of weather conditions.
   * `Hour`
   * `HourOfDay`
   * `SeasonalHourOfDay`
+  * `HourOfYear`
   * `Day`
   * `DayOfWeek`
   * `SeasonalDayOfWeek`
+  * `DayOfYear`
   * `Week`
   * `WeekOfYear`
   * `Month`
   * `Year`
   * `RunningTotal`
 
+## Time zone handling in X of Y aggregation types
+
+The various _X of Y_ style aggregation types like `HourOfDay` or `DayOfWeek` all return dates whose
+components are in the UTC time zone, but represent the local time zone of the datum stream. For
+example here is a datum returned from an `HourOfYear` query:
+
+```json
+{
+	"created": "1996-01-11 17:00:00Z",
+	"nodeId": 179,
+	"sourceId": "/meter/1",
+	"localDate": "1996-01-11",
+	"localTime": "17:00",
+	"watts": 6476.71428,
+	"current": -2.27423,
+	"voltage": 230.20171,
+	"frequency": 49.9926,
+	"powerFactor": 0.9999,
+	"apparentPower": 6245.6428,
+	"reactivePower": 2.2857,
+	"wattHours": 1931,
+}
+```
+
+The `created` date is encoded as 1996-01-11 @ 17:00 in UTC which means the datum represents the
+aggregate value for 11 Jan @ 17:00 **in the stream local time zone** across all years in the query
+range.
+
 ## Hour of day
 
 For the `HourOfDay` type, the timestamps in returned objects will not have any meaning other than
-providing the associated _hour of the day_ the result represents (using a Gregorian calendar). For
-the `SeasonalHourOfDay` type, the timestamps in returned objects will be further qualified with a
-_month_ representing the start of a season, with seasons defined as:
+providing the associated _hour of the day_ the result represents (using a Gregorian calendar) in the
+UTC time zone. For the `SeasonalHourOfDay` type, the timestamps in returned objects will be further
+qualified with a _month_ representing the start of a season, with seasons defined as:
 
  1. **Dec**, Jan, Feb: northern hemisphere winter, southern summer
  2. **Mar**, Apr, May: northern hemisphere spring, southern autumn
  3. **Jun**, Jul, Aug: northern hemisphere summer, southern winter
  4. **Sep**, Oct, Nov: northern hemisphere autumn, southern spring
 
+## Hour of year
+
+For the `HourOfYear` type, the dates in returned objects will not have any meaning other than
+providing the associated _month of the year, day of the month, and hour of the day_ the result
+represents (using a Gregorian calendar) in the UTC time zone.
+
 ## Day of week
 
 For the `DayOfWeek` type, the dates in returned objects will not have any meaning other than
-providing the associated _day of the week_ the result represents (using a Gregorian calendar). For
-the `SeasonalDayOfWeek` type, the dates in returned objects will be further qualified with a _month_
-representing the start of a season, with seasons as defined previously.
+providing the associated _day of the week_ the result represents (using a Gregorian calendar) in the
+UTC time zone. For the `SeasonalDayOfWeek` type, the dates in returned objects will be further
+qualified with a _month_ representing the start of a season, with seasons as [defined for
+`HourOfDay`](#hour-of-day).
+
+## Day of year
+
+For the `DayOfYear` type, the dates in returned objects will not have any meaning other than
+providing the associated _month of the year and day of the month_ the result represents (using a
+Gregorian calendar) in the UTC time zone.
 
 ## Week of year
 
 For the `WeekOfYear` type, the dates in returned objects will not have any meaning other than
-providing the associated _week of the year_ the result represents (using a Gregorian calendar),
-using **Monday** as the start of a week.
+providing the associated _week of the year_ the result represents (using a Gregorian calendar) in
+the UTC time zone, using **Monday** as the start of a week.
 
 ## Running total
 
