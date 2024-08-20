@@ -18,7 +18,9 @@ tokens.
 | `POST`   | [`/datum/meta/{nodeId}/{sourceId}`](#datum-metadata-add) | Add metadata to a node datum source. |
 | `PUT`    | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Store metadata for a node datum source. |
 | `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Delete metadata for a node datum source. |
-| `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node and source ID associations with datum stream metadata. |
+| `GET`    | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-view) | View datum stream metadata. |
+| `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update-ids) | Update the node or source ID associated with a datum stream. |
+| `POST `  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node, source, or property names associated with a datum stream. |
 | `GET`    | [`/instr`](#list-instructions) | List instructions matching a search filter. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
@@ -551,26 +553,69 @@ This endpoint allows deleting entire node datum metadata documents.
 | `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
-# Datum stream metadata update
+# Datum stream metadata view
+
+Use this method to view a specific [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata).
+
+| GET | `/solaruser/api/v1/sec/datum/stream/meta/node/{streamId}` |
+| :-- | :-- |
+| `streamId` | The ID of the stream to view. Can be provided as a path parameter or a request parameter. |
+
+## Datum stream metadata view response
+
+The response is a datum stream metadata object, with the following properties:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `streamId` | string   | The stream ID. |
+| `zone`     | string   | The stream's time zone ID. |
+| `kind`     | string   | The type of datum stream, `n` for node or `l` for location. |
+| `objectId` | number   | The node ID. |
+| `sourceId` | string   | The source ID. |
+| `i`        | string[] | The instantaneous property names. |
+| `a`        | string[] | The accumulating property names. |
+| `s`        | string[] | The status property names. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "streamId": "5add151c-9bc5-4b18-951f-24d49a2e90bd",
+    "zone": "Pacific/Auckland",
+    "kind": "n",
+    "objectId": 123,
+    "sourceId": "/foo/bar",
+    "i": ["current","voltage","watts"],
+    "a": ["wattHours"],
+    "s": ["status"]
+  }
+}
+```
+
+
+# Datum stream metadata update IDs
 
 Use this method to change the node ID or source ID in a given [datum stream
-metadata](SolarNet-API-global-objects#datum-stream-metadata). You can update just one of the IDs
-(node or source) by omitting the other, in which case the omitted ID will remain unchanged.
+metadata](SolarNet-API-global-objects#datum-stream-metadata). You can update both IDs (node and
+source) at once, or just one of the IDs by omitting the other, in which case the omitted ID will
+remain unchanged.
 
 | PATCH | `/solaruser/api/v1/sec/datum/stream/meta/node/{streamId}` |
 | :-- | :-- |
 | `streamId` | The ID of the stream to update. Can be provided as a path parameter or a request parameter. |
-| `nodeId` | The new node ID to associate with the stream. Omit to leave the node ID unchanged. |
+| `nodeId`   | The new node ID to associate with the stream. Omit to leave the node ID unchanged. |
 | `sourceId` | The new source ID to associate with the stream. Omit to leave the source ID unchanged. |
 
-## Datum stream metadata update response
+## Datum stream metadata update IDs response
 
 The response is a datum stream metadata ID object, with the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `streamId` | string | The stream ID. |
-| `kind` | string | The name assigned to the node. |
+| `kind`     | string | The type of stream, `n` for node or `l` for location. |
 | `objectId` | number | The updated (or unchanged) node ID. |
 | `sourceId` | string | The updated (or unchanged) source ID. |
 
@@ -587,6 +632,38 @@ An example response looks like this:
   }
 }
 ```
+
+
+# Datum stream metadata update
+
+Use this method to change the node or source ID, or the instantaneous, accumulating, or status
+property names in a given [datum stream
+metadata](SolarNet-API-global-objects#datum-stream-metadata). You can update all values at once, or
+omit any value to keep it unchanged from its current value.
+
+> :warning: **Note** that the given `i`, `a`, and `s` lists must have at least as many elements as
+> exists in the datum stream metadata. Put another way, you can rename, or add new, property names,
+> but you can not _remove_ property names. You can omit any of these parameter to leave the
+> associated property names unchanged.
+
+This method returns the updated datum stream metadata, or an empty result if the metadata could not
+be updated, for example if a given `i`, `a`, or `s` list has too few elements.
+
+| POST | `/solaruser/api/v1/sec/datum/stream/meta/node/{streamId}` |
+| :-- | :-- |
+| `streamId` | The ID of the stream to update. Can be provided as a path parameter or a request parameter. |
+| `nodeId`   | The new node ID to associate with the stream. Omit to leave the node ID unchanged. |
+| `sourceId` | The new source ID to associate with the stream. Omit to leave the source ID unchanged. |
+| `i`        | A comma-delimited list of instantaneous property names. |
+| `a`        | A comma-delimited list of accumulating property names. |
+| `s`        | A comma-delimited list of status property names. |
+
+
+## Datum stream metadata update response
+
+The response is a datum stream metadata object. See the [view response](#datum-stream-metadata-view-response)
+section for more details.
+
 
 # Location datum metadata
 
