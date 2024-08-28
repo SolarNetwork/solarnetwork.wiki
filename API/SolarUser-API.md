@@ -40,9 +40,9 @@ tokens.
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
 | `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a specific node. |
-| `POST`   | [`/nodes/meta`](#node-metadata-add) | Add metadata to a node. |
-| `PUT`    | [`/nodes/meta`](#node-metadata-store) | Store metadata on a node. |
-| `DELETE` | [`/nodes/meta`](#node-metadata-delete) | Remove metadata from a node. |
+| `POST`   | [`/nodes/meta/{nodeId}`](#node-metadata-add) | Add metadata to a node. |
+| `PUT`    | [`/nodes/meta/{nodeId}`](#node-metadata-store) | Store metadata on a node. |
+| `DELETE` | [`/nodes/meta/{nodeId}`](#node-metadata-delete) | Remove metadata from a node. |
 | `GET`    | [`/user/auth-tokens`](#security-token-list) | List security tokens. |
 | `DELETE` | [`/user/auth-tokens`](#security-token-delete) | Delete a security token. |
 | `POST`   | [`/user/auth-tokens/generate/{type}`](#security-token-add) | Create a new security token. |
