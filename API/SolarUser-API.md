@@ -1315,27 +1315,25 @@ An example response looks like this:
 
 ## Node metadata add
 
-This endpoint allows updating the active user's metadata by adding new values (or replacing existing
-values). The request body should be a metadata document with values you want to merge into any
+This endpoint allows updating a node's metadata by adding new values. The request body should be metadata with values you want to merge into any
 existing values. If no metadata exists, it will be created.
 
-| POST | `/solaruser/api/v1/sec/nodes/meta` |
+| POST | `/solaruser/api/v1/sec/nodes/meta/{nodeId}` |
 | :-- | :--- |
 
 ## Node metadata store
 
-This endpoint allows storing a complete user metadata document for the active user, replacing any
-existing metadata for the given node and source ID. The request body should be the complete metadata
-document to store.
+This endpoint allows replacing complete the metadata for the given node, replacing any
+existing metadata. The request body should contain the metadata which will be stored.
 
-| PUT | `/solaruser/api/v1/sec/nodes/meta` |
+| PUT | `/solaruser/api/v1/sec/nodes/meta/{nodeId}` |
 | :-- | :--- |
 
 ## Node metadata delete
 
-This endpoint allows deleting the entire user metadata document for the active user.
+This endpoint allows deleting all of the metadata for the given node.
 
-| DELETE | `/solaruser/api/v1/sec/nodes/meta` |
+| DELETE | `/solaruser/api/v1/sec/nodes/meta/{nodeId}` |
 | :-- | :--- |
 
 
