@@ -26,9 +26,14 @@ extensions. Please note that newer versions of Postgres may work, but have not b
 
 ### Postgres Docker image
 
-The [solarnetwork-postgres-docker](https://github.com/SolarNetwork/solarnetwork-postgres-docker)
-project provides a fully configured Postgres database in a Docker image. The steps to use this
-image are:
+You can use the [SolarNetwork Postgres](https://hub.docker.com/repository/docker/snmatt/sndev/tags?page_size=&ordering=&name=solarnetwork-postgres) Docker image as a fully configured Postgres development database for `amd64` and `arm64` platforms:
+
+```sh
+docker pull snmatt/sndev:solarnetwork-postgres-12
+```
+
+For other platforms you can build the Docket image yourself with the [solarnetwork-postgres-docker](https://github.com/SolarNetwork/solarnetwork-postgres-docker)
+project.  The steps to build the image are:
 
 ```sh
 # clone repo
