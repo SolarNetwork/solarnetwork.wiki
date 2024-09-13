@@ -499,6 +499,9 @@ limited set of the parsed datum. For example:
 }
 ```
 
+> :warning: The `totalResults` in the preview response is an **estimate only** and will not necessarily match the actual number of datum that are included in the import data.
+
+
 # Import task confirm
 
 Confirm a staged import task into the `Queued` state so it may execute at some point in the future.
