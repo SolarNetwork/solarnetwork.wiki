@@ -9,15 +9,19 @@ by any of your nodes.
 # Publishing: SolarNode datum
 
 SolarNode devices can post data to SolarFlux via the [SolarFlux Upload Service][solarflux-upload]
-plugin.
+plugin. Nodes use their ID as the MQTT client ID and also provide their client certificate on
+`mqtts` connections.
 
-Messages are published with the MQTT `retained` flag set, which means the most recently published
+Messages can be published with the MQTT `retained` flag set, which means the most recently published
 datum is saved by SolarFlux. When an application subscribes to a topic it will immediately receive
-any retained message for that topic. In this way, SolarFlux will provide a "most recent" snapshot of
+any retained message for that topic. In this way, SolarFlux can provide a "most recent" snapshot of
 all datum across all nodes and sources.
 
-That plugin posts every datum captured by other plugins up to SolarFlux, using MQTT topics named
-with the node ID and datum source ID, according to this pattern:
+## Datum topic structure
+
+The [SolarFlux Upload Service][solarflux-upload] plugin posts every datum captured by other plugins
+up to SolarFlux, using MQTT topics named with the node ID and datum source ID, according to this
+pattern:
 
 ```
 node/N/datum/A/S
