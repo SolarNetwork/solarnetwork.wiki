@@ -200,17 +200,17 @@ POST /solaruser/api/v1/sec/user/import/jobs HTTP/1.1
 Authorization: SNWS2 <<SNWS2 AUTH HERE>>
 Date: Tue, 16 Mar 2021 21:11:00 GMT
 Content-MD5: s749I4GCeoV6YcTgvgxmMA==
-Content-Type: multipart/form-data; charset=utf-8; boundary=__X_PAW_BOUNDARY__
+Content-Type: multipart/form-data; charset=utf-8; boundary=6nhCnmkiuPlQKbskL1_kPKQsso2CMH0a
 Host: data.solarnetwork.net:443
 Connection: close
 Content-Length: 929
 
---__X_PAW_BOUNDARY__
+--6nhCnmkiuPlQKbskL1_kPKQsso2CMH0a
 Content-Disposition: form-data; name="config"
 Content-Type: application/json
 
 {"name":"Test Import","stage":true,"inputConfiguration":{"name":"Test Input","timeZoneId":"America/New_York","serviceIdentifier":"net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService","serviceProperties":{"headerRowCount":"0","dateColumnsValue":"1","dateFormat":"MM/dd/yyyy HH:mm:ss","nodeIdColumn":"2","sourceIdColumn":"3"}}}
---__X_PAW_BOUNDARY__
+--6nhCnmkiuPlQKbskL1_kPKQsso2CMH0a
 Content-Disposition: form-data; name="data"; filename="test-data-load-123-XSM.csv"
 Content-Type: text/csv
 
@@ -219,7 +219,7 @@ Content-Type: text/csv
 01/01/2013 07:35:00,123,/S01/TEST,"{""irradiance"":12.336}"
 01/01/2013 07:40:00,123,/S01/TEST,"{""irradiance"":15.660}"
 01/01/2013 07:45:00,123,/S01/TEST,"{""irradiance"":18.996}"
---__X_PAW_BOUNDARY__--
+--6nhCnmkiuPlQKbskL1_kPKQsso2CMH0a--
 
 
 ```
@@ -233,6 +233,37 @@ following compression formats are supported:
  * gzip
  * lz4
  * xz
+
+ When utilized, the `Content-Type` part header value can be specified as `application/octet-stream`. The compression format will be detected automatically.
+
+ ## Import data encoding
+
+ The `data` content can be included as-is (raw bytes). A `Content-Type` part can be specified as `application/octet-stream` if binary content is provided (for example compressed data). You can also provide Base64-encoded binary content if you include a `Content-Transfer-Encoding: base64` part header. For example:
+
+ ```
+POST /solaruser/api/v1/sec/user/import/jobs HTTP/1.1
+Authorization: SNWS2 <<SNWS2 AUTH HERE>>
+Date: Tue, 16 Mar 2021 21:11:00 GMT
+Content-Type: multipart/form-data; charset=utf-8; boundary=PEAtNV-9A9wuDto9aWROrpCG4gUAbf
+Host: data.solarnetwork.net:443
+Connection: close
+Content-Length: 929
+
+--PEAtNV-9A9wuDto9aWROrpCG4gUAbf
+Content-Disposition: form-data; name="config"
+Content-Type: application/json
+
+{"name":"Test Import","stage":true,"inputConfiguration":{"name":"Test Input","timeZoneId":"America/New_York","serviceIdentifier":"net.solarnetwork.central.datum.imp.standard.BasicCsvDatumImportInputFormatService","serviceProperties":{"headerRowCount":"0","dateColumnsValue":"1","dateFormat":"MM/dd/yyyy HH:mm:ss","nodeIdColumn":"2","sourceIdColumn":"3"}}}
+--PEAtNV-9A9wuDto9aWROrpCG4gUAbf
+Content-Disposition: form-data; name="data"; filename="test-data-load.csv.xz"
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+
+SGVsbG8sIHdvcmxkLg==
+--PEAtNV-9A9wuDto9aWROrpCG4gUAbf--
+
+
+ ```
 
 ## Import task configuration
 
