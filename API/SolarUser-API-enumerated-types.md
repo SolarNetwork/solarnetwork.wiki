@@ -1,5 +1,14 @@
 This page lists the enumerated types used throughout the SolarUser API.
 
+| Object | Description |
+|:-------|:------------|
+| [Node instruction state](#node-instruction-state-type) | Enumeration of the processing states an instruction can be in |
+| [Node instruction topics](#node-instruction-topics) | Standard instruction topic names |
+| [Datum auxiliary type](#datum-auxiliary-type) | Enumeration of auxiliary record types |
+| [Datum export task state](#datum-export-task-state-type) | Enumeration of processing states a datum export task can be in |
+| [Datum import task state](#datum-import-task-state-type) | Enumeration of processing states a datum import task can be in |
+
+
 # Node instruction state type
 
 These define the various processing states an instruction can be in. Instructions are processed
