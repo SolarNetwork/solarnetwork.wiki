@@ -55,13 +55,33 @@ API](SolarUser-Cloud-Integrations-API):
 The **Cloud Integration** entity represents a cloud service to integrate with, and the details like credentials necessary to access the service. The `serviceIdentifier` property is configured with
 the identifier of a supported service. The supported services can be listed with the [Integration Services list](SolarUser-Cloud-Integrations-API#integration-services-list) endpoint.
 
+See the [Cloud Integration API](SolarUser-Cloud-Integrations-API#cloud-integration-entity-endpoints) for more information.
+
 ## Cloud Datum Stream Mapping entity
 
-TODO
+The **Cloud Datum Stream Mapping** entity represents
+a group of **Cloud Datum Stream Mapping Property** entities that
+represents the mapping of a set of cloud data values to a complete SolarNetwork datum stream.
 
-### Cloud Datum Stream Mapping Property entity
+See the [Cloud Datum Stream Mapping API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-entity-endpoints) for more information.
 
-TODO
+## Cloud Datum Stream Mapping Property entity
+
+The **Cloud Datum Stream Mapping Property** entity represents
+a mapping of a single cloud data value to a SolarNetwork datum stream property, or an expression that derives a value from other cloud data values.
+
+See the [Cloud Datum Stream Mapping Property API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property-entity-endpoints) for more information.
+
+
+## Cloud Datum Stream Data Values
+
+To discover the possible `valueReference` values that can be configured on [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property-entity) entities, SolarNetwork provides a [Data Values API](SolarUser-Cloud-Integrations-API#datum-stream-data-values) that models a tree-like hierarchy of cloud serice components you can query. Conceptually the tree can be visualized like this:
+
+<img alt="Cloud integrations data values hierarchy model diagram" src="images/cloud-integrations-data-values-hierarchy@2x.png" width="446">
+
+The lowest **leaf nodes** within the tree provide a `reference` value that can be used as `valueReference` values. Below is an example diagram that shows how a cloud service's data value model could be represented by this structure. Each box represents a Data Value, with it's **name** and **identifiers** on the left side with its associated **metadata** on the right side:
+
+<img alt="Cloud integrations data values hierarchy example diagram" src="images/cloud-integrations-data-values-hierarchy-example@2x.png" width="1205">
 
 ## Cloud Datum Stream entity
 

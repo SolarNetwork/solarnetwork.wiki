@@ -48,7 +48,7 @@ The [Datum Stream data values](#datum-stream-data-values) endpoint exposes the *
 ## Cloud Datum Stream Mapping entity endpoints
 
 The [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping) entity represents
-a group of [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities that,
+a group of [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities that
 represents the mapping of a set of cloud data values to a complete SolarNetwork datum stream.
 
 | Verb     | Endpoint | Description |
@@ -535,8 +535,8 @@ This will return the next layer in the data hierarchy: a list of values for the 
       "name": "AC Power",
       "reference": "/4116250/2794394/W",
       "identifiers": [
-        "4116250",
-        "2794394",
+        "1122334",
+        "5555566",
         "W"
       ],
       "metadata": {
@@ -548,8 +548,8 @@ This will return the next layer in the data hierarchy: a list of values for the 
           "name": "AC Power avg",
           "reference": "/4116250/2794394/W/W_avg",
           "identifiers": [
-            "4116250",
-            "2794394",
+            "1122334",
+            "5555566",
             "W",
             "W_avg"
           ],
@@ -561,8 +561,8 @@ This will return the next layer in the data hierarchy: a list of values for the 
           "name": "AC Power max",
           "reference": "/4116250/2794394/W/W_max",
           "identifiers": [
-            "4116250",
-            "2794394",
+            "1122334",
+            "5555566",
             "W",
             "W_max"
           ],
