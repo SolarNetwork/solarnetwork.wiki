@@ -214,6 +214,21 @@ The Locus Energy datum stream service identifier is `s10k.c2c.ds.locus`. The fol
 | Property | Description |
 |:---------|:------------|
 | `granularity`   | The resolution of the data to request. One of `1min`, `5min`, `15min`, `hourly`, `daily`, `monthly`, `yearly` |
+| `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
+
+The following placeholders are supported on the `placeholders` service property:
+
+| Placeholder | Description |
+|:------------|:------------|
+| `siteId`      | A single Locus Energy site ID value to associate with the datum stream |
+| `componentId` | A single Locus Energy component ID value to associate with the datum stream |
+
+The following [Data Filters](#datum-stream-data-filters-list) are supported:
+
+| Filter Key | Description |
+|:-----------|:------------|
+| `siteId`      | A Locus Energy site ID value |
+| `componentId` | A Locus Energy component ID value |
 
 #### Locus Energy Datum Stream data value metadata
 
@@ -251,7 +266,21 @@ The SolrenView datum stream service identifier is `s10k.c2c.ds.solrenview`. The 
 | Property | Description |
 |:---------|:------------|
 | `granularity`   | The resolution of the data to request. One of `1min`, `5min`, `10min` ,`15min`, `20min`, `30min`, `hourly`, `daily`, `monthly`, `yearly` |
+| `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
 
+The following placeholders are supported on the `placeholders` service property:
+
+| Placeholder | Description |
+|:------------|:------------|
+| `siteId`    | A single SolrenView site ID to associate with the datum stream |
+
+The following [Data Filters](#datum-stream-data-filters-list) are supported:
+
+| Filter Key | Description |
+|:-----------|:------------|
+| `siteId`   | A SolrenView site ID value (required) |
+
+> :warning: **Note** the SolrenView service does not offer a top-level Data Value hierarchy discovery option to find a list of available `siteId` values. You must know the ID of the site you want to use, and provide that as query parameter.
 
 ## Datum Stream Services list
 
