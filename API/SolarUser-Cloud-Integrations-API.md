@@ -1,0 +1,591 @@
+The SolarUser Cloud Integrations API provides methods to manage integrations with external cloud
+services. All requests must provide a valid user authentication token. See [SolarNet API
+authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
+tokens.
+
+For general information about Cloud Integrations support in SolarNetwork see the [Cloud
+Integrations](Cloud-Integrations) guide.
+
+# API Endpoints
+
+The following endpoint paths are all relative to the base path `/solaruser/api/v1/sec/user/c2c`.
+
+## Service discovery endpoints
+
+The [Services](#services) group of endpoints provide details on the types of cloud integration services SolarNetwork supports.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET`   | [`/services/integrations`](#integration-services-list) | List integration services |
+| `GET`   | [`/services/datum-streams`](#datum-stream-services-list) | List datum stream services |
+| `GET`   | [`/services/datum-streams/data-filters`](#datum-stream-data-filters-list) | List the data filters available for a given datum stream service |
+
+
+## Cloud Integration entity endpoints
+
+The [Cloud Integration](#cloud-integration) entity represents a connection to an external cloud
+service.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `POST`   | [`/integrations`](#integration-create) | Create integration |
+| `GET`    | [`/integrations`](#integration-list) | List integrations |
+| `GET`    | [`/integrations/{integrationId}`](#integration-view) | View integration |
+| `PUT`    | [`/integrations/{integrationId}`](#integration-update) | Update integration |
+| `DELETE` | [`/integrations/{integrationId}`](#integration-delete) | Delete integration |
+| `POST`   | [`/integrations/{integrationId}/enabled/{enabled}`](#integration-update-enabled) | Update integration enabled status |
+
+
+## Datum Stream data values endpoint
+
+The [Datum Stream data values](#datum-stream-data-values) endpoint exposes the **Data Value** hierachy supported by a configured [Cloud Integration](#cloud-integration) entity.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET`   | [`/integrations/{integrationId}/data-values`](#datum-stream-data-values) | List data values |
+
+
+## Cloud Datum Stream Mapping entity endpoints
+
+The [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping) entity represents
+a group of [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities that,
+represents the mapping of a set of cloud data values to a complete SolarNetwork datum stream.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `POST`   | [`/datum-stream-mappings`](#datum-stream-mapping-create) | Create datum stream mapping |
+| `GET`    | [`/datum-stream-mappings`](#datum-stream-mapping-list) | List datum stream mappings |
+| `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#datum-stream-mapping-view) | View datum stream mapping |
+| `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#datum-stream-mapping-update) | Update datum stream mapping |
+| `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}`](#datum-stream-mapping-delete) | Delete datum stream mapping |
+
+
+## Cloud Datum Stream Mapping Property entity endpoints
+
+The [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entity represents
+a mapping of a single cloud data value to a SolarNetwork datum stream property.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `POST`   | [`/datum-stream-mappings/{datumStreamMappingId}/properties`](#datum-stream-mapping-property-create) | Create datum stream mapping properties |
+| `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}/properties`](#datum-stream-mapping-property-list) | List datum stream mapping properties |
+| `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}`](#datum-stream-mapping-property-update) | Update datum stream mapping property |
+| `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}`](#datum-stream-mapping-property-delete) | Delete datum stream mapping property |
+| `POST`   | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}/enabled/{enabled}`](#datum-stream-mapping-property-update-enabled) | Update datum stream mapping property enabled status |
+
+
+## Cloud Datum Stream entity endpoints
+
+TODO
+
+# Services
+
+The following endpoints provide details on the types of cloud integration services SolarNetwork supports.
+
+## Integration Services list
+
+This method will list the Cloud Integration services supported by SolarNetwork, and the configurable service properties that are supported for those services.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/services/integrations` |
+|:----|:----|
+
+### Integration Services list response
+
+The response will be a list of [localized service description](SolarNet-API-global-objects#localized-setting-specifiers) objects:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `id`       | String  | The integration service identifier. |
+| `locale`   | String  | The locale of the response information. |
+| `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects.md#setting-specifier) objects that define the available service properties for the integration service. |
+| `localizedName`      | String  | A localized name for the integration service. |
+| `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "s10k.c2c.i9n.locus",
+      "locale": "en-US",
+      "settingSpecifiers": [
+        {
+          "key": "oauthClientId",
+          "markup": false,
+          "secureTextEntry": false,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        },
+        {
+          "key": "oauthClientSecret",
+          "markup": false,
+          "secureTextEntry": true,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        },
+        {
+          "key": "username",
+          "markup": false,
+          "secureTextEntry": false,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        },
+        {
+          "key": "password",
+          "markup": false,
+          "secureTextEntry": true,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        },
+        {
+          "key": "partnerId",
+          "markup": false,
+          "secureTextEntry": false,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        },
+        {
+          "key": "baseUrl",
+          "markup": false,
+          "secureTextEntry": false,
+          "transient": false,
+          "type": "net.solarnetwork.settings.TextFieldSettingSpecifier"
+        }
+      ],
+      "localizedName": "Locus Energy",
+      "localizedInfoMessages": {
+        "title": "Locus Energy",
+        "oauthClientId.key": "OAuth Client ID",
+        "oauthClientId.desc": "The OAuth client identifier.",
+        "oauthClientSecret.key": "OAuth Client Secret",
+        "oauthClientSecret.desc": "The OAuth client secret.",
+        "username.key": "Username",
+        "username.desc": "The user login name.",
+        "password.key": "Password",
+        "password.desc": "The user login password.",
+        "partnerId.key": "Partner ID",
+        "partnerId.desc": "The partner identifier.",
+        "baseUrl.key": "Base URL",
+        "baseUrl.desc": "An alternate URL to use to access the cloud service."
+      }
+    }
+  ]
+}
+```
+
+## Cloud Integration services
+
+SolarNetwork supports the following integration services:
+
+| Service | Identifier | Description |
+|:--------|:-----------|:------------|
+| [Locus Energy](#locus-energy-integration-service) (AlsoEnergy) | `s10k.c2c.i9n.locus` | Integrate with the Locus Energy API. |
+| [SolrenView](#solrenview-integration-service) | `s10k.c2c.i9n.solrenview` | Integrate with the SolrenView API. |
+
+Each service can support one or more [Cloud Datum Stream Service](#datum-stream-services-list).
+
+### Locus Energy Integration service
+
+The Locus Energy integration service identifier is `s10k.c2c.i9n.locus`. The following service properties are supported:
+
+| Property | Description |
+|:---------|:------------|
+| `oauthClientId`   | The OAuth client identifier to use for authentication. |
+| `oauthClientSecret`   | The OAuth client secret to use for authentication. |
+| `username` | The user login name to use for authentication. |
+| `password` | The user login password to use for authentication. |
+| `partnerId` | The partner identifier of the Locus Energy account. |
+| `baseUrl` | An optional alternate URL to use to access the cloud service. |
+
+#### Locus Energy Datum Stream services
+
+The Locus Energy integration supports the following [Cloud Datum Stream Service](#datum-stream-services-list) implementations:
+
+| Service | Identifier | Description |
+|:--------|:-----------|:------------|
+| [Locus Energy](#locus-energy-datum-stream-service) (AlsoEnergy) | `s10k.c2c.ds.locus` | Polling datum stream using the Locus Energy API. |
+
+#### Locus Energy Datum Stream Service
+
+The Locus Energy datum stream service identifier is `s10k.c2c.ds.locus`. The following service properties are supported:
+
+| Property | Description |
+|:---------|:------------|
+| `granularity`   | The resolution of the data to request. One of `1min`, `5min`, `15min`, `hourly`, `daily`, `monthly`, `yearly` |
+
+#### Locus Energy Datum Stream data value metadata
+
+The Locus Energy integration uses the following [data value](#datum-stream-data-values) cloud-speicifc metadata keys:
+
+| Key | Description |
+|:----|:------------|
+| `aggregation` | Aggregation for this value. Options are `min`, `max`, `avg`, and `sum` |
+| `application` | Use of component. Options are: `GENERATION` or `NET-GRID` |
+| `generationType` | Type of generation. Options are: `SOLAR`, `WIND`, `THERMAL`, `OTHER`, `NET-GRID`, or `EVSE`|
+| `nodeId` | Unique MAC address of the physical device that this component represents, for example `OB.001EC6666666.11` |
+| `nodeType` | Type of comopnent, for example `METER` |
+| `source` | Type of data. This can be `Measured`, `Modeled`, or `Expected` |
+
+### SolrenView Integration service
+
+The SolrenView integration service identifier is `s10k.c2c.i9n.solrenview`. The following service properties are supported:
+
+| Property | Description |
+|:---------|:------------|
+| `baseUrl` | An optional alternate URL to use to access the cloud service. |
+
+#### SolrenView Datum Stream services
+
+The SolrenView integration supports the following [Cloud Datum Stream Service](#datum-stream-services-list) implementations:
+
+| Service | Identifier | Description |
+|:--------|:-----------|:------------|
+| [SolrenView](#solrenview-datum-stream-service) | `s10k.c2c.ds.solrenview` | Polling datum stream using the SolrenView API. |
+
+#### SolrenView Datum Stream Service
+
+The SolrenView datum stream service identifier is `s10k.c2c.ds.solrenview`. The following service properties are supported:
+
+| Property | Description |
+|:---------|:------------|
+| `granularity`   | The resolution of the data to request. One of `1min`, `5min`, `10min` ,`15min`, `20min`, `30min`, `hourly`, `daily`, `monthly`, `yearly` |
+
+
+## Datum Stream Services list
+
+This method will list the Cloud Datum Stream services supported by a given [Cloud Integration Service](#cloud-integration-services), and the configurable service properties that are supported for those services.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/services/datum-streams` |
+|:----|:----|
+| `identifier` | The `id` of the [Cloud Integration](#cloud-integration-services) to list the datum stream services for |
+
+### Datum Stream Services list response
+
+The response will be a list of [localized service description](SolarNet-API-global-objects#localized-setting-specifiers) objects:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `id`       | String  | The datum stream service identifier. |
+| `locale`   | String  | The locale of the response information. |
+| `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects.md#setting-specifier) objects that define the available service properties for the integration service. |
+| `localizedName`      | String  | A localized name for the integration service. |
+| `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "s10k.c2c.ds.locus",
+      "locale": "en-US",
+      "settingSpecifiers": [
+        {
+          "key": "granularity",
+          "defaultValue": "latest",
+          "valueTitles": {
+            "latest": "latest",
+            "1min": "1min",
+            "5min": "5min",
+            "15min": "15min",
+            "hourly": "hourly",
+            "daily": "daily",
+            "monthly": "monthly",
+            "yearly": "yearly"
+          },
+          "markup": false,
+          "secureTextEntry": false,
+          "transient": false,
+          "type": "net.solarnetwork.settings.MultiValueSettingSpecifier"
+        }
+      ],
+      "localizedName": "Locus Energy Datum Stream",
+      "localizedInfoMessages": {
+        "title": "Locus Energy Datum Stream",
+        "granularity.key": "Granularity",
+        "granularity.desc": "The resolution of the data to request.",
+        "granularity.latest": "Latest",
+        "granularity.1min": "1 minute",
+        "granularity.5min": "5 minute",
+        "granularity.15min": "15 minute",
+        "granularity.hourly": "Hourly",
+        "granularity.daily": "Daily",
+        "granularity.monthly": "Monthly",
+        "granularity.yearly": "Yearly"
+      }
+    }
+  ]
+}
+```
+
+## Datum Stream Data Filters list
+
+This method will list the data filters supported by a given [Cloud Datum Stream](#datum-stream-services-list) service. The data filters are used to discover the possible data mappings a given cloud integration supports, and work like a hierarchical query filter to "drill down" into the data exposed by the cloud service.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/services/datum-streams/data-filters` |
+|:----|:----|
+| `identifier` | The `id` of the [Cloud Datum Stream](#datum-stream-services-list) to list the data filters for. |
+| _any_ | Any additional `id` key (as returned by this API) and associated filter value to narrow the results to. |
+
+### Datum Stream Data Filters response
+
+The response will be a list of localized service information objects:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `id`       | String  | The data filter identifier. This defines a possible additional query parameter that can be provided to this API to "drill down" into the data hierarchy of the cloud service. |
+| `locale`   | String  | The locale of the response information. |
+| `localizedName`      | String  | A localized name for the data filter. |
+| `localizedDescription`     | String  | Localized description of the data filter. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "siteId",
+      "locale": "en-US",
+      "localizedName": "Site ID",
+      "localizedDescription": "The site identifier to restrict the results to."
+    },
+    {
+      "id": "componentId",
+      "locale": "en-US",
+      "localizedName": "Component ID",
+      "localizedDescription": "The component identifier to restrict the results to."
+    }
+  ]
+}
+```
+
+# Datum Stream data values
+
+This API provides a way to discover the "data values" that are supported by a cloud integration, that can be mapped onto a SolarNetwork datum stream. The [Datum Stream Data Filters list](#datum-stream-data-filters-list) API will provide you with the list of possible data filters you can use to "drill down" into the data hierarchy supported by the cloud integration.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{integrationId}/data-values` |
+|:----|:----|
+| `integrationId` | The `configId` of the [Cloud Integration](#cloud-integration) to list the data values for |
+| `datumStreamServiceIdentifier` | The `serviceIdentifier` of the [Cloud Datum Stream Service](#cloud-datum-stream-services) to use. Can omit to use the first-available service supported by the [Cloud Integration Service](#cloud-integration-services) configured on the given [Cloud Integration](#cloud-integration) |
+| _any_ | Any additional `id` key as returned by the [Datum Stream Data Filters list](#datum-stream-data-filters-list) API and associated filter value to narrow the results to |
+
+## Datum Stream data values response
+
+The response will be a list of **Data Value** objects, which conceptually exist as a tree
+structure that reflects the hierarchy of data presented by the cloud service. The **leaf nodes** within the tree represent data points that can be mapped onto SolarNetwork datum stream properties by including their `reference` property value on [Coud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities.
+
+Each Data Value object has the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `name`       | String  | A display name for the value. |
+| `reference`   | String  | A unique identifier that, for leaf nodes, can be included on [Coud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities. |
+| `identifiers` | String[]  | A list of data value hiearchy identifiers used to uniquely identify the value. |
+| `metadata`      | Map<String, any>  | Cloud service-specific metadata to help identify the value. Some [standard keys](#datum-stream-data-value-metadata) are defined. |
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "name": "Acme Solar Plant",
+      "identifiers": [
+        "1122334"
+      ],
+      "metadata": {
+        "street": "123 Main Street",
+        "l": "Anytown",
+        "st": "California",
+        "postalCode": "90731",
+        "c": "US",
+        "tz": "America/Los_Angeles"
+      }
+    }
+  ]
+}
+```
+
+## Datum Stream data value metadata
+
+The `metadata` property on Data Value objects holds extra details provided by the cloud
+service that can be helpful for locating the values you want to map onto SolarNetwork datum streams. The example response shown in the previous section hints at the type of information
+that might be included.
+
+Although the exact metadata provided depends on the cloud service, SolarNetwork defines the following standard keys that cloud integrations will provide if possible:
+
+| Key | Description |
+|:----|:------------|
+| `c` | A postal location country name or code, for example `US`. |
+| `l` | A postal location locality (city) name or code, for example `Anytown`. |
+| `manufacturer` | A device manufacturer name. |
+| `model` | A device model name. |
+| `postalCode` | A postal code, for example `90731`. |
+| `serial` | A device serial number. |
+| `st` | A postal location state or province name, for example `California`. |
+| `street` | A postal location street address, for example `123 Main Street`. |
+| `tz` | A time zone identifier, for example `America/Los_Angeles`. |
+| `unit` | A unit of measure name. |
+
+> **Note** that the keys listed here may or may not be provided, and other cloud service-specific values may be provided. See the docuemntation on a given Cloud Integration Service for more details.
+
+## Datum Stream data values API usage
+
+To use this API, first make a request with just the `datumStreamId` path variable and no query parameters, to discover what top-level data values are available. You can use the identifiers provided in that response to then make additional requests that provide specific identifiers as additional query parameters, until you reach the "bottom" of the hierarchy where specific cloud data values are available for mapping into a SolarNetwork datum stream.
+
+For example, imagine `GET /services/datum-streams/data-filters` returned [the example shown above](#datum-stream-data-filters-response), which means the following filters are available:
+
+ * `siteId` - a site identifier
+ * `componentId` - a component identifier
+
+ The initial request would be without any query parameters:
+
+ ```
+ /datum-streams/1/data-values
+ ```
+
+This will return the available "sites" with their site identifiers. For example:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "name": "Acme Solar Plant",
+      "identifiers": [
+        "1122334"
+      ],
+      "metadata": {
+        "street": "123 Main Street",
+        "l": "Anytown",
+        "st": "California",
+        "postalCode": "90731",
+        "c": "US",
+        "tz": "America/Los_Angeles"
+      }
+    }
+  ]
+}
+```
+
+Here there was one site named **Acme Solar Plant** with the identifier `1122334`. Given that initial response, you can "drill down" into Acme Solar Plant by calling the API again, but with a `siteId=1122334` query parameter, this is:
+
+```
+/services/datum-streams/data-filters?siteId=1122334
+```
+
+This will return the next layer in the data hierarchy: a list of "components" for the given site. Imagine that returned the following:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "name": "Elkor RGM",
+      "identifiers": [
+        "1122334",
+        "5555566"
+      ],
+      "metadata": {
+        "manufacturer": "Elkor",
+        "model": "WattsOn - Mark II",
+        "nodeId": "OB.001EC111111.11",
+        "nodeType": "METER",
+        "application": "GENERATION",
+        "generationType": "SOLAR"
+      }
+    },
+    {
+      "name": "Inverter 01",
+      "identifiers": [
+        "1122334",
+        "6677777"
+      ],
+      "metadata": {
+        "manufacturer": "Ginlong",
+        "model": "Solis-60K-US",
+        "nodeId": "OB.001EC1111111.22",
+        "nodeType": "INVERTER",
+        "application": "GENERATION",
+        "generationType": "SOLAR"
+      }
+    }
+  ]
+}
+```
+
+The response includes two components, an Elkor WattsOn meter and a Ginlong Solis solar inverter. You can drill down into the Elkor meter by adding a `componentId=5555566` to the API, like this:
+
+```
+/services/datum-streams/data-filters?siteId=1122334&componentId=5555566
+```
+
+This will return the next layer in the data hierarchy: a list of values for the given site and component. For example:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "name": "AC Power",
+      "reference": "/4116250/2794394/W",
+      "identifiers": [
+        "4116250",
+        "2794394",
+        "W"
+      ],
+      "metadata": {
+        "source": "Measured",
+        "unit": "W"
+      },
+      "children": [
+        {
+          "name": "AC Power avg",
+          "reference": "/4116250/2794394/W/W_avg",
+          "identifiers": [
+            "4116250",
+            "2794394",
+            "W",
+            "W_avg"
+          ],
+          "metadata": {
+            "aggregation": "avg"
+          }
+        },
+        {
+          "name": "AC Power max",
+          "reference": "/4116250/2794394/W/W_max",
+          "identifiers": [
+            "4116250",
+            "2794394",
+            "W",
+            "W_max"
+          ],
+          "metadata": {
+            "aggregation": "max"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+Notice that this response includes two more levels in the hierarchy, as the first **AC Power**
+object has a `children` property with **AC Power avg**, **AC Power max**, and **AC Power min**
+objects included. These children objects are leaf nodes so their `reference` value can be used
+as a `valueReference` on a [Coud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property).
+
+> **Note** that even though the **AC Power** Data Value has a `reference` property it can not be
+> used as a `valueReference` property of a [Coud Datum Stream Mapping
+> Property](#cloud-datum-stream-mapping-property), because **AC Power** has a `children` property
+> and is thus not a leaf node in the data values hierarchy.
+
+# Cloud Datum Stream Mapping Property
+
+TODO

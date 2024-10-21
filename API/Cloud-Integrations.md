@@ -1,0 +1,75 @@
+SolarNetwork provides a fully-managed cloud service integration layer that allows you to work
+with external services within SolarNetwork.
+
+# Supported cloud services
+
+SolarNetwork has support for the following cloud services:
+
+| Service | Supported features |
+|:--------|:-------------------|
+| Locus Energy (AlsoEnergy) | [Cloud Datum Stream](#cloud-datum-stream) |
+| SolrenView (Solectria) | [Cloud Datum Stream](#cloud-datum-stream) |
+
+If you do not see a cloud integration for the service you would like to integrate with,
+[email us](mailto:info@solarnetwork.net?subject=Cloud%20Integrations%20request)!
+
+## Cloud Datum Stream
+
+The Cloud Datum Stream integration allows you to acquire data from external systems, when you do not
+have a SolarNode edge device delpoyed to collect the data directly. Some device manufacturers have
+deployed their own cloud services that their devices publish data to, so a Cloud Datum Stream
+integration can help to get that data into SolarNetwork.
+
+The system works like this:
+
+ * Create a [Cloud Integration](#cloud-integration-entity) configuration for a [supported cloud
+   service][#supported-cloud-services] with details like credentials for accessing the service.
+ * Create a [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping-entity) configuration that maps
+   the service's data attributes into datum stream properties.
+ * Create a [Cloud Datum Stream](#cloud-datum-stream-entity) configuration that defines a
+   SolarNetwork [datum][datum] stream with a node ID, source ID, and details like the frequency at
+   which you would like to collect the data (if the integration requires polling for data).
+ * If the service requires polling for data, create a [Cloud Datum Stream Poll
+   Task](#cloud-datum-stream-poll-task-entity) configuration to start collecting the data.
+
+Once these steps are completed, SolarNetwork will work automatically to collect the data
+into SolarNetwork, where you can access it with all the APIs SolarNetwork offers.
+
+# Cloud Integrations entities
+
+Within SolarNetwork, the following entities are managed via the [SolarUser Cloud Integrations
+API](SolarUser-Cloud-Integrations-API):
+
+| Entity | Description |
+|:-------|:------------|
+| [Cloud Integration](#cloud-datum-stream-entity) | A cloud service to integrate with, and the details like credentials necessary to access the service. For example _"Locus Energy"_. |
+| [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping-entity) | A group of [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property-entity) entities associated with a specific [Cloud Integration](#cloud-datum-stream-entity). For example _"Inverter device"_. |
+| [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property-entity) | Maps a single cloud service data attribute to a SolarNetwork datum property. For example _"AC power"_. |
+| [Cloud Datum Stream](#cloud-datum-stream-entity) | SolarNetwork datum stream details such as node ID and source ID, associated with a [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping-entity). |
+| [Cloud Datum Stream Poll Task](#cloud-datum-stream-poll-task-entity) | For cloud services that require polling for data, details about the state of the polling task. |
+
+<img alt="Cloud integrations entity relationship diagram" src="images/cloud-integrations-erd@2x.png" width="1015">
+
+## Cloud Integration entity
+
+The **Cloud Integration** entity represents a cloud service to integrate with, and the details like credentials necessary to access the service. The `serviceIdentifier` property is configured with
+the identifier of a supported service. The supported services can be listed with the [Integration Services list](SolarUser-Cloud-Integrations-API.md#integration-services-list) endpoint.
+
+## Cloud Datum Stream Mapping entity
+
+TODO
+
+### Cloud Datum Stream Mapping Property entity
+
+TODO
+
+## Cloud Datum Stream entity
+
+The **Cloud Datum Stream** entity represents a mapping of cloud data values to a SolarNetwork datum stream. The `serviceIdentifier` property is configured with
+the identifier of a supported Cloud Datum Stream service. The supported services can be listed with the [Datum Stream Services list](SolarUser-Cloud-Integrations-API.md#datum-stream-services-list) endpoint.
+
+## Cloud Datum Stream Poll Task entity
+
+TODO
+
+[datum]: SolarNet-API-global-objects#datum
