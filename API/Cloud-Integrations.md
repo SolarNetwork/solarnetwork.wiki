@@ -23,7 +23,7 @@ integration can help to get that data into SolarNetwork.
 The system works like this:
 
  * Create a [Cloud Integration](#cloud-integration-entity) configuration for a [supported cloud
-   service][#supported-cloud-services] with details like credentials for accessing the service.
+   service](SolarUser-Cloud-Integrations-API#cloud-integration-services) with details like credentials for accessing the service.
  * Create a [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping-entity) configuration that maps
    the service's data attributes into datum stream properties.
  * Create a [Cloud Datum Stream](#cloud-datum-stream-entity) configuration that defines a
