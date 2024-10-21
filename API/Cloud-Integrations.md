@@ -53,7 +53,7 @@ API](SolarUser-Cloud-Integrations-API):
 ## Cloud Integration entity
 
 The **Cloud Integration** entity represents a cloud service to integrate with, and the details like credentials necessary to access the service. The `serviceIdentifier` property is configured with
-the identifier of a supported service. The supported services can be listed with the [Integration Services list](SolarUser-Cloud-Integrations-API.md#integration-services-list) endpoint.
+the identifier of a supported service. The supported services can be listed with the [Integration Services list](SolarUser-Cloud-Integrations-API#integration-services-list) endpoint.
 
 ## Cloud Datum Stream Mapping entity
 
@@ -66,7 +66,7 @@ TODO
 ## Cloud Datum Stream entity
 
 The **Cloud Datum Stream** entity represents a mapping of cloud data values to a SolarNetwork datum stream. The `serviceIdentifier` property is configured with
-the identifier of a supported Cloud Datum Stream service. The supported services can be listed with the [Datum Stream Services list](SolarUser-Cloud-Integrations-API.md#datum-stream-services-list) endpoint.
+the identifier of a supported Cloud Datum Stream service. The supported services can be listed with the [Datum Stream Services list](SolarUser-Cloud-Integrations-API#datum-stream-services-list) endpoint.
 
 ## Cloud Datum Stream Poll Task entity
 

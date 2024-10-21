@@ -97,7 +97,7 @@ The response will be a list of [localized service description](SolarNet-API-glob
 |:---------|:-----|:------------|
 | `id`       | String  | The integration service identifier. |
 | `locale`   | String  | The locale of the response information. |
-| `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects.md#setting-specifier) objects that define the available service properties for the integration service. |
+| `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects#setting-specifier) objects that define the available service properties for the integration service. |
 | `localizedName`      | String  | A localized name for the integration service. |
 | `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
 
@@ -269,7 +269,7 @@ The response will be a list of [localized service description](SolarNet-API-glob
 |:---------|:-----|:------------|
 | `id`       | String  | The datum stream service identifier. |
 | `locale`   | String  | The locale of the response information. |
-| `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects.md#setting-specifier) objects that define the available service properties for the integration service. |
+| `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects#setting-specifier) objects that define the available service properties for the integration service. |
 | `localizedName`      | String  | A localized name for the integration service. |
 | `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
 
