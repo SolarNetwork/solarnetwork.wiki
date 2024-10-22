@@ -818,7 +818,7 @@ The URL accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `integrationId`  | Number   | The ID of a integration to match. |
+| `integrationId`  | Number   | The ID of an integration to match. |
 | `integrationIds` | Number[] | A comma-delimited list of integration IDs to match (logical OR). |
 | `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
 | `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
@@ -976,7 +976,7 @@ The URL accepts the following search filter query parameters:
 |:---------|:-----|:------------|
 | `datumStreamMappingId` | Number | The ID of a datum stream mapping to match. |
 | `datumStreamMappingIds` | Number[] | A comma-delimited list of datum stream mapping IDs to match (logical OR). |
-| `integrationId`  | Number   | The ID of a integration to match. |
+| `integrationId`  | Number   | The ID of an integration to match. |
 | `integrationIds` | Number[] | A comma-delimited list of integration IDs to match (logical OR). |
 | `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
 | `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
@@ -1248,7 +1248,165 @@ The response will be a simple success or failure message.
 
 # Cloud Datum Stream
 
-TODO
+The Cloud Datum Stream entity represents a mapping of cloud data values to a SolarNetwork datum
+stream. The `serviceIdentifier` property is configured with the identifier of a supported Cloud
+Datum Stream Service. The supported services can be listed with the [Datum Stream Services
+list](#datum-stream-services-list) endpoint.
+
+## Cloud Datum Stream create
+
+This method creates a new Cloud Datum Stream entity. An `application/json` request body must be provided with
+the details to create.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-streams` |
+| :--- | :--- |
+
+The request body accepts a Cloud Datum Stream JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled` | Boolean | The desired enabled state of the entity. |
+| `name`    | String | A display name. |
+| `serviceIdentifier` | String | The Service ID of the [Cloud Datum Stream Service](#cloud-integration-services) to use. |
+| `datumStreamMappingId` | Number | The ID of the [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping) to use |
+| `schedule` | String | An optional schedule to poll for data (for services that require polling), as either a cron schedule or a number of seconds. For example `0 0/15 * * * *` or `900` |
+| `kind` | String | The SolarNetwork datum stream kind, one of `n` or `l` for node or location |
+| `objectId` | Number | The SolarNetwork datum stream node or location ID |
+| `sourceId` | String | The SolarNetwork datum stream source ID |
+| `serviceProperties` | Object | Cloud Datum Stream Service-specific settings to use. |
+
+For example:
+
+```json
+{
+  "enabled": true,
+  "name": "Locus Energy Meter Example",
+  "serviceIdentifier": "s10k.c2c.ds.locus",
+  "datumStreamMappingId": 1,
+  "schedule": "300",
+  "kind": "n",
+  "objectId": "123",
+  "sourceId": "INV/1",
+  "serviceProperties": {
+    "granularity": "5min"
+  }
+}
+```
+
+The response will be a Cloud Datum Stream entity object that provides the ID assigned. See [Cloud
+Datum Stream view response](#cloud-datum-stream-view-response) for more information. In addition a
+`Location` HTTP header will be returned with the path to view the entity, for example:
+
+```
+Location: /solaruser/api/v1/sec/user/c2c/datum-streams/1
+```
+
+## Cloud Datum Stream list
+
+This method returns a list of Cloud Integration entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datumStreamId`  | Number   | The ID of a datum stream to match. |
+| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Cloud Datum Stream entity objects. See
+the [Cloud Datum Stream view response](#cloud-datum-stream-view-response) for details.
+
+## Cloud Datum Stream view
+
+This method returns a Cloud Datum Stream entity.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to view. |
+
+### Cloud Datum Stream view response
+
+The response will be a Cloud Datum Stream entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity. |
+| `configId`    | Number  | A unique ID assigned to the entity. |
+| `created`     | String  | The creation [date](#date-formatting). |
+| `modified`    | String  | The modification [date](#date-formatting). |
+| `enabled`     | Boolean | Enabled status indicator. |
+| `name`        | String  | The display name. |
+| `serviceIdentifier` | String | The Service ID of the [Cloud Datum Stream Service](#cloud-integration-services) to use. |
+| `datumStreamMappingId` | Number | The ID of the [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping) to use |
+| `schedule` | String | An optional schedule to poll for data (for services that require polling), as either a cron schedule or a number of seconds. For example `0 0/15 * * * *` or `900` |
+| `kind` | String | The SolarNetwork datum stream kind, one of `n` or `l` for node or location |
+| `objectId` | Number | The SolarNetwork datum stream node or location ID |
+| `sourceId` | String | The SolarNetwork datum stream source ID |
+| `serviceProperties` | Object | Cloud Datum Stream Service-specific settings to use. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "configId": 1,
+    "created": "2024-10-12 03:50:55.90895Z",
+    "modified": "2024-10-12 03:51:20.525542Z",
+    "enabled": true,
+    "name": "Locus Energy Meter Example",
+    "serviceIdentifier": "s10k.c2c.ds.locus",
+    "datumStreamMappingId": 1,
+    "schedule": "300",
+    "kind": "n",
+    "objectId": "123",
+    "sourceId": "INV/1",
+    "serviceProperties": {
+      "granularity": "5min"
+    }
+  }
+}
+```
+
+## Cloud Datum Stream update
+
+This method updates an existing Cloud Datum Stream entity. An `application/json` request body must be
+provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to update. |
+
+The request body accepts a Cloud Datum Stream JSON object as specified in the [Cloud Datum Stream
+create](#cloud-integration-create) method. The response will be the updated entity as specified in
+the [Cloud Datum Stream view](#cloud-datum-stream-view) method.
+
+## Cloud Datum Stream delete
+
+This method deletes a Cloud Datum Stream entity. :warning: All associated [Datum Stream Poll Task](#cloud-datum-stream-poll-task) entities will be deleted as well.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to delete. |
+
+The response will be a simple success or failure message.
+
+## Cloud Datum Stream update enabled
+
+This method updates the enabled status of a Cloud Datum Stream entity.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/enabled/{enabled}` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to update. |
+| `enabled` | The desired enabled state to set. |
+
+The response will be a simple success or failure message.
+
 
 # Cloud Datum Stream Poll Task
 
