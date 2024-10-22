@@ -943,8 +943,10 @@ The request body accepts a JSON array of Cloud Datum Stream Mapping Property JSO
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `enabled`     | Boolean | Enabled status indicator. |
+| `multiplier` | Number | An optional number to multiply the cloud service data values by when saving to the SolarNetwork datum stream. |
 | `propertyType`    | String | The SolarNetwork datum property classification, one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
 | `propertyName` | String | The SolarNetwork datum property name. |
+| `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
 | `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
 | `valueReference` | String | The value reference, as discovered using the [Data Values](#datum-stream-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
 
