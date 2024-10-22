@@ -28,12 +28,12 @@ service.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `POST`   | [`/integrations`](#integration-create) | Create integration |
-| `GET`    | [`/integrations`](#integration-list) | List integrations |
-| `GET`    | [`/integrations/{integrationId}`](#integration-view) | View integration |
-| `PUT`    | [`/integrations/{integrationId}`](#integration-update) | Update integration |
-| `DELETE` | [`/integrations/{integrationId}`](#integration-delete) | Delete integration |
-| `POST`   | [`/integrations/{integrationId}/enabled/{enabled}`](#integration-update-enabled) | Update integration enabled status |
+| `POST`   | [`/integrations`](#cloud-integration-create) | Create integration |
+| `GET`    | [`/integrations`](#cloud-integration-list) | List integrations |
+| `GET`    | [`/integrations/{integrationId}`](#cloud-integration-view) | View integration |
+| `PUT`    | [`/integrations/{integrationId}`](#cloud-integration-update) | Update integration |
+| `DELETE` | [`/integrations/{integrationId}`](#cloud-integration-delete) | Delete integration |
+| `POST`   | [`/integrations/{integrationId}/enabled/{enabled}`](#cloud-integration-update-enabled) | Update integration enabled status |
 
 
 ## Datum Stream data values endpoint
