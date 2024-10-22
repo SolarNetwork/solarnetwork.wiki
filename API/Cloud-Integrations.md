@@ -23,12 +23,14 @@ integration can help to get that data into SolarNetwork.
 The system works like this:
 
  * Create a [Cloud Integration](#cloud-integration-entity) configuration for a [supported cloud
-   service](SolarUser-Cloud-Integrations-API#cloud-integration-services) with details like credentials for accessing the service.
+   service](SolarUser-Cloud-Integrations-API#cloud-integration-services) with details like
+   credentials for accessing the service.
  * Create a [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping-entity) configuration that maps
    the service's data attributes into datum stream properties.
  * Create a [Cloud Datum Stream](#cloud-datum-stream-entity) configuration that defines a
    SolarNetwork [datum][datum] stream with a node ID, source ID, and details like the frequency at
-   which you would like to collect the data (if the integration requires polling for data).
+   which you would like to collect the data (if the integration requires polling for data), along
+   with the Cloud Datum Stream Mapping to use.
  * If the service requires polling for data, create a [Cloud Datum Stream Poll
    Task](#cloud-datum-stream-poll-task-entity) configuration to start collecting the data.
 
