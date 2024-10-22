@@ -446,6 +446,9 @@ The response will be a list of [localized service description](SolarNet-API-glob
 | `settingSpecifiers` | SettingSpecifier[]  | List of [setting specifier](SolarNet-API-global-objects#setting-specifier) objects that define the available service properties for the integration service. |
 | `localizedName`      | String  | A localized name for the integration service. |
 | `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
+| `requiresPolling` | Boolean | `true` if the service requires polling for data |
+| `supportedPlaceholders` | String[] | List of supported placeholder keys for use in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
+| `supportedDataValueWildcardIdentifierLevels` | Number[] | List of 0-based [Data Value](#datum-stream-data-values) `identifiers` offsets that support the `*` wildcard in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
 
 An example response looks like:
 
@@ -456,6 +459,13 @@ An example response looks like:
     {
       "id": "s10k.c2c.ds.locus",
       "locale": "en-US",
+      "requiresPolling": true,
+      "supportedPlaceholders": [
+        "siteId"
+      ],
+      "supportedDataValueWildcardIdentifierLevels": [
+        1
+      ],
       "settingSpecifiers": [
         {
           "key": "granularity",
