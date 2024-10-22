@@ -76,7 +76,30 @@ a mapping of a single cloud data value to a SolarNetwork datum stream property.
 
 ## Cloud Datum Stream entity endpoints
 
-TODO
+The [Cloud Datum Stream](#cloud-datum-stream) entity represents a mapping of cloud data values to a SolarNetwork datum stream. The `serviceIdentifier` property is configured with
+the identifier of a supported Cloud Datum Stream Service. The supported services can be listed with the [Datum Stream Services list](#datum-stream-services-list) endpoint.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `POST`   | [`/datum-streams`](#datum-stream-create) | Create datum stream |
+| `GET`    | [`/datum-streams`](#datum-stream-list) | List datum streams |
+| `GET`    | [`/datum-streams/{datumStreamId}`](#datum-stream-view) | View datum stream |
+| `PUT`    | [`/datum-streams/{datumStreamId}`](#datum-stream-update) | Update datum stream |
+| `DELETE` | [`/datum-streams/{datumStreamId}`](#datum-stream-delete) | Delete datum stream |
+| `POST`   | [`/datum-streams/{datumStreamId}/enabled/{enabled}`](#datum-stream-update-enabled) | Update datum stream enabled status |
+
+
+## Cloud Datum Stream Poll Task entity endpoints
+
+The [Cloud Datum Stream Poll Task](#cloud-datum-stream-poll-task) entity represents the runtime state of a datum stream poll task, specific to a [Cloud Datum Stream](#cloud-datum-stream).
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET`    | [`/datum-stream-poll-tasks`](#datum-stream-list) | List datum streams |
+| `PUT`    | [`/datum-stream-poll-tasks/{datumStreamId}`](#datum-stream-save) | Save datum stream poll task |
+| `DELETE` | [`/datum-stream-poll-tasks/{datumStreamId}`](#datum-stream-delete) | Delete datum stream poll task |
+| `POST`   | [`/datum-stream-poll-tasks/{datumStreamId}/state`](#datum-stream-update-state) | Update datum stream poll task state (start/stop) |
+
 
 # Services
 
@@ -615,6 +638,133 @@ as a `valueReference` on a [Coud Datum Stream Mapping Property](#cloud-datum-str
 > Property](#cloud-datum-stream-mapping-property), because **AC Power** has a `children` property
 > and is thus not a leaf node in the data values hierarchy.
 
+# Cloud Integration
+
+The [Cloud Integration](#cloud-integration) entity represents a connection to an external cloud
+service. Use these endpoints to manage integration entities.
+
+## Cloud Integration create
+
+This method creates a new Cloud Integration entity. An `application/json` request body must be provided with
+the integration details to create.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/integrations` |
+|:-----|:-----|
+
+The request body accepts a Cloud Integration JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled` | Boolean | The desired enabled state of the entity. |
+| `name`    | String | A display name. |
+| `serviceIdentifier` | String | The Service ID of the [Cloud Integration Service](#cloud-integration-services) to use. |
+| `serviceProperties` | Object | Cloud Integration Service-specific settings to use. |
+
+For example:
+
+```json
+{
+  "enabled": true,
+  "name": "Locus Energy Meter Example",
+  "serviceIdentifier": "s10k.c2c.i9n.locus",
+  "serviceProperties": {
+    "username": "foo",
+    "password": "bar",
+    "oauthClientId": "abc",
+    "oauthClientSecret": "def",
+    "partnerId": 12345
+  }
+}
+```
+
+The response will be a Cloud Integration entity object that provides the ID assigned. See [Cloud
+Integration view response](#cloud-integration-view-response) for more information. In addition a
+`Location` HTTP header will be returned with the path to view the entity, for example:
+
+```
+Location: /solaruser/api/v1/sec/user/c2c/integrations/1
+```
+
+## Cloud Integration list
+
+This method returns a list of Cloud Integration entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/integrations` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `integrationId`  | Number   | The ID of a integration to match. |
+| `integrationIds` | Number[] | A comma-delimited list of integration IDs to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Cloud Integration entity objects. See
+the [Cloud Integration view response](#cloud-integration-view-response) for details.
+
+## Cloud Integration view
+
+This method returns a Cloud Integration entity.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}` |
+| :-- | :--- |
+| `integrationId` | The ID of the Cloud Integration to view. |
+
+### Cloud Integration view response
+
+The response will be a Cloud Integration entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity. |
+| `configId`    | Number  | A unique ID assigned to the entity. |
+| `created`     | String  | The creation [date](#date-formatting). |
+| `modified`    | String  | The modification [date](#date-formatting). |
+| `enabled`     | Boolean | Enabled status indicator. |
+| `name`        | String  | The display name. |
+| `serviceIdentifier` | String | The Service ID of the [Cloud Integration Service](#cloud-integration-services) to use. |
+| `serviceProperties` | Object | Cloud Integration Service-specific settings to use. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 147,
+    "configId": 4,
+    "created": "2024-10-12 03:50:55.90895Z",
+    "modified": "2024-10-12 03:51:20.525542Z",
+    "enabled": true,
+    "name": "Locus Energy Test",
+    "serviceIdentifier": "s10k.c2c.i9n.locus",
+    "serviceProperties": {
+      "password": "{AES}J8sV_TPHXtbGRvUZEakfY7ntmIZKu9R7etSz67RqvuXmAofK0b-scoU=",
+      "username": "ecosuite",
+      "partnerId": "913897",
+      "oauthClientId": "02b9dad240340898c7f284bc4d2d1257",
+      "oauthClientSecret": "{AES}sBvUceNmf1sVc0CqKSIVkdCUfa6j8TZ-2ouXmPa8Iik0To9dnKr-tA81nPxyGII8yaqHedSglmPyp08U3XCN3w=="
+    }
+  }
+}
+```
+
+> :point_up: **Note** that sensitive setting values like `password` will be encrypted by SolarNetwork.
+
+# Cloud Datum Stream Mapping
+
+TODO
+
 # Cloud Datum Stream Mapping Property
+
+TODO
+
+# Cloud Datum Stream
+
+TODO
+
+# Cloud Datum Stream Poll Task
 
 TODO
