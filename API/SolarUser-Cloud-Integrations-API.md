@@ -414,11 +414,11 @@ You can also configure a `sourceIdMap` service property on the [Datum Stream](#c
   "sourceId": "unused",
   "serviceProperties": {
     "granularity": "5min",
-	"siteId": 1111,
-	"sourceIdMap": {
+    "siteId": 1111,
+    "sourceIdMap": {
       "1111111111111": "S1/INV/01",
       "2222222222222": "S1/INV/02",
-	}
+    }
   }
 }
 ```
