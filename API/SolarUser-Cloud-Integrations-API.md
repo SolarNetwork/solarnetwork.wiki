@@ -68,11 +68,11 @@ a mapping of a single cloud data value to a SolarNetwork datum stream property.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `POST`   | [`/datum-stream-mappings/{datumStreamMappingId}/properties`](#datum-stream-mapping-property-create) | Create datum stream mapping properties |
-| `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}/properties`](#datum-stream-mapping-property-list) | List datum stream mapping properties |
-| `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}`](#datum-stream-mapping-property-update) | Update datum stream mapping property |
-| `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}`](#datum-stream-mapping-property-delete) | Delete datum stream mapping property |
-| `POST`   | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}/enabled/{enabled}`](#datum-stream-mapping-property-update-enabled) | Update datum stream mapping property enabled status |
+| `POST`   | [`/datum-stream-mappings/{datumStreamMappingId}/properties`](#cloud-datum-stream-mapping-property-create) | Create datum stream mapping properties |
+| `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}/properties`](#cloud-datum-stream-mapping-property-list) | List datum stream mapping properties |
+| `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}`](#cloud-datum-stream-mapping-property-save) | Save datum stream mapping property |
+| `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}`](#cloud-datum-stream-mapping-property-delete) | Delete datum stream mapping property |
+| `POST`   | [`/datum-stream-mappings/{datumStreamMappingId}/properties/{index}/enabled/{enabled}`](#cloud-datum-stream-mapping-property-update-enabled) | Update datum stream mapping property enabled status |
 
 
 ## Cloud Datum Stream entity endpoints
@@ -811,8 +811,8 @@ complete SolarNetwork datum stream.
 
 ## Cloud Datum Stream Mapping create
 
-This method creates a new Cloud Datum Stream Mapping entity. An `application/json` request body must be provided with
-the integration details to create.
+This method creates a new Cloud Datum Stream Mapping entity. An `application/json` request body must
+be provided with the details to create.
 
 | POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings` |
 | :--- | :--- |
@@ -928,7 +928,200 @@ The response will be a simple success or failure message.
 
 # Cloud Datum Stream Mapping Property
 
-TODO
+The Cloud Datum Stream Mapping Property entity represents a mapping of a single cloud data value to
+a SolarNetwork datum stream property.
+
+## Cloud Datum Stream Mapping Property create
+
+This method creates a set of Cloud Datum Stream Mapping Property entities. An `application/json` request body must be provided with the details to create.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}/properties` |
+| :--- | :--- |
+
+The request body accepts a JSON array of Cloud Datum Stream Mapping Property JSON objects, each with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled`     | Boolean | Enabled status indicator. |
+| `propertyType`    | String | The SolarNetwork datum property classification, one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
+| `propertyName` | String | The SolarNetwork datum property name. |
+| `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
+| `valueReference` | String | The value reference, as discovered using the [Data Values](#datum-stream-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
+
+Here is an example that uses `siteId` and `componentId` placeholders, as well as an expression to
+derive a `voltage` property out of phase-specific `voltage_*` properties:
+
+```json
+[
+  {
+    "enabled": true,
+    "propertyType": "i",
+    "propertyName": "watts",
+    "valueType": "r",
+    "valueReference": "/{siteId}/{componentId}/W/W_avg"
+  },
+    {
+    "enabled": true,
+    "propertyType": "i",
+    "propertyName": "voltage_a",
+    "valueType": "r",
+    "valueReference": "/{siteId}/{componentId}/PhVphA/PhVphA_avg"
+    },
+    {
+    "enabled": true,
+    "propertyType": "i",
+    "propertyName": "voltage_b",
+    "valueType": "r",
+    "valueReference": "/{siteId}/{componentId}/PhVphB/PhVphB_avg"
+    },
+    {
+    "enabled": true,
+    "propertyType": "i",
+    "propertyName": "voltage_c",
+    "valueType": "r",
+    "valueReference": "/{siteId}/{componentId}/PhVphC/PhVphC_avg"
+    },
+    {
+    "enabled": true,
+    "propertyType": "i",
+    "propertyName": "voltage",
+    "valueType": "s",
+    "valueReference": "round(rms({voltage_a, voltage_b, voltage_c}), 1)"
+    },
+  {
+    "enabled": true,
+    "propertyType": "a",
+    "propertyName": "wattHours",
+    "valueType": "r",
+    "valueReference": "/{siteId}/{componentId}/TotWhExp/TotWhExp_max"
+  }
+]
+```
+
+The response will be a list of Cloud Datum Stream Mapping Property entity objects. See
+[Cloud Datum Stream Mapping Property list response](#cloud-datum-stream-mapping-property-list-response) for more
+information.
+
+## Cloud Datum Stream Mapping Property list
+
+This method returns a list of Cloud Datum Stream Mapping Property entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}/properties` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `index` | Number | The `index` of a datum stream mapping property to match. |
+| `indexes` | Number[] | A comma-delimited list of datum stream mapping property index values to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+### Cloud Datum Stream Mapping Property list response
+
+The response will be a [paged results][paged-results] list of Cloud Datum Stream Mapping Property entity
+objects, as specified in the [save](#cloud-datum-stream-mapping-property-save) method.
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 17,
+    "startingOffset": 0,
+    "returnedResultCount": 17,
+    "results": [
+      {
+        "userId": 123,
+        "datumStreamMappingId": 1,
+        "index": 0,
+        "created": "2024-10-14 03:27:54.859495Z",
+        "modified": "2024-10-14 03:27:54.859495Z",
+        "enabled": true,
+        "propertyType": "i",
+        "propertyName": "watts",
+        "valueType": "r",
+        "valueReference": "/{siteId}/{componentId}/W/W_avg"
+      },
+      {
+        "userId": 123,
+        "datumStreamMappingId": 1,
+        "index": 1,
+        "created": "2024-10-14 03:27:54.859495Z",
+        "modified": "2024-10-14 03:27:54.859495Z",
+        "enabled": true,
+        "propertyType": "a",
+        "propertyName": "wattHours",
+        "valueType": "r",
+        "valueReference": "/{siteId}/{componentId}/TotWhExp/TotWhExp_max"
+      }
+    ]
+  }
+}
+```
+
+## Cloud Datum Stream Mapping Property save
+
+This method creates or updates a single Cloud Datum Stream Mapping Property entity. An
+`application/json` request body must be provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}/properties/{index}` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping Property to save. |
+| `index` | The `index` of the Cloud Datum Stream Mapping Property to save. |
+
+The request body accepts a Cloud Datum Stream Mapping Property JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `enabled`     | Boolean | Enabled status indicator. |
+| `multiplier` | Number | An optional number to multiply the cloud service data values by when saving to the SolarNetwork datum stream. |
+| `propertyType`    | String | The SolarNetwork datum property classification, one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
+| `propertyName` | String | The SolarNetwork datum property name. |
+| `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
+| `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
+| `valueReference` | String | The value reference, as discovered using the [Data Values](#datum-stream-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
+
+For example:
+
+```json
+{
+  "enabled": true,
+  "propertyType": "i",
+  "propertyName": "watts",
+  "valueReference": "/{siteId}/{componentId}/mW/mW_avg",
+  "multiplier": 0.001,
+  "scale": 3
+}
+```
+
+The response will be the saved Cloud Datum Stream Mapping Property entity.
+
+## Cloud Datum Stream Mapping Property delete
+
+This method deletes a Cloud Datum Stream Mapping Property entity.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}/properties/{index}` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping Property to delete. |
+| `index` | The `index` of the Cloud Datum Stream Mapping Property to delete. |
+
+The response will be a simple success or failure message.
+
+## Cloud Datum Stream Mapping Property update enabled
+
+This method updates the enabled status of a Cloud Datum Stream Mapping Property entity.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/integrations/{datumStreamMappingId}/properties/{index}/enabled/{enabled}` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping Property to update. |
+| `index` | The `index` of the Cloud Datum Stream Mapping Property to delete. |
+| `enabled` | The desired enabled state to set. |
+
+The response will be a simple success or failure message.
+
 
 # Cloud Datum Stream
 
