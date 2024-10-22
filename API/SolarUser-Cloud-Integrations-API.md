@@ -48,17 +48,17 @@ The [Datum Stream data values](#datum-stream-data-values) endpoint exposes the *
 
 ## Cloud Datum Stream Mapping entity endpoints
 
-The [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping) entity represents
-a group of [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities that
-represents the mapping of a set of cloud data values to a complete SolarNetwork datum stream.
+The [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping) entity represents a group of [Cloud
+Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities that map a set of
+cloud data values to a complete SolarNetwork datum stream.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `POST`   | [`/datum-stream-mappings`](#datum-stream-mapping-create) | Create datum stream mapping |
-| `GET`    | [`/datum-stream-mappings`](#datum-stream-mapping-list) | List datum stream mappings |
-| `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#datum-stream-mapping-view) | View datum stream mapping |
-| `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#datum-stream-mapping-update) | Update datum stream mapping |
-| `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}`](#datum-stream-mapping-delete) | Delete datum stream mapping |
+| `POST`   | [`/datum-stream-mappings`](#cloud-datum-stream-mapping-create) | Create datum stream mapping |
+| `GET`    | [`/datum-stream-mappings`](#cloud-datum-stream-mapping-list) | List datum stream mappings |
+| `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#cloud-datum-stream-mapping-view) | View datum stream mapping |
+| `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#cloud-datum-stream-mapping-update) | Update datum stream mapping |
+| `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}`](#cloud-datum-stream-mapping-delete) | Delete datum stream mapping |
 
 
 ## Cloud Datum Stream Mapping Property entity endpoints
@@ -641,8 +641,8 @@ as a `valueReference` on a [Coud Datum Stream Mapping Property](#cloud-datum-str
 
 # Cloud Integration
 
-The [Cloud Integration](#cloud-integration) entity represents a connection to an external cloud
-service. Use these endpoints to manage integration entities.
+The Cloud Integration entity represents a connection to an external cloud service. Use these
+endpoints to manage integration entities.
 
 ## Cloud Integration create
 
@@ -734,7 +734,7 @@ An example response looks like:
 {
   "success": true,
   "data": {
-    "userId": 147,
+    "userId": 123,
     "configId": 4,
     "created": "2024-10-12 03:50:55.90895Z",
     "modified": "2024-10-12 03:51:20.525542Z",
@@ -804,7 +804,127 @@ The response will be a simple success or failure message.
 
 # Cloud Datum Stream Mapping
 
-TODO
+The Cloud Datum Stream Mapping entity represents a group of [Cloud Datum Stream Mapping
+Property](#cloud-datum-stream-mapping-property) entities that map a set of cloud data values to a
+complete SolarNetwork datum stream.
+
+
+## Cloud Datum Stream Mapping create
+
+This method creates a new Cloud Datum Stream Mapping entity. An `application/json` request body must be provided with
+the integration details to create.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings` |
+| :--- | :--- |
+
+The request body accepts a Cloud Datum Stream Mapping JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `name`    | String | A display name. |
+| `integrationId` | Number | The ID of the [Cloud Integration](#cloud-integration) entity to use. |
+
+For example:
+
+```json
+{
+  "name": "Locus Energy Meter",
+  "integrationId": 1
+}
+```
+
+The response will be a Cloud Datum Stream Mapping entity object that provides the ID assigned. See
+[Cloud Datum Stream Mapping view response](#cloud-datum-stream-mapping-view-response) for more
+information. In addition a `Location` HTTP header will be returned with the path to view the entity,
+for example:
+
+```
+Location: /solaruser/api/v1/sec/user/c2c/datum-stream-mappings/1
+```
+
+## Cloud Datum Stream Mapping list
+
+This method returns a list of Cloud Datum Stream Mapping entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datumStreamMappingId` | Number | The ID of a datum stream mapping to match. |
+| `datumStreamMappingIds` | Number[] | A comma-delimited list of datum stream mapping IDs to match (logical OR). |
+| `integrationId`  | Number   | The ID of a integration to match. |
+| `integrationIds` | Number[] | A comma-delimited list of integration IDs to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Cloud Datum Stream Mapping entity
+objects. See the [Cloud Datum Stream Mapping view
+response](#cloud-datum-stream-mapping-view-response) for details.
+
+## Cloud Datum Stream Mapping view
+
+This method returns a Cloud Datum Stream Mapping entity.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping to view. |
+
+### Cloud Datum Stream Mapping view response
+
+The response will be a Cloud Datum Stream Mapping entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`        | Number  | The SolarNetwork account ID that owns the entity. |
+| `configId`      | Number  | A unique ID assigned to the entity. |
+| `created`       | String  | The creation [date](#date-formatting). |
+| `modified`      | String  | The modification [date](#date-formatting). |
+| `name`          | String  | The display name. |
+| `integrationId` | Number | The ID of the associated [Cloud Integration](#cloud-integration) entity. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "configId": 1,
+    "created": "2024-10-15 22:35:52.39096Z",
+    "modified": "2024-10-15 22:40:58.17154Z",
+    "name": "Locus Energy Meter",
+    "integrationId": 1
+  }
+}
+```
+
+## Cloud Datum Stream Mapping update
+
+This method updates an existing Cloud Datum Stream Mapping entity. An `application/json` request body must be
+provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping to update. |
+
+The request body accepts a Cloud Datum Stream Mapping JSON object as specified in the [Cloud Datum
+Stream Mapping create](#cloud-datum-stream-mapping-create) method. The response will be the updated
+entity as specified in the [Cloud Datum Stream Mapping view](#cloud-datum-stream-mapping-view)
+method.
+
+## Cloud Datum Stream Mapping delete
+
+This method deletes a Cloud Datum Stream Mapping entity. :warning: All associated Cloud Datum Stream Mapping Property entities will be deleted as well.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping to delete. |
+
+The response will be a simple success or failure message.
+
 
 # Cloud Datum Stream Mapping Property
 
