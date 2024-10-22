@@ -944,7 +944,7 @@ The request body accepts a JSON array of Cloud Datum Stream Mapping Property JSO
 |:---------|:-----|:------------|
 | `enabled`     | Boolean | Enabled status indicator. |
 | `multiplier` | Number | An optional number to multiply the cloud service data values by when saving to the SolarNetwork datum stream. |
-| `propertyType`    | String | The SolarNetwork datum property classification, one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
+| `propertyType`    | String | The SolarNetwork [datum property classification](SolarNet-API-global-objects#datum-property-classifications), one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
 | `propertyName` | String | The SolarNetwork datum property name. |
 | `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
 | `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
@@ -1080,7 +1080,7 @@ The request body accepts a Cloud Datum Stream Mapping Property JSON object with 
 |:---------|:-----|:------------|
 | `enabled`     | Boolean | Enabled status indicator. |
 | `multiplier` | Number | An optional number to multiply the cloud service data values by when saving to the SolarNetwork datum stream. |
-| `propertyType`    | String | The SolarNetwork datum property classification, one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
+| `propertyType`    | String | The SolarNetwork [datum property classification](SolarNet-API-global-objects#datum-property-classifications), one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
 | `propertyName` | String | The SolarNetwork datum property name. |
 | `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
 | `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
