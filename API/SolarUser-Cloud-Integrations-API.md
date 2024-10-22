@@ -840,7 +840,7 @@ The response will be a Cloud Integration entity object with the following proper
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `userId`      | Number  | The SolarNetwork account ID that owns the entity. |
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity |
 | `configId`    | Number  | A unique ID assigned to the entity. |
 | `created`     | String  | The creation [date](#date-formatting). |
 | `modified`    | String  | The modification [date](#date-formatting). |
@@ -999,7 +999,7 @@ The response will be a Cloud Datum Stream Mapping entity object with the followi
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `userId`        | Number  | The SolarNetwork account ID that owns the entity. |
+| `userId`        | Number  | The SolarNetwork account ID that owns the entity |
 | `configId`      | Number  | A unique ID assigned to the entity. |
 | `created`       | String  | The creation [date](#date-formatting). |
 | `modified`      | String  | The modification [date](#date-formatting). |
@@ -1303,7 +1303,7 @@ Location: /solaruser/api/v1/sec/user/c2c/datum-streams/1
 
 ## Cloud Datum Stream list
 
-This method returns a list of Cloud Integration entities matching an optional search filter.
+This method returns a list of Cloud Datum Stream entities matching an optional search filter.
 
 | GET | `/solaruser/api/v1/sec/user/c2c/datum-streams` |
 | :-- | :--- |
@@ -1334,7 +1334,7 @@ The response will be a Cloud Datum Stream entity object with the following prope
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `userId`      | Number  | The SolarNetwork account ID that owns the entity. |
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity |
 | `configId`    | Number  | A unique ID assigned to the entity. |
 | `created`     | String  | The creation [date](#date-formatting). |
 | `modified`    | String  | The modification [date](#date-formatting). |
@@ -1410,4 +1410,135 @@ The response will be a simple success or failure message.
 
 # Cloud Datum Stream Poll Task
 
-TODO
+The Cloud Datum Stream Poll Task entity represents the runtime state of a datum stream poll task, specific to a [Cloud Datum Stream](#cloud-datum-stream).
+
+## Cloud Datum Stream Poll Task list
+
+This method returns a list of Cloud Datum Stream Poll Task entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datumStreamId`  | Number   | The ID of a datum stream to match. |
+| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Cloud Datum Stream Poll Task entity objects. Each entity contains the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity |
+| `datumStreamId` | Number | The ID of the associated [Cloud Datum Stream](#cloud-datum-stream) |
+| `state` | String | Job execution state, one of `q`, `e`, `c` for _queued_, _executing_, or _completed_ |
+| `executeAt` | String | A timestamp of the next scheduled execution time |
+| `startAt` | String | A timestamp of the next data query time |
+| `message` | String | A message, such as an error reason. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 2,
+    "startingOffset": 0,
+    "returnedResultCount": 2,
+    "results": [
+      {
+        "userId": 123,
+        "datumStreamId": 1,
+        "state": "q",
+        "executeAt": "2024-10-22 18:55:12Z",
+        "startAt": "2024-10-22 18:34:00Z"
+      },
+      {
+        "userId": 123,
+        "datumStreamId": 2,
+        "state": "c",
+        "executeAt": "2024-10-22 18:55:12Z",
+        "startAt": "2024-10-22 18:45:00Z",
+		"message": "Authentication failed.",
+		"serviceProperties": {
+			"siteId": 1111
+		}
+      }
+    ]
+  }
+}
+```
+
+## Cloud Datum Stream Poll Task save
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks/{datumStreamId}` |
+| :-- | :--- |
+| `datumStreamId`  | The ID of a datum stream to update the task for |
+
+The request body accepts a Cloud Datum Stream Poll Task JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `state` | String | Job execution state, one of `q`, `c` for _queued_, _completed_ |
+| `executeAt` | String | A timestamp of the next scheduled execution time |
+| `startAt` | String | A timestamp of the next data query time |
+| `message` | String | A message, such as an error reason. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+| `requiredStates` | String[] | Optional list of states the task must be in in order to update, like an _update if state is X_ restriction |
+
+For example, this would stop the task with an error message, only if the task was in the _queued_ state `q`:
+
+```json
+{
+  "state": "c",
+  "executeAt": "2024-10-11 05:00:00Z",
+  "startAt": "2024-10-11 04:50:00Z",
+  "message": "Manually stopped with state constraint",
+  "serviceProperties": {
+    "because": "of emergency"
+  },
+  "requiredStates": [
+    "q"
+  ]
+}
+```
+
+## Cloud Datum Stream Poll Task delete
+
+This method deletes a Cloud Datum Stream Poll Task entity.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks/{datumStreamId}` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to delete the poll task for |
+
+The response will be a simple success or failure message.
+
+## Cloud Datum Stream Poll Task update state
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks/{datumStreamId}/state` |
+| :-- | :--- |
+| `datumStreamId`  | The ID of a datum stream to update the task for |
+
+The request body accepts a JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `state` | String | Desired job execution state, one of `q`, `c` for _queued_, _completed_ |
+| `requiredStates` | String[] | Optional list of states the task must be in in order to update, like an _update if state is X_ restriction |
+
+For example, this would stop the task, only if the task was in the _queued_ state `q`:
+
+```json
+{
+  "state": "c",
+  "requiredStates": [
+    "q"
+  ]
+}
+```
+
+[paged-results]: SolarQuery-API-global-objects#paged-results-object
