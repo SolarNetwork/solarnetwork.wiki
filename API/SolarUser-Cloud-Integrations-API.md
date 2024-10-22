@@ -34,6 +34,7 @@ service.
 | `PUT`    | [`/integrations/{integrationId}`](#cloud-integration-update) | Update integration |
 | `DELETE` | [`/integrations/{integrationId}`](#cloud-integration-delete) | Delete integration |
 | `POST`   | [`/integrations/{integrationId}/enabled/{enabled}`](#cloud-integration-update-enabled) | Update integration enabled status |
+| `GET`    | [`/integrations/{integrationId}/validate`](#cloud-integration-validate) | Validate integration connectivity |
 
 
 ## Datum Stream data values endpoint
@@ -649,7 +650,7 @@ This method creates a new Cloud Integration entity. An `application/json` reques
 the integration details to create.
 
 | POST | `/solaruser/api/v1/sec/user/c2c/integrations` |
-|:-----|:-----|
+| :--- | :--- |
 
 The request body accepts a Cloud Integration JSON object with the following properties:
 
@@ -751,7 +752,55 @@ An example response looks like:
 }
 ```
 
-> :point_up: **Note** that sensitive setting values like `password` will be encrypted by SolarNetwork.
+> :point_up: **Note** that sensitive setting values like `password` will be encrypted by
+> SolarNetwork.
+
+## Cloud Integration update
+
+This method updates an existing Cloud Integration entity. An `application/json` request body must be
+provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}` |
+| :-- | :--- |
+| `integrationId` | The ID of the Cloud Integration to update. |
+
+The request body accepts a Cloud Integration JSON object as specified in the [Cloud Integration
+create](#cloud-integration-create) method. The response will be the updated entity as specified in
+the [Cloud Integration view](#cloud-integration-view) method.
+
+## Cloud Integration delete
+
+This method deletes a Cloud Integration entity. :warning: All entities associated with the
+entity will be deleted as well.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}` |
+| :-- | :--- |
+| `integrationId` | The ID of the Cloud Integration to delete. |
+
+The response will be a simple success or failure message.
+
+## Cloud Integration update enabled
+
+This method updates the enabled status of a Cloud Integration entity.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}/enabled/{enabled}` |
+| :-- | :--- |
+| `integrationId` | The ID of the Cloud Integration to update. |
+| `enabled` | The desired enabled state to set. |
+
+The response will be a simple success or failure message.
+
+## Cloud Integration validate
+
+This method validates the connectivity between SolarNetwork and the cloud service,
+for example using the configured credentials.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}/validate` |
+| :-- | :--- |
+| `integrationId` | The ID of the Cloud Integration to validate. |
+
+The response will be a simple success or failure message.
+
 
 # Cloud Datum Stream Mapping
 
