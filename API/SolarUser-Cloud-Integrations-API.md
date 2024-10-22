@@ -738,7 +738,7 @@ An example response looks like:
     "created": "2024-10-12 03:50:55.90895Z",
     "modified": "2024-10-12 03:51:20.525542Z",
     "enabled": true,
-    "name": "Locus Energy Test",
+    "name": "Locus Energy Meter Example",
     "serviceIdentifier": "s10k.c2c.i9n.locus",
     "serviceProperties": {
       "password": "{AES}ABCD_XmAofK0b-scoU",
