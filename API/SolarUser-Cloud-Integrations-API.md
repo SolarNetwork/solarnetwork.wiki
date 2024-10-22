@@ -291,6 +291,7 @@ The SolrenView datum stream service identifier is `s10k.c2c.ds.solrenview`. The 
 |:---------|:------------|
 | `granularity`   | The resolution of the data to request. One of `1min`, `5min`, `10min` ,`15min`, `20min`, `30min`, `hourly`, `daily`, `monthly`, `yearly` |
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
+| `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. For example in JSON, an object `{"12345":"INV/1","23456":"INV/2"}` or a string `"12345=INV/1,23456=INV/2"`. See [source ID mapping](#solrenview-datum-stream-source-id-mapping) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
 
@@ -305,6 +306,126 @@ The following [Data Filters](#datum-stream-data-filters-list) are supported:
 | `siteId`   | A SolrenView site ID value (required) |
 
 > :warning: **Note** the SolrenView service does not offer a top-level Data Value hierarchy discovery option to find a list of available `siteId` values. You must know the ID of the site you want to use, and provide that as query parameter.
+
+##### SolrenView Datum Stream source ID mapping
+
+The SolrenView API returns data for all devices within a site, and as such the Datum Stream Service can
+generate SolarNetwork datum streams for multiple devices at once, if desired. To do so, the `valueReference` for a [Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) can use a `*` wildcard for the 2nd-level identifier. This can be combined with the `{siteId}` placeholder. SolarNetework will then take the `sourceId` defined on the [Datum Stream](#cloud-datum-stream) and append `/X` to each device in the site, where `X` is a number: the offset of the device within the site, starting from `1`.
+
+For example, imagine the [Data Values](#datum-stream-data-values) method returned the devices `1111111111111` and `2222222222222` for site `1111` like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "name": "My Solar Site",
+      "identifiers": [
+        "1111"
+      ],
+      "metadata": {
+        "street": "123 Main Street",
+        "l": "Anytown",
+        "st": "CT",
+        "postalCode": "06825",
+        "tz": "-4:00"
+      },
+      "children": [
+        {
+          "name": "1111111111111",
+          "identifiers": [
+            "1111",
+            "1111111111111"
+          ],
+          "children": [
+            {
+              "name": "WHL",
+              "reference": "/1111/1111111111111/WHL",
+              "identifiers": [
+                "1111",
+                "1111111111111",
+                "WHL"
+              ]
+            },
+            {
+              "name": "W",
+              "reference": "/1111/1111111111111/W",
+              "identifiers": [
+                "1111",
+                "1111111111111",
+                "W"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "2222222222222",
+          "identifiers": [
+            "1111",
+            "2222222222222"
+          ],
+          "children": [
+            {
+              "name": "WHL",
+              "reference": "/1111/2222222222222/WHL",
+              "identifiers": [
+                "1111",
+                "2222222222222",
+                "WHL"
+              ]
+            },
+            {
+              "name": "W",
+              "reference": "/1111/2222222222222/W",
+              "identifiers": [
+                "1111",
+                "2222222222222",
+                "W"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Assuming your [Datum Stream](#cloud-datum-stream) was configured with a `sourceId` of `INV`, you could configure two mapping properties like this:
+
+| Value Reference | SolarNetwork Property | Property Type |
+|:----------------|:----------------------|:--------------|
+| `/{siteId}/*/W`   | `watts`             | `i`           |
+| `/{siteId}/*/WHL` | `wattHours`         | `a`           |
+
+Then SolarNetwork would generate 2 datum streams: `INV/1` and `INV/2`, both with `watts` and `wattHours` properties.
+
+You can also configure a `sourceIdMap` service property on the [Datum Stream](#cloud-datum-stream) to define an explicit mapping of device identifiers to associated source IDs. For example the Datum Stream could be created like this:
+
+```json
+{
+  "enabled": true,
+  "name": "SolrenView Example",
+  "serviceIdentifier": "s10k.c2c.ds.solrenview",
+  "integrationId": 1,
+  "schedule": "300",
+  "kind": "n",
+  "objectId": "123",
+  "sourceId": "unused",
+  "serviceProperties": {
+    "granularity": "5min",
+	"siteId": 1111,
+	"sourceIdMap": {
+      "1111111111111": "S1/INV/01",
+      "2222222222222": "S1/INV/02",
+	}
+  }
+}
+```
+
+Here the generated datum streams would be `S1/INV/01` and `S1/INV/02` because of the `sourceIdMap` setting. The `unused` `sourceId` setting would not be used.
+
+> :point_up: When `sourceIdMap` is configured, only the devices explicitly included will be generated into datum streams, and all other devices will be ignored.
 
 ## Datum Stream Services list
 
