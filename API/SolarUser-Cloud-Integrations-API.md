@@ -82,12 +82,12 @@ the identifier of a supported Cloud Datum Stream Service. The supported services
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `POST`   | [`/datum-streams`](#datum-stream-create) | Create datum stream |
-| `GET`    | [`/datum-streams`](#datum-stream-list) | List datum streams |
-| `GET`    | [`/datum-streams/{datumStreamId}`](#datum-stream-view) | View datum stream |
-| `PUT`    | [`/datum-streams/{datumStreamId}`](#datum-stream-update) | Update datum stream |
-| `DELETE` | [`/datum-streams/{datumStreamId}`](#datum-stream-delete) | Delete datum stream |
-| `POST`   | [`/datum-streams/{datumStreamId}/enabled/{enabled}`](#datum-stream-update-enabled) | Update datum stream enabled status |
+| `POST`   | [`/datum-streams`](#cloud-datum-stream-create) | Create datum stream |
+| `GET`    | [`/datum-streams`](#cloud-datum-stream-list) | List datum streams |
+| `GET`    | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-view) | View datum stream |
+| `PUT`    | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-update) | Update datum stream |
+| `DELETE` | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-delete) | Delete datum stream |
+| `POST`   | [`/datum-streams/{datumStreamId}/enabled/{enabled}`](#cloud-datum-stream-update-enabled) | Update datum stream enabled status |
 
 
 ## Cloud Datum Stream Poll Task entity endpoints
@@ -96,10 +96,10 @@ The [Cloud Datum Stream Poll Task](#cloud-datum-stream-poll-task) entity represe
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `GET`    | [`/datum-stream-poll-tasks`](#datum-stream-list) | List datum streams |
-| `PUT`    | [`/datum-stream-poll-tasks/{datumStreamId}`](#datum-stream-save) | Save datum stream poll task |
-| `DELETE` | [`/datum-stream-poll-tasks/{datumStreamId}`](#datum-stream-delete) | Delete datum stream poll task |
-| `POST`   | [`/datum-stream-poll-tasks/{datumStreamId}/state`](#datum-stream-update-state) | Update datum stream poll task state (start/stop) |
+| `GET`    | [`/datum-stream-poll-tasks`](#cloud-datum-stream-poll-task-list) | List datum streams |
+| `PUT`    | [`/datum-stream-poll-tasks/{datumStreamId}`](#cloud-datum-stream-poll-task-save) | Save datum stream poll task |
+| `DELETE` | [`/datum-stream-poll-tasks/{datumStreamId}`](#cloud-datum-stream-poll-task-delete) | Delete datum stream poll task |
+| `POST`   | [`/datum-stream-poll-tasks/{datumStreamId}/state`](#cloud-datum-stream-poll-task-update-state) | Update datum stream poll task state (start/stop) |
 
 
 # Services
