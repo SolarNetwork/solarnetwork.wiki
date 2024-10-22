@@ -671,7 +671,7 @@ For example:
     "username": "foo",
     "password": "bar",
     "oauthClientId": "abc",
-    "oauthClientSecret": "def",
+    "oauthClientSecret": "02ffffffff3333333777777777777777",
     "partnerId": 12345
   }
 }
@@ -741,11 +741,11 @@ An example response looks like:
     "name": "Locus Energy Test",
     "serviceIdentifier": "s10k.c2c.i9n.locus",
     "serviceProperties": {
-      "password": "{AES}J8sV_TPHXtbGRvUZEakfY7ntmIZKu9R7etSz67RqvuXmAofK0b-scoU=",
-      "username": "ecosuite",
-      "partnerId": "913897",
-      "oauthClientId": "02b9dad240340898c7f284bc4d2d1257",
-      "oauthClientSecret": "{AES}sBvUceNmf1sVc0CqKSIVkdCUfa6j8TZ-2ouXmPa8Iik0To9dnKr-tA81nPxyGII8yaqHedSglmPyp08U3XCN3w=="
+      "password": "{AES}ABCD_XmAofK0b-scoU",
+      "username": "foo",
+      "partnerId": "12345",
+      "oauthClientId": "02ffffffff3333333777777777777777",
+      "oauthClientSecret": "{AES}abcd_ceNmf1sVp08U3XCN3w"
     }
   }
 }
