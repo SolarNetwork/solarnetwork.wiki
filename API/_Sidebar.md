@@ -19,7 +19,7 @@
    * [SolarUser location request API](SolarUser-Location-Request-API)
    * [SolarUser Cloud Integrations API](SolarUser-Cloud-Integrations-API)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
-     * [SolarEdge](SolarEdge-V1-Cloud-Integrations)
+     * [SolarEdge](SolarEdge-Cloud-Integrations)
      * [SolrenView](SolrenView-Cloud-Integrations)
    * [SolarUser DIN API](SolarUser-DIN-API)
    * [SolarUser DNP3 API](SolarUser-DNP3-API)
