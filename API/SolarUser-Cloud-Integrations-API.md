@@ -449,6 +449,7 @@ The response will be a list of [localized service description](SolarNet-API-glob
 | `requiresPolling` | Boolean | `true` if the service requires polling for data |
 | `supportedPlaceholders` | String[] | List of supported placeholder keys for use in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
 | `supportedDataValueWildcardIdentifierLevels` | Number[] | List of 0-based [Data Value](#datum-stream-data-values) `identifiers` offsets that support the `*` wildcard in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
+| `dataValueIdentifierLevelsSourceIdRange` | Object | For services that support wildcard identifiers, a 0-based [Data Value](#datum-stream-data-values) `identifiers` offset range that can be used to uniquely identify a SolarNetwork source ID. |
 
 An example response looks like:
 
@@ -464,8 +465,13 @@ An example response looks like:
         "siteId"
       ],
       "supportedDataValueWildcardIdentifierLevels": [
-        1
+        2
       ],
+      "dataValueIdentifierLevelsSourceIdRange": {
+        "min": 0,
+        "max": 2,
+        "singleton": false
+      },
       "settingSpecifiers": [
         {
           "key": "granularity",
@@ -503,6 +509,60 @@ An example response looks like:
     }
   ]
 }
+```
+
+### Datum Stream Services wildcard identifier support
+
+Some cloud services return data for multiple devices at once, and a Cloud Datum Stream Service can
+support mapping the data into multiple SolarNetwork source IDs. The service can then support a
+service property to map unique cloud device identifiers to SolarNetwork source IDs. The
+`supportedDataValueWildcardIdentifierLevels` and `dataValueIdentifierLevelsSourceIdRange` values
+define which [Data Value](#datum-stream-data-values) `identifiers` can be specified as a `*`
+wildcard and the identifiers range that is required when mapping a data value to a source ID.
+
+The the previous service example, those properties had these values:
+
+```json
+{
+  "supportedDataValueWildcardIdentifierLevels": [
+    2
+  ],
+  "dataValueIdentifierLevelsSourceIdRange": {
+    "min": 0,
+    "max": 2
+  }
+}
+```
+
+Imagine a Data Value was given like this:
+
+```json
+{
+  "name": "AC Power",
+  "reference": "/1122334/inv/5555566/W",
+  "identifiers": [
+    "1122334",
+	"inv",
+    "5555566",
+    "W"
+  ]
+}
+```
+
+That means that when configuring the `valueReference` on a [Cloud Datum Stream Mapping
+Property](#cloud-datum-stream-mapping-property) entity you can specify a wildcard for the 3rd
+identifier component (index 2), like this:
+
+```
+/1122334/inv/*/W
+```
+
+When configuring a source ID mapping service property on a [Cloud Datum Stream](#cloud-datum-stream)
+entity you must include the 1st, 2nd, _and_ 3rd components. For example this would map this data to
+a `INV/1` source ID:
+
+```
+/1122334/inv/5555566 = INV/1
 ```
 
 ## Datum Stream Data Filters list
@@ -717,7 +777,7 @@ This will return the next layer in the data hierarchy: a list of values for the 
   "data": [
     {
       "name": "AC Power",
-      "reference": "/4116250/2794394/W",
+      "reference": "/1122334/5555566/W",
       "identifiers": [
         "1122334",
         "5555566",
@@ -730,7 +790,7 @@ This will return the next layer in the data hierarchy: a list of values for the 
       "children": [
         {
           "name": "AC Power avg",
-          "reference": "/4116250/2794394/W/W_avg",
+          "reference": "/1122334/5555566/W/W_avg",
           "identifiers": [
             "1122334",
             "5555566",
@@ -743,7 +803,7 @@ This will return the next layer in the data hierarchy: a list of values for the 
         },
         {
           "name": "AC Power max",
-          "reference": "/4116250/2794394/W/W_max",
+          "reference": "/1122334/5555566/W/W_max",
           "identifiers": [
             "1122334",
             "5555566",
