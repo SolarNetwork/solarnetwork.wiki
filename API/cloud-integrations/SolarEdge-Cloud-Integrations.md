@@ -18,7 +18,7 @@ The SolarEdge integration supports the following [Cloud Datum Stream Service](So
 
 | Service | Identifier | Description |
 |:--------|:-----------|:------------|
-| [SolarEdge](#solaredge-datum-stream-service) (AlsoEnergy) | `s10k.c2c.ds.solaredge.v1` | Polling datum stream using the SolarEdge API. |
+| [SolarEdge](#solaredge-datum-stream-service) | `s10k.c2c.ds.solaredge.v1` | Polling datum stream using the SolarEdge API. |
 
 # SolarEdge Datum Stream Service
 
