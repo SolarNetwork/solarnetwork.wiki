@@ -154,7 +154,7 @@ A complete example of the Datum Stream could look like this:
   "name": "SolarEdge Example",
   "serviceIdentifier": "s10k.c2c.ds.solaredge.v1",
   "integrationId": 1,
-  "schedule": "300",
+  "schedule": "900",
   "kind": "n",
   "objectId": "123",
   "sourceId": "unused",
