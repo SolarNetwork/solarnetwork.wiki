@@ -29,7 +29,7 @@ properties are supported:
 |:---------|:------------|
 | `resolution`   | The resolution of the data to request. One of `QUARTER_OF_AN_HOUR` (default) or `HOURLY` |
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
-| `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#solaredge-datum-stream-source-id-mapping) for more information. |
+| `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#solaredge-datum-stream-explicit-source-id-mapping) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
 
@@ -129,7 +129,7 @@ with a `sourceId` of `S01`, you could configure mapping properties like this:
 Then SolarNetwork would generate 2 datum streams: `S01/inv/11111111` and `S01/met/Production`, both
 with `watts` and `wattHours` properties.
 
-### SolrenView Datum Stream explicit source ID mapping
+### SolarEdge Datum Stream explicit source ID mapping
 
 You can also define an explicit mapping of components to source IDs with a `sourceIdMap` service
 property on a [Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream). This can be
