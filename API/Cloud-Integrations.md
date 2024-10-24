@@ -7,8 +7,9 @@ SolarNetwork has support for the following cloud services:
 
 | Service | Supported features |
 |:--------|:-------------------|
-| Locus Energy (AlsoEnergy) | [Cloud Datum Stream](#cloud-datum-stream) |
-| SolrenView (Solectria) | [Cloud Datum Stream](#cloud-datum-stream) |
+| [Locus Energy](Locus-Energy-Cloud-Integrations) (AlsoEnergy) | [Cloud Datum Stream](#cloud-datum-stream) |
+| [SolarEdge](SolarEdge-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
+| [SolrenView](SolrenView-Cloud-Integrations) (Solectria) | [Cloud Datum Stream](#cloud-datum-stream) |
 
 If you do not see a cloud integration for the service you would like to integrate with,
 [email us](mailto:info@solarnetwork.net?subject=Cloud%20Integrations%20request)!
