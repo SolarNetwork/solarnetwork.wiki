@@ -39,7 +39,7 @@ service.
 
 ## Datum Stream data values endpoint
 
-The [Datum Stream data values](#datum-stream-data-values) endpoint exposes the **Data Value** hierachy supported by a configured [Cloud Integration](#cloud-integration) entity.
+The [Datum Stream data values](#datum-stream-data-values) endpoint exposes the **Data Value** hierarchy supported by a configured [Cloud Integration](#cloud-integration) entity.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
