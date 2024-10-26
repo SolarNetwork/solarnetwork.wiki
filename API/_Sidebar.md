@@ -18,6 +18,7 @@
    * [SolarUser event hook API](SolarUser-Event-Hook-API)
    * [SolarUser location request API](SolarUser-Location-Request-API)
    * [SolarUser Cloud Integrations API](SolarUser-Cloud-Integrations-API)
+     * [eGauge](eGauge-Cloud-Integrations)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
      * [SolarEdge](SolarEdge-Cloud-Integrations)
      * [SolrenView](SolrenView-Cloud-Integrations)

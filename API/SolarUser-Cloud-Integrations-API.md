@@ -205,6 +205,7 @@ SolarNetwork supports the following integration services:
 
 | Service |  Description |
 |:--------|:------------|
+| [eGauge](eGauge-Cloud-Integrations) | Integrate with the eGauge API. |
 | [Locus Energy](Locus-Energy-Cloud-Integrations) (AlsoEnergy) | Integrate with the Locus Energy API. |
 | [SolarEdge](SolarEdge-Cloud-Integrations) | Integrate with the SolarEdge API. |
 | [SolrenView](SolrenView-Cloud-Integrations) | Integrate with the SolrenView API. |
@@ -231,6 +232,7 @@ The response will be a list of [localized service description](SolarNet-API-glob
 | `localizedName`      | String  | A localized name for the integration service. |
 | `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
 | `requiresPolling` | Boolean | `true` if the service requires polling for data |
+| `dataValuesRequireDatumStream` | Boolean | `true` if the service requires a [Cloud Datum Stream](#cloud-datum-stream) ID for the [/datum-streams/{integrationId}/data-values](#datum-stream-data-values) method to function. |
 | `supportedPlaceholders` | String[] | List of supported placeholder keys for use in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
 | `supportedDataValueWildcardIdentifierLevels` | Number[] | List of 0-based [Data Value](#datum-stream-data-values) `identifiers` offsets that support the `*` wildcard in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
 | `dataValueIdentifierLevelsSourceIdRange` | Object | For services that support wildcard identifiers, a 0-based [Data Value](#datum-stream-data-values) `identifiers` offset range that can be used to uniquely identify a SolarNetwork source ID. |
@@ -245,6 +247,7 @@ An example response looks like:
       "id": "s10k.c2c.ds.locus",
       "locale": "en-US",
       "requiresPolling": true,
+	  "dataValuesRequireDatumStream": false,
       "supportedPlaceholders": [
         "siteId"
       ],
@@ -400,6 +403,8 @@ This API provides a way to discover the "data values" that are supported by a cl
 | `integrationId` | The `configId` of the [Cloud Integration](#cloud-integration) to list the data values for |
 | `datumStreamServiceIdentifier` | The `serviceIdentifier` of the [Cloud Datum Stream Service](#cloud-datum-stream-services) to use. Can omit to use the first-available service supported by the [Cloud Integration Service](#cloud-integration-services) configured on the given [Cloud Integration](#cloud-integration) |
 | _any_ | Any additional `id` key as returned by the [Datum Stream Data Filters list](#datum-stream-data-filters-list) API and associated filter value to narrow the results to |
+
+> :point_right: Some datum stream services require a [Cloud Datum Stream](#cloud-datum-stream) ID to function. For those that do, it can be provided on a `datumStreamId` parameter. If a service requires this, the [/services/datum-streams](#datum-stream-services-list) result will have a `dataValuesRequireDatumStream` set to `true`.
 
 ## Datum Stream data values response
 
