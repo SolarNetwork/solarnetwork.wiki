@@ -7,6 +7,7 @@ SolarNetwork has support for the following cloud services:
 
 | Service | Supported features |
 |:--------|:-------------------|
+| [eGauge](eGauge-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [Locus Energy](Locus-Energy-Cloud-Integrations) (AlsoEnergy) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [SolarEdge](SolarEdge-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [SolrenView](SolrenView-Cloud-Integrations) (Solectria) | [Cloud Datum Stream](#cloud-datum-stream) |
