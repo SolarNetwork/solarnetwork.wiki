@@ -21,6 +21,19 @@ The [Services](#services) group of endpoints provide details on the types of clo
 | `GET`   | [`/services/datum-streams/data-filters`](#datum-stream-data-filters-list) | List the data filters available for a given datum stream service |
 
 
+## Settings endpoints
+
+The [Settings](#settings) group of endpoints allow account-wide settings to be configured. The
+values configured here serve as default values for other more specific settings, such as
+[Cloud Datum Stream Settings](#cloud-datum-stream-settings).
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET`    | [`/settings`](#settings-view) | View account settings |
+| `PUT`    | [`/settings`](#settings-save) | Save account settings |
+| `DELETE` | [`/settings`](#settings-delete) | Delete account settings |
+
+
 ## Cloud Integration entity endpoints
 
 The [Cloud Integration](#cloud-integration) entity represents a connection to an external cloud
@@ -88,6 +101,21 @@ the identifier of a supported Cloud Datum Stream Service. The supported services
 | `PUT`    | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-update) | Update datum stream |
 | `DELETE` | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-delete) | Delete datum stream |
 | `POST`   | [`/datum-streams/{datumStreamId}/enabled/{enabled}`](#cloud-datum-stream-update-enabled) | Update datum stream enabled status |
+
+
+## Cloud Datum Stream Settings endpoints
+
+The [Cloud Datum Stream Settings](#cloud-datum-stream-settings) group of endpoints allow datum
+stream-specific settings to be configured. The values configured here override the same properties
+configured on the account-wide [Settings](#settings) entity.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET`    | [`/datum-streams/default-settings`](#cloud-datum-stream-settings-defaults-view) | View datum stream default settings |
+| `GET`    | [`/datum-streams/settings`](#cloud-datum-stream-settings-list) | List datum stream settings |
+| `GET`    | [`/datum-streams/{datumStreamId}/settings`](#cloud-datum-stream-settings-view) | View datum stream settings |
+| `PUT`    | [`/datum-streams/{datumStreamId}/settings`](#cloud-datum-stream-settings-save) | Save datum stream settings |
+| `DELETE` | [`/datum-streams/{datumStreamId}/settings`](#cloud-datum-stream-settings-delete) | Delete datum stream settings |
 
 
 ## Cloud Datum Stream Poll Task entity endpoints
@@ -393,6 +421,92 @@ An example response looks like:
   ]
 }
 ```
+
+
+# Settings
+
+The Settings group of endpoints allow account-wide settings to be configured. The
+values configured here serve as default values for other more specific settings, such as
+[Cloud Datum Stream Settings](#cloud-datum-stream-settings).
+
+## Settings view
+
+This method returns the Settings entity for the active user.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/settings` |
+| :-- | :--- |
+
+### Settings view response
+
+The response will be a Settings object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`             | Number  | The SolarNetwork account ID that owns the entity |
+| `created`            | String  | The creation [date](#date-formatting). |
+| `modified`           | String  | The modification [date](#date-formatting). |
+| `publishToSolarIn`   | Boolean | `true` to publish datum to SolarIn for services that collect datum, unless overridden in a more specific setting |
+| `publishToSolarFlux` | Boolean | `true` to publish datum to SolarFlux for services that collect datum, unless overridden in a more specific setting |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "created": "2024-10-28 03:18:08.083032Z",
+    "modified": "2024-10-28 03:18:08.083032Z",
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true
+  }
+}
+```
+
+### Settings defaults
+
+If no Settings entity exists for an account, the following default property values are assumed by SolarNetwork:
+
+| Property | Default value |
+|:---------|:--------------|
+| `publishToSolarIn`   | `true` |
+| `publishToSolarFlux` | `false` |
+
+
+## Settings save
+
+This method creates or updates the Settings entity for the active user. An
+`application/json` request body must be provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/settings` |
+| :-- | :--- |
+
+The request body accepts a Settings JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `publishToSolarIn`   | Boolean | `true` to publish datum to SolarIn for services that collect datum, unless overridden in a more specific setting |
+| `publishToSolarFlux` | Boolean | `true` to publish datum to SolarFlux for services that collect datum, unless overridden in a more specific setting |
+
+For example:
+
+```json
+{
+  "publishToSolarIn": true,
+  "publishToSolarFlux": true
+}
+```
+
+
+## Settings delete
+
+This method deletes the Settings entity for the active user.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/settings` |
+| :-- | :--- |
+
+The response will be a simple success or failure message.
+
 
 # Datum Stream data values
 
@@ -1263,6 +1377,137 @@ This method updates the enabled status of a Cloud Datum Stream entity.
 | :-- | :--- |
 | `datumStreamId` | The ID of the Cloud Datum Stream to update. |
 | `enabled` | The desired enabled state to set. |
+
+The response will be a simple success or failure message.
+
+# Cloud Datum Stream Settings
+
+The Cloud Datum Stream Settings group of endpoints allow datum stream-specific settings to be configured.
+The values configured here override the same properties configured on the account-wide [Settings](#settings)
+entity.
+
+
+## Cloud Datum Stream Settings defaults view
+
+This method returns the default Cloud Datum Stream Settings used if none is configured, and no account-wide
+[Settings](#settings) exist.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/default-settings` |
+| :-- | :--- |
+
+## Cloud Datum Stream Settings defaults view response
+
+This method returns a Cloud Datum Stream Settings object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `publishToSolarIn`   | Boolean | `true` to publish datum to SolarIn for services that collect datum, unless overridden in a more specific setting |
+| `publishToSolarFlux` | Boolean | `true` to publish datum to SolarFlux for services that collect datum, unless overridden in a more specific setting |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "publishToSolarIn": true,
+    "publishToSolarFlux": false
+  }
+}
+```
+
+
+## Cloud Datum Stream Settings view
+
+This method returns the Cloud Datum Stream Settings entity for a given datum stream.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/settings` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to view the settings for |
+
+### Cloud Datum Stream Settings view response
+
+The response will be a Cloud Datum Stream Settings object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`             | Number  | The SolarNetwork account ID that owns the entity |
+| `datumStreamId`      | Number  | The datum stream ID associated with this entity |
+| `created`            | String  | The creation [date](#date-formatting). |
+| `modified`           | String  | The modification [date](#date-formatting). |
+| `publishToSolarIn`   | Boolean | `true` to publish datum to SolarIn for services that collect datum, unless overridden in a more specific setting |
+| `publishToSolarFlux` | Boolean | `true` to publish datum to SolarFlux for services that collect datum, unless overridden in a more specific setting |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "userId": 123,
+    "datumStreamId": 1,
+    "created": "2024-10-28 03:18:08.083032Z",
+    "modified": "2024-10-28 03:18:08.083032Z",
+    "publishToSolarIn": true,
+    "publishToSolarFlux": true
+  }
+}
+```
+
+## Cloud Datum Stream Settings list
+
+This method returns a list of Cloud Datum Stream Settings entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/settings` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datumStreamId`  | Number   | The ID of a datum stream to match. |
+| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Cloud Datum Stream Setting entity objects.
+See the [Cloud Datum Stream Settings view](#cloud-datum-stream-settings-view-response) section
+for more information.
+
+
+## Cloud Datum Stream Settings save
+
+This method creates or updates the Settings entity for the active user. An
+`application/json` request body must be provided with the **complete entity details** to save.
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/settings` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to save the settings for |
+
+The request body accepts a Cloud Datum Stream Settings JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `publishToSolarIn`   | Boolean | `true` to publish datum to SolarIn for services that collect datum, unless overridden in a more specific setting |
+| `publishToSolarFlux` | Boolean | `true` to publish datum to SolarFlux for services that collect datum, unless overridden in a more specific setting |
+
+For example:
+
+```json
+{
+  "publishToSolarIn": true,
+  "publishToSolarFlux": true
+}
+```
+
+
+## Cloud Datum Stream Settings delete
+
+This method deletes the Cloud Datum Stream Settings entity for a datum stream.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/settings` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to save the settings for |
 
 The response will be a simple success or failure message.
 
