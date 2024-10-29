@@ -2,4 +2,58 @@
 
 This page descirbes the [Cloud Integrations](SolarUser-Cloud-Integrations-API) support for eGauge.
 
-TODO
+ > :point_right: eGauge integration works at the meter level, because the eGauge API is actually
+ > just a proxy service that forwards all communication to the physical eGague device for handling
+ > all queries. Becauase of this you will find that settings like credentials must be configured on
+ > [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) entities, rather than
+ > [Cloud Integration](SolarUser-Cloud-Integrations-API#cloud-integration) entities.
+
+# eGauge Integration service
+
+The eGauge integration service identifier is `s10k.c2c.i9n.egauge`. The following service
+properties are supported:
+
+| Property | Description |
+|:---------|:------------|
+| `baseUrl` | An optional alternate URL to use to access the cloud service |
+
+## eGauge Datum Stream services
+
+The eGauge integration supports the following [Cloud Datum Stream Service](SolarUser-Cloud-Integrations-API#datum-stream-services-list) implementations:
+
+| Service | Identifier | Description |
+|:--------|:-----------|:------------|
+| [eGauge](#egauge-datum-stream-service) | `s10k.c2c.ds.egauge` | Polling datum stream using the eGauge API. |
+
+# eGauge Datum Stream Service
+
+The eGauge datum stream service identifier is `s10k.c2c.ds.egauge`. The following service
+properties are supported:
+
+| Property | Description |
+|:---------|:------------|
+| `deviceId`    | The eGauge device ID to capture as a datum stream |
+| `username`    | The eGauge device user login name to use for authentication |
+| `password`    | The eGauge device user login password to use for authentication |
+| `granularity` | The desired resolution of the data, as a number seconds, or example `60` to request minute-level data |
+
+> :warning: As the credentials required are specific to each eGauge device, each
+> [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) can only include data
+> from a single eGauge device.
+
+A `deviceId` value reference placeholder is supported, taken directly from the `deviceId` service property.
+
+The following [Data Filters](SolarUser-Cloud-Integrations-API#datum-stream-data-filters-list) are
+supported:
+
+| Filter Key | Description |
+|:-----------|:------------|
+| `datumStreamId` | The ID of the [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream); **required** |
+
+> :warning: As a `datumStreamId` filter is required (to provide the credentials necessary for
+communicating with an eGauge device), a [Cloud Datum
+> Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) entity must be configured before the
+> [Data Values](SolarUser-Cloud-Integrations-API#datum-stream-data-values) API can be used. That
+> means a [Cloud Datum Stream Mapping](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping)
+> entity must also be configured, but it can be devoid of any associated [Cloud Datum Stream Mapping
+> Property](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property) entities.
