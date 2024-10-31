@@ -21,6 +21,7 @@
      * [eGauge](eGauge-Cloud-Integrations)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
      * [SolarEdge](SolarEdge-Cloud-Integrations)
+     * [Solcast](Solcast-Cloud-Integrations)
      * [SolrenView](SolrenView-Cloud-Integrations)
    * [SolarUser DIN API](SolarUser-DIN-API)
    * [SolarUser DNP3 API](SolarUser-DNP3-API)
