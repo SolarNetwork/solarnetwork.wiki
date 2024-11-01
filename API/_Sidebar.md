@@ -20,6 +20,7 @@
    * [SolarUser Cloud Integrations API](SolarUser-Cloud-Integrations-API)
      * [eGauge](eGauge-Cloud-Integrations)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
+     * [OpenWeatherMap](OpenWeatherMap-Cloud-Integrations)
      * [SolarEdge](SolarEdge-Cloud-Integrations)
      * [Solcast](Solcast-Cloud-Integrations)
      * [SolrenView](SolrenView-Cloud-Integrations)
