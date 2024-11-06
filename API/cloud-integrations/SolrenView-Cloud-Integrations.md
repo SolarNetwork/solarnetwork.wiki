@@ -59,7 +59,7 @@ SolarNetework will then take the `sourceId` defined on the [Datum
 Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) and append `/X` to each device in the
 site, where `X` is a number: the offset of the device within the site, starting from `1`.
 
-For example, imagine the [Data Values](SolarUser-Cloud-Integrations-API#datum-stream-data-values)
+For example, imagine the [Data Values](SolarUser-Cloud-Integrations-API#cloud-integration-data-values)
 method returned the devices `1111111111111` and `2222222222222` for site `1111` like this:
 
 ```json

@@ -53,7 +53,7 @@ supported:
 > :warning: As a `datumStreamId` filter is required (to provide the credentials necessary for
 communicating with an eGauge device), a [Cloud Datum
 > Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) entity must be configured before the
-> [Data Values](SolarUser-Cloud-Integrations-API#datum-stream-data-values) API can be used. That
+> [Data Values](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) API can be used. That
 > means a [Cloud Datum Stream Mapping](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping)
 > entity must also be configured, but it can be devoid of any associated [Cloud Datum Stream Mapping
 > Property](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property) entities.

@@ -57,7 +57,7 @@ SolarNetework will then take the `sourceId` defined on the [Datum
 Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) and append `/TYPE/X` to each device in the
 site, where `TYPE` is a device type identifier like `inv` or `met` and `X` is the component identifier.
 
-For example, imagine the [Data Values](SolarUser-Cloud-Integrations-API#datum-stream-data-values)
+For example, imagine the [Data Values](SolarUser-Cloud-Integrations-API#cloud-integration-data-values)
 method returned an inverter `11111111` and meter `Production` for site `12345` like this:
 
 ```json

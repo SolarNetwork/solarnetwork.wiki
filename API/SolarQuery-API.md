@@ -393,13 +393,12 @@ An example response looks like (notice the inline sample properties):
 
 # Datum list
 
-This method returns datum values, either raw data or aggregated if the
-`aggregation` parameter is provided.
+This method returns datum values, either raw data or aggregated if the `aggregation` parameter is
+provided.
 
-This method supports [paged query
-parameters](SolarQuery-API-global-objects#paged-query-parameters). In addition,
-each datum type supports filtering and sorting the results based on the
-properties of the datum being queried.
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+In addition, each datum type supports filtering and sorting the results based on the properties of
+the datum being queried.
 
 | GET | `/solarquery/api/v1/{pub,sec}/datum/list` |
 | :-- | :-- |

@@ -74,7 +74,7 @@ referenced in various endpoints, such as the [Import Task Submit](#import-task-s
 |:-------|:------------|
 | [CSV - Basic](#csv---basic-input-format) | CSV format with JSON-encoded columns for datum properties. |
 | [CSV - Simple](#csv---simple-input-format) | CSV format with simple property value columns. |
-| [Cloud Datum Stream](#cloud-datum-stream-input-format) | Import from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API.md#cloud-datum-stream) |
+| [Cloud Datum Stream](#cloud-datum-stream-input-format) | Import from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) |
 
 ## CSV - Basic input format
 
@@ -178,9 +178,9 @@ Here are some examples:
 | ID | `s10k.c2c.ds-import` |
 | :-- | :--- |
 
-The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API.md#cloud-datum-stream).
+The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream).
 
-> :warning: Not all Cloud Datum Stream services support importing data over arbitrary time ranges. Consult the [documentation](SolarUser-Cloud-Integrations-API.md#cloud-integration-services) for the service you are interested in for more information.
+> :warning: Not all Cloud Datum Stream services support importing data over arbitrary time ranges. Consult the [documentation](SolarUser-Cloud-Integrations-API#cloud-integration-services) for the service you are interested in for more information.
 
 It supports the following settings:
 

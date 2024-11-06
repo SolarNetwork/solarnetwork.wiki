@@ -53,7 +53,7 @@ supported:
 ## Locus Energy Datum Stream data value metadata
 
 The Locus Energy integration uses the following [data
-value](SolarUser-Cloud-Integrations-API#datum-stream-data-values) cloud-speicifc metadata keys:
+value](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) cloud-speicifc metadata keys:
 
 | Key | Description |
 |:----|:------------|

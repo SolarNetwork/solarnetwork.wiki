@@ -87,11 +87,11 @@ API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property-entity
 information.
 
 
-## Cloud Datum Stream Data Values
+## Cloud Cloud Integration data values
 
 To discover the possible `valueReference` values that can be configured on [Cloud Datum Stream
 Mapping Property](#cloud-datum-stream-mapping-property-entity) entities, SolarNetwork provides a
-[Data Values API](SolarUser-Cloud-Integrations-API#datum-stream-data-values) that models a tree-like
+[Data Values API](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) that models a tree-like
 hierarchy of cloud serice components you can query. Conceptually the tree can be visualized like
 this:
 

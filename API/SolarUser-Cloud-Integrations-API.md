@@ -10,6 +10,21 @@ Integrations](Cloud-Integrations) guide.
 
 The following endpoint paths are all relative to the base path `/solaruser/api/v1/sec/user/c2c`.
 
+| API group | Description |
+|:----------|:------------|
+| [`/services`](#service-discovery-endpoints) | Information about the available integration services |
+| [`/settings`](#settings-endpoints) | Account-wide integration preferences |
+| [`/integrations`](#cloud-integration-entity-endpoints) | Integration service configuration |
+| [`/integrations/*/data-values`](#cloud-integration-data-values-endpoint) | Cloud data hierarchy exploration |
+| [`/datum-stream-mappings`](#cloud-datum-stream-mapping-entity-endpoints) | Maps a group of cloud data values to SolarNetwork datum properties |
+| [`/datum-stream-mappings/*/properties`](#cloud-datum-stream-mapping-property-entity-endpoints) | Map a single cloud data value to a SolarNetwork datum property |
+| [`/datum-streams`](#cloud-datum-stream-entity-endpoints) | Maps cloud data values to a SolarNetwork datum stream |
+| [`/datum-streams/*/settings`](#cloud-datum-stream-settings-endpoints) | Cloud datum stream-specific preferences |
+| [`/datum-streams/*/datum`](#cloud-datum-stream-datum-endpoints) | Query cloud data values as SolarNetwork datum |
+| [`/datum-stream-poll-tasks`](#cloud-datum-stream-poll-task-entity-endpoints) | Scheduled jobs to poll for cloud data values into SolarNetwork datum streams |
+
+
+
 ## Service discovery endpoints
 
 The [Services](#services) group of endpoints provide details on the types of cloud integration services SolarNetwork supports.
@@ -50,13 +65,13 @@ service.
 | `GET`    | [`/integrations/{integrationId}/validate`](#cloud-integration-validate) | Validate integration connectivity |
 
 
-## Datum Stream data values endpoint
+## Cloud Integration data values endpoint
 
-The [Datum Stream data values](#datum-stream-data-values) endpoint exposes the **Data Value** hierarchy supported by a configured [Cloud Integration](#cloud-integration) entity.
+The [Cloud Integration data values](#cloud-integration-data-values) endpoint exposes the **Data Value** hierarchy supported by a configured [Cloud Integration](#cloud-integration) entity.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `GET`   | [`/integrations/{integrationId}/data-values`](#datum-stream-data-values) | List data values |
+| `GET`   | [`/integrations/{integrationId}/data-values`](#cloud-integration-data-values) | List data values |
 
 
 ## Cloud Datum Stream Mapping entity endpoints
@@ -90,8 +105,10 @@ a mapping of a single cloud data value to a SolarNetwork datum stream property.
 
 ## Cloud Datum Stream entity endpoints
 
-The [Cloud Datum Stream](#cloud-datum-stream) entity represents a mapping of cloud data values to a SolarNetwork datum stream. The `serviceIdentifier` property is configured with
-the identifier of a supported Cloud Datum Stream Service. The supported services can be listed with the [Datum Stream Services list](#datum-stream-services-list) endpoint.
+The [Cloud Datum Stream](#cloud-datum-stream) entity represents a mapping of cloud data values to a
+SolarNetwork datum stream. The `serviceIdentifier` property is configured with the identifier of a
+supported Cloud Datum Stream Service. The supported services can be listed with the [Datum Stream
+Services list](#datum-stream-services-list) endpoint.
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
@@ -118,9 +135,21 @@ configured on the account-wide [Settings](#settings) entity.
 | `DELETE` | [`/datum-streams/{datumStreamId}/settings`](#cloud-datum-stream-settings-delete) | Delete datum stream settings |
 
 
+## Cloud Datum Stream datum endpoints
+
+These endpoints provide ways to query for cloud data, converted to SolarNetwork datum with a
+specific [Cloud Datum Stream](#cloud-datum-stream) configuration.
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET `   | [`/datum-streams/{datumStreamId}/datum`](#cloud-datum-stream-datum-list) | List datum matching a search criteria |
+| `GET `   | [`/datum-streams/{datumStreamId}/latest-datum`](#cloud-datum-stream-datum-view-latest) | View the "most recent" datum available |
+
+
 ## Cloud Datum Stream Poll Task entity endpoints
 
-The [Cloud Datum Stream Poll Task](#cloud-datum-stream-poll-task) entity represents the runtime state of a datum stream poll task, specific to a [Cloud Datum Stream](#cloud-datum-stream).
+The [Cloud Datum Stream Poll Task](#cloud-datum-stream-poll-task) entity represents the runtime
+state of a datum stream poll task, specific to a [Cloud Datum Stream](#cloud-datum-stream).
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
@@ -260,10 +289,11 @@ The response will be a list of [localized service description](SolarNet-API-glob
 | `localizedName`      | String  | A localized name for the integration service. |
 | `localizedInfoMessages`     | Map  | Localized messages for all setting specifiers. |
 | `requiresPolling` | Boolean | `true` if the service requires polling for data |
-| `dataValuesRequireDatumStream` | Boolean | `true` if the service requires a [Cloud Datum Stream](#cloud-datum-stream) ID for the [/datum-streams/{integrationId}/data-values](#datum-stream-data-values) method to function. |
+| `dataValuesRequireDatumStream` | Boolean | `true` if the service requires a [Cloud Datum Stream](#cloud-datum-stream) ID for the [`/data-values`](#cloud-integration-data-values) method to function. |
+| `arbitraryDateRangesSupported` | Boolean | `true` if the [`/datum`](#cloud-datum-stream-datum-list) endpoint supports arbitrary date range filter parameters |
 | `supportedPlaceholders` | String[] | List of supported placeholder keys for use in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
-| `supportedDataValueWildcardIdentifierLevels` | Number[] | List of 0-based [Data Value](#datum-stream-data-values) `identifiers` offsets that support the `*` wildcard in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
-| `dataValueIdentifierLevelsSourceIdRange` | Object | For services that support wildcard identifiers, a 0-based [Data Value](#datum-stream-data-values) `identifiers` offset range that can be used to uniquely identify a SolarNetwork source ID. |
+| `supportedDataValueWildcardIdentifierLevels` | Number[] | List of 0-based [Data Value](#cloud-integration-data-values) `identifiers` offsets that support the `*` wildcard in [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) `valueReference` values |
+| `dataValueIdentifierLevelsSourceIdRange` | Object | For services that support wildcard identifiers, a 0-based [Data Value](#cloud-integration-data-values) `identifiers` offset range that can be used to uniquely identify a SolarNetwork source ID. |
 
 An example response looks like:
 
@@ -276,6 +306,7 @@ An example response looks like:
       "locale": "en-US",
       "requiresPolling": true,
 	  "dataValuesRequireDatumStream": false,
+	  "arbitraryDateRangesSupported": true,
       "supportedPlaceholders": [
         "siteId"
       ],
@@ -332,7 +363,7 @@ Some cloud services return data for multiple devices at once, and a Cloud Datum 
 support mapping the data into multiple SolarNetwork source IDs. The service can then support a
 service property to map unique cloud device identifiers to SolarNetwork source IDs. The
 `supportedDataValueWildcardIdentifierLevels` and `dataValueIdentifierLevelsSourceIdRange` values
-define which [Data Value](#datum-stream-data-values) `identifiers` can be specified as a `*`
+define which [Data Value](#cloud-integration-data-values) `identifiers` can be specified as a `*`
 wildcard and the identifiers range that is required when mapping a data value to a source ID.
 
 The the previous service example, those properties had these values:
@@ -508,7 +539,7 @@ This method deletes the Settings entity for the active user.
 The response will be a simple success or failure message.
 
 
-# Datum Stream data values
+# Cloud Integration data values
 
 This API provides a way to discover the "data values" that are supported by a cloud integration, that can be mapped onto a SolarNetwork datum stream. The [Datum Stream Data Filters list](#datum-stream-data-filters-list) API will provide you with the list of possible data filters you can use to "drill down" into the data hierarchy supported by the cloud integration.
 
@@ -520,7 +551,7 @@ This API provides a way to discover the "data values" that are supported by a cl
 
 > :point_right: Some datum stream services require a [Cloud Datum Stream](#cloud-datum-stream) ID to function. For those that do, it can be provided on a `datumStreamId` parameter. If a service requires this, the [/services/datum-streams](#datum-stream-services-list) result will have a `dataValuesRequireDatumStream` set to `true`.
 
-## Datum Stream data values response
+## Cloud Integration data values response
 
 The response will be a list of **Data Value** objects, which conceptually exist as a tree
 structure that reflects the hierarchy of data presented by the cloud service. The **leaf nodes** within the tree represent data points that can be mapped onto SolarNetwork datum stream properties by including their `reference` property value on [Coud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property) entities.
@@ -581,7 +612,7 @@ Although the exact metadata provided depends on the cloud service, SolarNetwork 
 
 > **Note** that the keys listed here may or may not be provided, and other cloud service-specific values may be provided. See the docuemntation on a given Cloud Integration Service for more details.
 
-## Datum Stream data values API usage
+## Cloud Integration data values API usage
 
 To use this API, first make a request with just the `datumStreamId` path variable and no query parameters, to discover what top-level data values are available. You can use the identifiers provided in that response to then make additional requests that provide specific identifiers as additional query parameters, until you reach the "bottom" of the hierarchy where specific cloud data values are available for mapping into a SolarNetwork datum stream.
 
@@ -1042,7 +1073,7 @@ The request body accepts a JSON array of Cloud Datum Stream Mapping Property JSO
 | `propertyName` | String | The SolarNetwork datum property name. |
 | `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
 | `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
-| `valueReference` | String | The value reference, as discovered using the [Data Values](#datum-stream-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
+| `valueReference` | String | The value reference, as discovered using the [Data Values](#cloud-integration-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
 
 Here is an example that uses `siteId` and `componentId` placeholders, as well as an expression to
 derive a `voltage` property out of phase-specific `voltage_*` properties:
@@ -1178,7 +1209,7 @@ The request body accepts a Cloud Datum Stream Mapping Property JSON object with 
 | `propertyName` | String | The SolarNetwork datum property name. |
 | `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
 | `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
-| `valueReference` | String | The value reference, as discovered using the [Data Values](#datum-stream-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
+| `valueReference` | String | The value reference, as discovered using the [Data Values](#cloud-integration-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
 
 For example:
 
@@ -1510,6 +1541,197 @@ This method deletes the Cloud Datum Stream Settings entity for a datum stream.
 | `datumStreamId` | The ID of the Cloud Datum Stream to save the settings for |
 
 The response will be a simple success or failure message.
+
+
+# Cloud Datum Stream datum list
+
+This method queries a cloud service for cloud data values matching a search criteria, and converts the results
+to SolarNetwork datum values using a [Cloud Datum Stream](#cloud-datum-stream) configuration. It is similar
+to the [`/datum/list`](SolarQuery-API#datum-list) endpoint, but for cloud service data.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/datum` |
+| :-- | :-- |
+| `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+
+## Cloud Datum Stream datum list response
+
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
+of [general node datum](SolarIn-API#general-node-datum) objects. The following **additional**
+properties are returned:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `usedQueryFilter` | Map<String,String> | The query filter parameters actually used, which may differ from what was provided. For example some cloud services impose time range restrictions. |
+
+See the [Cloud Datum Stream datum view latest response](#cloud-datum-stream-datum-view-latest-response) for
+details on the properties returned for each result datum in the `results` array.
+
+An example response for a **node** datum stream looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "returnedResultCount": 1,
+    "usedQueryFilter": {
+      "startDate": "2024-11-06 17:05:00Z",
+      "endDate": "2024-11-06 18:05:00Z"
+    },
+    "results": [
+      {
+        "created": "2024-11-06 17:05:00Z",
+        "nodeId": 123,
+        "sourceId": "test/egauge",
+        "i": {
+          "voltage_a": 122.759,
+          "voltage_b": 123.851,
+          "voltage_c": 123.872,
+          "voltage_ab": 213.839,
+          "voltage_bc": 214.865,
+          "voltage_ca": 212.996,
+          "current_a": 356.421,
+          "current_b": 357.119,
+          "current_c": 396.193,
+          "powerFactor": 0.879,
+          "frequency": 60.090,
+          "watts": 120632,
+          "wattsReverse": 0,
+          "current": 1109.734,
+          "voltage": 123.494
+        },
+        "a": {
+          "wattHours": 2824290738,
+          "wattHourReverse": 630033
+        }
+      }
+	]
+  }
+}
+```
+
+An example response for a **location** datum stream looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "returnedResultCount": 1,
+    "results": [
+      {
+        "created": "2024-11-06 18:14:00Z",
+        "locationId": 123123123,
+        "sourceId": "OpenWeatherMap",
+        "i": {
+          "visibility": 10000,
+          "temp": 12.61,
+          "atm": 102200,
+          "humidity": 92,
+          "wdir": 20,
+          "wspeed": 4.63,
+          "cloudiness": 75
+        },
+        "s": {
+          "sky": "Clouds",
+          "iconId": "04d"
+        }
+      }
+    ]
+  }
+}
+```
+
+
+# Cloud Datum Stream datum view latest
+
+This method queries a cloud service for the "latest available" cloud data values, and converts the results
+to SolarNetwork datum values using a [Cloud Datum Stream](#cloud-datum-stream) configuration. It is similar
+to the [`/datum/mostRecent`](SolarQuery-API##most-recent-datum) endpoint, but for cloud service data.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/latest-datum` |
+| :-- | :-- |
+
+## Cloud Datum Stream datum view latest response
+
+The response contains a list of [general node datum](SolarIn-API#general-node-datum) objects. The
+following properties are returned for each result datum in the `results` array:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `nodeId` | number | The node ID (only for node datum streams). |
+| `locationId` | number | The location ID (only for location datum streams). |
+| `sourceId` | string | The source ID. |
+| `a` | Map<String,Number> | The accumulating datum properties |
+| `i` | Map<String,Number> | The instantaneous datum properties |
+| `s` | Map<String,String> | The status datum properties |
+
+> :point_up: **Note** that the [general node datum](SolarIn-API#general-node-datum) `samples` properties
+> `a`, `i`, and `s` are returned directly on the datum object.
+
+An example response for a **node** datum stream looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "created": "2024-11-06 18:00:00Z",
+      "nodeId": 123,
+      "sourceId": "test/egauge",
+      "i": {
+        "voltage_a": 122.142,
+        "voltage_b": 123.855,
+        "voltage_c": 123.441,
+        "voltage_ab": 213.376,
+        "voltage_bc": 214.739,
+        "voltage_ca": 211.778,
+        "current_a": 309.549,
+        "current_b": 318.921,
+        "current_c": 354.884,
+        "powerFactor": 0.877,
+        "frequency": 59.987,
+        "watts": 106260,
+        "wattsReverse": 0,
+        "current": 983.355,
+        "voltage": 123.146
+      },
+      "a": {
+        "wattHours": 2824410283,
+        "wattHourReverse": 630033
+      }
+    }
+  ]
+}
+```
+
+An example response for a **location** datum stream looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "created": "2024-11-06 18:23:35Z",
+      "locationId": 11536945,
+      "sourceId": "OpenWeatherMap",
+      "i": {
+        "visibility": 10000,
+        "temp": 11.99,
+        "atm": 102200,
+        "humidity": 94,
+        "wdir": 20,
+        "wspeed": 4.63,
+        "cloudiness": 75
+      },
+      "s": {
+        "sky": "Clouds",
+        "iconId": "04d"
+      }
+    }
+  ]
+}
+```
 
 
 # Cloud Datum Stream Poll Task

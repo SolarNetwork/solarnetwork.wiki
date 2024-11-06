@@ -177,7 +177,7 @@ This instruction takes the following parameters:
 | :-- | :-- |
 | `failFast` | When `true` then instruction processing should stop immediately after any nested instruction fails to complete successfully. When `false` (the default) then all instructions should be executed, regardless of any individual failures. If the `successMode` is `Some` this parameter is ignored. |
 | `successMode` | Either `Every` (the default) or `Some`. When `Every` then all nested instructions must complete successfully for the `ExecuteInstructions` to end in the `Completed` state, otherwise it will end in the `Declined` state. When `Some` then at least one instruction must complete successfully for the `ExecuteInstructions` to end in the `Completed` state. An instruction is considered _successful_ if it is handled and returns a status in either `Completed` or `Executing` state. |
-| `instructions` | A JSON array of nested instruction objects. See the [`/instr/add/{topic}`](SolarUser-API.md#queue-instruction) API for details on the format of each instruction object. Note that the `nodeId` property is **not** needed on these instructions, as it is assumed to be the ID of the node executing the `ExecuteInstructions` instruction. |
+| `instructions` | A JSON array of nested instruction objects. See the [`/instr/add/{topic}`](SolarUser-API#queue-instruction) API for details on the format of each instruction object. Note that the `nodeId` property is **not** needed on these instructions, as it is assumed to be the ID of the node executing the `ExecuteInstructions` instruction. |
 
 ### ExecuteInstructions examples
 
