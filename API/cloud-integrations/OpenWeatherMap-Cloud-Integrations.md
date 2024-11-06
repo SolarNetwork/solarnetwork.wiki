@@ -37,6 +37,10 @@ entities are required (a [Cloud Datum Stream
 Mapping](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping) entity is still required, but
 does not need any Property entities associated with it).
 
+## Datum Import support
+
+These services **do not support** the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format).
+
 ## OpenWeatherMap Datum Stream Service common properties
 
 The OpenWeatherMap Datum Stream Service implementations all support the following common service

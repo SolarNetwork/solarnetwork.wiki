@@ -37,3 +37,8 @@ The following service properties are supported:
 | `resolution` | The desired resolution of the data, in seconds. Supported values are `300`, `600`, `900`, `1200`, `1800`, or `3600`. Default is `300` |
 
 No [Data Filters](SolarUser-Cloud-Integrations-API#datum-stream-data-filters-list) are supported.
+
+## Datum Import support
+
+This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format).
+

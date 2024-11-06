@@ -64,3 +64,7 @@ value](SolarUser-Cloud-Integrations-API#datum-stream-data-values) cloud-speicifc
 | `nodeType` | Type of comopnent, for example `METER` |
 | `source` | Type of data. This can be `Measured`, `Modeled`, or `Expected` |
 
+## Datum Import support
+
+This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format).
+

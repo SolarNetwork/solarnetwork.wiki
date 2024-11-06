@@ -74,6 +74,7 @@ referenced in various endpoints, such as the [Import Task Submit](#import-task-s
 |:-------|:------------|
 | [CSV - Basic](#csv---basic-input-format) | CSV format with JSON-encoded columns for datum properties. |
 | [CSV - Simple](#csv---simple-input-format) | CSV format with simple property value columns. |
+| [Cloud Datum Stream](#cloud-datum-stream-input-format) | Import from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API.md#cloud-datum-stream) |
 
 ## CSV - Basic input format
 
@@ -170,6 +171,20 @@ Here are some examples:
 | `D-F,J`    | Same as previous, using a range: four columns including 4, 5, 6, and 10. |
 | `AA-AC,AG` | Four columns including 27, 28, 29, and 33. |
 | `4,E-F,10` | Four columns including 4, 5, 6, and 10. |
+
+
+## Cloud Datum Stream input format
+
+| ID | `s10k.c2c.ds-import` |
+| :-- | :--- |
+
+The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API.md#cloud-datum-stream). It supports the following settings:
+
+| Setting         | Type    | Description |
+|:----------------|:--------|:------------|
+| `datumStreamId` | integer | The unique ID of the Cloud Datum Stream to import from |
+| `startDate`     | string  | The starting date to import from, in ISO 8601 timestamp format |
+| `endDate`       | string  | The ending date to import to, in ISO 8601 timestamp format |
 
 
 # Import task submit
@@ -550,11 +565,7 @@ formats dictate the format the imported data must be encoded as.
 | GET | `/solaruser/api/v1/sec/user/import/services/input` |
 | :-- | :--- |
 
-SolarNetwork supports the following input formats:
-
-| Destination | Description |
-| :---     | :---        |
-| [CSV](#csv-input-format) | Format the data as comma separated values (spreadsheet). |
+See the [supported input formats](#input-formats) section for more details.
 
 ## List input formats response
 

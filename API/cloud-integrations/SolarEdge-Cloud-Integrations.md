@@ -174,3 +174,7 @@ setting. The `unused` `sourceId` setting would not be used.
 
 > :point_up: When `sourceIdMap` is configured, only the devices explicitly included will be
 > generated into datum streams, and all other devices will be ignored.
+
+## Datum Import support
+
+This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format).

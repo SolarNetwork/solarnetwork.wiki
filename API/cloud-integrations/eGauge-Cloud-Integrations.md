@@ -57,3 +57,8 @@ communicating with an eGauge device), a [Cloud Datum
 > means a [Cloud Datum Stream Mapping](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping)
 > entity must also be configured, but it can be devoid of any associated [Cloud Datum Stream Mapping
 > Property](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property) entities.
+
+## Datum Import support
+
+This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format). Note that the eGague device may not have high resolution historical data available, as it automatically aggregates older data, discarding the raw data afterwards, to conserve resources.
+
