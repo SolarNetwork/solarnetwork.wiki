@@ -178,7 +178,11 @@ Here are some examples:
 | ID | `s10k.c2c.ds-import` |
 | :-- | :--- |
 
-The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API.md#cloud-datum-stream). It supports the following settings:
+The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API.md#cloud-datum-stream).
+
+> :warning: Not all Cloud Datum Stream services support importing data over arbitrary time ranges. Consult the [documentation](SolarUser-Cloud-Integrations-API.md#cloud-integration-services) for the service you are interested in for more information.
+
+It supports the following settings:
 
 | Setting         | Type    | Description |
 |:----------------|:--------|:------------|
