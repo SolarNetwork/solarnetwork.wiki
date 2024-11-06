@@ -96,6 +96,29 @@ the identifier of a supported Cloud Datum Stream service. The supported services
 
 ## Cloud Datum Stream Poll Task entity
 
-TODO
+The **Cloud Datum Stream Poll Task** entity represents the runtime state of a datum stream poll task, specific to a Cloud Datum Stream.
+
+See the [Cloud Datum Stream Poll Task API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-poll-task) for more information.
+
+# User application events
+
+The various Cloud Integration services generate [application events](SolarNet-API-global-objects#user-application-event). The following event tags are used:
+
+| Tag | Description |
+|:----|:------------|
+| `c2c`   | All events include this tag, representing the Cloud Integrations system |
+| `error` | If the event relates to an error, this tag is included |
+| `auth`  | For authentication and authorization events |
+| `http`  | For HTTP related events |
+| `expr`  | For Expression related events |
+
+The following standard event data properties are used:
+
+| Property | Description |
+|:---------|:------------|
+| `configId` | A primary key for an entity related to the event |
+| `subId`    | A secondary primary key for an entity related to the event |
+| `message`  | An additional detail message |
+| `source`   | A reference to the cause of the event, such as the location of an error |
 
 [datum]: SolarNet-API-global-objects#datum
