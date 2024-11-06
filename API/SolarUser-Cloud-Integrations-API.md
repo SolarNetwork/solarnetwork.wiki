@@ -1557,7 +1557,7 @@ to the [`/datum/list`](SolarQuery-API#datum-list) endpoint, but for cloud servic
 ## Cloud Datum Stream datum list response
 
 The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
-of [general node datum](SolarIn-API#general-node-datum) objects. The following **additional**
+of [datum](SolarNet-API-global-objects#datum) objects. The following **additional**
 properties are returned:
 
 | Property | Type | Description |
@@ -1653,7 +1653,7 @@ to the [`/datum/mostRecent`](SolarQuery-API##most-recent-datum) endpoint, but fo
 
 ## Cloud Datum Stream datum view latest response
 
-The response contains a list of [general node datum](SolarIn-API#general-node-datum) objects. The
+The response contains a list of [datum](SolarNet-API-global-objects#datum) objects. The
 following properties are returned for each result datum in the `results` array:
 
 | Property | Type | Description |
@@ -1666,7 +1666,7 @@ following properties are returned for each result datum in the `results` array:
 | `i` | Map<String,Number> | The instantaneous datum properties |
 | `s` | Map<String,String> | The status datum properties |
 
-> :point_up: **Note** that the [general node datum](SolarIn-API#general-node-datum) `samples` properties
+> :point_up: **Note** that the [datum](SolarNet-API-global-objects#datum) `samples` properties
 > `a`, `i`, and `s` are returned directly on the datum object.
 
 An example response for a **node** datum stream looks like this:
