@@ -1658,10 +1658,10 @@ following properties are returned for each result datum in the `results` array:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
-| `nodeId` | number | The node ID (only for node datum streams). |
-| `locationId` | number | The location ID (only for location datum streams). |
-| `sourceId` | string | The source ID. |
+| `created` | string | The datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone |
+| `nodeId` | number | The node ID (only for node datum streams) |
+| `locationId` | number | The location ID (only for location datum streams) |
+| `sourceId` | string | The source ID |
 | `a` | Map<String,Number> | The accumulating datum properties |
 | `i` | Map<String,Number> | The instantaneous datum properties |
 | `s` | Map<String,String> | The status datum properties |
