@@ -58,51 +58,71 @@ API](SolarUser-Cloud-Integrations-API):
 
 ## Cloud Integration entity
 
-The **Cloud Integration** entity represents a cloud service to integrate with, and the details like credentials necessary to access the service. The `serviceIdentifier` property is configured with
-the identifier of a supported service. The supported services can be listed with the [Integration Services list](SolarUser-Cloud-Integrations-API#integration-services-list) endpoint.
+The **Cloud Integration** entity represents a cloud service to integrate with, and the details like
+credentials necessary to access the service. The `serviceIdentifier` property is configured with the
+identifier of a supported service. The supported services can be listed with the [Integration
+Services list](SolarUser-Cloud-Integrations-API#integration-services-list) endpoint.
 
-See the [Cloud Integration API](SolarUser-Cloud-Integrations-API#cloud-integration-entity-endpoints) for more information.
+See the [Cloud Integration API](SolarUser-Cloud-Integrations-API#cloud-integration-entity-endpoints)
+for more information.
 
 ## Cloud Datum Stream Mapping entity
 
-The **Cloud Datum Stream Mapping** entity represents
-a group of **Cloud Datum Stream Mapping Property** entities that
-represents the mapping of a set of cloud data values to a complete SolarNetwork datum stream.
+The **Cloud Datum Stream Mapping** entity represents a group of **Cloud Datum Stream Mapping
+Property** entities that represents the mapping of a set of cloud data values to a complete
+SolarNetwork datum stream.
 
-See the [Cloud Datum Stream Mapping API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-entity-endpoints) for more information.
+See the [Cloud Datum Stream Mapping
+API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-entity-endpoints) for more
+information.
 
 ## Cloud Datum Stream Mapping Property entity
 
-The **Cloud Datum Stream Mapping Property** entity represents
-a mapping of a single cloud data value to a SolarNetwork datum stream property, or an expression that derives a value from other cloud data values.
+The **Cloud Datum Stream Mapping Property** entity represents a mapping of a single cloud data value
+to a SolarNetwork datum stream property, or an expression that derives a value from other cloud data
+values.
 
-See the [Cloud Datum Stream Mapping Property API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property-entity-endpoints) for more information.
+See the [Cloud Datum Stream Mapping Property
+API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property-entity-endpoints) for more
+information.
 
 
 ## Cloud Datum Stream Data Values
 
-To discover the possible `valueReference` values that can be configured on [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property-entity) entities, SolarNetwork provides a [Data Values API](SolarUser-Cloud-Integrations-API#datum-stream-data-values) that models a tree-like hierarchy of cloud serice components you can query. Conceptually the tree can be visualized like this:
+To discover the possible `valueReference` values that can be configured on [Cloud Datum Stream
+Mapping Property](#cloud-datum-stream-mapping-property-entity) entities, SolarNetwork provides a
+[Data Values API](SolarUser-Cloud-Integrations-API#datum-stream-data-values) that models a tree-like
+hierarchy of cloud serice components you can query. Conceptually the tree can be visualized like
+this:
 
 <img alt="Cloud integrations data values hierarchy model diagram" src="images/cloud-integrations-data-values-hierarchy@2x.png" width="446">
 
-The lowest **leaf nodes** within the tree provide a `reference` value that can be used as `valueReference` values. Below is an example diagram that shows how a cloud service's data value model could be represented by this structure. Each box represents a Data Value, with it's **name** and **identifiers** on the left side with its associated **metadata** on the right side:
+The lowest **leaf nodes** within the tree provide a `reference` value that can be used as
+`valueReference` values. Below is an example diagram that shows how a cloud service's data value
+model could be represented by this structure. Each box represents a Data Value, with it's **name**
+and **identifiers** on the left side with its associated **metadata** on the right side:
 
 <img alt="Cloud integrations data values hierarchy example diagram" src="images/cloud-integrations-data-values-hierarchy-example@2x.png" width="1205">
 
 ## Cloud Datum Stream entity
 
-The **Cloud Datum Stream** entity represents a mapping of cloud data values to a SolarNetwork datum stream. The `serviceIdentifier` property is configured with
-the identifier of a supported Cloud Datum Stream service. The supported services can be listed with the [Datum Stream Services list](SolarUser-Cloud-Integrations-API#datum-stream-services-list) endpoint.
+The **Cloud Datum Stream** entity represents a mapping of cloud data values to a SolarNetwork datum
+stream. The `serviceIdentifier` property is configured with the identifier of a supported Cloud
+Datum Stream service. The supported services can be listed with the [Datum Stream Services
+list](SolarUser-Cloud-Integrations-API#datum-stream-services-list) endpoint.
 
 ## Cloud Datum Stream Poll Task entity
 
-The **Cloud Datum Stream Poll Task** entity represents the runtime state of a datum stream poll task, specific to a Cloud Datum Stream.
+The **Cloud Datum Stream Poll Task** entity represents the runtime state of a datum stream poll
+task, specific to a Cloud Datum Stream.
 
-See the [Cloud Datum Stream Poll Task API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-poll-task) for more information.
+See the [Cloud Datum Stream Poll Task
+API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-poll-task) for more information.
 
 # User application events
 
-The various Cloud Integration services generate [application events](SolarNet-API-global-objects#user-application-event). The following event tags are used:
+The various Cloud Integration services generate [application
+events](SolarNet-API-global-objects#user-application-event). The following event tags are used:
 
 | Tag | Description |
 |:----|:------------|
