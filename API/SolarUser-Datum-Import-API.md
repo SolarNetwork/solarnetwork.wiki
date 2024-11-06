@@ -23,7 +23,7 @@ authentication tokens.
 | `POST`   | [`/user/import/jobs/{jobId}`](#import-task-update) | Update a previously submitted import task configuration. |
 | `GET`    | [`/user/import/jobs/{jobId}/preview`](#import-task-preview) | Preview a staged import task request. |
 | `POST`   | [`/user/import/jobs/{jobId}/confirm`](#import-task-confirm) | Confirm a staged import task request. |
-| `GET`    | [`/user/import/services/input`](#imput-format-list) | List the available import input format types. |
+| `GET`    | [`/user/import/services/input`](#input-format-list) | List the available import input format types. |
 
 
 # Localized responses
