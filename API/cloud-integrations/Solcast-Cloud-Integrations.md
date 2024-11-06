@@ -41,4 +41,3 @@ No [Data Filters](SolarUser-Cloud-Integrations-API#datum-stream-data-filters-lis
 ## Datum Import support
 
 This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format).
-
