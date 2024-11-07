@@ -275,7 +275,7 @@ This method will list the Cloud Datum Stream services supported by a given [Clou
 
 | GET | `/solaruser/api/v1/sec/user/c2c/services/datum-streams` |
 |:----|:----|
-| `identifier` | The `id` of the [Cloud Integration](#cloud-integration-services) to list the datum stream services for |
+| `identifier` | The `id` of the [Cloud Integration Service](#cloud-integration-services) to list the datum stream services for |
 
 ### Datum Stream Services list response
 
