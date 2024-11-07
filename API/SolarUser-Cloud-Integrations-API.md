@@ -1803,7 +1803,7 @@ An example response looks like:
 
 | PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks/{datumStreamId}` |
 | :-- | :--- |
-| `datumStreamId`  | The ID of a datum stream to update the task for |
+| `datumStreamId`  | The ID of a datum stream to save (create or update) the task for |
 
 The request body accepts a Cloud Datum Stream Poll Task JSON object with the following properties:
 
