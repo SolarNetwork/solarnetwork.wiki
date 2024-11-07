@@ -543,7 +543,7 @@ The response will be a simple success or failure message.
 
 This API provides a way to discover the "data values" that are supported by a cloud integration, that can be mapped onto a SolarNetwork datum stream. The [Datum Stream Data Filters list](#datum-stream-data-filters-list) API will provide you with the list of possible data filters you can use to "drill down" into the data hierarchy supported by the cloud integration.
 
-| GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{integrationId}/data-values` |
+| GET | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}/data-values` |
 |:----|:----|
 | `integrationId` | The `configId` of the [Cloud Integration](#cloud-integration) to list the data values for |
 | `datumStreamServiceIdentifier` | The `serviceIdentifier` of the [Cloud Datum Stream Service](#cloud-datum-stream-services) to use. Can omit to use the first-available service supported by the [Cloud Integration Service](#cloud-integration-services) configured on the given [Cloud Integration](#cloud-integration) |
