@@ -182,6 +182,10 @@ The Cloud Datum Stream format imports datum from a configured [Cloud Datum Strea
 
 > :warning: Not all Cloud Datum Stream services support importing data over arbitrary time ranges. Consult the [documentation](SolarUser-Cloud-Integrations-API#cloud-integration-services) for the service you are interested in for more information.
 
+> :warning: The `batchSize` [input setting](#import-task-configuration) should be set to `1` for
+> Cloud Datum Stream import jobs See the [Import transaction
+> handling](#import-transaction-handling-with-batchsize) section for more details.
+
 It supports the following settings:
 
 | Setting         | Type    | Description |
@@ -189,10 +193,6 @@ It supports the following settings:
 | `datumStreamId` | integer | The unique ID of the Cloud Datum Stream to import from |
 | `startDate`     | string  | The starting date to import from, in ISO 8601 timestamp format |
 | `endDate`       | string  | The ending date to import to, in ISO 8601 timestamp format |
-
-> :warning: The `batchSize` [input setting](#import-task-configuration) should be set to `1` for
-> Cloud Datum Stream import jobs See the [Import transaction
-> handling](#import-transaction-handling-with-batchsize) section for more details.
 
 # Import task submit
 
