@@ -305,8 +305,8 @@ An example response looks like:
       "id": "s10k.c2c.ds.locus",
       "locale": "en-US",
       "requiresPolling": true,
-	  "dataValuesRequireDatumStream": false,
-	  "arbitraryDateRangesSupported": true,
+      "dataValuesRequireDatumStream": false,
+      "arbitraryDateRangesSupported": true,
       "supportedPlaceholders": [
         "siteId"
       ],
