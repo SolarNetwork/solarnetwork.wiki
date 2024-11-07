@@ -614,7 +614,7 @@ Although the exact metadata provided depends on the cloud service, SolarNetwork 
 
 ## Cloud Integration data values API usage
 
-To use this API, first make a request with just the `datumStreamId` path variable and no query parameters, to discover what top-level data values are available. You can use the identifiers provided in that response to then make additional requests that provide specific identifiers as additional query parameters, until you reach the "bottom" of the hierarchy where specific cloud data values are available for mapping into a SolarNetwork datum stream.
+To use this API, first make a request with just the `integrationId` path variable and no query parameters, to discover what top-level data values are available. You can use the identifiers provided in that response to then make additional requests that provide specific identifiers as additional query parameters, until you reach the "bottom" of the hierarchy where specific cloud data values are available for mapping into a SolarNetwork datum stream.
 
 For example, imagine `GET /services/datum-streams/data-filters` returned [the example shown above](#datum-stream-data-filters-response), which means the following filters are available:
 
@@ -624,7 +624,7 @@ For example, imagine `GET /services/datum-streams/data-filters` returned [the ex
  The initial request would be without any query parameters:
 
  ```
- /datum-streams/1/data-values
+ /integrations/1/data-values
  ```
 
 This will return the available "sites" with their site identifiers. For example:
@@ -654,7 +654,7 @@ This will return the available "sites" with their site identifiers. For example:
 Here there was one site named **Acme Solar Plant** with the identifier `1122334`. Given that initial response, you can "drill down" into Acme Solar Plant by calling the API again, but with a `siteId=1122334` query parameter, this is:
 
 ```
-/services/datum-streams/data-filters?siteId=1122334
+/integrations/1/data-values?siteId=1122334
 ```
 
 This will return the next layer in the data hierarchy: a list of "components" for the given site. Imagine that returned the following:
@@ -700,7 +700,7 @@ This will return the next layer in the data hierarchy: a list of "components" fo
 The response includes two components, an Elkor WattsOn meter and a Ginlong Solis solar inverter. You can drill down into the Elkor meter by adding a `componentId=5555566` to the API, like this:
 
 ```
-/services/datum-streams/data-filters?siteId=1122334&componentId=5555566
+/integrations/1/data-values?siteId=1122334&componentId=5555566
 ```
 
 This will return the next layer in the data hierarchy: a list of values for the given site and component. For example:
