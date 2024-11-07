@@ -190,6 +190,9 @@ It supports the following settings:
 | `startDate`     | string  | The starting date to import from, in ISO 8601 timestamp format |
 | `endDate`       | string  | The ending date to import to, in ISO 8601 timestamp format |
 
+> :warning: The `batchSize` [input setting](#import-task-configuration) should be set to `1` for
+> Cloud Datum Stream import jobs See the [Import transaction
+> handling](#import-transaction-handling-with-batchsize) section for more details.
 
 # Import task submit
 
@@ -293,7 +296,7 @@ specifies the import task configuration.
 | :---                 | :---    | :---        |
 | `name`               | string  | A descriptive name for the import task. |
 | `stage`              | boolean | `true` to stage the data so it can be [previewed](#import-task-preview) for errors, `false` to immediately queue the task for execution. |
-| `batchSize`          | integer | An optional transactional batch size. Values between 1,000 - 10,000 are good candidates. |
+| `batchSize`          | integer | An optional transactional batch size. Values between 1,000 - 10,000 are good candidates. Setting to `1` disables the import transaction completely. See [below](#import-transaction-handling-with-batchsize) for more details. |
 | `groupKey`           | string  | An optional import group key. See the section on [parallel import jobs](#parallel-import-jobs) for more information. |
 | `inputConfiguration` | object  | [Input format configuration](#input-format-configuration) object that defines the format to decode the data as. |
 
@@ -302,12 +305,25 @@ You can call the [preview](#import-task-preview) endpoint to see if the data wil
 correctly, and then [confirm](#import-task-confirm) or [cancel](#import-task-delete) the task
 execution.
 
+### Import transaction handling with `batchSize`
+
 The `batchSize` controls how many datum are imported per transaction. If any error occurs during the
 import process, the datum imported within the current transaction will be discarded. Or put another
-way, all datum up to the start of the current transaction will have been committed. The
-[result status](#import-task-view) for the import task will provide details on how many datum
-were successfully imported, so you could then create a new import task with the problem corrected
-and the successfully imported datum omitted.
+way, all datum up to the start of the current transaction will have been committed. The [result
+status](#import-task-view) for the import task will provide details on how many datum were
+successfully imported, so you could then create a new import task with the problem corrected and the
+successfully imported datum omitted.
+
+Setting `batchSize` to `1` means the import job will run _without_ a transaction, so all datum up to
+the point of any error will have been committed. Not setting `batchSize` at all, or setting it to
+anything less than `1`, means the import job will run completely within a single transaction, so if
+_any_ error occurs _no_ datum will be committed.
+
+Generally configuring a `batchSize` can help an import job comlpete more quickly. As a rule of thumb
+a value between 1,000 and 10,000 is a good starting point.
+
+> :warning: Some input services like [Cloud Datum Stream](#cloud-datum-stream-input-format) work
+> much better with the import transaction disabled, so set `batchSize` to `1` for those services.
 
 ## Parallel import jobs
 
