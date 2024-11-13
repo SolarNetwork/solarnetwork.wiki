@@ -811,6 +811,11 @@ Integration view response](#cloud-integration-view-response) for more informatio
 Location: /solaruser/api/v1/sec/user/c2c/integrations/1
 ```
 
+> :warning: **Note** that sensitive service property values like `password` will be encrypted by
+> SolarNetwork using an internal key, and will not be returned in a decipherable way in any API
+> response. See [View response](#cloud-integration-view-response) for an example.
+
+
 ## Cloud Integration list
 
 This method returns a list of Cloud Integration entities matching an optional search filter.
@@ -877,8 +882,9 @@ An example response looks like:
 }
 ```
 
-> :point_up: **Note** that sensitive setting values like `password` will be encrypted by
-> SolarNetwork.
+> :point_up: **Note** that sensitive service property values like `password` will have been
+> encrypted by SolarNetwork using an internal key, and not decipherable. The encrypted form is
+> provided only to indicate that a value for that property has been configured.
 
 ## Cloud Integration update
 
