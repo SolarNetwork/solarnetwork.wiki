@@ -1078,7 +1078,7 @@ The request body accepts a JSON array of Cloud Datum Stream Mapping Property JSO
 | `propertyType`    | String | The SolarNetwork [datum property classification](SolarNet-API-global-objects#datum-property-classifications), one of `i`, `a`, or `s` for _instantaneous_, _accumulating_, or _status_. |
 | `propertyName` | String | The SolarNetwork datum property name. |
 | `scale` | Number | An optional number of decimal places to round the cloud service data value to. Can omit or specify as `-1` for no rounding. |
-| `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. |
+| `valueType` | String | The value reference, one of `r` or `s` for _reference_ or _Spel Expression_. Defaults to `r`. See the [Cloud Integrations Expressions](Cloud-Integrations-Expressions) for more information on the expression syntax. |
 | `valueReference` | String | The value reference, as discovered using the [Data Values](#cloud-integration-data-values) method. Datum Stream Service-specific placeholder values are supported, configured on the `placeholder` property of the [Cloud Datum Stream](#cloud-datum-stream) associated with the mapping associated with this property. Some services also support a special `*` wildcard character. See the documentation for the [Cloud Datum Stream Service](#cloud-integration-services) for more information. |
 
 Here is an example that uses `siteId` and `componentId` placeholders, as well as an expression to
@@ -1093,34 +1093,34 @@ derive a `voltage` property out of phase-specific `voltage_*` properties:
     "valueType": "r",
     "valueReference": "/{siteId}/{componentId}/W/W_avg"
   },
-    {
+  {
     "enabled": true,
     "propertyType": "i",
     "propertyName": "voltage_a",
     "valueType": "r",
     "valueReference": "/{siteId}/{componentId}/PhVphA/PhVphA_avg"
-    },
-    {
+  },
+  {
     "enabled": true,
     "propertyType": "i",
     "propertyName": "voltage_b",
     "valueType": "r",
     "valueReference": "/{siteId}/{componentId}/PhVphB/PhVphB_avg"
-    },
-    {
+  },
+  {
     "enabled": true,
     "propertyType": "i",
     "propertyName": "voltage_c",
     "valueType": "r",
     "valueReference": "/{siteId}/{componentId}/PhVphC/PhVphC_avg"
-    },
-    {
+  },
+  {
     "enabled": true,
     "propertyType": "i",
     "propertyName": "voltage",
     "valueType": "s",
     "valueReference": "round(rms({voltage_a, voltage_b, voltage_c}), 1)"
-    },
+  },
   {
     "enabled": true,
     "propertyType": "a",
