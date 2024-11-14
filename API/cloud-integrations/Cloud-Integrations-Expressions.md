@@ -53,7 +53,31 @@ After the expression is evaulated, the resulting datum then looks like this:
 The Cloud Datum Stream expression support is very similar to [SolarNode Datum Expressions](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#datum-expressions). Expressions can refer
 to datum properties directly, and many helper functions are provided.
 
-# Spel Functions
+# ExpressionRoot object
+
+Some functions return `ExpressionRoot` objects. An `ExpressionRoot` object supports all the properties
+and functions described in this guide.
+
+# Properties
+
+The following properties are available:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `node` | `NodeInfo` | A [NodeInfo](#nodeinfo-object) object, for node datum streams only. This can be used to obtain the node's time zone, for example. |
+
+## `NodeInfo` object
+
+The `NodeInfo` object has the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `nodeId` | `long` | A node ID. |
+| `userId` | `long` | The ID of an account owner. |
+| `country` | `String` | The ISO 3166-1 alpha 2-character country code associated with the node, for example `NZ`. |
+| `zone` | `ZoneId` | The time zone associated with the node. Useful with [date time functions](#date-time-functions), for example `now(node.zone)` will return the current node-local time. |
+
+# Functions
 
 The following sections detail the functions that are available to Cloud Datum Stream expressions.
 
@@ -64,6 +88,59 @@ The same [bitwise integer manipulation functions provided in SolarNode](https://
 ## Date time functions
 
 The same [date time functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#date-time-functions) are available.
+
+## Datum stream functions
+
+Often Cloud Datum Streams acquire multiple datum at once, for example multiple datum for a single
+datum stream over time, or multiple datum streams, or both. The following functions make it possible
+to perform calculations that draw from values in any of the available datum streams.
+
+For example, imagine a Cloud Datum Stream that collects two datum streams, one from a weather
+station and another from a PV inverter. You could configure an expression on the PV inverter stream
+that uses data from the weather stream, perhaps a calculation of the expected PV generation based on
+the weather conditions. Here's a contrived example that multiplies a "cloudiness" percentage
+collected by the weather station by a pre-computed expected output rate provided by a
+[tariff schedule](#tariff-schedules) in the node's metadata:
+
+```
+latest('weather').cloudiness
+* resolveNodeTariffScheduleRate('/pm/modelled-output', now(node.zone))
+```
+
+For another example, imagine a Cloud Datum Stream that collects many PV inverter datum streams, with
+source IDs like `inv/1`, `inv/2`, and so on. You could use an expression to sum up the total
+combined output of all inverter `watts` properties like this:
+
+```
+sum(latestMatching('inv/*').![watts])
+```
+
+> :bulb: Keep in mind that only datum from the active cloud service data request will be available.
+
+### Datum stream test functions
+
+The following functions test the availability of datum matching certain criteria. Generally
+they are each closely associated with a [datum stream query function](#datum-stream-query-functions).
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `hasLatest(source)`          | `String` | `boolean` | Returns `true` if `latest(source)` returns a value. |
+| `hasLatestMatching(pattern)` | `String` | `boolean` | Returns `true` if `latestMatching(pattern)` returns a non-empty result. |
+| `hasOffset(offset)`          | `int` | `boolean` | Returns `true` if `offset(offset)` returns a value. |
+| `hasOffset(source, offset)`  | `String`, `int` | `boolean` | Returns `true` if `offset(source,offset)` returns a value. |
+| `hasOffsetMatching(pattern, offset)` | `String`, `int` | `boolean` | Returns `true` if `offsetMatching(pattern, offset)` returns a non-empty result. |
+
+### Datum stream query functions
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `latest(source)`          | `String` | `ExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0)`. |
+| `latestMatching(pattern)` | `String` | `ExpressionRoot[]` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards]. This is a shortcut for calling `offsetMatching(pattern,0)`. |
+| `offset(offset)`          | `int` | `ExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the next earlier datum with the same source ID as this datum, and so on. |
+| `offset(source, offset)`  | `String`, `int` | `ExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. |
+| `offsetMatching(pattern, offset)`  | `String`, `int` | `ExpressionRoot[]` | Return a collection of datum matching a given source ID [wildcard pattern][wildcards], each offset by `offset` in time. Offset `0` represents the "latest" datum, `1` the next earlier, and so on. |
+
+
 
 ## Math functions
 
@@ -96,3 +173,5 @@ guide for details on the properties and functions that are avaialble on a `Tarif
 ## Property functions
 
 The same [property functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#property-functions) are available.
+
+[wildcards]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#wildcard-patterns
