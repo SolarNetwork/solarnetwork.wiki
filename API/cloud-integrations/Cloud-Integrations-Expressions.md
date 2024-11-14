@@ -162,7 +162,7 @@ The same [math functions provided in SolarNode](https://solarnetwork.github.io/s
 A `MetadataOperations` object provides the same properties and functions as
 [SolarNode Datum metadata](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#datum-metadata).
 
-## Tariff schedules
+### Tariff schedules
 
 A `TariffSchedule` object represents a set of time-based criteria with associated tariffs. A tariff
 in this scheme is nothing more than a set of one or more number values, each with an associated
