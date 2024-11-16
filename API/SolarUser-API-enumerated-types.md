@@ -34,6 +34,7 @@ instruction. Here are some well known topics supported by standard SolarNode plu
 |:------|:------------|
 | [`CancelInstruction`](#cancelinstruction) | Cancel a deferred instruction |
 | [`DatumExpression`](#datumexpression) | Execute a datum expression |
+| [`DatumSourceMetadataClearCache`](#datumsourcemetadataclearcache) | Clear cached datum stream metadata |
 | [`DisableOperationalModes`](#disableoperationalmodes) | Disable an Operational Mode |
 | [`EnableOperationalModes`](#enableoperationalmodes) | Enable an Operational Mode |
 | [`ExecuteInstructions`](#executeinstructions) | Execute a set of instructions |
@@ -128,6 +129,18 @@ Once the node executes the expression the result will be provided in the result 
   }
 }
 ```
+
+## `DatumSourceMetadataClearCache`
+
+This instruction asks a node to remove any cached [datum
+metadata](SolarNet-API-global-objects#metadata) for a set if source IDs, so that the node is forced
+to reload that metadata from SolarNet. Nodes cache datum metadata so they do not need to repeatedly
+load it from SolarNet. After you [update](SolarUser-API#datum-metadata) metadata, you can issue this
+instruction to get the node to pick up the changes.
+
+| Parameter | Description |
+|:----------|:------------|
+| `sourceIds` | A comma-delimited list of source IDs to clear cached metadata for |
 
 ## `DisableOperationalModes`
 
