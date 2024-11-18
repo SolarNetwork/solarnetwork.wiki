@@ -52,6 +52,7 @@ general these packages install SolarNode plugins into the `/var/lib/solarnode/ap
 | [solarnode-app-control-core]() | Core SolarNode control support. |  |
 | [solarnode-app-core](#solarnode-app-core) |  Core SolarNode application | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-core/debian) |
 | [solarnode-app-datumfilters](#solarnode-app-datumfilters) |  Various datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters/debian) |
+| [solarnode-app-datumfilters-pvlib](#solarnode-app-datumfilters-pvlib) |  pvlib datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters-pvlib/debian) |
 | [solarnode-app-db-derby](#solarnode-app-db-derby) | Local database persistence using the Derby Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-derby/debian) |
 | [solarnode-app-db-h2](#solarnode-app-db-h2) | Local database persistence using the H2 Database | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2/debian) |
 | [solarnode-app-db-h2-nonvolatile](#solarnode-app-db-h2-nonvolatile) | Local database persistence using the H2 Database (non-volatile storage) | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-db-h2-nonvolatile/debian) |
@@ -116,6 +117,15 @@ them to SolarNetwork.
 |:-------------------------|:------------------------------|
 | [Datum Filters (Standard)](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.filter.standard) | `net.solarnetwork.node.datum.filter.standard` |
 | [Tariff Datum Filter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.filter.tariff)      | `net.solarnetwork.node.datum.filter.tariff`   |
+
+## solarnode-app-datumfilters-pvlib
+
+Provides pvlib [datum filter](https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/)
+plugins, for example to calcualte POA irradiance from GHI irradiance.
+
+| Plugin Name              | Plugin ID                     |
+|:-------------------------|:------------------------------|
+| [pvlib Datum Filter](https://github.com/SolarNetwork/solarnetwork-node/tree/develop/net.solarnetwork.node.datum.filter.pvlib) | `net.solarnetwork.node.datum.filter.pvlib` |
 
 ## solarnode-app-db-derby
 
@@ -665,10 +675,11 @@ The following packages provide system support to the SolarNode application:
 | [sn-nftables](#sn-nftables) | Firewall management service using `nftables` | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/nftables/debian) |
 | [sn-osstat](#sn-osstat) | SolarNode OS statistics support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/osstat/debian) |
 | [sn-pi](#sn-pi) | Raspberry Pi support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/pi/debian) |
-| [sn-pi-bluetooth](#sn-pi-bluetooth) | Bluetooth support on Raspberry Pi devices | [:link:](https://github.com/SolarNetwork/sn-pi-bluetooth/tree/master/pi/debian) |
-| [sn-pi-can-mcp2515](#sn-pi-can-mcp2515) | Raspberry Pi MCP2515 CAN HAT support | [:link:](https://github.com/SolarNetwork/sn-pi-can-mcp2515/tree/master/pi/debian) |
-| [sn-pi-mobile-shield-quectel](#sn-pi-mobile-shield-quectel) | Raspberry Pi Mobile Shield (Quectel) | [:link:](https://github.com/SolarNetwork/sn-pi-mobile-shield-quectel/tree/master/pi/debian) |
-| [sn-pi-usb-support](#sn-pi-usb-support) | Raspberry Pi USB support | [:link:](https://github.com/SolarNetwork/sn-pi-usb-support/tree/master/pi/debian) |
+| [sn-pi-bluetooth](#sn-pi-bluetooth) | Bluetooth support on Raspberry Pi devices | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/sn-pi-bluetooth/debian) |
+| [sn-pi-can-mcp2515](#sn-pi-can-mcp2515) | Raspberry Pi MCP2515 CAN HAT support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/sn-pi-can-mcp2515/debian) |
+| [sn-pi-mobile-shield-quectel](#sn-pi-mobile-shield-quectel) | Raspberry Pi Mobile Shield (Quectel) | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/sn-pi-mobile-shield-quectel/debian) |
+| [sn-pi-usb-support](#sn-pi-usb-support) | Raspberry Pi USB support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/sn-pi-usb-support/debian) |
+| [sn-pvlib](#sn-pvlib) | pvlib support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/pvlib/debian) |
 | [sn-rfid-reader-tools](#sn-rfid-reader-tools) | RFID reader support | [:link:](https://github.com/SolarNetwork/solarnetwork-node/tree/master/net.solarnetwork.node.hw.rfid/def/rfid-reader) |
 | [sn-rxtx](#sn-rxtx) | SolarNode Java serial port support | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/rxtx/debian) |
 | [sn-socketcand](#sn-socketcand) | The socketcand server | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/master/sn-socketcand/debian) |
@@ -781,6 +792,10 @@ to configure, start, and maintain a mobile network connection on the shield's mo
 ## sn-pi-usb-support
 
 Provides support for USB devices on Raspberry Pi devices.
+
+## sn-pvlib
+
+Provides [pvlib](https://pvlib-python.readthedocs.io/) and supporting scripts.
 
 ## sn-rfid-reader-tools
 
