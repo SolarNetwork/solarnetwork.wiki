@@ -29,6 +29,8 @@ properties are supported:
 |:---------|:------------|
 | `resolution`   | The resolution of the data to request. One of `QUARTER_OF_AN_HOUR` (default) or `HOURLY` |
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
+| `upperCaseSourceId` | If `true` and `sourceIdMap` **not** configured, then use upper case device type values in the generated source IDs. For example instead of `/inv` for inverters, `/INV` would be used. |
+| `indexBasedSourceId` | If `true` and `sourceIdMap` **not** configured, then use site inventory-based component numbers, starting from `1`, in the generated source IDs. For example instead of something like `/XYZ-123456` for the first inverter, `/1` would be used. |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#solaredge-datum-stream-explicit-source-id-mapping) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
@@ -57,7 +59,20 @@ SolarNetework will then take the `sourceId` defined on the [Datum
 Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) and append `/TYPE/X` to each device in the
 site, where `TYPE` is a device type identifier like `inv` or `met` and `X` is the component identifier.
 
-For example, imagine the [Data Values](SolarUser-Cloud-Integrations-API#cloud-integration-data-values)
+### Upper case device type identifiers
+
+If the `upperCaseSourceId` service property is set to `true`, then the device type identifiers will
+be changed to upper case, like `INV` or `MET` in the generated source IDs.
+
+### Component indexes instead of identifiers
+
+If the `indexBasedSourceId` service property is set to `true`, then the position of the component
+within its device type in the site inventory will be used in the generated source IDs instead of
+the component identifier. The positions start at `1`, like `/inv/1`, `/inv/2`, and so on.
+
+### Source ID mapping example
+
+Imagine the [Data Values](SolarUser-Cloud-Integrations-API#cloud-integration-data-values)
 method returned an inverter `11111111` and meter `Production` for site `12345` like this:
 
 ```json
@@ -126,8 +141,15 @@ with a `sourceId` of `S01`, you could configure mapping properties like this:
 | `/{siteId}/met/*/W`        | `watts`             | `i`           |
 | `/{siteId}/met/*/TotWh`    | `wattHours`         | `a`           |
 
-Then SolarNetwork would generate 2 datum streams: `S01/inv/11111111` and `S01/met/Production`, both
-with `watts` and `wattHours` properties.
+Then SolarNetwork would generate 2 datum streams, both with `watts` and `wattHours` properties,
+according to this table:
+
+| `upperCaseSourceId` | `indexBasedSourceId` | Inverter Source ID | Meter Source ID |
+|:--------------------|:---------------------|:-------------------|:----------------|
+| `false` | `false` | `S01/inv/11111111` | `S01/met/Production` |
+| `true`  | `false` | `S01/INV/11111111` | `S01/MET/Production` |
+| `false` | `true`  | `S01/inv/1` | `S01/met/1` |
+| `true ` | `true`  | `S01/INV/1` | `S01/MET/1` |
 
 ### SolarEdge Datum Stream explicit source ID mapping
 
