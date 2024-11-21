@@ -1650,9 +1650,16 @@ An example response for a **location** datum stream looks like this:
 
 # Cloud Datum Stream datum view latest
 
-This method queries a cloud service for the "latest available" cloud data values, and converts the results
-to SolarNetwork datum values using a [Cloud Datum Stream](#cloud-datum-stream) configuration. It is similar
-to the [`/datum/mostRecent`](SolarQuery-API##most-recent-datum) endpoint, but for cloud service data.
+This method queries a cloud service for cloud data values in the current _time window_ associated
+with the Cloud Datum Stream, and converts the results to SolarNetwork datum values using a [Cloud
+Datum Stream](#cloud-datum-stream) configuration. It is similar to the
+[`/datum/mostRecent`](SolarQuery-API##most-recent-datum) endpoint, but for cloud service data.
+
+> :bulb: A "time window" is datum stream dependent, but generally is a short time range ending
+> around the current time. You can think of it as similar to "what is happening right now". If the
+> devices referenced by the Cloud Datum Stream do not happen to be available, then data for those
+> devices will not be returned. For example some PV inverters shut down at night, and thus will not
+> return data until they power up again the next morning.
 
 | GET | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/latest-datum` |
 | :-- | :-- |
