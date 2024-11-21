@@ -49,7 +49,7 @@ general these packages install SolarNode plugins into the `/var/lib/solarnode/ap
 |:--------|:------------|-|
 | [solarnode-app-bacnet](#solarnode-app-bacnet) |  BACnet data source and control | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-bacnet/debian) |
 | [solarnode-app-camera-ffmpeg](#solarnode-app-camera-ffmpeg) |  Capture camera images using ffmpeg | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-camera-ffmpeg/debian) |
-| [solarnode-app-control-core]() | Core SolarNode control support. |  |
+| [solarnode-app-control-core](#solarnode-app-control-core) | Core SolarNode control support. |  |
 | [solarnode-app-core](#solarnode-app-core) |  Core SolarNode application | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-core/debian) |
 | [solarnode-app-datumfilters](#solarnode-app-datumfilters) |  Various datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters/debian) |
 | [solarnode-app-datumfilters-pvlib](#solarnode-app-datumfilters-pvlib) |  pvlib datum filters | [:link:](https://github.com/SolarNetwork/solarnode-os-packages/tree/develop/solarnode-app-datumfilters-pvlib/debian) |
