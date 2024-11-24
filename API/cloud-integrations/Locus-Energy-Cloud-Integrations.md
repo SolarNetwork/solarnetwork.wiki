@@ -32,7 +32,7 @@ properties are supported:
 
 | Property | Description |
 |:---------|:------------|
-| `granularity`   | The resolution of the data to request. One of `1min`, `5min`, `15min`, `hourly`, `daily`, `monthly`, `yearly` |
+| `granularity`   | The resolution of the data to request. One of `Latest`, `OneMinute`, `FiveMinute`, `FifteenMinute`, `Hour`, `Day`, `Month`, `Year`. Defaults to `Latest` if not specified. |
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
 
 The following placeholders are supported on the `placeholders` service property:
