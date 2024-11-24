@@ -19,6 +19,7 @@
    * [SolarUser location request API](SolarUser-Location-Request-API)
    * [SolarUser Cloud Integrations API](SolarUser-Cloud-Integrations-API)
      * [Expressions](Cloud-Integrations-Expressions)
+     * [AlsoEnergy](AlsoEnergy-Cloud-Integrations)
      * [eGauge](eGauge-Cloud-Integrations)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
      * [OpenWeatherMap](OpenWeatherMap-Cloud-Integrations)
