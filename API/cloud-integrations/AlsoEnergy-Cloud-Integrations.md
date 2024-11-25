@@ -61,7 +61,7 @@ value](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) cloud-spe
 The AlsoEnergy cloud data value model is represented in 4 levels:
 
  1. Site
- 2. Hardware (device),
+ 2. Hardware (device)
  3. Field (property)
  4. Function (aggregate)
 
