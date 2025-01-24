@@ -1,5 +1,8 @@
-[Cloud Datum Stream Mapping Property](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property) entities can be configured as a dynamic _expression_ that can perform a calculation on the acquired cloud data values. For example,
-imagine a Cloud Datum Stream acquires a datum with properties like this:
+[Cloud Datum Stream Mapping Property](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property) entities can be configured as a dynamic _expression_ that can perform a calculation on the acquired cloud data values.
+
+Expressions are evaluated _after_ all datum for a given Cloud Datum Stream request have been resolved. Each expression configured on the Cloud Datum Stream Mapping are evaluated in the order defined, against _all_ datum. Thus the expression will be evaulated against each datum's resolved node (or location) and source ID values and all property values as resolved by the Cloud Datum Stream Mapping's non-expression references.
+
+For example, imagine a Cloud Datum Stream acquires a datum with properties like this:
 
 ```json
 {
@@ -46,6 +49,26 @@ After the expression is evaulated, the resulting datum then looks like this:
 }
 ```
 
+# Restricting an expression to a specific datum stream
+
+As each expression Cloud Datum Stream Mapping Property is evaulated against all resolved datum
+from each Cloud Datum Stream request, for integrations that resolve multiple datum streams at
+once you might want to restrict the expression to apply only to one specific stream (or set of
+streams). You can do that in the expression by making use of the `sourceId` property that is
+available to the expression.
+
+For example, imagine the integration produces several `INV/*` streams like `INV/1`, `INV/2`, and
+so on for a set of solar inverters, along with a `GEN/1` stream for an energy meter that tracks
+the overall energy production of all meters. You'd like to include a sum total of the inverter
+power output on the meter stream as a `invTotPower` property to compare with the value recorded
+by the energy meter, which could be done with an expression like this:
+
+```
+sourceId == "GEN/1"
+? sum(latestMatching('INV/*').![watts])
+: null
+```
+
 # Spel Syntax
 
 "Spel" stands for Spring Expression Language. See the [Spring Expression Language Syntax](Spring-Expression-Language-Syntax) guide for more details.
@@ -64,7 +87,13 @@ The following properties are available:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
+| `datum` | `Datum` | A [`Datum`][datum-class] object, in case you need direct access to the functions provided there. |
 | `node` | `NodeInfo` | A [NodeInfo](#nodeinfo-object) object, for node datum streams only. This can be used to obtain the node's time zone, for example. |
+| `locId` | `Number` | For location datum streams, the location ID of the datum. |
+| `nodeId` | `Number` | For node datum streams, the node ID of the datum. |
+| `props` | `Map<String,Object>` | Simple map based access to all properties in `datum`. As datum properties are also available directly as variables, this is rarely needed but can be helpful for accessing dynamically-calculated property names or properties with names that are not legal variable names. |
+| `sourceId` | `String` | The source ID of the datum stream. |
+| `timestamp` | `Instant` | The date of the datum. |
 
 ## `NodeInfo` object
 
@@ -174,4 +203,5 @@ guide for details on the properties and functions that are avaialble on a `Tarif
 
 The same [property functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#property-functions) are available.
 
+[datum-class]: https://github.com/SolarNetwork/solarnetwork-common/blob/develop/net.solarnetwork.common/src/net/solarnetwork/domain/datum/Datum.java
 [wildcards]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#wildcard-patterns
