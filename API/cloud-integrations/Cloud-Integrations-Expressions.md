@@ -1,6 +1,6 @@
 [Cloud Datum Stream Mapping Property](SolarUser-Cloud-Integrations-API#cloud-datum-stream-mapping-property) entities can be configured as a dynamic _expression_ that can perform a calculation on the acquired cloud data values.
 
-Expressions are evaluated _after_ all datum for a given Cloud Datum Stream request have been resolved. Each expression configured on the Cloud Datum Stream Mapping are evaluated in the order defined, against _all_ resolved datum. Thus the expression will be evaulated against each datum's resolved node (or location) and source ID values and all property values as resolved by the Cloud Datum Stream Mapping's non-expression references.
+Expressions are evaluated _after_ all datum for a given Cloud Datum Stream request have been resolved. Each expression configured on the Cloud Datum Stream Mapping is evaluated in the order defined, against _all_ resolved datum. Thus the expression will be evaulated against each datum's resolved node (or location) and source ID values and all property values as resolved by the Cloud Datum Stream Mapping's non-expression references.
 
 For example, imagine a Cloud Datum Stream acquires a datum with properties like this:
 
