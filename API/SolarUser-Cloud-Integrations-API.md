@@ -1773,7 +1773,7 @@ The response will be a [paged results][paged-results] list of Cloud Datum Stream
 |:---------|:-----|:------------|
 | `userId`      | Number  | The SolarNetwork account ID that owns the entity |
 | `datumStreamId` | Number | The ID of the associated [Cloud Datum Stream](#cloud-datum-stream) |
-| `state` | String | Job execution state, one of `q`, `e`, `c` for _queued_, _executing_, or _completed_ |
+| `state` | String | Job execution state, one of `q`, `p`, `e`, `c` for _queued_, _processing_, _executing_, or _completed_, see [below](#cloud-datum-stream-poll-task-state) for more information |
 | `executeAt` | String | A timestamp of the next scheduled execution time |
 | `startAt` | String | A timestamp of the next data query time |
 | `message` | String | A message, such as an error reason. |
@@ -1811,6 +1811,23 @@ An example response looks like:
   }
 }
 ```
+
+### Cloud Datum Stream Poll Task state
+
+The `state` property of a Cloud Datum Stream Poll Task can be one of the following:
+
+| State | Description |
+|:------|:------------|
+| `q`   | Queued for processing |
+| `p`   | Scheduled for execution "soon" (internal use only) |
+| `e`   | Executing (actively requesting data from the cloud service) |
+| `c`   | Completed, and will not be processed anymore |
+
+To start polling for datum, set the `state` to `q`. SolarNetwork will then schedule the task to run
+at the appropriate time, changing the `state` to `p` when it is ready to process and then `e` when
+requesting data. When the execution is complete, if no unrecoverable error occurs, SolarNetwork will
+set the `state` back to `q` so the poll cycle starts again. If an unrecoverable error occurs, such
+as invalid credentials, SolarNetwork will set the state to `c` and stop trying to poll for datum.
 
 ## Cloud Datum Stream Poll Task save
 
@@ -1866,7 +1883,7 @@ The request body accepts a JSON object with the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `state` | String | Desired job execution state, one of `q`, `c` for _queued_, _completed_ |
+| `state` | String | Desired job execution state, one of `q`, `c` for _queued_, _completed_, see [above](#cloud-datum-stream-poll-task-state) for more information |
 | `requiredStates` | String[] | Optional list of states the task must be in in order to update, like an _update if state is X_ restriction |
 
 For example, this would stop the task, only if the task was in the _queued_ state `q`:
