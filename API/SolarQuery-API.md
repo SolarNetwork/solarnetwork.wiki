@@ -1,8 +1,9 @@
-The SolarQuery API provides methods to query the data collected via SolarNodes or via [SolarUser Cloud Integrations](https://github.com/SolarNetwork/solarnetwork/wiki/SolarUser-Cloud-Integrations-API). All dates and times
-are represented in the Gregorian calendar system. API methods are usually offered under both `/pub`
-and `/sec` paths, the former is for SolarNodes which publicly share their data, and the later is for
-SolarNodes that require a secure authentication token to access their data. When you see a path like
-`/api/v1/{pub,sec}` that should use **either** `/pub` or `/sec` for the URL. See [SolarNet API
+The SolarQuery API provides methods to query the data collected via SolarNodes or [Cloud
+Integrations](Cloud-Integrations). All dates and times are represented in the Gregorian calendar
+system. API methods are usually offered under both `/pub` and `/sec` paths, the former is for
+SolarNodes which publicly share their data, and the later is for SolarNodes that require a secure
+authentication token to access their data. When you see a path like `/api/v1/{pub,sec}` that should
+use **either** `/pub` or `/sec` for the URL. See [SolarNet API
 authentication](SolarNet-API-authentication-scheme-V2) for information on how to use `/sec` paths.
 
 Some [legacy API endpoints](SolarQuery-API-legacy) are still available, but should
