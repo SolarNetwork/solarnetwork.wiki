@@ -438,7 +438,7 @@ An example request using stream IDs as identifiers looks like this:
   },
   {
     "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
-    "timestamp": "2024-03-03 23:47:00"
+    "timestamp": "2024-03-03 23:47:00Z"
   }
 ]
 ```
