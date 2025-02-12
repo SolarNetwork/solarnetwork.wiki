@@ -376,7 +376,7 @@ This method allows you to delete a small set of specific datum, based on unique 
 The request body must be a JSON array of [identifier objects](#delete-datum-identifier-object)
 representing the specific datum you would like to delete.
 
-> :warning: At most **100** identifier can be submitted in a single request. In addition, only **node**
+> :warning: At most **100** identifiers can be submitted in a single request. In addition, only **node**
 > datum may be deleted.
 
 An example request using node and source IDs as identifiers looks like this:
