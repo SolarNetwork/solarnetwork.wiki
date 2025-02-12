@@ -410,7 +410,7 @@ An example request using node and source IDs as identifiers looks like this:
   {
     "objectId": 1,
     "sourceId": "meter/1",
-    "timestamp": "2024-03-03 23:47:00"
+    "timestamp": "2024-03-03 23:47:00Z"
   }
 ]
 ```
