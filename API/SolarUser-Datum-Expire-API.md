@@ -379,38 +379,6 @@ representing the specific datum you would like to delete.
 > :warning: At most **100** identifiers can be submitted in a single request. In addition, only **node**
 > datum may be deleted.
 
-An example request using node and source IDs as identifiers looks like this:
-
-```json
-[
-  {
-    "objectId": 1,
-    "sourceId": "meter/1",
-    "timestamp": "2024-03-04 00:47:00Z"
-  },
-  {
-    "objectId": 1,
-    "sourceId": "meter/1",
-    "timestamp": "2024-03-03 23:47:00"
-  }
-]
-```
-
-An example request using stream IDs as identifiers looks like this:
-
-```json
-[
-  {
-    "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
-    "timestamp": "2024-03-04 00:47:00Z"
-  },
-  {
-    "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
-    "timestamp": "2024-03-03 23:47:00"
-  }
-]
-```
-
 ## Delete datum identifier object
 
 Each datum identifier must uniquely identify a single datum, using one of two styles:
@@ -433,6 +401,23 @@ the following properties:
 | `sourceId`  | string  | The source ID. |
 | `timestamp` | string | The timestamp of the datum, in `YYYY-MM-DD HH:mm:ss.SSSZ` format. |
 
+An example request using node and source IDs as identifiers looks like this:
+
+```json
+[
+  {
+    "objectId": 1,
+    "sourceId": "meter/1",
+    "timestamp": "2024-03-04 00:47:00Z"
+  },
+  {
+    "objectId": 1,
+    "sourceId": "meter/1",
+    "timestamp": "2024-03-03 23:47:00"
+  }
+]
+```
+
 ### Stream ID identifier style
 
 This style uses stream IDs to identify the datum. Each identifier object must include
@@ -442,6 +427,21 @@ the following properties:
 |:---------|:-----|:------------|
 | `streamId`  | string  | The stream ID. |
 | `timestamp` | string | The timestamp of the datum, in `YYYY-MM-DD HH:mm:ss.SSSZ` format. |
+
+An example request using stream IDs as identifiers looks like this:
+
+```json
+[
+  {
+    "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
+    "timestamp": "2024-03-04 00:47:00Z"
+  },
+  {
+    "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
+    "timestamp": "2024-03-03 23:47:00"
+  }
+]
+```
 
 ## Delete datum by ID response
 
