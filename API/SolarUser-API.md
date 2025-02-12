@@ -3,6 +3,18 @@ Gregorian calendar system. All requests must provide a valid authentication toke
 authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
 tokens.
 
+
+# Response formats
+
+SolarUser supports different response data formats, which are based on the **Accept** HTTP header
+used in the request. The supported formats, and their associated **Accept** header values, are:
+
+ * [CBOR](http://en.wikipedia.org/wiki/CBOR) - `application/cbor`
+ * [JSON](http://en.wikipedia.org/wiki/JSON) - `application/json`
+ * [XML](http://en.wikipedia.org/wiki/XML) - `text/xml`
+ * [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) - `text/csv`
+
+
 # Endpoints
 
 | Verb     | Endpoint | Description |
