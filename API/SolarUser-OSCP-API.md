@@ -1,4 +1,4 @@
-The SolarUser OSCP API provides methods to manage [Open Smart Charging Protocol][oscp] (OSCP)
+The SolarUser OSCP API provides methods to manage [Open Smart Charging Protocol](https://openchargealliance.org/protocols/open-smart-charging-protocol) (OSCP)
 entities within SolarNetwork, which provides an implementation of the OSCP Flexibility Provider (FP)
 system. All dates and times are represented in the Gregorian calendar system. All requests must
 provide a valid user authentication token. See [SolarNet API
