@@ -387,9 +387,6 @@ Each datum identifier must uniquely identify a single datum, using one of two st
 > :bulb: Note that the [response](#delete-datum-by-id-response) will include identifiers with
 > **all** identifing properties (node, source, and stream IDs).
 
-> :warning: If an identifier object provides a `streamId` any `objectId` and `sourceId` property
-> values will be ignored.
-
 ### Node and source ID identifier style
 
 This style uses node and source IDs to identify the datum. Each identifier object must include
@@ -427,6 +424,9 @@ the following properties:
 |:---------|:-----|:------------|
 | `streamId`  | string  | The stream ID. |
 | `timestamp` | string | The timestamp of the datum, in `YYYY-MM-DD HH:mm:ss.SSSZ` format. |
+
+> :warning: If an identifier object provides a `streamId` then any `objectId` and `sourceId` property
+> values will be ignored.
 
 An example request using stream IDs as identifiers looks like this:
 
