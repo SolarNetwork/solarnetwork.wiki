@@ -368,16 +368,16 @@ response](#delete-datum-response) for more information.
 
 # Delete datum by ID
 
-This method allows you to delete a small set of specific datum, based in unique identifiers.
+This method allows you to delete a small set of specific datum, based on unique identifiers.
 
 | POST | `/solaruser/api/v1/sec/user/expire/datum-delete/ids` |
 | :-- | :--- |
 
-The request body must be a JSON array of [identifier objects](#delete-datum-identifier-object) representing
-the specific datum you would like to delete.
+The request body must be a JSON array of [identifier objects](#delete-datum-identifier-object)
+representing the specific datum you would like to delete.
 
-> :warn: At most **100** identifier can be submitted in a single request. In addition, only **node** datum
-> may be deleted.
+> :warn: At most **100** identifier can be submitted in a single request. In addition, only **node**
+> datum may be deleted.
 
 An example request using node and source IDs as identifiers looks like this:
 
