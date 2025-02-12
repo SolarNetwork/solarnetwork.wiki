@@ -1,11 +1,11 @@
-The SolarUser OSCP API provides methods to manage [Open Smart Charging Protocol](https://openchargealliance.org/protocols/open-smart-charging-protocol) (OSCP)
+The SolarUser OSCP API provides methods to manage [Open Smart Charging Protocol][oscp] (OSCP)
 entities within SolarNetwork, which provides an implementation of the OSCP Flexibility Provider (FP)
 system. All dates and times are represented in the Gregorian calendar system. All requests must
 provide a valid user authentication token. See [SolarNet API
 authentication](SolarNet-API-authentication-scheme) for information on how to use authentication
 tokens.
 
-For general information about OSCP support in SolarNetwork see the [OSCP](OSCP) guide. See the 
+For general information about OSCP support in SolarNetwork see the [OSCP](OSCP) guide. See the
 [SolarUser OSCP API - Instructions](SolarUser-OSCP-API-instructions) document for details on sending
 OSCP messages to Capacity Provider systems.
 
@@ -530,7 +530,7 @@ The `instantaneous` object supports the following properties:
 | `multiplier` | number | An optional value to multiply the raw measurement values by to convert them into `unit`, if not already in the given measurement unit. |
 | `statisticType` | string | The [Statistic Type](OSCP-enumerated-types#statistic-type) to extract from the property values. |
 
-The `energy` object supports **all of the given `instantaneous` properties**, and the following 
+The `energy` object supports **all of the given `instantaneous` properties**, and the following
 additional properties:
 
 | Property | Type | Description |
@@ -574,7 +574,7 @@ value.
 > :warning: **Note** the `token` value is only returned in this response. It will not be shown
   in any other response. You must store the value in a safe place and securely provide it to the
   Asset organisation. If OAuth authentication is to be configured then the `token`
-  value can be ignored. 
+  value can be ignored.
 
 For example:
 
@@ -718,14 +718,14 @@ For example:
 ### Capacity Optimizers create response
 
 The response will be a Capacity Optimizer entity object, including a unique assigned `configId`
-value, and an assigned `token` value _to give to the Capacity Optimizer for authenticating to 
+value, and an assigned `token` value _to give to the Capacity Optimizer for authenticating to
 SolarNetwork_. The `flexibilityProviderId` will also be returned, which is required for assigning
 the optimizer to a Capacity Group.
 
 > :warning: **Note** the `token` value is only returned in this response. It will not be shown
   in any other response. You must store the value in a safe place and securely provide it to the
   Capacity Optimizer organisation. If OAuth authentication is to be configured then the `token`
-  value can be ignored. 
+  value can be ignored.
 
 For example:
 
@@ -863,14 +863,14 @@ For example:
 ### Capacity Providers create response
 
 The response will be a Capacity Provider entity object, including a unique assigned `configId`
-value, and an assigned `token` value _to give to the Capacity Provider for authenticating to 
+value, and an assigned `token` value _to give to the Capacity Provider for authenticating to
 SolarNetwork_. The `flexibilityProviderId` will also be returned, which is required for assigning
 the provider to a Capacity Group.
 
 > :warning: **Note** the `token` value is only returned in this response. It will not be shown
   in any other response. You must store the value in a safe place and securely provide it to the
   Capacity Provider organisation. If OAuth authentication is to be configured then the `token`
-  value can be ignored. 
+  value can be ignored.
 
 For example:
 
@@ -966,4 +966,4 @@ The response contains a list of Capacity Provider entities.
 
 
 [oauth-cc-flow]: https://auth0.com/docs/get-started/authentication-and-authorization-flow/client-credentials-flow
-[oscp]: https://www.openchargealliance.org/protocols/oscp-20/
+[oscp]: https://openchargealliance.org/protocols/open-smart-charging-protocol

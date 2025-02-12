@@ -1,4 +1,4 @@
-SolarNetwork provides an [Open Smart Charging Protocol](https://openchargealliance.org/protocols/open-smart-charging-protocol) (OSCP) 2.0 Flexibility Provider
+SolarNetwork provides an [Open Smart Charging Protocol][oscp] (OSCP) 2.0 Flexibility Provider
 service that OSCP compliant Capacity Provider and Capacity Optimizer systems can integrate with,
 in order to manage real-time electrical grid demand response functionality.
 
@@ -346,4 +346,4 @@ generated from this message (phases consolidated):
 
 [instr-api]: SolarUser-API#queue-instruction
 [ocpp]: OCPP
-[oscp]: https://www.openchargealliance.org/protocols/oscp-20/
+[oscp]: https://openchargealliance.org/protocols/open-smart-charging-protocol
