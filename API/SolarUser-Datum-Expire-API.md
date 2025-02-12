@@ -17,8 +17,9 @@ tokens.
 | `GET`    | [`/user/expire/configs/data/{id}/preview`](#preview-expire-data) | Preview the impact of applying an [expiration data configuration](#expiration-data-configuration-object). |
 | `POST`   | [`/user/expire/datum-delete`](#delete-datum-preview) | Preview the impact of an ad hoc delete datum request. |
 | `POST`   | [`/user/expire/datum-delete/confirm`](#delete-datum) | Submit a delete datum request. |
-| `GET`   | [`/user/expire/datum-delete/jobs`](#delete-datum-jobs-list) | List datum delete jobs. |
-| `GET`   | [`/user/expire/datum-delete/jobs/{id}`](#delete-datum-job-view) | View information about a specific datum delete job. |
+| `POST`   | [`/user/expire/datum-delete/ids`](#delete-datum-by-id) | Delete datum matching specific IDs. |
+| `GET`    | [`/user/expire/datum-delete/jobs`](#delete-datum-jobs-list) | List datum delete jobs. |
+| `GET`    | [`/user/expire/datum-delete/jobs/{id}`](#delete-datum-job-view) | View information about a specific datum delete job. |
 | `GET`    | [`/user/expire/services/aggregation`](#list-aggregation-types) | List the available aggregation types. |
 
 
@@ -66,7 +67,7 @@ An example expiration data object looks like the following:
 
 # Expiration datum filter object
 
-This object represents the criteria to choose from which datum streams to delete. Each object 
+This object represents the criteria to choose from which datum streams to delete. Each object
 contains the following properties:
 
 | Property | Type | Description |
@@ -244,7 +245,7 @@ This method allows you to find out how many datum would be deleted if datum matc
 criteria were deleted.
 
 > :warning: **Note** that unless you include a date range in the given filter, **all datum**
-> matching the given node/source IDs will be deleted. Specify a date range with the 
+> matching the given node/source IDs will be deleted. Specify a date range with the
 > `startDate`/`endDate` or `localStartDate`/`localEndDate` properties to limit the date range.
 
 | POST | `/solaruser/api/v1/sec/user/expire/datum-delete` |
@@ -259,7 +260,7 @@ criteria were deleted.
 
 **Notes:**
 
- * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example, 
+ * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
    providing `localStartDate` and `endDate` parameters together is not supported.
 
 ## Delete datum preview response
@@ -364,3 +365,115 @@ This method allows you to view the status of a specific job.
 
 The response will be a delete datum job object. See the [Delete datum
 response](#delete-datum-response) for more information.
+
+# Delete datum by ID
+
+This method allows you to delete a small set of specific datum, based in unique identifiers.
+
+| POST | `/solaruser/api/v1/sec/user/expire/datum-delete/ids` |
+| :-- | :--- |
+
+The request body must be a JSON array of [identifier objects](#delete-datum-identifier-object) representing
+the specific datum you would like to delete.
+
+> :warn: At most **100** identifier can be submitted in a single request. In addition, only **node** datum
+> may be deleted.
+
+An example request using node and source IDs as identifiers looks like this:
+
+```json
+[
+  {
+    "objectId": 1,
+    "sourceId": "meter/1",
+    "timestamp": "2024-03-04 00:47:00Z"
+  },
+  {
+    "objectId": 1,
+    "sourceId": "meter/1",
+    "timestamp": "2024-03-03 23:47:00"
+  }
+]
+```
+
+An example request using stream IDs as identifiers looks like this:
+
+```json
+[
+  {
+    "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
+    "timestamp": "2024-03-04 00:47:00Z"
+  },
+  {
+    "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
+    "timestamp": "2024-03-03 23:47:00"
+  }
+]
+```
+
+## Delete datum identifier object
+
+Each datum identifier must uniquely identify a single datum, using one of two styles:
+**node and source ID** or **stream ID**. These are detailed in the following sections.
+
+> :bulb: Note that the [response](#delete-datum-by-id-response) will include identifiers with
+> **all** identifing properties (node, source, and stream IDs).
+
+> :warn: If an identifier object provides a `streamId` any `objectId` and `sourceId` property
+> values will be ignored.
+
+### Node and source ID identifier style
+
+This style uses node and source IDs to identify the datum. Each identifier object must include
+the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `objectId`  | number  | The node ID. |
+| `sourceId`  | string  | The source ID. |
+| `timestamp` | string | The timestamp of the datum, in `YYYY-MM-DD HH:mm:ss.SSSZ` format. |
+
+### Stream ID identifier style
+
+This style uses stream IDs to identify the datum. Each identifier object must include
+the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `streamId`  | string  | The stream ID. |
+| `timestamp` | string | The timestamp of the datum, in `YYYY-MM-DD HH:mm:ss.SSSZ` format. |
+
+## Delete datum by ID response
+
+The response is a list of all datum IDs actually deleted. There could be fewer IDs in the response
+than were submitted if some ID did not match an actual datum.
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "kind": "n",
+      "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
+      "objectId": 1,
+      "sourceId": "meter/1",
+      "timestamp": "2024-03-04 00:47:00Z",
+      "aggregation": "None"
+    },
+    {
+      "kind": "n",
+      "streamId": "f59d583e-f5a9-48e4-9b00-f837ca87b5b7",
+      "objectId": 1,
+      "sourceId": "meter/1",
+      "timestamp": "2024-03-03 23:47:00Z",
+      "aggregation": "None"
+    }
+  ]
+}
+```
+
+> :point_up: Note that the identifier objects in the response will include **all** identifing
+> properties (node, source, and stream IDs), regardles of which
+> [style](#delete-datum-identifier-object) was used in the request.
