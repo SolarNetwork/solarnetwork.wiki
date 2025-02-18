@@ -374,7 +374,7 @@ Each datum identifier must uniquely identify a single datum, using one of two st
 **node and source ID** or **stream ID**. These are detailed in the following sections.
 
 > :bulb: Note that the [response](#delete-datum-by-id-response) will include identifiers with
-> **all** identifing properties (node, source, and stream IDs).
+> **all** identifying properties (node, source, and stream IDs).
 
 ### Node and source ID identifier style
 
@@ -463,6 +463,6 @@ An example response looks like this:
 }
 ```
 
-> :point_up: Note that the identifier objects in the response will include **all** identifing
+> :point_up: Note that the identifier objects in the response will include **all** identifying
 > properties (node, source, and stream IDs), regardles of which
 > [style](#delete-datum-identifier-object) was used in the request.
