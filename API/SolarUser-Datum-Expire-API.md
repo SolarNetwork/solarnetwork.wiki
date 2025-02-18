@@ -244,10 +244,6 @@ An example response looks like:
 This method allows you to find out how many datum would be deleted if datum matching the submitted
 criteria were deleted.
 
-> :warning: **Note** that unless you include a date range in the given filter, **all datum**
-> matching the given node/source IDs will be deleted. Specify a date range with the
-> `startDate`/`endDate` or `localStartDate`/`localEndDate` properties to limit the date range.
-
 | POST | `/solaruser/api/v1/sec/user/expire/datum-delete` |
 | :-- | :--- |
 | `aggregationKey`    | The largest [aggregation](#list-aggregation-types) to include in the delete task. Matching datum with lower aggregations, up to and **including** this aggregation, will be deleted.  |
@@ -255,13 +251,6 @@ criteria were deleted.
 | `sourceIds`         | The list of source IDs to match. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) are supported. |
 | `localStartDate`    | An **inclusive** minimum date of datum to delete, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `localEndDate`      | An **exclusive** maximum date of datum to delete, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
-| `startDate`         | An **inclusive** minimum date of datum to delete, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
-| `endDate`           | An **exclusive** maximum date of datum to delete, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
-
-**Notes:**
-
- * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
-   providing `localStartDate` and `endDate` parameters together is not supported.
 
 ## Delete datum preview response
 
