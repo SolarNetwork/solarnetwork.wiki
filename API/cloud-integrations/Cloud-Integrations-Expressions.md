@@ -155,8 +155,6 @@ combined output of all inverter `watts` properties like this:
 sum(latestMatching('inv/*', timestamp).![watts])
 ```
 
-> :warning: Keep in mind that only datum from the active cloud service data request will be available.
-
 > :bulb: The `timestamp` [property](#properties) is a useful value to pass for the `date` argument
 > in these functions; the effect is to find datum from other streams that are near (in time) to the
 > current stream. For example `latestMatching('inv/*', timestamp)` will find all `inv/X` datum
@@ -191,6 +189,35 @@ they are each closely associated with a [datum stream query function](#datum-str
 | `offset(source, offset, date)`  | `String`, `int, [`Instant`]` | `ExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. |
 | `offsetMatching(pattern, offset, date)`  | `String`, `int`, [`Instant`] | `ExpressionRoot[]` | Return a collection of datum matching a given source ID [wildcard pattern][wildcards], each offset by `offset` in time. Offset `0` represents the "latest" datum, `1` the next earlier, and so on. |
 
+### Datum stream function limitations
+
+ * The `*Matching()` functions **only have access to the datum in the current request**. Functions like `hasOffsetMatching()` and `offsetMatching()` fall into this category. That means they will not find datum previously stored in SolarNetwork.
+
+ * The `hasOffset()`, `offset()`, `hasLatest()`, and `latest()` functions **do have access to datum previously stored in SolarNetwork**. That means you can reference datum from past requests or even datum collected by other Cloud Integrations or SolarNode devices.
+
+ * The offset functions, when querying datum previously stored in SolarNetwork, will search
+   backwards in time **at most 90 days** for a previous datum, and will include **at most 100 datum**.
+   That means the maximum offset you can query is 100 from the oldest datum in the current request.
+
+### Datum stream function examples
+
+#### Virtual meter
+
+Here is an expression that derives an accumulating `irradianceHours` property on a datum stream that
+has an `irradiance` property, similar to what the [SolarNode Virtual Meter
+filter](https://solarnetwork.github.io/solarnode-handbook/users/datum-filters/virtual-meter/) does.
+It calculates the average irradiance value between the current and previous datum, multiplied by the
+fractional number of hours between the two, and adds that to the previous datum's calculated value.
+The result is that `irradianceHours` becomes an ever-increasing "irradiance energy meter" property.
+
+```java
+hasOffset(1, timestamp) && offset(1, timestamp).props['irradianceHours'] != null
+? offset(1, timestamp).irradianceHours + round(
+	(secondsBetween(offset(1, timestamp).timestamp, timestamp) / 3600.0)
+	  * avg({offset(1, timestamp).irradiance, irradiance})
+  )
+: 0
+```
 
 ## Math functions
 
