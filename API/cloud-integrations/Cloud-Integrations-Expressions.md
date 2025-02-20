@@ -199,6 +199,9 @@ they are each closely associated with a [datum stream query function](#datum-str
    backwards in time **at most 90 days** for a previous datum, and will include **at most 100 datum**.
    That means the maximum offset you can query is 100 from the oldest datum in the current request.
 
+ * All functions are restricted to the node or location ID configured on the Cloud Datum Stream
+   configuration.
+
 ### Datum stream function examples
 
 #### Virtual meter
