@@ -191,9 +191,9 @@ they are each closely associated with a [datum stream query function](#datum-str
 
 ### Datum stream function limitations
 
- * The `*Matching()` functions **only have access to the datum in the current request**. Functions like `hasOffsetMatching()` and `offsetMatching()` fall into this category. That means they will not find datum previously stored in SolarNetwork.
+ * The `*Matching()` functions **only match source IDs of datum in the current request**. Functions like `hasOffsetMatching()` and `offsetMatching()` fall into this category. That means they will not find datum previously stored in SolarNetwork for source IDs not also present in the current request.
 
- * The `hasOffset()`, `offset()`, `hasLatest()`, and `latest()` functions **do have access to datum previously stored in SolarNetwork**. That means you can reference datum from past requests or even datum collected by other Cloud Integrations or SolarNode devices.
+ * The `hasOffset()`, `offset()`, `hasLatest()`, and `latest()` functions have access to datum previously stored in SolarNetwork, **including sources not included in the current request**. That means you can reference datum from past requests or even datum collected by other Cloud Integrations or SolarNode devices.
 
  * The offset functions, when querying datum previously stored in SolarNetwork, will search
    backwards in time **at most 90 days** for a previous datum, and will include **at most 100 datum**.
