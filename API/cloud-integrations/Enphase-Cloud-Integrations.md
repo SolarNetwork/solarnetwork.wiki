@@ -59,7 +59,7 @@ The following placeholders are supported on the `placeholders` service property:
 | Placeholder | Description |
 |:------------|:------------|
 | `systemId` | A single Enphase system ID value to associate with the datum stream |
-| `deviceId` | A single Enphase device ID value to associate with the datum stream |
+| `deviceId` | A single Enphase device ID value to associate with the datum stream, or `sys` for system-level aggregate data |
 
 > :warning: Currently only _system-level_ data is supported by the Enphase Datum Stream Service.
 > That means the only supported [device ID](#data-value-hiearachy) is `sys`.
