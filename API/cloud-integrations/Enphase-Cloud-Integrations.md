@@ -133,7 +133,8 @@ be used to derive one, like this:
 ```java
 has('wh') && hasOffset(1, timestamp)
 	&& offset(1, timestamp).props['wattHours'] != null
-? offset(1, timestamp).wattHours + wh : has('wh')
+? offset(1, timestamp).wattHours + wh
+: has('wh')
 ? wh
 : 0
 ```
