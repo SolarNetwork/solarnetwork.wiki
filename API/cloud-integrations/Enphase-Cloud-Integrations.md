@@ -46,9 +46,6 @@ The Enphase integration supports the following [Cloud Datum Stream Service](Sola
 
 The Enphase datum stream service identifier is `s10k.c2c.ds.enphase`.
 
-> :warning: Currently only _system-level_ data is supported by the Enphase Datum Stream Service.
-> That means the only supported [device ID](#data-value-hiearachy) is `sys`.
-
 The following service properties are supported:
 
 | Property | Description |
@@ -63,6 +60,9 @@ The following placeholders are supported on the `placeholders` service property:
 |:------------|:------------|
 | `systemId` | A single Enphase system ID value to associate with the datum stream |
 | `deviceId` | A single Enphase device ID value to associate with the datum stream |
+
+> :warning: Currently only _system-level_ data is supported by the Enphase Datum Stream Service.
+> That means the only supported [device ID](#data-value-hiearachy) is `sys`.
 
 The following [Data Filters](SolarUser-Cloud-Integrations-API#datum-stream-data-filters-list) are
 supported:
