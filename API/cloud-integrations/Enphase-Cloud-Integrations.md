@@ -107,6 +107,24 @@ Using placeholders a value reference could be instead specified like:
 /{systemId}/inv/sys/W
 ```
 
+### Device types
+
+The device types supported by this service are:
+
+| Device Type | Description |
+|:------------|:------------|
+| `inv` | The Enphase microinverter type. For system-level data uses the `/api/v4/systems/{systemId}/telemetry/production_micro` Enphase API endpoint. |
+| `met` | The Enphase revenue-grade meter type. For system-level data uses the `/api/v4/systems/{system_id}/rgm_stats` Enpahse API endpoint. |
+
+:bulb: Note that when polling for data, SolarNetwork will use the `last_report_at` metadata value
+returned in the Enphase API response to determine the start date to use the __next__ time
+SolarNetwork polls for data. If multiple device types are configured on a single Cloud Datum Stream,
+then the **oldest** `last_report_at` date returned across all API calls will be used for the next
+start date. If one device type lags behind another, this can impact the overall progress of the
+polling data collection process: progress will be limited by the __lagging__ device. You can always
+split the Cloud Datum Stream into multiple configurations, one for each device type, to allow each
+stream to progress independently.
+
 ## Datum Stream source ID mapping
 
  By default the Enphase Datum Steam service will generate unique source IDs based on the combination
