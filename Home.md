@@ -1,5 +1,5 @@
-Welcome to the SolarNetwork wiki!  If you are new to SolarNetwork, please check out our project
-[home page](http://solarnetwork.github.io/index.html) for an introduction.
+Welcome to the SolarNetwork wiki!  If you are new to SolarNetwork, please check out our
+[website][website] for an introduction.
 
 # I want to capture data from...
 
@@ -30,3 +30,4 @@ If you have questions, comments or feedback on the SolarNetwork platform:
 [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
 [bugs]: https://dev.solarnetwork.net/jira
 [handbook]: https://solarnetwork.github.io/solarnode-handbook/users/
+[website]: https://solarnetwork.net/
