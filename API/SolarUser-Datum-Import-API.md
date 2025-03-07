@@ -178,7 +178,8 @@ Here are some examples:
 | ID | `s10k.c2c.ds-import` |
 | :-- | :--- |
 
-The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream).
+The Cloud Datum Stream format imports datum from a configured [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream). With this input format an **empty** import
+`data` file should be included when [submitting](#import-task-submit) the task request.
 
 > :warning: Not all Cloud Datum Stream services support importing data over arbitrary time ranges. Consult the [documentation](SolarUser-Cloud-Integrations-API#cloud-integration-services) for the service you are interested in for more information.
 
@@ -210,7 +211,7 @@ the status of submitted tasks.
 | POST | `/solaruser/api/v1/sec/user/import/jobs` |
 | :-- | :--- |
 | `config` | The import configuration JSON object, as an `application/json` multipart object. |
-| `data`   | The import data, as an `application/octet-stream` multipart object. |
+| `data`   | The import data, as an `application/octet-stream` multipart object. **Note** this part is still **required** even if the [input format](#input-formats) does not load data from a file, such as the [Cloud datum Stream input format](#cloud-datum-stream-input-format). You can submit an empty file for that case. |
 
 The request must be submitted as `multipart/form-data` with `config` and `data` parts, as described
 in the following sections.
