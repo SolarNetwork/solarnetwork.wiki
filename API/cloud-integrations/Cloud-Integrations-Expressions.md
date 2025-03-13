@@ -229,9 +229,9 @@ hasOffset(1, timestamp) && offset(1, timestamp).props['irradianceHours'] != null
 : 0
 ```
 
-## Datum stream metadata functions
+## Metadata functions
 
-The datum stream [metadata](SolarNet-API-global-objects#metadata) for the datum the expression
+Both datum stream and node [metadata](SolarNet-API-global-objects#metadata) for the datum the expression
 is evaulating can be accessed with the following functions:
 
 | Function | Arguments | Result | Description |
