@@ -151,7 +151,7 @@ collected by the weather station by a pre-computed expected output rate provided
 
 ```
 latest('weather').cloudiness
-* resolveNodeTariffScheduleRate('/pm/modelled-output', now(node.zone))
+* resolveTariffScheduleRate(nodeMetadata(), '/pm/modelled-output', now(node.zone))
 ```
 
 For another example, imagine a Cloud Datum Stream that collects many PV inverter datum streams, with
