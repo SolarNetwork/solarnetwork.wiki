@@ -125,6 +125,13 @@ The following sections detail the functions that are available to Cloud Datum St
 
 The same [bitwise integer manipulation functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#bit-functions) are available.
 
+## Collection functions
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `union(map1, map2...)` | `Map`, `Map...` | `Map` | Combine the properties of two or more maps into a new map. Later map argument values will replace earlier map argument values.  |
+
+
 ## Date time functions
 
 The same [date time functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#date-time-functions) are available.
@@ -222,20 +229,19 @@ hasOffset(1, timestamp) && offset(1, timestamp).props['irradianceHours'] != null
 : 0
 ```
 
-## Math functions
+## Datum stream metadata functions
 
-The same [math functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#math-functions) are available.
-
-## Node metadata functions
-
-[Node metadata](SolarNet-API-global-objects#metadata) can be accessed with the following functions:
+The datum stream [metadata](SolarNet-API-global-objects#metadata) for the datum the expression
+is evaulating can be accessed with the following functions:
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
+| `metadata()` |  | `MetadataOperations` | Returns a [MetadataOperations](#metadata-operations) object for the metadata associated with the datum's stream. |
+| `metadata(path)` | `String` | `Object` | Extract the value at a [metadata key path](SolarNet-API-global-objects#metadata-filter-key-paths) on the metadata associated with the datum's stream. |
 | `nodeMetadata()` |  | `MetadataOperations` | Returns a [MetadataOperations](#metadata-operations) object for the metadata associated with the datum's node ID. For location datum this returns `null`. |
 | `nodeMetadata(path)` | `String` | `Object` | Extract the value at a [metadata key path](SolarNet-API-global-objects#metadata-filter-key-paths) on the metadata associated with the datum's node ID. For location datum this returns `null`. |
-| `nodeTariffSchedule(path)` | `String` | `TariffSchedule` | Extracts a [TariffSchedule](#tariff-schedules) object from node metadata at a given path. For location datum this returns `null`. |
-| `resolveNodeTariffScheduleRate( path, date, rateName)` | `String`, `LocalDateTime`, `String` | `Object` | Resolve a tariff schedule rate from node metadata at a given path, date, and tariff rate name. For location datum this returns `null`. The `date` and `rateName` arguments are optional. If no `date` is given then the current time in the UTC time zone will be used. If no `rateName` is given then the first-available resolved rate will be returned. |
+| `tariffSchedule(meta, path)` | `MetadataOperations`, `String` | `TariffSchedule` | Extracts a [TariffSchedule](#tariff-schedules) object from metadata at a given path.|
+| `resolveTariffScheduleRate(meta, path, date, rateName)` | `MetadataOperations`, `String`, `LocalDateTime`, `String` | `Object` | Resolve a tariff schedule rate from metadata at a given path, date, and tariff rate name. The `date` and `rateName` arguments are optional. If no `date` is given then the current time in the UTC time zone will be used. If no `rateName` is given then the first-available resolved rate will be returned. |
 
 ### Metadata operations
 
@@ -249,6 +255,68 @@ in this scheme is nothing more than a set of one or more number values, each wit
 name. See the [SolarNode TariffSchedule object
 functions](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#tariffschedule-object-functions)
 guide for details on the properties and functions that are avaialble on a `TariffSchedule` object.
+
+
+## HTTP functions
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `httpBasic(user, pass)` | `String`, `String` | `String` | Generate an HTTP `Authorization` header value for the Basic authentication scheme. |
+| `httpGet(uri, params, headers)` | `String`, [`Map`, `Map`] | `Result<Map>` | Make a HTTP `GET` request for JSON content. Both `params` and `headers` are optional. Returns a [Result](#result-object) object with a `Map` value for the `data` property. |
+
+### Result object
+
+A `Result<T>` object is the [General Response](https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#general-response) as returned by the SolarNetwork API.
+
+For example, the `Result<Map>` returned from `httpGet()` might look like this:
+
+```json
+{
+	"success": true,
+	"data": {
+		"answer": "thing"
+	}
+}
+```
+
+In an expression, you could refer to `answer` like this:
+
+```js
+httpGet('http://example.com/thing')?.data?.answer
+```
+
+### HTTP function example
+
+Here is an expression example that makes use of node metadata to provide query parameters
+for a web service that can calculate POA irradiance from a GHI irradiance value. It includes Basic authentication as well:
+
+```js
+has('irradiance') ? httpGet(
+	'https://example.com/ghi-to-poa',
+	union(nodeMetadata('/pm/pv-characteristics'), {
+		date: local(timestamp.atZone(nodeMetadata('/pm/pv-characteristics/zone'))),
+		irradiance: irradiance
+	}), {
+		'Authorization': httpBasic('foo', 'bar')
+	}
+)?.data?.poa_global : null
+```
+
+ 1. First `has('irradiance')` checks for the existance of an `irradiance` property.
+ 2. Then `httpGet()` is called.
+     * Query parameter are provided via a `union()` function that combines a node metadata object at
+        `/pm/pv-characteristics` with a literal map containing the datum's `timestamp` (converted to
+		the time zone specified in node metadata at `/pm/pv-characteristics/zone`) and the datum's
+	    `irradiance` property.
+     * Headers are provided as a literal map with `Authorization` set to HTTP Basic authorization
+	   value generated by the `httpBasic()` function.
+ 3. The HTTP result value `poa_global` is then returned (the `?.data?.poa_global` snippet).
+
+
+## Math functions
+
+The same [math functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#math-functions) are available.
+
 
 ## Property functions
 
