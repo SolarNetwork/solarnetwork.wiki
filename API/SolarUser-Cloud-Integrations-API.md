@@ -872,11 +872,11 @@ An example response looks like:
     "name": "Locus Energy Meter Example",
     "serviceIdentifier": "s10k.c2c.i9n.locus",
     "serviceProperties": {
-      "password": "{AES}ABCD_XmAofK0b-scoU",
+      "password": "{SSHA-256}f8L3O2njHmnyLFIh3+q8cylTiGzmFsAmub//OA10QPX5nHx7QEj7kA==",
       "username": "foo",
       "partnerId": "12345",
       "oauthClientId": "02ffffffff3333333777777777777777",
-      "oauthClientSecret": "{AES}abcd_ceNmf1sVp08U3XCN3w"
+      "oauthClientSecret": "{SSHA-256}PoBQ2EBBy2s8GZYjzdAbjX1aQ6MP1m/Xt00hhCxfKAdouOpL3l2cOg=="
     }
   }
 }
