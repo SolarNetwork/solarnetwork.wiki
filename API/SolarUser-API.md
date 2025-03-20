@@ -846,6 +846,7 @@ their syntax is slightly different. For `application/x-www-form-urlencoded` the 
 | `topic` | The instruction to enqueue. This can be provided via a path parameter or as a query parameter. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
 | `nodeId` | The ID of a single node to pass the instruction to. |
 | `nodeIds` | A comma-delimited list of node IDs to pass the instruction do. This takes precedence over the `nodeId` parameter. This parameter may be also provided multiple times. **Note** that there will be one instruction queued for _each_ ID provided. |
+| `expirationDate` | An optional date after which the instruction can be automatically transitioned to the `Declined` state if it has not already reached the `Completed` or `Declined` state.  The date format is `yyyy-MM-dd HH:mm:ss` in the UTC time zone. |
 | `parameters[].name` | An indexed instruction parameter name, which is paired with a `parameters[].value` with the same index. Indices start at `0` and any number of `name` + `value` pairs may be included. For example the first parameter name would be written as `parameters[0].name`. |
 | `parameters[].value` | An indexed instruction parameter value, which must be paired with a `parameters[].name` with the same index. For example the first parameter value would be written as `parameters[0].value`. |
 
@@ -855,6 +856,7 @@ For `application/json` the request must be a JSON object with the following prop
 | :-- | :-- |
 | `topic` | The instruction to enqueue. This can be provided via a path parameter or as a propery. See the [Node instruction topics](SolarUser-API-enumerated-types#node-instruction-topics) for more information. |
 | `nodeId` | The `Number` ID of a single node to pass the instruction to. |
+| `expirationDate` | An optional date after which the instruction can be automatically transitioned to the `Declined` state if it has not already reached the `Completed` or `Declined` state.  The date format is `yyyy-MM-dd HH:mm:ss` in the UTC time zone. |
 | `parameters` | A JSON `Array` of parameter objects. Must not be mixed with the `params` JSON object property. |
 | `parameters.name` | The `String` parameter name. |
 | `parameters.value` | The `String` parameter value. |
@@ -902,6 +904,21 @@ Here's an example of setting multiple setting values, as JSON:
   {"name":"value","value":"AwesomeSauce"}
 ]}
 ```
+
+## Expiring instruction
+
+An instruction can be configured to auto-expire by providing the `expirationDate` property. The
+value of this property must be either:
+
+ 1. a Unix millisecond epoch integer, for example `1680030000000`
+ 2. a UTC instant string formatted as `yyyy-MM-dd HH:mm:ss`, for example `2023-03-28 19:00:00`
+ 3. an ISO 8601 instant, for example `2023-03-28T19:00:00Z`
+
+ If an instruction has not transitioned to the `Completed` or `Declined` state by the given
+ expiration date, it becomes eligible for SolarNetwork to transition the state to `Declined`
+ automatically. Typically this transition will occur within about a minute of the expiration date.
+ When SolarNetwork does transition an expired instruction, it will also add a `message` result
+ parameter with a value of `Expired`.
 
 ## Deferred instruction
 
@@ -968,6 +985,7 @@ For example, when the `nodeId` request parameter is used:
     "instructionDate": "2015-02-26 21:00:00.000Z",
     "state": "Queued",
     "statusDate": "2015-02-26 21:00:00.000Z",
+	"expirationDate": "2015-02-26 21:05:00Z",
     "parameters": [
       {
         "name": "/switch/1",
