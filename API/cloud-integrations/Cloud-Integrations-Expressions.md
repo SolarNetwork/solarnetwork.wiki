@@ -322,5 +322,17 @@ The same [math functions provided in SolarNode](https://solarnetwork.github.io/s
 
 The same [property functions provided in SolarNode](https://solarnetwork.github.io/solarnode-handbook/users/expressions/#property-functions) are available.
 
+## User secret functions
+
+The following functions provide access to [user secret](SolarUser-Secrets-API) values. The secret `topicId` must be `c2c/i9n`, which means you must configure a [key pair](SolarUser-Secrets-API#key-pairs)
+with that value as the key pair `key` (not to be confused by the `key` arguments below, which refer to a [secret](SolarUser-Secrets-API#secrets) key).
+
+| Function | Arguments | Result | Description |
+|:---------|:----------|:-------|:------------|
+| `secret(key)` | `String` | `String` | Decrypt a user secret with key `key` as a string. |
+| `secretData(key)` | `String` | `byte[]` | Decrypt a user secret with key `key` as bytes. |
+
+
+
 [datum-class]: https://github.com/SolarNetwork/solarnetwork-common/blob/develop/net.solarnetwork.common/src/net/solarnetwork/domain/datum/Datum.java
 [wildcards]: https://github.com/SolarNetwork/solarnetwork/wiki/SolarNet-API-global-objects#wildcard-patterns
