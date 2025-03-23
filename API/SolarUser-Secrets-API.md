@@ -85,7 +85,7 @@ The following endpoint paths are all relative to the base path `/solaruser/api/v
 |:---------|:---------|:------------|
 | `POST`   | [`/key-pair`](#key-pair-save) | Save a key pair |
 | `GET`    | [`/key-pair`](#key-pair-list) | List key pairs |
-| `DELETE` | [`/key-pair`](#settings-delete) | Delete a key pair |
+| `DELETE` | [`/key-pair`](#key-pair-delete) | Delete a key pair |
 
 ## Key pair save
 
@@ -115,13 +115,17 @@ For example:
 
 ### Generating PEM key values
 
-One method of generating a suitable `pemKey` value is to use OpenSSH, like this:
+One method of generating a suitable `pemKey` value is to ues OpenSSL, like this:
+
+```sh
+openssl genrsa 1024
+```
+
+That will output a suitable `keyPem` value. Another method is to use OpenSSH, like this:
 
 ```sh
 ssh-keygen -m PEM -t rsa -b 1024 -f my-key.pem
 ```
-
-That will generate a `my-key.pem` file, the contents of which you can use as a `keyPem` value.
 
 > :point_up: When asked to enter a passphrase, just type <kbd>Enter</kbd> to save the key in
 > unencrypted form, which is what SolarNetwork requires.
@@ -184,6 +188,16 @@ A KeyPair entity is an object with the following properties:
 | `modified`    | String  | The modification [date](#date-formatting). |
 
 
+## Key pair delete
+
+This method deletes a KeyPair entity. :warning: This will also invalidate all secrets
+associated with the key pair.
+
+| DELETE | `/solaruser/api/v1/sec/user/secrets/key-pair` |
+| :-- | :--- |
+| `key` | The name of the key pair to delete. |
+
+The response will be a simple success or failure message.
 
 
 
