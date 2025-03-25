@@ -22,6 +22,7 @@
      * [AlsoEnergy](AlsoEnergy-Cloud-Integrations)
      * [eGauge](eGauge-Cloud-Integrations)
      * [Enphase](Enphase-Cloud-Integrations)
+     * [Fronius](Fronius-Cloud-Integrations)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
      * [OpenWeatherMap](OpenWeatherMap-Cloud-Integrations)
      * [SolarEdge](SolarEdge-Cloud-Integrations)
