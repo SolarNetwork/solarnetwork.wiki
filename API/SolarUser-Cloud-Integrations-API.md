@@ -599,7 +599,10 @@ Although the exact metadata provided depends on the cloud service, SolarNetwork 
 
 | Key | Description |
 |:----|:------------|
+| `active` | A boolean flag indicating if the device is active or not. |
 | `c` | A postal location country name or code, for example `US`. |
+| `description` | A brief description of the object. |
+| `firmwareVersion` | A device firmware version string. |
 | `l` | A postal location locality (city) name or code, for example `Anytown`. |
 | `manufacturer` | A device manufacturer name. |
 | `model` | A device model name. |
