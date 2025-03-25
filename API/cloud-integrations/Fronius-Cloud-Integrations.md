@@ -1,6 +1,8 @@
 # Fronius Cloud Integrations
 
 This page descirbes the [Cloud Integrations](SolarUser-Cloud-Integrations-API) support for Fronius.
+See [Fronius Solar.web API](https://www.fronius.com/en/solarweb-query-api) for information about the
+Fronius API.
 
 # Integration service
 
