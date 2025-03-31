@@ -115,13 +115,14 @@ For example:
 /12345/67890/EnergyAndPowerPv/pvGeneration
 ```
 
-> :bulb: The `EnergyAndPower*` measurement sets provide either energy or power values. SolarNetwork will **always** request **energy** values. Thus the example reference above will return PV generated energy values, in Wh.
-
 Using placeholders a value reference could be instead specified like:
 
 ```
 /{systemId}/{deviceId}/EnergyAndPowerPv/pvGeneration
 ```
+
+> :bulb: The `EnergyAndPower*` measurement sets provide either energy or power values. SolarNetwork will **always** request **energy** values. Thus the example reference above will return PV generated energy values, in Wh.
+
 
 ## Datum Stream source ID mapping
 
@@ -221,10 +222,8 @@ and a set of property mappings like this:
 | `/{systemId}/{deviceId}/PowerAc/activePower`           | `watts`   | `i` |
 | `/{systemId}/{deviceId}/EnergyAndPowerPv/pvGeneration` | `wh`      | `i` |
 
-Then both the `S1/INV` and `S1/GEN` datum streams would be resolved. Although all mappings will be
-applied to all datum, only inverter devices support `VoltageA` and `EnergyExported` and only meter
-devices support `GridEnergyExported` and `GridEnergyImported`, so the **effective** value references
-are:
+Then both the `S1/INV` and `S2/INV` datum streams would be resolved. The **effective** value
+references are:
 
 | Effective Value Reference | SolarNetwork Property | Property Type |
 |:--------------------------|:----------------------|:--------------|
@@ -267,8 +266,8 @@ For example, continuing the previous mapping example, we could end up with a sit
 The last `wattHours` is not the expected outcome: we want `340` to be carried foward
 by assumming that missing `pvGeneration` should be treated as `0`.
 
-To handle this situation, you can add another expression **before** the `wattHours`
-expression, that coalesces missing `wh` values to `0`:
+To handle this situation, you can add another expression on the `wh` property,
+ **before** the `wattHours` expression, that coalesces missing `wh` values to `0`:
 
 ```js
 has('wh') ? wh : 0
