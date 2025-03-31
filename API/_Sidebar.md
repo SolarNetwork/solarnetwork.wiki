@@ -25,6 +25,7 @@
      * [Fronius](Fronius-Cloud-Integrations)
      * [Locus Energy](Locus-Energy-Cloud-Integrations)
      * [OpenWeatherMap](OpenWeatherMap-Cloud-Integrations)
+     * [SMA](SMA-Cloud-Integrations)
      * [SolarEdge](SolarEdge-Cloud-Integrations)
      * [Solcast](Solcast-Cloud-Integrations)
      * [SolrenView](SolrenView-Cloud-Integrations)

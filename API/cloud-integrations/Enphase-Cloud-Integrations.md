@@ -12,7 +12,7 @@ properties are supported:
 | `apiKey` | The Enphase API key to use. |
 | `oauthClientId`   | The OAuth client identifier to use for refreshing access tokens. |
 | `oauthClientSecret` | The OAuth client secret to use for refreshing access tokens. |
-| `oauthAccessToken` | The OAuth access token to start with. This will be refreshed internally over time. See [below]() for more details. |
+| `oauthAccessToken` | The OAuth access token to start with. This will be refreshed internally over time. See [below](#enphase-oauth-support) for more details. |
 | `oauthRefreshToken` | The user login password to use for authentication. |
 | `baseUrl` | An optional alternate URL to use to access the cloud service. |
 

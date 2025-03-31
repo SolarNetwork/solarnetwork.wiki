@@ -13,6 +13,7 @@ SolarNetwork has support for the following cloud services:
 | [Fronius](Fronius-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [Locus Energy](Locus-Energy-Cloud-Integrations) (AlsoEnergy) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [OpenWeatherMap](OpenWeatherMap-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
+| [SMA](SMA-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [SolarEdge](SolarEdge-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [Solcast](Solcast-Cloud-Integrations) | [Cloud Datum Stream](#cloud-datum-stream) |
 | [SolrenView](SolrenView-Cloud-Integrations) (Solectria) | [Cloud Datum Stream](#cloud-datum-stream) |

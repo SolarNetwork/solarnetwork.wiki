@@ -600,18 +600,23 @@ Although the exact metadata provided depends on the cloud service, SolarNetwork 
 | Key | Description |
 |:----|:------------|
 | `active` | A boolean flag indicating if the device is active or not. |
+| `azimuth` | An azimuth angle value, in degrees. |
 | `c` | A postal location country name or code, for example `US`. |
 | `description` | A brief description of the object. |
 | `firmwareVersion` | A device firmware version string. |
 | `l` | A postal location locality (city) name or code, for example `Anytown`. |
+| `lat` | A GPS latitude decimal value. |
+| `lon` | A GPS longitude decimal value. |
 | `manufacturer` | A device manufacturer name. |
 | `model` | A device model name. |
 | `postalCode` | A postal code, for example `90731`. |
 | `serial` | A device serial number. |
 | `st` | A postal location state or province name, for example `California`. |
+| `startDate` | A starting date, such as when a system or device was brought online. |
 | `street` | A postal location street address, for example `123 Main Street`. |
+| `tilt` | A horizontal tilt angle value, in degrees. |
 | `tz` | A time zone identifier, for example `America/Los_Angeles`. |
-| `unit` | A unit of measure name. |
+| `unit` | A unit of measure name, for example `W`. |
 
 > **Note** that the keys listed here may or may not be provided, and other cloud service-specific values may be provided. See the docuemntation on a given Cloud Integration Service for more details.
 
