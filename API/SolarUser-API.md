@@ -57,6 +57,7 @@ used in the request. The supported formats, and their associated **Accept** head
 | `DELETE` | [`/nodes/meta/{nodeId}`](#node-metadata-delete) | Remove metadata from a node. |
 | `GET`    | [`/user/auth-tokens`](#security-token-list) | List security tokens. |
 | `DELETE` | [`/user/auth-tokens`](#security-token-delete) | Delete a security token. |
+| `GET`    | [`/user/auth-tokens/find`](#security-token-find) | Find security tokens matching a filter. |
 | `POST`   | [`/user/auth-tokens/generate/{type}`](#security-token-add) | Create a new security token. |
 | `POST`   | [`/user/auth-tokens/info`](#security-token-update-info) | Update the name and description of a security token. |
 | `PATCH`  | [`/user/auth-tokens/policy`](#security-token-policy-add) | Add new policy elements to a security token. |
@@ -1532,6 +1533,58 @@ An example response looks like this:
       "expired": false
     }
   ]
+}
+```
+
+## Security token find
+
+This method returns a list of security tokens in the current account that match search criteria.
+
+| GET | `/solaruser/api/v1/sec/user/auth-tokens/find` |
+| :-- | :--- |
+| `active` | `true` to match tokens with `Active` status, `false` for `Disabled` status |
+| `identifier` | A single token ID to match |
+| `identifiers` | A comma-delimited list of token IDs to match |
+| `tokenType` | A single token type to match: one of `ReadNodeData` or `User` |
+| `tokenTypes` | A comma-delimited list of token types to match |
+
+Queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+
+ * `created`
+ * `status`
+ * `type`
+
+### Security token find response
+
+The response is a [paged results object](SolarQuery-API-global-objects#paged-results-object) of security token
+objects. See [Security token list](#security-token-list-response) for more details.
+
+An example response looks like this:
+
+```json
+{
+  "success": true,
+  "data": {
+    "startingOffset": 0,
+    "returnedResultCount": 1,
+    "results": [
+      {
+        "id": "ABCDEFGHIJgsEwxYXnbx",
+        "created": "2023-01-19 01:20:00Z",
+        "userId": 123,
+        "name": "My Token",
+        "description": "Token used for stuff",
+        "status": "Active",
+        "type": "User",
+        "policy": {
+          "apiPaths": [
+            "/foo/bar"
+          ]
+        },
+        "expired": false
+      }
+    ]
+  }
 }
 ```
 
