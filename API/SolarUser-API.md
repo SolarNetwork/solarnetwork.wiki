@@ -4,6 +4,11 @@ authentication](SolarNet-API-authentication-scheme) for information on how to us
 tokens.
 
 
+# Request formats
+
+Unless otherwise noted, all HTTP request methods that accept content (like `POST` or `PUT`) expect
+`application/x-www-form-urlencoded` content.
+
 # Response formats
 
 SolarUser supports different response data formats, which are based on the **Accept** HTTP header
@@ -42,6 +47,7 @@ used in the request. The supported formats, and their associated **Accept** head
 | `GET`    | [`/instr/viewActive`](#view-active-instructions) | View queued instructions for one or more nodes. |
 | `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
 | `POST`   | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
+| `POST`   | [`/instr/updateState`](#update-instruction-state-matching-criteria) | Change the state of instructions matching search criteria. |
 | `POST`   | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-add) | Add metadata to a location datum source. |
 | `PUT`    | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-store) | Store metadata for a location datum source. |
 | `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-delete) | Delete metadata for a location datum source. |
@@ -1072,8 +1078,8 @@ List instructions that match a search filter. At least one node ID parameter mus
 |:----|:---|
 | `endDate`        | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `instructionIds` | A comma-delimited list of instruction IDs to view. |
-| `nodeId`         | The ID of the SolarNode to view the active (queued) instructions for. |
-| `nodeIds`        | A comma-delimited list of SolarNode IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
+| `nodeId`         | An ID of the node to view the instructions for. |
+| `nodeIds`        | A comma-delimited list of node IDs to view the instructions for. This takes precedence over the `nodeId` parameter. |
 | `startDate`      | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `state`          | A single [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type) to match. |
 | `states`         | A comma-delimited list of [instruction states](SolarUser-API-enumerated-types#node-instruction-state-type) to match (instructions with any matching state will be returned). This takes precedence over the `state` parameter. |
@@ -1266,19 +1272,52 @@ with instruction objects detailed in [View instruction response object](#view-in
 
 # Update instruction state
 
-Change the state of an instruction. See [Node instruction state
+Change the state of one or more instructions. See [Node instruction state
 type](SolarUser-API-enumerated-types#node-instruction-state-type) for possible
 state types.
 
 | POST | `/solaruser/api/v1/sec/instr/updateState` |
 | :-- | :-- |
-| `id` | The ID of the instruction to view. |
+| `id` | The ID of the instruction to update. |
 | `ids` | A comma-delimited list of instruction IDs to update; takes precedence over the `id` parameter. |
-| `state` | The instruction state to set the instruction to. |
+| `state` | The instruction state to set the instruction(s) to. |
 
 ## Update instruction state response
 
 The response contains no data.
+
+
+# Update instruction state matching criteria
+
+Change the state of instructions that match search criteria. All search criteria are combined with a logical _AND_. Only the `state` parameter is required (this is the desired state to update matching instructions to).
+
+| POST | `/solaruser/api/v1/sec/instr/updateState` |
+| :-- | :-- |
+| `endDate`        | An optional **exclusive** ending date to match, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `instructionId` | An optional ID of a single instruction to match. |
+| `instructionIds` | An optional comma-delimited list of instruction IDs to match. |
+| `nodeId`         | An optional ID of the node to match. |
+| `nodeIds`        | An optional comma-delimited list of node IDs to match. |
+| `startDate`      | An optional **inclusive** starting date to match, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
+| `states` | An optional comma-delimited list of [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type) values to match. |
+| `state` | The **required** [instruction state](SolarUser-API-enumerated-types#node-instruction-state-type) to set the matching instructions to. |
+
+> :bulb: Note that only instructions that match all the search criteria **and** are not already in the given `state` will be updated.
+> Put another way: instructions that match the search criteria but are already in the given `state` will **not** be updated.
+
+## Update instruction state matching criteria response
+
+The response contains a list of instruction IDs that were updated to the given `state`. For example:
+
+```json
+{
+  "success": true,
+  "data": [
+    123456,
+    456789
+  ]
+}
+```
 
 
 # Node metadata
