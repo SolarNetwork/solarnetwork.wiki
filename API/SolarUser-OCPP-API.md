@@ -29,6 +29,8 @@ OCPP messages to chargers.
 | `GET`    | [`/user/ocpp/connectors`](#connectors-list) | List connectors. |
 | `GET`    | [`/user/ocpp/connectors/{chargePointId}/{connectorId}`](#connectors-view) | Get a specific connector. |
 | `DELETE` | [`/user/ocpp/connectors/{chargePointId}/{connectorId}`](#connectors-delete) | Delete a specific connector. |
+| `GET`    | [`/user/ocpp/connectors/{chargePointId}/{evseId}/{connectorId}`](#connectors-view-ocpp-2) | Get a specific OCPP 2 connector. |
+| `DELETE` | [`/user/ocpp/connectors/{chargePointId}/{evseId}/{connectorId}`](#connectors-delete-ocpp-2) | Delete a specific OCPP 2 connector. |
 | `POST`   | [`/user/ocpp/credentials`](#credentials-save) | Create or update charger credentials. |
 | `GET`    | [`/user/ocpp/credentials`](#credentials-list) | List charger credentials. |
 | `GET`    | [`/user/ocpp/credentials/{id}`](#credentials-view) | Get a specific charger credential. |
@@ -770,8 +772,8 @@ endpoint.
 
 | GET | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}/{connectorId}` |
 | :-- | :--- |
-| `chargePointId` | number | The ID of the charger associated with the connector. |
-| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+| `chargePointId` | The ID of the charger associated with the connector. |
+| `connectorId` | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
 
 ## Connectors view response
 
@@ -815,6 +817,19 @@ An example response looks like:
 ```
 
 
+# Connectors view OCPP 2
+
+View a specific connector entity previously submitted via the [Connectors save](#connectors-save)
+endpoint.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}/{evseId}/{connectorId}` |
+| :-- | :--- |
+| `chargePointId` | The ID of the charger associated with the connector. |
+| `evseId` | The EVSE ID of the connector, can be `0` (OCPP 1). |
+| `connectorId` | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+
+The response is the same as the [Connectors view](#connectors-view-response) endpoint.
+
 # Connectors delete
 
 Delete a specific connector entity previously submitted via the [Connectors save](#connectors-save)
@@ -822,8 +837,20 @@ endpoint.
 
 | DELETE | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}/{connectorId}` |
 | :-- | :--- |
-| `chargePointId` | number | The ID of the charger associated with the connector. |
-| `connectorId` | number | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+| `chargePointId` | The ID of the charger associated with the connector. |
+| `connectorId` | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
+
+
+# Connectors delete OCPP 2
+
+Delete a specific connector entity previously submitted via the [Connectors save](#connectors-save)
+endpoint.
+
+| DELETE | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}/{evseId}/{connectorId}` |
+| :-- | :--- |
+| `chargePointId` | The ID of the charger associated with the connector. |
+| `evseId` | The EVSE ID of the connector, can be `0` (OCPP 1). |
+| `connectorId` | The index ID of the connector, starting with `1` for the first connector and increasing by 1 for each additional connector. |
 
 
 # Credentials save
