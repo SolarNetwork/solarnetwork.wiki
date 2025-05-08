@@ -32,6 +32,7 @@ properties are supported:
 | `granularity`   | The resolution of the data to request. One of `Raw`, `FiveMinute`, `FifteenMinute`, `Hour`, `Day`, `Month`, `Year`. Defaults to `Raw` if not specified. |
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#datum-stream-explicit-source-id-mapping) for more information. |
+| `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
 

@@ -32,6 +32,7 @@ properties are supported:
 | `upperCaseSourceId` | If `true` and `sourceIdMap` **not** configured, then use upper case device type values in the generated source IDs. For example instead of `/inv` for inverters, `/INV` would be used. |
 | `indexBasedSourceId` | If `true` and `sourceIdMap` **not** configured, then use site inventory-based component numbers, starting from `1`, in the generated source IDs. For example instead of something like `/XYZ-123456` for the first inverter, `/1` would be used. |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#solaredge-datum-stream-explicit-source-id-mapping) for more information. |
+| `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
 
