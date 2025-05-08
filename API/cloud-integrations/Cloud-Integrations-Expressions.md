@@ -105,11 +105,11 @@ streams `S1/INV` and `S2/INV` and one virtual datum stream `TOTAL`:
   "sourceId": "unused",
   "serviceIdentifier": "s10k.c2c.ds.sma",
   "serviceProperties": {
-	"sourceIdMap": {
-	  "/12345/67890": "S1/INV",
-	  "/23456/78901": "S2/INV"
-	},
-	"virtualSourceIds": "TOTAL"
+    "sourceIdMap": {
+      "/12345/67890": "S1/INV",
+      "/23456/78901": "S2/INV"
+    },
+    "virtualSourceIds": "TOTAL"
   }
 }
 ```
