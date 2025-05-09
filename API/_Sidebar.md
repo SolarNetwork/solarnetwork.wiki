@@ -1,5 +1,6 @@
  * [SolarNetwork API access](SolarNet-API-access)
  * [SolarNetwork API authentication](SolarNet-API-authentication-scheme-V2)
+ * [SolarNetwork API rate limiting](SolarNet-API-rate-limiting)
  * [SolarNetwork global objects](SolarNet-API-global-objects)
  * [SolarNetwork aggregation](SolarNet-aggregation)
  * [SolarFlux API](SolarFlux-API)
