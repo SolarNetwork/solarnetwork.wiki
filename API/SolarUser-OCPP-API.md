@@ -72,7 +72,7 @@ properties:
 | :---     | :--- | :---        |
 | `id` | number | A unique identifier assigned by SolarNetwork. If provided, then update an existing entity. If not provided, then a new entity will be created. |
 | `userId` | number | The ID of the user that owns the entity. |
-| `token` | string | The authorization token value, up to 20 characters long. This value must be unique amongst all other token values owned by the same user. |
+| `token` | string | The authorization token value, up to 20 characters long. This value must be unique amongst all other token values owned by the same user. See [below](#authorizations-wildcard-token) for information about possible wildcard prefix values. |
 | `enabled` | boolean | `true` if the authorization can be used for charge sessions, `false` otherwise. |
 | `expiryDate` | string | An optional expiration date after which the authorization cannot be used for charge sessions, in ISO 8601 timestamp format in the UTC time zone. If not present then the authorization never expires. |
 
@@ -87,6 +87,13 @@ For example:
   "expiryDate": "2020-03-01T00:00:00Z"
 }
 ```
+
+## Authorizations wildcard token
+
+The `token` of an authorization entity may also be specified as `vid:*` to support vehicle ID-based
+authorization schemes where the token presented by the charger has a `vid:` prefix. Note the `token`
+property of the authorization entity must be specified **exactly** like `vid:*` (case sensitive) but
+the token value presented by chargers can be any case (for example `VID:ABC123DEF456` would match).
 
 ## Authorizations save response
 
