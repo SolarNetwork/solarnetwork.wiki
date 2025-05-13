@@ -63,3 +63,34 @@ communicating with an eGauge device), a [Cloud Datum
 
 This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format). Note that the eGague device may not have high resolution historical data available, as it automatically aggregates older data, discarding the raw data afterwards, to conserve resources.
 
+# eGauge registers
+
+All eGauge registers are reported as accumulating meter-style values. When mapping an eGauge
+register to a datum property, SolarNetwork can convert the values to both instantaneous **and**
+accumulating datum properties. For example, imagine an eGauge device exposes a `Grid` property as Wh
+values. You could map that register to both `watts` and `wattHours` datum properties with
+configuration like this:
+
+```json
+[
+  {
+    "enabled": true,
+    "propertyType": "i",
+    "propertyName": "watts",
+    "valueType": "r",
+    "valueReference": "/egauge123/Grid"
+  },
+  {
+    "enabled": true,
+    "propertyType": "a",
+    "propertyName": "wattHours",
+    "valueType": "r",
+    "valueReference": "/egauge123/Grid"
+  }
+]
+```
+
+Note the only difference between these two mappings is the `propertyType`. SolarNetwork will
+automatically handle mapping the `Grid` register to the `a` type by taking the raw values returned
+by eGauge, and to the `i` type by calculating the difference bewtween two adjacent sample values,
+divided by the time difference between the two samples.
