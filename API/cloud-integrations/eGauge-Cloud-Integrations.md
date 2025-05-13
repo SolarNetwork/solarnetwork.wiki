@@ -36,6 +36,7 @@ properties are supported:
 | `username`    | The eGauge device user login name to use for authentication |
 | `password`    | The eGauge device user login password to use for authentication |
 | `granularity` | The desired resolution of the data, as a number seconds, or example `60` to request minute-level data |
+| `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
 > :warning: As the credentials required are specific to each eGauge device, each
 > [Cloud Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream) can only include data
