@@ -4,16 +4,16 @@ server that your SSH client and SolarNode both connect to. The proxy server then
 traffic between your client and SolarNode. In this way all traffic over the internet is secured
 via SSH.
 
-SolarSSH does not maintain permanently open SSH connections to SolarNode devices. Instead the 
+SolarSSH does not maintain permanently open SSH connections to SolarNode devices. Instead the
 connections are established on demand when needed. This allows you to connect to a SolarNode when
-you need to perform maintenance, but not require SolarNode maintain an open SSH connection to 
+you need to perform maintenance, but not require SolarNode maintain an open SSH connection to
 SolarSSH.
 
 The SolarSSH proxy server supports two ways for clients to establish connections:
 
  1. via a [HTTP websocket (browser)](#browser-connection)
  2. via a [direct SSH connection](#direct-connection)
- 
+
 The browser method allows you to connect to SolarNode directly from a web browser, without needing
 any additional software installed on your computer. The direct SSH method requires you to have
 a compatible SSH client available.
@@ -32,23 +32,23 @@ installed. Most likely that is already installed, as it comes with the `solarnod
 SolarNodeOS package.
 
 Finally, for an optimal experience SolarNode should be integrated with SolarIn/MQTT, which is
-provided by the **SolarNet MQTT integration** SolarNode plugin. Most likely that is already 
+provided by the **SolarNet MQTT integration** SolarNode plugin. Most likely that is already
 installed, as it comes with the `solarnode-app-core` SolarNodeOS package.
 
 # Browser connection
 
-The [SolarSSH Web Terminal][solarssh-web-terminal] application allows you to establish a connection
+The [SolarNode Connect][solarssh-web-terminal] application allows you to establish a connection
 to a SolarNode device from within your browser. Once connected you'll have both OS-shell level
 access as well as access to the SolarNode Setup UI. Simply provide any **User** security token
-credentials and then optionally any SolarNode `solar` OS user's credentials to connect. You can 
+credentials and then optionally any SolarNode `solar` OS user's credentials to connect. You can
 skip the OS user credentials if you only want to access the SolarNode Setup UI.
 
-![SolarSSH Web Terminal](images/solarssh/solarssh-demo-shell.gif)
+<img alt="SolarSSH Web Terminal demo" src="images/solarssh/solarssh-demo@2x.gif" width="1000">
 
 # Direct connection
 
 SolarSSH supports establishing _direct_ SSH connections by way of a [SSH "jump" host][ssh-jump].
-The standard SolarSSH server hosted by SolarNetwork Foundation is available at 
+The standard SolarSSH server hosted by SolarNetwork Foundation is available at
 `ssh.solarnetwork.net:9022`. This method allows full SSH integration, including port forwarding,
 `scp`, and `sftp` support.
 
@@ -74,7 +74,7 @@ ssh -J 'NODE:TOKEN@ssh.solarnetwork.net:9022' solar@solarnode-NODE
 
 > :warning: **WARNING:** SolarNetwork security tokens often contain characters that must be
 > escaped with a `\` character for your shell to interpret them correctly. For example, a token
-> like `9gPa9S;Ux1X3kK)YN6&g` might need to have the `;)&` characters escaped like 
+> like `9gPa9S;Ux1X3kK)YN6&g` might need to have the `;)&` characters escaped like
 > `9gPa9S\;Ux1X3kK\)YN6\&g`.
 
 You will be first prompted to enter a password, which must be the token secret. You might then
@@ -85,7 +85,7 @@ be prompted for the SolarNode OS user's password. Here's an example screen shot:
 ## Shell shortcut function
 
 If you find yourself using SolarSSH connections frequently, a handy `bash` or `zsh` shell function
-can help make the connection process easier to remember. Here's an example that give you a 
+can help make the connection process easier to remember. Here's an example that give you a
 `solarssh` command that accepts a SolarNode ID argument, followed by any optional SSH arguments:
 
 ```sh
