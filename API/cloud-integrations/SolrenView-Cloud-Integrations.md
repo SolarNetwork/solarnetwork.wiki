@@ -153,7 +153,7 @@ Then SolarNetwork would generate 2 datum streams: `INV/1` and `INV/2`, both with
 
 ### SolrenView Datum Stream explicit source ID mapping
 
-You can also define an explicit mapping of components to source IDs with a `sourceIdMap` service property on a [Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream). This can be specified as a map or comma-delimited mapping list of component IDs to associated source ID values. For example in JSON, the `sourceIdMap` service property could be specified as an object like:
+You can also define an explicit mapping of components to source IDs with a `sourceIdMap` service property on a [Datum Stream](SolarUser-Cloud-Integrations-API#cloud-datum-stream). This can be specified as a map or comma-delimited mapping list of component IDs or component references to associated source ID values. For example in JSON, the `sourceIdMap` service property could be specified as an object like:
 
 ```json
 {"12345":"INV/1", "23456":"INV/2"}
@@ -163,6 +163,14 @@ or a string like:
 
 ```json
 "12345=INV/1,23456=INV/2"
+```
+
+Full component references can also be used, for example if the `siteId` is `1111` the mapping
+could be specified like this:
+
+```json
+{"/1111/12345":"INV/1", "/1111/23456":"INV/2"}
+
 ```
 
 A complete example of the Datum Stream could look like this:
@@ -186,6 +194,16 @@ A complete example of the Datum Stream could look like this:
 	}
   }
 }
+```
+
+or alternatively using component references the same configuration would look like:
+
+```json
+	"siteId": 1111,
+	"sourceIdMap": {
+	  "/1111/1111111111111": "S1/INV/01",
+	  "/1111/2222222222222": "S1/INV/02",
+	}
 ```
 
 Here the generated datum streams would be `S1/INV/01` and `S1/INV/02` because of the `sourceIdMap`
