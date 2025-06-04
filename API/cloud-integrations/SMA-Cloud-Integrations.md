@@ -92,7 +92,7 @@ The SMA integration uses the following [data value](SolarUser-Cloud-Integrations
 | `type` | Device pre-defined category |
 
 
-## Data value hiearachy
+## Data value hierarchy
 
 The SMA cloud data value model is represented in 3 levels:
 

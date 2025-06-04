@@ -63,7 +63,7 @@ The following placeholders are supported on the `placeholders` service property:
 | `deviceId` | A single Enphase device ID value to associate with the datum stream, or `sys` for system-level aggregate data |
 
 > :warning: Currently only _system-level_ data is supported by the Enphase Datum Stream Service.
-> That means the only supported [device ID](#data-value-hiearachy) is `sys`.
+> That means the only supported [device ID](#data-value-hierarchy) is `sys`.
 
 The following [Data Filters](SolarUser-Cloud-Integrations-API#datum-stream-data-filters-list) are
 supported:
@@ -81,7 +81,7 @@ value](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) cloud-spe
 |:----|:------------|
 | `lastSeenAt` | The date a system last connected to Enphase, in `YYYY-MM-DD HH:MM:SS'Z'` format.   |
 
-## Data value hiearachy
+## Data value hierarchy
 
 The Enphase cloud data value model is represented in 4 levels:
 

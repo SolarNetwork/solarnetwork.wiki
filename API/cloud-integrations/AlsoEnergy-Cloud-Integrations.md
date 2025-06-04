@@ -58,7 +58,7 @@ value](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) cloud-spe
 | `functionCode` | Hardware function code, from the `Hardware.functionCode` AlsoEnergy API property  |
 | `deviceType` | Hardware configuration device type, from the `DeviceConfig.deviceType` AlsoEnergy API property |
 
-## Data value hiearachy
+## Data value hierarchy
 
 The AlsoEnergy cloud data value model is represented in 4 levels:
 

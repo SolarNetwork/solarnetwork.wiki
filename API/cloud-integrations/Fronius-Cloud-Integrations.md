@@ -78,7 +78,7 @@ the Fronius API documentation for more information on possible values):
 | `peakPower` | The maximum power output of a system |
 
 
-## Data value hiearachy
+## Data value hierarchy
 
 The Fronius cloud data value model is represented in 3 levels:
 
