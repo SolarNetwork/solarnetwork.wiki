@@ -320,7 +320,7 @@ captured at regular timestamps, which is often the case with Cloud Integrations.
 
 ```js
 hasOffset(1, timestamp) && offset(1, timestamp)['wattHours'] != null
-? offset(1, timestamp).wattHours + sum(latestMatching('inv/*', timestamp).![
+? offset(1, timestamp).wattHours + sum(datumAtMatching('inv/*', timestamp).![
 	deltaAt(sourceId, timestamp, 'wattHours')
 ])
 : has('wattHours')
