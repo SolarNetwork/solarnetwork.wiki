@@ -244,9 +244,9 @@ sum(latestMatching('inv/*', timestamp).![watts])
 > current stream. For example `latestMatching('inv/*', timestamp)` will find all `inv/X` datum
 > nearest in time to the datum currently being evaulated.
 
-> :point_down: **Note** that the `date` argument is **optional** in these functions. When _omitted_
-> the functions use the latest available data as the time reference point from which offsets
-> are calculated. When _provided_ the given date becomes the time reference point.
+> :point_down: **Note** that the `date` argument is **optional** in some of these functions. When
+> _omitted_ the functions use the latest available data as the time reference point from which
+> offsets are calculated. When _provided_ the given date becomes the time reference point.
 
 > :point_down: The `pattern` argument is a [wildcard-style pattern](SolarNet-API-global-objects#wildcard-patterns).
 
@@ -257,6 +257,8 @@ they are each closely associated with a [datum stream query function](#datum-str
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
+| `hasDatumAt(source, date)`           | `String`, `Instant` | `boolean` | Returns `true` if `datumAt(source, date)` returns a value. |
+| `hasDatumAtMatching(pattern, date)`           | `String`, `Instant` | `boolean` | Returns `true` if `datumAtMatching(pattern, date)` returns a non-empty result. |
 | `hasLatest(source, date)`          | `String`, [`Instant`] | `boolean` | Returns `true` if `latest(source, date)` returns a value.  |
 | `hasLatestMatching(pattern, date)` | `String`, [`Instant`] | `boolean` | Returns `true` if `latestMatching(pattern, date)` returns a non-empty result. |
 | `hasOffset(offset, date)`          | `int`, [`Instant`] | `boolean` | Returns `true` if `offset(offset)` returns a value. |
@@ -267,8 +269,10 @@ they are each closely associated with a [datum stream query function](#datum-str
 
 | Function | Arguments | Result | Description |
 |:---------|:----------|:-------|:------------|
-| `latest(source, date)`          | `String`, [`Instant`] | `ExpressionRoot` | Provides access to the latest available datum matching the given source ID, or `null` if not available. This is a shortcut for calling `offset(source,0,date)`. |
-| `latestMatching(pattern, date)` | `String`, [`Instant`] | `ExpressionRoot[]` | Return a collection of the latest available datum matching a given source ID [wildcard pattern][wildcards]. This is a shortcut for calling `offsetMatching(pattern,0,date)`. |
+| `datumAt(source, date)`          | `String`, `Instant` | `ExpressionRoot` | Provides access to a datum matching a source ID and **exact** timestamp, or `null` if not available. |
+| `datumAtMatching(pattern, date)` | `String`, `Instant` | `ExpressionRoot[]` | Return a collection of datum matching a source ID [wildcard pattern][wildcards] and **exact** timestamp.  |
+| `latest(source, date)`          | `String`, [`Instant`] | `ExpressionRoot` | Provides access to the latest available datum matching a source ID, or `null` if not available. This is a shortcut for calling `offset(source,0,date)`. |
+| `latestMatching(pattern, date)` | `String`, [`Instant`] | `ExpressionRoot[]` | Return a collection of the latest available datum matching a source ID [wildcard pattern][wildcards]. This is a shortcut for calling `offsetMatching(pattern,0,date)`. |
 | `offset(offset, date)`          | `int`, [`Instant`] | `ExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the next earlier datum with the same source ID as this datum, and so on. |
 | `offset(source, offset, date)`  | `String`, `int, [`Instant`]` | `ExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. |
 | `offsetMatching(pattern, offset, date)`  | `String`, `int`, [`Instant`] | `ExpressionRoot[]` | Return a collection of datum matching a given source ID [wildcard pattern][wildcards], each offset by `offset` in time. Offset `0` represents the "latest" datum, `1` the next earlier, and so on. |
@@ -297,12 +301,29 @@ It calculates the average irradiance value between the current and previous datu
 fractional number of hours between the two, and adds that to the previous datum's calculated value.
 The result is that `irradianceHours` becomes an ever-increasing "irradiance energy meter" property.
 
-```java
+```js
 hasOffset(1, timestamp) && offset(1, timestamp).props['irradianceHours'] != null
 ? offset(1, timestamp).irradianceHours + round(
 	(secondsBetween(offset(1, timestamp).timestamp, timestamp) / 3600.0)
 	  * avg({offset(1, timestamp).irradiance, irradiance})
   )
+: 0
+```
+
+#### Meter delta aggregation
+
+Here is an expression that computes a delta aggregation of a `wattHours` property across multiple
+`inv/*` datum streams. This can be used to track the overall energy of a set of inverters, when
+no other overall meter source is available. Note that this expression assumes all datum are
+captured at regular timestamps, which is often the case with Cloud Integrations.
+
+```js
+hasOffset(1, timestamp) && offset(1, timestamp)['wattHours'] != null
+? offset(1, timestamp).wattHours + sum(latestMatching('inv/*', timestamp).![
+	deltaAt(sourceId, timestamp, 'wattHours')
+])
+: has('wattHours')
+? wattHours
 : 0
 ```
 
