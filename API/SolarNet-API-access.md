@@ -29,7 +29,7 @@ SolarNode **never** requires an inbound (internet to node) connection. The follo
 | 443  | in.solarnetwork.net | HTTP integration to SolarIn API |
 | 443  | data.solarnetwork.net | HTTP integration to SolarUser API |
 | 8022 | ssh.solarnetwork.net | SSH management connection to SolarSSH |
-| 8883 | queue.solarnetwork.net | MQTT integration to SolarIn. Required for real-time data collection and controls, but can be disabled for HTTP-only batch-style integration (only recommended in specialized scenarios) |
+| 8883 | queue.solarnetwork.net | MQTT integration to SolarIn. Required for real-time data collection and control, but can be disabled for HTTP-only batch-style integration (only recommended in specialized scenarios) |
 | 8884 | influx.solarnetwork.net | MQTT integration to SolarFlux. Required for SolarFlux integration only. If SolarFlux is not used, this port is not required. |
 
 
