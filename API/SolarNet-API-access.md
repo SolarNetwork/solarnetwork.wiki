@@ -20,6 +20,18 @@ commercial purposes, please get in touch via email at info@solarnetwork.net.
 | SolarSSH Node | ssh.solarnetwork.net:8022 | SSH access for SolarNode <-> SolarSSH integration. |
 | [SolarUser][solaruser] | https://data.solarnetwork.net/solaruser | SolarNetwork [account management][solaruser-mgmt], and API access for account management. |
 
+# Site network firewall requirements for SolarNode
+
+SolarNode **never** requires an inbound (internet to node) connection. The following **outbound** rules (node to internet) are used:
+
+| Port | Destination | Description |
+|:-----|:------------|:------------|
+| 443  | in.solarnetwork.net | HTTP integration to SolarIn API |
+| 443  | data.solarnetwork.net | HTTP integration to SolarUser API |
+| 8022 | ssh.solarnetwork.net | SSH management connection to SolarSSH |
+| 8883 | queue.solarnetwork.net | MQTT integration to SolarIn. Required for real-time data collection and controls, but can be disabled for HTTP-only batch-style integration (only recommended in specialized scenarios) |
+| 8884 | influx.solarnetwork.net | MQTT integration to SolarFlux. Required for SolarFlux integration only. If SolarFlux is not used, this port is not required. |
+
 
 [snf]: https://solarnetwork.org.nz/
 [solardin]: Datum-Input-Endpoint
