@@ -35,6 +35,7 @@ instruction. Here are some well known topics supported by standard SolarNode plu
 | [`CancelInstruction`](#cancelinstruction) | Cancel a deferred instruction |
 | [`DatumExpression`](#datumexpression) | Execute a datum expression |
 | [`DatumSourceMetadataClearCache`](#datumsourcemetadataclearcache) | Clear cached datum stream metadata |
+| [`DemandBalanceGeneration`](#demandbalancegeneration) | Request a maximum power generation as a percentage. |
 | [`DisableOperationalModes`](#disableoperationalmodes) | Disable an Operational Mode |
 | [`EnableOperationalModes`](#enableoperationalmodes) | Enable an Operational Mode |
 | [`ExecuteInstructions`](#executeinstructions) | Execute a set of instructions |
@@ -141,6 +142,20 @@ instruction to get the node to pick up the changes.
 | Parameter | Description |
 |:----------|:------------|
 | `sourceIds` | A comma-delimited list of source IDs to clear cached metadata for |
+
+## `DemandBalanceGeneration`
+
+This instruction asks a node to restrict active power generation to a maximum percentage value. It is a specialized form of the [`SetControlParameter`](#setcontrolparameter) instruction, and works much the same way.
+
+You must provide a single parameter where the *name* is the
+control name to manipulate and the *value* is an integer percentage to set the control to.
+For example, to set the `/power/balance/1` control to `95` you would include these
+parameters:
+
+| Parameter | Value |
+| :-- | :-- |
+| `parameters[0].name` | `/power/balance/1` |
+| `parameters[0].value` | `95` |
 
 ## `DisableOperationalModes`
 
