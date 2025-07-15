@@ -206,6 +206,8 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 
 | GET | `/solaruser/api/v1/sec/datum/auxiliary` |
 | :-- | :-- |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-dd HH:mm:ss.SSS'Z'` patterns. The date will be interpreted in the time zone of the node associated with each datum. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-dd HH:mm:ss.SSS'Z'` patterns. The date will be interpreted in the time zone of the node associated with each datum. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `nodeId` | The ID of a single node. |
