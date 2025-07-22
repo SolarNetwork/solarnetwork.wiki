@@ -86,10 +86,12 @@ look like this:
 
 # List partial aggregation
 
-The [`/datum/list`](SolarQuery-API#datum-list) endpoint supports including _partial_ aggregated
-results for time ranges that do not align with the requested aggregation level. This feature only
-works _in conjunction with_ aggregate queries, so the `aggregation` and `partialAggregation` query
-parameters must be _both_ provided.
+The [`/datum/list`](SolarQuery-API#datum-list), [`/datum/reading`](SolarQuery-API#datum-reading),
+[`/datum/stream/datum`](SolarQuery-Stream-API.md#datum-stream-datum-list), and
+[`/datum/stream/reading`](SolarQuery-Stream-API.md#datum-stream-reading-list) endpoints support
+including _partial_ aggregated results for time ranges that do not align with the requested
+aggregation level. This feature only works _in conjunction with_ aggregate queries, so the
+`aggregation` and `partialAggregation` query parameters must be _both_ provided.
 
 > :warning: **NOTE:** the start/end date ranges will be **implicitly treated as node-local dates**,
   that is without any time zone component.
