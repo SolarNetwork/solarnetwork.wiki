@@ -244,6 +244,7 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters).
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `rollupType` | If `readingType` is `Difference` and `aggregation` is also specified, this can be set to `All` to roll up the aggregate results into a single value (per stream). The effect is similar to a query where no `aggregation` was specified, but the query rolls up existing aggregate records and may be able to execute faster. |
+| `rollupTypes` | A comma-delimited list of `rollupType` values. |
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `tolerance` | An optional time duration to restrict how far in time the query is allowed to look for matching raw datum. This duration is applied to both the start and end dates. The syntax is [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) and defaults to `P1M` (one month). Generally the shorter the duration, the faster the query can execute. |
