@@ -858,7 +858,8 @@ An example response looks like:
     "controlId": "switch/1",
     "type": "Binary"
   }
-}```
+}
+```
 
 ## Server Control delete
 
