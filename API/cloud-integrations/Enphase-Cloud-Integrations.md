@@ -50,6 +50,7 @@ The following service properties are supported:
 
 | Property | Description |
 |:---------|:------------|
+| `deviceReportingMaximumLag` | The maximum amount of time to accommodate partially reported site-level data before giving up. When polling for site-level data the stream will not advance in time for at most this duration, if the reported devices in an interval are less than the total devices. |
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#datum-stream-explicit-source-id-mapping) for more information. |
 | `upperCaseSourceId`   | When `true` then force all source ID values to upper case. Defaults to `false` if not specified. |
