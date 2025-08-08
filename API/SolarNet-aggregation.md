@@ -94,13 +94,14 @@ aggregation level. This feature only works _in conjunction with_ aggregate queri
 `aggregation` and `partialAggregation` query parameters must be _both_ provided.
 
 > :warning: **NOTE:** the start/end date ranges will be **implicitly treated as node-local dates**,
-  that is without any time zone component.
+  that is without any time zone component. We recommend you provide the date range with the
+  `localStartDate` and `localEndDate` parameters
 
 An example scenario where this can be used is when you want to query for *monthly* results between
 two mid-month dates, like *15 Jan 2020 - 15 Mar 2020*. By specifying the query parameters like this:
 
 ```
-startDate=2020-01-15&endDate=2020-03-15&aggregation=Month&partialAggregation=Day
+localStartDate=2020-01-15&localEndDate=2020-03-15&aggregation=Month&partialAggregation=Day
 ```
 
 The results will include 3 result time ranges:
