@@ -85,12 +85,20 @@ An example response looks like:
 
 # Reportable interval
 
-This method returns information about the span of time data is available for a particular node.
+This method returns information about the span of time data is available for a particular datum stream.
 
 | GET | `/solarquery/api/v1/{pub,sec}/range/interval` |
 | :-- | :--- |
 | `nodeId` | The node ID to get the interval for. |
 | `sourceId` | An optional source ID value to limit the result to. If not provided the returned interval represents all available node data. |
+| `startDate` | An optional minimum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restruct the time range to. If not provided then the earliest possible date in the datum stream will be returned. The date must be provided in the UTC time zone. |
+| `endDate` | An optional maximum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restruct the time range to. If not provided then the latest possible date in the datum stream will be returned. The date must be provided in the UTC time zone. |
+| `localStartDate` | An optional minimum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restruct the time range to. If not provided then the earliest possible date in the datum stream will be returned. The time zone will be specific to the node associated with the source. |
+| `localEndDate` | An optional maximum date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restruct the time range to. If not provided then the latest possible date in the datum stream will be returned. The time zone will be specific to the node associated with the source. |
+
+> :warning: Use the UTC `startDate` and `endDate` parameters, or the local time zone
+> `localStartDate` ad `localEndDate` parameters, but not both. If you are interested in the complete
+> time range avaialble, omit the date range parameters completely.
 
 ## Reportable interval response
 
