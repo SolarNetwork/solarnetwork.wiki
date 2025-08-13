@@ -180,7 +180,7 @@ necessary datum. The tolerance amount differs based on the aggregation style:
 | Style | Tolerance |
 | :---- | :-------- |
 | `/list` | 1 hour |
-| `/reading` | 3 months |
+| `/reading` | 1 year (see [below for more details](#reading-time-window-tolerance)) |
 
 Essentially, if there is a gap in the data **larger** than this tolerance, then SolarNet will
 allocate _no_ accumulation for that period. Here's an example:
@@ -203,3 +203,49 @@ Notice how for the `/list` result there is **no time projection** included like 
 (1/66)`, because the amount of time is larger than the maximum tolerance of 1 hour. The `/reading`
 result has a much larger tolerance, and so does use the `10:55` sample as the starting value for
 this window.
+
+## Reading time window tolerance
+
+The [`Difference`](SolarQuery-API#datum-reading-types) reading style used when computing cached
+aggregate values has a large time tolerance of **1 year**. This is large enough to hopefully
+accomodate the majority of device outages that might occur within a datum stream. There are some
+caveates to this tolerance, however, to manage the performance characteristics of the aggregation
+process, which must work with streams that may not contain accumulating property values
+(accumulating property values are required by the reading aggregation process):
+
+ 1. SolarNetwork will try to find the "nearby" datum with at least 1 accumulating property value
+    within a **14 day** tolerance. This is to help work with some devices like solar inverters that
+	stop reporting accumulating values (like energy) at night, but continue reporting instantaneous
+	or status values (like operating state).
+
+	For example, when aggregating the first hour with accumulating values after the sun comes up,
+	the "nearby" datum should be the last datum on the previous day that reported accumulating
+	values, not any of the datum reported overnight that lack the accumulating values.
+ 2. If nothing is found within the 14 day tolerance, SolarNetwork will locate the closest datum
+    within the full 1 year tolerance, regardless if that datum has accumulating values or not. When
+	a datum is found, if it has accumulating values then it will be used for aggregation, otherwise
+	it will be ignored.
+
+These constraints together give datum streams enormous flexibility in terms of SolarNetwork coping
+with gaps in the data. If you have a datum stream with larger time gaps that fall outside these
+constraints, you can use [Auxiliary Datum Records](SolarUser-API#datum-auxiliary-store) to keep the
+aggregate data consistent across the time gaps.
+
+### Example: gaps in accumulating properties
+
+| Date | Status | Energy (Wh) |
+| :--- | :----- | :---------- |
+| 2000-01-01 00:00 | Off |  |
+| 2000-01-01 03:00 | Off |  |
+| 2000-01-01 06:00 | On  | 200 |
+| 2000-01-01 12:00 | On  | 500 |
+| 2000-01-01 18:00 | On  | 900 |
+| 2000-01-01 21:00 | Off |  |
+| 2000-01-02 00:00 | Off |  |
+| 2000-01-02 03:00 | Off |  |
+| 2000-01-02 06:00 | On  | 1000 |
+| 2000-01-02 12:00 | On  | 1200 |
+
+Notice the gaps in the Energy property that occur over night. SolarNetwork will correctly deal with
+those gaps, reporting the daily accumulation as `700`  on the first day, and `300` on the second
+day.
