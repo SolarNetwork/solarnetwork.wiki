@@ -249,3 +249,69 @@ aggregate data consistent across the time gaps.
 Notice the gaps in the Energy property that occur over night. SolarNetwork will correctly deal with
 those gaps, reporting the daily accumulation as `700`  on the first day, and `300` on the second
 day.
+
+# Reading Raw vs Aggregate query
+
+It is important to understand the how a "raw" reading difference query executes differently from
+an "aggregate" reading query. A **raw** reading difference query is one like this (omitting node
+and source IDs for brevity):
+
+```
+/reading?readingType=Difference&startDate=2025-01-01T12:00&endDate=2025-01-01T13:00
+```
+
+> :point_up: That example reads like _calculate the accumulating difference between noon and 1pm
+> on 1 Jan 2025_.
+
+An **aggregate** reading query makes use of the pre-computed hourly, daily, or monthly reading
+aggregate data, by adding an `aggregation=` parameter. You can essentially ask for the same
+result, like this:
+
+```
+/reading?readingType=Difference&startDate=2025-01-01T12:00&endDate=2025-01-01T13:00&aggregation=Hour
+```
+
+Normally these will return the same result, but there are times when discrepancies can occur. The
+reason a discrepancy can occur is because these two styles actually perform different queries.
+
+## Reading raw query
+
+A raw reading query essentially looks at the **start** and **end** of the given time range, and
+calculates a difference between the datum **on those two dates**. It assumes that all the data within the time
+range is consistent, so there is no need to inspect each and every datum in the middle.
+
+> :bulb: This is simplifying the actual query a great deal, but this is the essence of the query.
+
+## Reading aggregate query
+
+An aggregate reading query essentially relies on the pre-computed **hourly** aggregate values, and
+as each hour already has been computed the query can simply calculate a **sum of every aggregate datum
+between the start and end dates**.
+
+> :bulb: You can think of daily and monthly aggregate queries in the same way as hourly aggregates.
+
+The way an hourly aggregate value is itself computed, however, is by calculating **the sum
+of the difference beween every datum and its previous datum, between the start and end dates**.
+
+## Raw versus aggregate example
+
+Here is an example set of data to illustrate how a query for a hour of data using the raw
+style executes differently than a query for the same hour using the aggregate style:
+
+| Date | Energy |
+|:-----|:-------|
+| 2025-01-01 12:00 | 100 |
+| 2025-01-01 12:10 | 0 |
+| 2025-01-01 12:15 | 300 |
+| 2025-01-01 12:30 | 400 |
+| 2025-01-01 12:45 | 500 |
+| 2025-01-01 13:00 | 600 |
+
+That `12:10` value is suspicious: the previous reading was 100, at `12:10` it goes down to 0, and
+then at `12:15` it is back "up" at 300. Suspicious aside, the two query styles will return the same
+result but by different means:
+
+| Style | Result | Why? |
+|:------|:-------|:-----|
+| raw   | 500    | The result is simply (end - start) so `600 - 100 = 500` |
+| agg   | 500    | The result is `(0 - 100) + (300 - 0) + (400 - 300) + (500 - 400) + (600 - 500) = 500` |
