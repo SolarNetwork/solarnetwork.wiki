@@ -250,7 +250,7 @@ Notice the gaps in the Energy property that occur over night. SolarNetwork will 
 those gaps, reporting the daily accumulation as `700`  on the first day, and `300` on the second
 day.
 
-# Reading Raw vs Aggregate query
+# Reading raw vs. aggregate query
 
 It is important to understand the how a "raw" reading difference query executes differently from
 an "aggregate" reading query. A **raw** reading difference query is one like this (omitting node
