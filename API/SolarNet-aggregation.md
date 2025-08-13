@@ -315,3 +315,23 @@ result but by different means:
 |:------|:-------|:-----|
 | raw   | 500    | The result is simply (end - start) so `600 - 100 = 500` |
 | agg   | 500    | The result is `(0 - 100) + (300 - 0) + (400 - 300) + (500 - 400) + (600 - 500) = 500` |
+
+## What style should you use?
+
+If you can query on hour-aligned date ranges, then querying for **aggregate** reading values will
+generally execute **much faster** than the equivalent raw query. You can make use of [partial
+aggregation](#list-partial-aggregation) and `rollupType=All` to efficiently query for very large
+time ranges down to arbitrary hour or day values. For example this raw query:
+
+```
+/reading?readingType=Difference&startDate=2010-01-15&endDate=2025-05-22
+```
+
+Can be turned into an aggregate query style like this:
+
+```
+/reading?readingType=Difference&startDate=2010-01-15&endDate=2025-05-22&aggregation=Month&partialAggregation=Day&rollupType=All
+```
+
+If you need to query for a very specific (not hour-aligned) time range, then your only option
+is to use the raw query style.
