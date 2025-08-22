@@ -32,6 +32,7 @@ properties are supported:
 | `upperCaseSourceId` | If `true` and `sourceIdMap` **not** configured, then use upper case device type values in the generated source IDs. For example instead of `/inv` for inverters, `/INV` would be used. |
 | `indexBasedSourceId` | If `true` and `sourceIdMap` **not** configured, then use site inventory-based component numbers, starting from `1`, in the generated source IDs. For example instead of something like `/XYZ-123456` for the first inverter, `/1` would be used. |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#solaredge-datum-stream-explicit-source-id-mapping) for more information. |
+| `multiStreamMaximumLag` | A maximum amount of time to accommodate partially reported data across multiple datum streams before giving up. When resolving multiple datum streams within a request and any stream lags behind other streams, the polling reference time will not advance beyond the lagging stream's latest timestamp for at most this duration. Can be specified as an ISO duration like `PT2H` for "2 hours" or an integer number of seconds. Defaults to `PT3H` (3 hours). |
 | `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
@@ -39,6 +40,8 @@ The following placeholders are supported on the `placeholders` service property:
 | Placeholder | Description |
 |:------------|:------------|
 | `siteId`      | A single SolarEdge site ID value to associate with the datum stream |
+| `deviceType`  | A single SolarEdge device type value to associate with the datum stream, one of `bat`, `inv`, or `met` |
+| `componentId` | A single SolarEdge component ID value to associate with the datum stream |
 
 The following [Data Filters](SolarUser-Cloud-Integrations-API#datum-stream-data-filters-list) are
 supported:
