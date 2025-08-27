@@ -1054,7 +1054,7 @@ instructions to complete before returning the response. An instruction is consid
 its state changes to either `Completed` or `Declined`. This method provides a way for a client to
 synchronously execute an instruction and receive the result.
 
-The `resultMaxWait` query parameter can be provided to specify the maximum number of seconds to wait
+The `resultMaxWait` query parameter can be provided to specify the maximum number of milliseconds to wait
 for the results, before giving up and returning the queued instruction information the same way
 [/instr/add](#queue-instruction) would.
 
@@ -1065,7 +1065,7 @@ for the results, before giving up and returning the queued instruction informati
 | `nodeIds` | A comma-delimited list of node IDs to pass the instruction do. This takes precedence over the `nodeId` parameter. This parameter may be also provided multiple times. **Note** that there will be one instruction queued for _each_ ID provided. |
 | `parameters[].name` | An indexed instruction parameter name, which is paired with a `parameters[].value` with the same index. Indices start at `0` and any number of `name` + `value` pairs may be included. For example the first parameter name would be written as `parameters[0].name`. |
 | `parameters[].value` | An indexed instruction parameter value, which must be paired with a `parameters[].name` with the same index. For example the first parameter value would be written as `parameters[0].value`. |
-| `resultMaxWait` | An optional maximum number of seconds to wait for the instruction(s) to complete before giving up. The maximum allowed is 60. Defaults to 60. |
+| `resultMaxWait` | An optional maximum number of milliseconds to wait for the instruction(s) to complete before giving up. The maximum allowed is 60000. Defaults to 60000. |
 
 > :bulb: Note that the request may also be provided as a JSON body. See [/instr/add](#queue-instruction)
 > for more details.
