@@ -250,7 +250,6 @@ then all node IDs owned by the issuer of the data token are returned.
 
 | GET | `/solarquery/api/v1/sec/nodes` |
 | :-- | :--- |
-| `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
 
 ## Reportable nodes response
 
