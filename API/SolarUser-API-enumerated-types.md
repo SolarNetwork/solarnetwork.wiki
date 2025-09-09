@@ -542,7 +542,7 @@ parameters, determines the result output according to the following table:
 | _{settingUid}_ |  | [List settings](#systemconfiguration-settings---list-settings) |
 | `*` | `*` | [List factories](#systemconfiguration-settings---list-factories) |
 | _{factoryUid}_ | `*` | [List factory instances](#systemconfiguration-settings---list-factory-instances) |
-| _{settingUid}_ | _{instanceId}_ | [List factory instance settings](#systemconfiguration-settings---list-factory-instance-settings) |
+| _{factoryUid}_ | _{instanceId}_ | [List factory instance settings](#systemconfiguration-settings---list-factory-instance-settings) |
 
 ##### SystemConfiguration Settings - List providers
 
