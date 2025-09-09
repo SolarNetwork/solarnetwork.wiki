@@ -51,6 +51,7 @@ instruction. Here are some well known topics supported by standard SolarNode plu
 | [`SystemReboot`](#systemreboot) | Reboot the device SolarNode is running on |
 | [`SystemRestart`](#systemrestart) | Restart the SolarNode service |
 | [`UpdatePlatform`](#updateplatform) | Update the S3 Setup-based SolarNode platform |
+| [`UpdateSetting`](#updatesetting) | Update settings |
 
 ## `CancelInstruction`
 
