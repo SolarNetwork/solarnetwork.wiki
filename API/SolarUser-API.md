@@ -1482,7 +1482,8 @@ This endpoint allows deleting the entire user metadata document for the active u
 
 # Authentication check
 
-Check who the caller is. This is a convenient way to verify the credentials of a user.
+Check who the caller is. This is a convenient way to verify the credentials of a user,
+or to discover the ID of the token's account owner.
 
 | GET | `/solaruser/api/v1/sec/whoami` |
 | :-- | :--- |
@@ -1493,6 +1494,7 @@ Check who the caller is. This is a convenient way to verify the credentials of a
 |:-------------------|:-------|:------------|
 | `token`            | string | The security token authorized on the request. |
 | `tokenType`        | string | Either `ReadNodeData` or `User`. |
+| `userId`           | number | The SolarNetwork account ID that owns the token. |
 
 An example response looks like this:
 
@@ -1501,7 +1503,8 @@ An example response looks like this:
   "success": true,
   "data": {
     "token": "abcdefghijklmnop",
-    "tokenType": "User"
+    "tokenType": "User",
+	"userId": 123
   }
 }
 ```
