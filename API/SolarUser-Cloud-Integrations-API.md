@@ -22,6 +22,7 @@ The following endpoint paths are all relative to the base path `/solaruser/api/v
 | [`/datum-streams/*/settings`](#cloud-datum-stream-settings-endpoints) | Cloud datum stream-specific preferences |
 | [`/datum-streams/*/datum`](#cloud-datum-stream-datum-endpoints) | Query cloud data values as SolarNetwork datum |
 | [`/datum-stream-poll-tasks`](#cloud-datum-stream-poll-task-entity-endpoints) | Scheduled jobs to poll for cloud data values into SolarNetwork datum streams |
+| [`/datum-stream-rake-tasks`](#cloud-datum-stream-rake-task-entity-endpoints) | Scheduled jobs to validate polled cloud data values after a time delay |
 
 
 
@@ -153,10 +154,26 @@ state of a datum stream poll task, specific to a [Cloud Datum Stream](#cloud-dat
 
 | Verb     | Endpoint | Description |
 |:---------|:---------|:------------|
-| `GET`    | [`/datum-stream-poll-tasks`](#cloud-datum-stream-poll-task-list) | List datum streams |
+| `GET`    | [`/datum-stream-poll-tasks`](#cloud-datum-stream-poll-task-list) | List poll tasks |
 | `PUT`    | [`/datum-stream-poll-tasks/{datumStreamId}`](#cloud-datum-stream-poll-task-save) | Save datum stream poll task |
 | `DELETE` | [`/datum-stream-poll-tasks/{datumStreamId}`](#cloud-datum-stream-poll-task-delete) | Delete datum stream poll task |
 | `POST`   | [`/datum-stream-poll-tasks/{datumStreamId}/state`](#cloud-datum-stream-poll-task-update-state) | Update datum stream poll task state (start/stop) |
+
+
+## Cloud Datum Stream Rake Task entity endpoints
+
+The [Cloud Datum Stream Rake Task](#cloud-datum-stream-rake-task) entity represents the runtime
+state of a datum stream polling validation (called _rake_) task, specific to a [Cloud Datum
+Stream](#cloud-datum-stream).
+
+| Verb     | Endpoint | Description |
+|:---------|:---------|:------------|
+| `GET`    | [`/datum-stream-rake-tasks`](#cloud-datum-stream-rake-task-list) | List rake tasks |
+| `POST`   | [`/datum-stream-rake-tasks`](#cloud-datum-stream-rake-task-create) | Create a datum stream rake task |
+| `GET`    | [`/datum-stream-rake-tasks/{taskId}`](#cloud-datum-stream-rake-task-view) | View a datum stream rake task |
+| `PUT`    | [`/datum-stream-rake-tasks/{taskId}`](#cloud-datum-stream-rake-task-update) | Update a datum stream rake task |
+| `DELETE` | [`/datum-stream-rake-tasks/{taskId}`](#cloud-datum-stream-rake-task-delete) | Delete datum stream rake task |
+| `POST`   | [`/datum-stream-rake-tasks/{taskId}/state`](#cloud-datum-stream-rake-task-update-state) | Update datum stream rake task state (start/stop) |
 
 
 # Services
@@ -1406,7 +1423,7 @@ the [Cloud Datum Stream view](#cloud-datum-stream-view) method.
 
 ## Cloud Datum Stream delete
 
-This method deletes a Cloud Datum Stream entity. :warning: All associated [Datum Stream Poll Task](#cloud-datum-stream-poll-task) entities will be deleted as well.
+This method deletes a Cloud Datum Stream entity. :warning: All associated [Datum Stream Poll Task](#cloud-datum-stream-poll-task) **and** [Datum Stream Rake Task](#cloud-datum-stream-rake-task) entities will be deleted as well.
 
 | DELETE | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}` |
 | :-- | :--- |
@@ -1892,6 +1909,206 @@ The request body accepts a JSON object with the following properties:
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `state` | String | Desired job execution state, one of `q`, `c` for _queued_, _completed_, see [above](#cloud-datum-stream-poll-task-state) for more information |
+| `requiredStates` | String[] | Optional list of states the task must be in in order to update, like an _update if state is X_ restriction |
+
+For example, this would stop the task, only if the task was in the _queued_ state `q`:
+
+```json
+{
+  "state": "c",
+  "requiredStates": [
+    "q"
+  ]
+}
+```
+
+
+# Cloud Datum Stream Rake Task
+
+The Cloud Datum Stream Rake Task entity represents the runtime state of a datum stream polling
+validation (called _rake_) task, specific to a [Cloud Datum Stream](#cloud-datum-stream). This task
+compares a time-delayed snapshot of data from the cloud provider against what was already collected
+in SolarNetwork, and can be used to pick up data changes that might occur after a stream's poll task
+has collected the data.
+
+Any number of rake tasks can be configured on a stream. For example you might want to configure
+a rake task with an `offset` of `P1D` (1 day) as well as another with `P5D` (5 days), if the data
+associated with the datum stream is known to update in the cloud provider within a few days.
+
+## Cloud Datum Stream Rake Task create
+
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks` |
+| :-- | :--- |
+
+The request body accepts a Cloud Datum Stream Rake Task JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datumStreamId`  | Number | The ID of a datum stream to create the task for |
+| `state` | String | Job execution state, one of `q`, `c` for _queued_, _completed_ |
+| `executeAt` | String | A timestamp of the next scheduled execution time |
+| `offset` | String | An ISO 8610 period, supporting years, months, and days. For example `P1D` represents "one day" |
+| `message` | String | A message, such as an error reason. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+
+The response will be a Cloud Datum Stream Rake Task entity object that provides the ID assigned. See [Cloud
+Datum Stream Rake Task view response](#cloud-datum-stream-rake-task-view-response) for more information. In addition a
+`Location` HTTP header will be returned with the path to view the entity, for example:
+
+```
+Location: /solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/1
+```
+
+### Cloud Datum Stream Rake Task state
+
+The `state` property of a Cloud Datum Stream Rake Task can be one of the following:
+
+| State | Description |
+|:------|:------------|
+| `q`   | Queued for processing |
+| `p`   | Scheduled for execution "soon" (internal use only) |
+| `e`   | Executing (actively requesting data from the cloud service) |
+| `c`   | Completed, and will not be processed anymore |
+
+To start rakeing for datum, set the `state` to `q`. SolarNetwork will then schedule the task to run
+at the appropriate time, changing the `state` to `p` when it is ready to process and then `e` when
+requesting data. When the execution is complete, if no unrecoverable error occurs, SolarNetwork will
+set the `state` back to `q` so the rake cycle starts again. If an unrecoverable error occurs, such
+as invalid credentials, SolarNetwork will set the state to `c` and stop trying to rake for datum.
+
+## Cloud Datum Stream Rake Task view
+
+This method returns a Cloud Datum Stream entity.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}` |
+| :-- | :--- |
+| `taskIdId` | The ID of the Cloud Datum Stream Rake Task to view. |
+
+### Cloud Datum Stream Rake Task view response
+
+The response will be a Cloud Datum Stream Rake Task entity object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `userId`      | Number  | The SolarNetwork account ID that owns the entity |
+| `configId`.   | Number | The unique task ID |
+| `datumStreamId` | Number | The ID of the associated [Cloud Datum Stream](#cloud-datum-stream) |
+| `state` | String | Job execution state, one of `q`, `p`, `e`, `c` for _queued_, _processing_, _executing_, or _completed_, see [below](#cloud-datum-stream-rake-task-state) for more information |
+| `executeAt` | String | A timestamp of the next scheduled execution time |
+| `offset` | String | An ISO 8610 period, supporting years, months, and days. For example `P1D` represents "one day" |
+| `message` | String | A message, such as an error reason. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 2,
+    "startingOffset": 0,
+    "returnedResultCount": 2,
+    "results": [
+      {
+        "userId": 123,
+		"configId": 1,
+        "datumStreamId": 1,
+        "state": "q",
+        "executeAt": "2024-10-22 18:55:12Z",
+        "offset": "P1D"
+      },
+      {
+        "userId": 123,
+        "datumStreamId": 2,
+        "state": "c",
+        "executeAt": "2024-10-22 18:55:12Z",
+        "offset": "P5D",
+		"message": "Authentication failed.",
+		"serviceProperties": {
+			"siteId": 1111
+		}
+      }
+    ]
+  }
+}
+```
+
+## Cloud Datum Stream Rake Task list
+
+This method returns a list of Cloud Datum Stream Rake Task entities matching an optional search filter.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks` |
+| :-- | :--- |
+
+The URL accepts the following search filter query parameters:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `datumStreamId`  | Number   | The ID of a datum stream to match. |
+| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `taskId`         | Number   | The ID of a rake task to match. |
+| `taskIds`        | Number[] | A comma-delimited list of rake task IDs to match (logical OR). |
+| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+
+The response will be a [paged results][paged-results] list of Cloud Datum Stream Rake Task entity objects.
+See the [view response](#cloud-datum-stream-rake-task-view-response) for details on each response object.
+
+## Cloud Datum Stream Rake Task update
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}` |
+| :-- | :--- |
+| `taskId`  | The ID of a task to update |
+
+The request body accepts a Cloud Datum Stream Rake Task JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `state` | String | Job execution state, one of `q`, `c` for _queued_, _completed_ |
+| `executeAt` | String | A timestamp of the next scheduled execution time |
+| `offset` | String | An ISO 8610 period, supporting years, months, and days. For example `P1D` represents "one day" |
+| `message` | String | A message, such as an error reason. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+| `requiredStates` | String[] | Optional list of states the task must be in in order to update, like an _update if state is X_ restriction |
+
+For example, this would stop the task with an error message, only if the task was in the _queued_ state `q`:
+
+```json
+{
+  "state": "c",
+  "executeAt": "2024-10-11 05:00:00Z",
+  "offset": "P1D",
+  "message": "Manually stopped with state constraint",
+  "serviceProperties": {
+    "because": "of emergency"
+  },
+  "requiredStates": [
+    "q"
+  ]
+}
+```
+
+## Cloud Datum Stream Rake Task delete
+
+This method deletes a Cloud Datum Stream Rake Task entity.
+
+| DELETE | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}` |
+| :-- | :--- |
+| `taskId`  | The ID of a task to delete |
+
+The response will be a simple success or failure message.
+
+## Cloud Datum Stream Rake Task update state
+
+| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}/state` |
+| :-- | :--- |
+| `taskId`  | The ID of a task to update the state of |
+
+The request body accepts a JSON object with the following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `state` | String | Desired job execution state, one of `q`, `c` for _queued_, _completed_, see [above](#cloud-datum-stream-rake-task-state) for more information |
 | `requiredStates` | String[] | Optional list of states the task must be in in order to update, like an _update if state is X_ restriction |
 
 For example, this would stop the task, only if the task was in the _queued_ state `q`:

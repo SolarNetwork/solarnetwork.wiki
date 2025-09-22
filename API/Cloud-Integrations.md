@@ -40,7 +40,9 @@ The system works like this:
    which you would like to collect the data (if the integration requires polling for data), along
    with the Cloud Datum Stream Mapping to use.
  * If the service requires polling for data, create a [Cloud Datum Stream Poll
-   Task](#cloud-datum-stream-poll-task-entity) configuration to start collecting the data.
+   Task](#cloud-datum-stream-poll-task-entity) configuration to start collecting the data. You could
+   optionally create one more more [Cloud Datum Stream Rake Task](#cloud-datum-stream-rake-task-entity)
+   configurations to validate the polled data after a time delay.
 
 Once these steps are completed, SolarNetwork will work automatically to collect the data
 into SolarNetwork, where you can access it with all the APIs SolarNetwork offers.
@@ -57,6 +59,7 @@ API](SolarUser-Cloud-Integrations-API):
 | [Cloud Datum Stream Mapping Property](#cloud-datum-stream-mapping-property-entity) | Maps a single cloud service data attribute to a SolarNetwork datum property. For example _"AC power"_. |
 | [Cloud Datum Stream](#cloud-datum-stream-entity) | SolarNetwork datum stream details such as node ID and source ID, associated with a [Cloud Datum Stream Mapping](#cloud-datum-stream-mapping-entity). |
 | [Cloud Datum Stream Poll Task](#cloud-datum-stream-poll-task-entity) | For cloud services that require polling for data, details about the state of the polling task. |
+| [Cloud Datum Stream Rake Task](#cloud-datum-stream-rake-task-entity) | For cloud services that require polling for data, an optional polling validation task. |
 
 <img alt="Cloud integrations entity relationship diagram" src="images/cloud-integrations-erd@2x.png" width="1015">
 
@@ -123,6 +126,17 @@ task, specific to a Cloud Datum Stream.
 See the [Cloud Datum Stream Poll Task
 API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-poll-task) for more information.
 
+## Cloud Datum Stream Rake Task entity
+
+The **Cloud Datum Stream Rake Task** entity represents the runtime state of a datum stream polling
+validation (called _rake_) task, specific to a Cloud Datum Stream. This task compares a time-delayed
+snapshot of data from the cloud provider against what was already collected in SolarNetwork, and can
+be used to pick up data changes that might occur after a stream's poll task has collected the data.
+Any number of rake tasks can be configured on a stream.
+
+See the [Cloud Datum Stream Rake Task
+API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-rake-task) for more information.
+
 # User application events
 
 The various Cloud Integration services generate [application
@@ -133,8 +147,10 @@ events](SolarNet-API-global-objects#user-application-event). The following event
 | `c2c`   | All events include this tag, representing the Cloud Integrations system |
 | `error` | If the event relates to an error, this tag is included |
 | `auth`  | For authentication and authorization events |
-| `http`  | For HTTP related events |
 | `expr`  | For Expression related events |
+| `http`  | For HTTP related events |
+| `poll`  | For poll task related events |
+| `rake`  | For rake task related events |
 
 The following standard event data properties are used:
 
