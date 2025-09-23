@@ -317,6 +317,8 @@ Adding up the **Difference Prev** column of both portions of the split stream yi
 
 That is a much better answer.
 
+> :warning: **Note** that `Reset` auxiliary records should **not** be created on the exact dates
+> of actual datum records, otherwise unexpected difference calculations can occur.
 
 # Datum stream
 
