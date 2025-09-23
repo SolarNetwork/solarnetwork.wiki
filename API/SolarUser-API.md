@@ -318,8 +318,8 @@ a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone, where the final `Z`
 
 > :warning: **Note** that `Reset` auxiliary records should **not** be created on the exact dates
 > of actual datum records, otherwise unexpected difference calculations can occur. This type of
-> auxiliary record should be created **between** the two datum records where the "split" should
-> occur.
+> auxiliary record should be created **between** the two datum records where the discontinuity of
+> the accumulating values occurs.
 
 # Datum auxiliary move
 
