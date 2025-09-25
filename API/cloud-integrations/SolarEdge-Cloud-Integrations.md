@@ -52,6 +52,40 @@ supported:
 | `deviceType` | A SolarEdge device type, one of `bat`, `inv`, or `met` for battery, inverter, or meter |
 | `componentId` | A SolarEdge component ID value |
 
+## Datum Stream data value metadata
+
+The SolarEdge integration uses the following [data value](SolarUser-Cloud-Integrations-API#cloud-integration-data-values) cloud-speicifc metadata keys (refer to the SolarEdge API documentation for more information on possible values):
+
+| Key | Description |
+|:----|:------------|
+| `activationStatus` | SolarEdge activation status. |
+| `connectedTo` | For meters and batteries, the name of the SolarEdge device the meter is connected to. |
+| `connectedToSerial` | For meters and batteries, the serial number of the inverter / gateway the device is connected to. |
+| `replacedBy` | A data value reference to the current component that replaced this component, when equipment is replaced. |
+| `notes` | SolarEdge notes. |
+
+
+## Data value hierarchy
+
+The SolarEdge cloud data value model is represented in 4 levels:
+
+ 1. Site ID
+ 2. Device Type -- one of `inv`, `met`, `bat`, or `sen` for inverter, meter, battery, or sensor
+ 3. Component ID
+ 3. Measurement (property)
+
+Value references are formed as:
+
+```
+/{siteId}/{deviceType}/{componentId}/{measurementName}
+```
+
+For example:
+
+```
+/610000/inv/7E130000-01/GndRes
+```
+
 ## SolarEdge Datum Stream source ID mapping
 
 The SolarEdge API returns data for all devices within a site, and as such the Datum Stream Service
