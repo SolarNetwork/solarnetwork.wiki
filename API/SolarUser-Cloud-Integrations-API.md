@@ -170,6 +170,7 @@ Stream](#cloud-datum-stream).
 |:---------|:---------|:------------|
 | `GET`    | [`/datum-stream-rake-tasks`](#cloud-datum-stream-rake-task-list) | List rake tasks |
 | `POST`   | [`/datum-stream-rake-tasks`](#cloud-datum-stream-rake-task-create) | Create a datum stream rake task |
+| `POST`   | [`/datum-stream-rake-tasks/{datumStreamId}/tasks`](#cloud-datum-stream-rake-task-datum-stream-bulk-create) | Create a set datum stream rake tasks for a datum stream |
 | `GET`    | [`/datum-stream-rake-tasks/{taskId}`](#cloud-datum-stream-rake-task-view) | View a datum stream rake task |
 | `PUT`    | [`/datum-stream-rake-tasks/{taskId}`](#cloud-datum-stream-rake-task-update) | Update a datum stream rake task |
 | `DELETE` | [`/datum-stream-rake-tasks/{taskId}`](#cloud-datum-stream-rake-task-delete) | Delete datum stream rake task |
@@ -1976,13 +1977,61 @@ requesting data. When the execution is complete, if no unrecoverable error occur
 set the `state` back to `q` so the rake cycle starts again. If an unrecoverable error occurs, such
 as invalid credentials, SolarNetwork will set the state to `c` and stop trying to rake for datum.
 
+## Cloud Datum Stream Rake Task Datum Stream bulk create
+
+This method allows you to create a set of tasks for a single datum stream, replacing any existing
+tasks for that stream.
+
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{datumStreamId}/tasks` |
+| :-- | :--- |
+| `datumStreamId` | The ID of a datum stream to create the tasks for |
+
+The request body accepts a JSON array of Cloud Datum Stream Rake Task objects, each with the
+following properties:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `state` | String | Job execution state, one of `q`, `c` for _queued_, _completed_ |
+| `executeAt` | String | A timestamp of the next scheduled execution time |
+| `offset` | String | An ISO 8610 period, supporting years, months, and days. For example `P1D` represents "one day" |
+| `message` | String | A message, such as an error reason. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+
+The response will be a list of Cloud Datum Stream Rake Task entity objects that provide the IDs
+assigned. See [Cloud Datum Stream Rake Task view
+response](#cloud-datum-stream-rake-task-view-response) for more information about the entity
+response structure.
+
+For example, here a request to create tasks for Cloud Datum Stream `1`, made to
+`/user/c2c/datum-stream-rake-tasks/1/tasks` with this body:
+
+```json
+[
+  {
+    "state": "q",
+    "executeAt": "2025-09-23 00:00:00Z",
+    "offset": "P1D"
+  },
+  {
+    "state": "q",
+    "executeAt": "2025-09-23 00:00:00Z",
+    "offset": "P3D"
+  },
+  {
+    "state": "q",
+    "executeAt": "2025-09-23 00:00:00Z",
+    "offset": "P7D"
+  }
+]
+```
+
 ## Cloud Datum Stream Rake Task view
 
 This method returns a Cloud Datum Stream entity.
 
 | GET | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}` |
 | :-- | :--- |
-| `taskIdId` | The ID of the Cloud Datum Stream Rake Task to view. |
+| `taskId` | The ID of the Cloud Datum Stream Rake Task to view. |
 
 ### Cloud Datum Stream Rake Task view response
 
