@@ -194,6 +194,7 @@ It supports the following settings:
 | `datumStreamId` | integer | The unique ID of the Cloud Datum Stream to import from |
 | `startDate`     | string  | The starting date to import from, in ISO 8601 timestamp format |
 | `endDate`       | string  | The ending date to import to, in ISO 8601 timestamp format |
+| `retries`       | integer | The maximum number of retry attempts to make when a request for data fails. Defaults to `2`. Maximum allowed is `5`. |
 
 # Import task submit
 
