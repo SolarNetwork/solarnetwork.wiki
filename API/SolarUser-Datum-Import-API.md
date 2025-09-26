@@ -511,9 +511,10 @@ JSON object is structured. The JSON is basically the `config` part of that API.
 
 Cancel a previously submitted import task.
 
-| DELETE   | `/solaruser/api/v1/sec/user/import/jobs/{jobId}` |
-| :--      | :--- |
+| DELETE  | `/solaruser/api/v1/sec/user/import/jobs/{jobId}` |
+| :--     | :--- |
 | `jobId` | The import task job ID, previously returned via the [submit import task](#import-task-submit) API. |
+| `force` | If `true` then allow deleting tasks that are currently executing. |
 
 
 # Import task preview
