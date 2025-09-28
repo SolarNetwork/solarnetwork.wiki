@@ -1642,10 +1642,10 @@ This method generates a new security token.
 
 | POST | `/solaruser/api/v1/sec/user/auth-tokens/generate/{type}` |
 |:-----|:----|
-| `type`        | The token type, either `ReadNodeData` or `User`. |
-| `name`        | An optional friendly name. |
-| `description` | An optional description. |
+| `type` | The token type, either `ReadNodeData` or `User`. |
 
+An optional [security policy](SolarNet-API-global-objects#security-policy) can be provided by
+including an `application/json` body with a JSON object.
 
 ### Security token add response
 
