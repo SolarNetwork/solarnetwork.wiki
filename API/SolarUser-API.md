@@ -56,6 +56,7 @@ used in the request. The supported formats, and their associated **Accept** head
 | `POST`   | [`/nodes/archived`](#node-archived-update) | Change the archived status for a set of nodes. |
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
+| `POST`   | [`/nodes/cert/{nodeId}`](#node-certificate-view) | View a node certificate. |
 | `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
 | `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a specific node. |
 | `POST`   | [`/nodes/meta/{nodeId}`](#node-metadata-add) | Add metadata to a node. |
@@ -182,19 +183,88 @@ An example response looks like this:
 
 # Node certificate download
 
-This method will return a [PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) keystore with a node's private key and signed certificate.
-The keystore is encrypted with the certificate password used when the node was created. SolarNetwork does not retain this password,
-so it is up to users/client applications to provide it when needed.
+This method will return a [PKCS#12](https://en.wikipedia.org/wiki/PKCS_12) keystore with a node's
+private key and signed certificate. The keystore is encrypted with the certificate password used
+when the node was created. SolarNetwork does not retain this password, so it is up to users/client
+applications to provide it when needed.
 
 | GET | `/solaruser/api/v1/sec/nodes/cert/{nodeId}` |
 | :-- | :-- |
 | `nodeId` | The ID of the node to download the certificate of. |
 
-The response will include a `Content-Disposition` header with a suggested filename for the keystore, for example:
+The response will include a `Content-Disposition` header with a suggested filename for the keystore,
+for example:
 
 ```
 attachment; filename=solarnode-177.p12
 ```
+
+# Node certificate view
+
+View a node certificate.
+
+| POST | `/solaruser/api/v1/sec/nodes/cert/{nodeId}` |
+| :-- | :-- |
+| `nodeId` | The ID of the node to view the certificate for. |
+| `password` | The certificate password. |
+
+> :point_up: **Note** the `POST` method is used so the `password` can be provided in the request
+> body, not the URL.
+
+## Node certificate view response
+
+The response contains details about the node certificate, and the PEM-encoded certificate chain.
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `userId` | number | The account owner ID. |
+| `nodeId` | number | The node ID. |
+| `created` | string | The event date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `requestId` | string | The certificate request ID. |
+| `certificateSubjectDN` | string | The certificate subject distinguished name. |
+| `certificateIssuerDN` | string | The certificate issuer distinguished name. |
+| `certificateSerialNumber` | string | The certificate serial number. |
+| `certificateValidFromDate` | string | The certificate validity starting date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `certificateValidUntilDate` | string | The certificate validity expiration date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `certificateRenewAfterDate` | string | The date after which the certificate can be renewed, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `pemValue` | string | The PEM-encoded certificate chain. |
+
+For example:
+
+```json
+{
+  "userId": 123,
+  "nodeId": 1,
+  "created": "2019-05-02 23:24:28.176Z",
+  "requestId": "9",
+  "certificateSubjectDN": "UID=1,O=SolarNetwork",
+  "certificateIssuerDN": "CN=SolarNetwork Root CA,OU=SolarNetwork Certification Authority,O=SolarNetwork",
+  "certificateSerialNumber": "0x40",
+  "certificateValidFromDate": "2019-05-02 23:25:28Z",
+  "certificateValidUntilDate": "2029-04-29 23:25:28Z",
+  "certificateRenewAfterDate": "2028-10-29 23:25:28Z",
+  "pemValue": "-----BEGIN CERTIFICATE CHAIN-----...\n-----END CERTIFICATE CHAIN-----\n"
+}
+```
+
+
+# Node certificate renew
+
+This method will renew a node certificate and then issue a [`RenewCertificate`](SolarUser-API-enumerated-types#renewcertificate)
+instruction for the node to download and install the renewed certificate.
+
+| POST | `/solaruser/api/v1/sec/nodes/cert/renew/{nodeId}` |
+| :-- | :-- |
+| `nodeId` | The ID of the node to renew the certificate for. |
+| `password` | The certificate password. |
+
+> :warning: **Note** the certificate can only be renewed **after** the `certificateRenewAfterDate` as shown in
+> the [Node certificate view response](#node-certificate-view-response), which will be before the certificate's
+> expiration date.
+
+The response will be a certificate details object, as detailed in the [Node certificate view response](#node-certificate-view-response)
+section.
+
 
 # Datum auxiliary list
 
