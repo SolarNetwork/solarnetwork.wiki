@@ -17,7 +17,7 @@ authentication. Here are the required MQTT connection properties:
 
 # Datum messages
 
-Datum are posted via a MQTT topic that includes the node ID, according to this pattern:
+Datum are posted by SolarNode to a MQTT topic that includes the node ID, according to this pattern:
 
 ```
 node/N/datum
@@ -108,28 +108,10 @@ Here is an example stream datum message, expressed as JSON:
 ]
 ```
 
-# Instruction acknowledgement messages
-
-Instruction acknowledgement messages are posted via a MQTT topic that includes the node ID, using this pattern:
-
-```
-node/N/instr
-```
-
-In that pattern, `N` is a _node ID_, which must match the value provided via the X.509 client
-certificate and MQTT Client ID.
-
-Example topics look like:
-
-```
-node/1/instr
-node/2/instr
-```
-
 ## Instruction acknowledgement message format
 
-The instruction acknowledgement messages must be [CBOR][cbor] encoded indefinite-length maps. The following properties are
-required:
+Instruction acknowledgement messages (to a previous [instruction](#instruction-messages)) must be [CBOR][cbor] encoded
+maps. The following properties are required:
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -148,6 +130,28 @@ Here's an example instruction acknowledgement message, expressed as JSON:
   "status": "Completed"
 }
 ```
+
+# Instruction messages
+
+Instruction messages are posted by SolarNetwork to a MQTT topic that includes the node ID. SolarNode
+can subscribe to its own instruction topic to receive instruction messages using this pattern:
+
+```
+node/N/instr
+```
+
+In that pattern, `N` is a _node ID_, which must match the value provided via the X.509 client
+certificate and MQTT Client ID.
+
+For example, node ID `1` would subscribe to this topic:
+
+```
+node/1/instr
+```
+
+
+> :point_up: *Note* that the [instruction acknowledgement](#instruction-acknowledgement-message-format) messages
+> are posted by SolarNode back to SolarNetwork on the `node/N/datum` topic.
 
 [cbor]: http://cbor.io/
 [mqtt]: http://mqtt.org/
