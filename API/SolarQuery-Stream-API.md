@@ -71,6 +71,8 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters).
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `propertyName` | A single property name to limit the output to. See `propertyNames` for more info. |
+| `propertyNames` | A comma-delimited list of property names to limit the output to. This can be uesd to reduce the amount of data returned if you only need a subset of the available properties in the matching datum. If not provided all available properties will be returned. This parameter may also be provided multiple times. |
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `combiningType` | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine raw results into virtual ones. Specifying a  type here requires some combintation of `nodeIdMaps` and `sourceIdMaps` parameters also be provided. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
@@ -251,6 +253,8 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters).
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `propertyName` | A single property name to limit the output to. See `propertyNames` for more info. |
+| `propertyNames` | A comma-delimited list of property names to limit the output to. This can be uesd to reduce the amount of data returned if you only need a subset of the available properties in the matching datum. If not provided all available properties will be returned. This parameter may also be provided multiple times. |
 | `rollupType` | If `readingType` is `Difference` and `aggregation` is also specified, this can be set to `All` to roll up the aggregate results into a single value (per stream). The effect is similar to a query where no `aggregation` was specified, but the query rolls up existing aggregate records and may be able to execute faster. |
 | `rollupTypes` | A comma-delimited list of `rollupType` values. |
 | `streamId` | The ID of a single stream to restrict the results to. |
