@@ -17,6 +17,7 @@ OCPP messages to chargers.
 | `DELETE` | [`/user/ocpp/authorizations/{id}`](#authorizations-delete) | Delete an authorization. |
 | `POST`   | [`/user/ocpp/chargers`](#chargers-save) | Create or update chargers. |
 | `GET`    | [`/user/ocpp/chargers`](#chargers-list) | List chargers. |
+| `GET`    | [`/user/ocpp/chargers/find`](#chargers-find) | List chargers matching criteria. |
 | `GET`    | [`/user/ocpp/chargers/{id}`](#chargers-view) | Get a specific charger. |
 | `DELETE` | [`/user/ocpp/chargers/{id}`](#chargers-delete) | Delete a charger. |
 | `GET`    | [`/user/ocpp/chargers/action-status`](#charger-action-status-list) | List charger action status. |
@@ -27,6 +28,7 @@ OCPP messages to chargers.
 | `DELETE` | [`/user/ocpp/chargers/{id}/settings`](#charger-settings-delete) | Delete a charger's settings. |
 | `POST`   | [`/user/ocpp/connectors`](#connectors-save) | Create or update connectors. |
 | `GET`    | [`/user/ocpp/connectors`](#connectors-list) | List connectors. |
+| `GET`    | [`/user/ocpp/connectors/{chargePointId}`](#connectors-list-for-charge-point) | List connectors for a charge point. |
 | `GET`    | [`/user/ocpp/connectors/{chargePointId}/{connectorId}`](#connectors-view) | Get a specific connector. |
 | `DELETE` | [`/user/ocpp/connectors/{chargePointId}/{connectorId}`](#connectors-delete) | Delete a specific connector. |
 | `GET`    | [`/user/ocpp/connectors/{chargePointId}/{evseId}/{connectorId}`](#connectors-view-ocpp-2) | Get a specific OCPP 2 connector. |
@@ -333,6 +335,67 @@ An example response looks like:
 }
 ```
 
+
+# Chargers find
+
+List the available chargers previously submitted via the [Chargers save](#authorizations-save) endpoint
+that match search criteria.
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/chargers/find` |
+| :-- | :--- |
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+## Chargers find response
+
+The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object) of Charge Point
+entities. See the [list response](#chargers-list-response) for details on the properties available on the
+returned entities.
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "totalResults": 2,
+    "startingOffset": 0,
+    "returnedResultCount": 2,
+    "results": [
+      {
+        "id": 1,
+        "created": "2020-02-26T23:48:04.263066Z",
+        "userId": 1,
+        "nodeId": 1,
+        "enabled": true,
+        "registrationStatus": "Accepted",
+        "connectorCount": 2,
+        "info": {
+          "id": "CP0001",
+          "chargePointVendor": "SolarNetwork",
+          "chargePointModel": "SolarNode",
+          "chargePointSerialNumber": "ABC123XYZ"
+        }
+      },
+      {
+        "id": 2,
+        "created": "2020-03-01T19:47:37.905822Z",
+        "userId": 1,
+        "nodeId": 1,
+        "enabled": true,
+        "registrationStatus": "Accepted",
+        "connectorCount": 1,
+        "info": {
+          "id": "CP0002",
+          "chargePointVendor": "SolarNetwork",
+          "chargePointModel": "SolarNode",
+          "chargePointSerialNumber": "ABC234XYZ"
+        }
+      }
+    ]
+  }
+}
+```
 
 # Chargers view
 
@@ -770,6 +833,15 @@ An example response looks like:
   ]
 }
 ```
+
+
+# Connectors list for Charge Point
+
+| GET | `/solaruser/api/v1/sec/user/ocpp/connectors/{chargePointId}` |
+| :-- | :--- |
+| `chargePointId` | The ID of the charger associated with the connectors. |
+
+The response contains a list of connector entities, like in the [Connectors list response](#connectors-list-response).
 
 
 # Connectors view
