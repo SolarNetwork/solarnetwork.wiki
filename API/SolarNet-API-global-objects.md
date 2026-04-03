@@ -525,7 +525,7 @@ return the same data, using the original IDs:
 ```
 
 A call for both the alias and original IDs is also possible, and datum for both will be returned,
-for example `/datum/list?nodeIds=123,321&sourceIds=meter/a,meter/b`:
+for example `/datum/list?nodeIds=123,321&sourceIds=meter/a,meter/b&includeStreamAliases=true`:
 
 ```json
 [
