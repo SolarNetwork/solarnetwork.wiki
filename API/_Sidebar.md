@@ -16,6 +16,7 @@
    * [SolarUser datum expire API](SolarUser-Datum-Expire-API)
    * [SolarUser datum export API](SolarUser-Datum-Export-API)
    * [SolarUser datum import API](SolarUser-Datum-Import-API)
+   * [SolarUser datum stream alias API](SolarUser-Datum-Stream-Alias-API)
    * [SolarUser event hook API](SolarUser-Event-Hook-API)
    * [SolarUser location request API](SolarUser-Location-Request-API)
    * [SolarUser Cloud Integrations API](SolarUser-Cloud-Integrations-API)

@@ -181,6 +181,7 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 | `startDate` | An _optional_ start date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone. |
 | `endDate` | An _optional_ end date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the most recently available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone. |
 | `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. If provided, the `startDate` and `endDate` dates are ignored. Additionally, multiple node IDs may be specified using a `nodeIds` parameter with a comma-delimited list of node IDs to search for. |
+| `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 
 ## Reportable sources response
@@ -329,6 +330,7 @@ returned.
 | `accumulatingPropertyNames` | A comma-delimited list of datum accumulating property names that a source must include. |
 | `statusPropertyName` | A datum status property name that a source must include. |
 | `statusPropertyNames` | A comma-delimited list of datum status property names that a source must include. |
+| `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 
 ## Reportable node sources response
@@ -372,6 +374,7 @@ nodes.
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 **Notes:**
 
@@ -454,6 +457,7 @@ the datum being queried.
 | `propertyName` | A single property name to limit the output to. See `propertyNames` for more info. |
 | `propertyNames` | A comma-delimited list of property names to limit the output to. This can be uesd to reduce the amount of data returned if you only need a subset of the available properties in the matching datum. If not provided all available properties will be returned. This parameter may also be provided multiple times. |
 | `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
+| `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 | `combiningType` | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine raw results into virtual ones. Specifying a  type here requires some combintation of `nodeIdMaps` and `sourceIdMaps` parameters also be provided. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `nodeIdMaps` | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned by providing multiple `nodeIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `sourceIdMaps` | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned by providing multiple `sourceIdMaps` query parameters. This parameter **requires** the `withoutTotalResultsCount` also be set to `true`. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
@@ -557,6 +561,7 @@ how the `Reset` records are used to calculate the reading differences in the sam
 | `rollupType` | If `readingType` is `Difference` and `aggregation` is also specified, this can be set to `All` to roll up the aggregate results into a single value (per stream). The effect is similar to a query where no `aggregation` was specified, but the query rolls up existing aggregate records and may be able to execute faster. |
 | `rollupTypes` | A comma-delimited list of `rollupType` values. |
 | `tolerance` | An optional time duration to restrict how far in time the query is allowed to look for matching raw datum. This duration is applied to both the start and end dates. The syntax is [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) and defaults to `P1M` (one month). Generally the shorter the duration, the faster the query can execute. |
+| `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 The following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys are supported:

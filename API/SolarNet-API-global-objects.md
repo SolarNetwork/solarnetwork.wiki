@@ -11,6 +11,7 @@ This page documents objects used throughout the SolarQuery, SolarIn, and SolarUs
 | [Datum samples](#datum-samples) | The measurement fact data structure collected by SolarNetwork. |
 | [Datum auxiliary](#datum-auxiliary) | Special events associated with a time-stamped data stream. |
 | [Datum stream](#datum-stream) | A collection of datum with a common identifier over time. |
+| [Datum stream alias](#datum-stream-alias) | Alternate identifiers for datum streams. |
 | [Device operating states](#standard-device-operating-states) | Standarized device operating state enumeration. |
 | [Location](#location) | Location information. |
 | [Sky conditions](#standard-sky-conditions) | Standarized atmospheric sky conditions enumeration. |
@@ -452,6 +453,115 @@ can be expressed as a general datum in JSON form like this:
   "t": ["error"]
 }
 ```
+
+
+# Datum stream alias
+
+A **datum stream alias** is an alternate node and source ID combination that refers to a non-alias
+_original_ datum stream metadata by its node and source ID combination. It also defines its own
+stream ID, different from the original stream's ID. Datum stream aliases provide a way to refer to a
+datum stream by different node and/or source ID values. You can query for datum using the alias
+values and SolarNetwork will return the data of the original datum stream, but with with the alias
+stream/node/source ID values.
+
+To illustrate, imagine a datum stream for node `123` and source `meter/a`. You could add a datum
+stream alias like this:
+
+```json
+{
+  "kind": "n",
+  "objectId": 321,
+  "sourceId": "meter/b",
+  "originalObjectId": 123,
+  "originalSourceId": "meter/a"
+}
+```
+
+That defines an alias with node `321` source `meter/b` that points to the datum stream for node `123`
+source `meter/a`.
+
+You could visualize the alias/original relationship like this:
+
+```
++-----------------------------+                  +-------------------------------+
+| Alias eee-ff-gg-hhhh        | -- points to --> | Stream aaa-bb-cc-dddd         |
++-----------------------------+                  +-------------------------------+
+| Node ID:            321     |   +------------> | Node ID:            123       |
+| Source ID:          meter/b |   |  +---------> | Source ID:          meter/a   |
+| Original node ID:   123     | --+  |           | i props:            watts     |
+| Original source ID: meter/a | -----+           | a props:            wattHours |
++-----------------------------+                  | s props:            opState   |
+                                                 +-------------------------------+
+```
+
+A query for datum using the alias IDs will return data from the original stream, mapped to the alias
+IDs. For example a call to SolarQuery
+[`/datum/list?nodeId=321&sourceId=meter/b&includeStreamAliases=true`](SolarQuery-API#datum-list) might return a datum like
+this:
+
+```json
+{
+	"created": "2011-10-05 11:00:00.000Z",
+	"nodeId": 321,
+	"sourceId": "meter/b",
+	"localDate": "2011-10-06",
+	"localTime": "00:00",
+	"watts": 1065.228
+}
+```
+
+A similar call but using the original IDs like `/datum/list?nodeId=123&sourceId=meter/a` would
+return the same data, using the original IDs:
+
+```json
+{
+	"created": "2011-10-05 11:00:00.000Z",
+	"nodeId": 123,
+	"sourceId": "meter/a",
+	"localDate": "2011-10-06",
+	"localTime": "00:00",
+	"watts": 1065.228
+}
+```
+
+A call for both the alias and original IDs is also possible, and datum for both will be returned,
+for example `/datum/list?nodeIds=123,321&sourceIds=meter/a,meter/b`:
+
+```json
+[
+	{
+		"created": "2011-10-05 11:00:00.000Z",
+		"nodeId": 123,
+		"sourceId": "meter/a",
+		"localDate": "2011-10-06",
+		"localTime": "00:00",
+		"watts": 1065.228
+	},
+	{
+		"created": "2011-10-05 11:00:00.000Z",
+		"nodeId": 321,
+		"sourceId": "meter/b",
+		"localDate": "2011-10-06",
+		"localTime": "00:00",
+		"watts": 1065.228
+	}
+]
+```
+## Datum stream alias notes
+
+ * Changing the node/source ID values of a datum stream pointed at by an alias will automatically
+   update the alias to point to the updated values.
+
+## Datum stream alias limitations
+
+ * Aliases can only be defined for node datum streams (not location datum streams).
+ * An alias node/source combination must be globally unique, amoung both alias and original
+   node/source combinations.
+ * An alias can only point to an existing datum stream.
+ * An alias can only point to another node ID owned by the same account.
+ * Datum query metered usage for alias IDs will be tracked on the original IDs the alias points to.
+   In the example in the previous section, querying for node `321` source `meter/b` will add query
+   usage to node `123` source `meter/a`.
 
 
 # Standard device operating states
