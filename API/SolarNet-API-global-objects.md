@@ -123,7 +123,7 @@ project with SolarNetwork.
 # Datum samples
 
 The [datum](#datum) object contains a _datum samples_ structure within it that holds the measurements
-obtained for a datum. A datum sample is a collection of named properties, for example:
+obtained for a datum. A datum sample is a collection of named **properties**, for example:
 
 ```json
 {
@@ -136,11 +136,20 @@ obtained for a datum. A datum sample is a collection of named properties, for ex
 
 ## Datum property classifications
 
-Internally, the properties are further organized into three classifications: `i` for instantaneous,
-`a` for accumulating, and `s` for status. These classifications help SolarNetwork understand how to
-aggregate the datum samples over time. When SolarNode uploads a datum to SolarNetwork, the sample
-will include the classification groups. The previous example would thus more accurately be
-represented like this:
+Datum properties are further organized into three classifications, or _types_: **Instantaneous**, **Accumulating**,
+**Status**, and **Tag**. Each type has an associated _key_ that is used in some APIs to group the properties of a given type
+together.
+
+| Type | Key | Description |
+|:-----|:----|:------------|
+| Instantaneous | `i` | Used for numbers that represent independent values over time, such as `watts` or `humidity`. |
+| Accumulating  | `a` | Used for numbers that represent absolute values that increase or decrease over time (like an odometer), such as `wattHours` or `kilometers`. |
+| Status        | `s` | Used for arbitrary textual values such as status messages or error codes. |
+| Tag           | `t` | A list of arbitrary text values used to "flag" a datum with some kind of state, such as `offline` or `indoor`. |
+
+These classifications help SolarNetwork understand how to aggregate the datum samples over time.
+When SolarNode uploads a datum to SolarNetwork, the sample will include the classification groups.
+The previous datum example would thus more accurately be represented like this:
 
 ```json
 {
@@ -159,11 +168,13 @@ represented like this:
 }
 ```
 
-Normally you won't have to deal with these classifications, however, as SolarNetwork hides them when
-returning datum data through the SolarQuery API. You might come across them in some SolarNode
-plugins that allow configuring dynamic sample properties to collect, when SolarNode can't implicitly
-know which classification to use. Some APIs do, however, require fully classified sample objects,
-like those dealing with [datum auxiliary](#datum-auxiliary) objects.
+Some SolarNetwork APIs hide these classifications from you when returning datum, omitting the key
+groupings like the first datum example shown above, for example the
+[/datum/list](SolarQuery-API#datum-list) API. Other APIs do use classifications, like the
+[/datum/stream/datum](SolarQuery-Stream-API#datum-stream-datum-list) API or those dealing with
+[datum auxiliary](#datum-auxiliary) objects. Some SolarNode plugins that support collecting dynamic
+sample properties will require you to sepcify the classification to use for a given property, when
+SolarNode can't implicitly know which classification to use.
 
 ## Standard property names
 
