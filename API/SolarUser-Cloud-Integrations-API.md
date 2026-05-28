@@ -35,6 +35,7 @@ The [Services](#services) group of endpoints provide details on the types of clo
 | `GET`   | [`/services/integrations`](#integration-services-list) | List integration services |
 | `GET`   | [`/services/datum-streams`](#datum-stream-services-list) | List datum stream services |
 | `GET`   | [`/services/datum-streams/data-filters`](#datum-stream-data-filters-list) | List the data filters available for a given datum stream service |
+| `GET`   | [`/services/datum-streams/validations`](#datum-stream-validations-list) | List the data validations available for a given datum stream service |
 
 
 ## Settings endpoints
@@ -466,6 +467,43 @@ An example response looks like:
       "locale": "en-US",
       "localizedName": "Component ID",
       "localizedDescription": "The component identifier to restrict the results to."
+    }
+  ]
+}
+```
+
+
+## Datum Stream Validations list
+
+This method will list the data validations supported by a given [Cloud Datum Stream](#datum-stream-services-list) service. Validations can typically be disabled by configuring a `validationIgnore` service property.
+
+| GET | `/solaruser/api/v1/sec/user/c2c/services/datum-streams/validations` |
+|:----|:----|
+| `identifier` | The `id` of the [Cloud Datum Stream](#datum-stream-services-list) to list the validations for. |
+
+
+### Datum Stream Validations response
+
+The response will be a list of localized service information objects:
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `id`       | String  | The validation type identifier. This value can be used in a `validationIgnore` service property to disable the associated validation type. |
+| `locale`   | String  | The locale of the response information. |
+| `localizedName`      | String  | A localized name for the validation. |
+| `localizedDescription`     | String  | Localized description of the validation. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "energy-spike",
+      "locale": "en-NZ",
+      "localizedDescription": "Identify abnormally large energy readings based on device characteristics, and reduce the reported value appropriately.",
+      "localizedName": "Energy Spike"
     }
   ]
 }

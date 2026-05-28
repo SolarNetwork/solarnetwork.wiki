@@ -161,4 +161,63 @@ The following standard event data properties are used:
 | `message`  | An additional detail message |
 | `source`   | A reference to the cause of the event, such as the location of an error |
 
+# Common Cloud Datum Stream service properties
+
+The following Cloud Datum Stream service properties are common across many cloud integrations.
+
+## Operational date ranges
+
+The `operationalDateRanges` property is a map or comma-delimited mapping list of component IDs to
+associated date ranges representing the time span the component was operational. When equipment is
+replaced or added in a system, configuring this setting can improve the performance of the
+integration by allowing SolarNetwork to avoid making requests for equipment data that has no data
+for a given period of time (becuase it was not operational then).
+
+The interval syntax is a string like `START_DATE/END_DATE` where either date is an optional
+timestamp. A missing timestamp represents "all time". The `START_DATE` represents an _inclusive_
+date, `END_DATE` represents an _exclusive_ date. Each interval is formatted as an ISO 8601
+timestamp, although a space may be used instead of a `T` for the date/time delimiter. The overall
+interval represents the **date range the equipment is/was present/operational**. Conversely, for any
+date _outside_ the given interval the equipment is/was _not_ present/operational.
+
+Here are some examples of operational date range values:
+
+| Example | Description |
+|:--------|:------------|
+| `2020-01-01T05:00:00Z/2025-01-01T05:00:00Z` | equipment was operational over a fixed date range |
+| `/2025-01-01T05:00:00Z` | equipment **stopped** being operational at a given date, and is considered operational for all time **before** this date |
+| `2020-01-01T05:00:00Z/` | equipment **started** being operational at a given date, and is considered operational for all time **after** this date |
+| `/` | equipment is operational for all time; this is the default if no operational date range specified so is typically omitted from the overall mapping |
+
+Here is an example of a Cloud Datum Stream making use of this service property:
+
+```json
+{
+  "name": "Example Cloud Datum Stream",
+  "datumStreamMappingId": 1,
+  "schedule": "0 0/15 * * * *",
+  "kind": "n",
+  "objectId": 123,
+  "sourceId": "unused",
+  "serviceIdentifier": "s10k.c2c.ds.sma",
+  "serviceProperties": {
+    "sourceIdMap": {
+      "/1111111/2222222": "/INV/1",
+      "/1111111/3333333": "/INV/1",
+      "/1111111/4444444": "/INV/2",
+      "/1111111/5555555": "/INV/2"
+    },
+    "placeholders": {"systemId": "1111111"},
+    "operationalDateRanges": {
+      "/1111111/2222222": "2023-06-23T15:00:00Z/",
+      "/1111111/3333333": "/2023-06-23T15:00:00Z",
+      "/1111111/4444444": "/2022-12-13T05:00Z",
+      "/1111111/5555555": "2022-12-21T05:00Z/"
+    }
+  }
+}
+```
+
+In this example, the system has 2 inverters, but both were replaced over time. Inverter `4444444` was replaced in Dec 2022 by `5555555` and inverter `2222222` in June 2023 by `3333333`.
+
 [datum]: SolarNet-API-global-objects#datum
