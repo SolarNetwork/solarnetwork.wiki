@@ -50,19 +50,19 @@ Project**).
 # Running or debugging the SolarNode application
 
 Launch SolarNode by going to **Run > Run Configurations...**. Under the **OSGi Framework** section
-on the left, two example launch configurations named **SolarNode (Java 11 Example)** and **SolarNode
-(Java 8 Example)** will be present. Duplicate one of those by right-clicking on it and choosing
-**Duplicate**. Then make changes to that configuration (like rename it) as you see fit. For example
-you can disable all `*.test` bundles or disable bundles you are not interested in.
+on the left. An example launch configuration named **SolarNode (Example)** will be present. Make a
+copy of the configuration by right-clicking on it and choosing **Duplicate**. Then make changes to
+that configuration (like rename it) as you see fit. For example you can disable all `*.test` bundles
+or disable bundles you are not interested in.
 
-![SolarNode OSGi launch configurations](images/eclipse/eclipse-launch-solarnode.png)
+<img alt="SolarNode OSGi launch configuration" src="images/eclipse/eclipse-launch-solarnode@2x.png" width="165">
 
 You do not need to run the SolarNet application if you **include** the
 `net.solarnetwork.node.setup.developer` and `net.solarnetwork.node.upload.mock` bundles in your
 launch configuration and **omit** the other `net.solarnetwork.node.setup.upload.*` bundles. Once you
 launch the platform, SolarNode will be available at [http://localhost:8080](http://localhost:8080):
 
-![SolarNode welcome screen](images/solarnode/solarnode-welcome.png)
+<img alt="SolarNode welcome screen" src="images/solarnode/solarnode-welcome@2x.png" width="1024">
 
 When using the `net.solarnetwork.node.setup.developer` bundle, the login credentials are
 
@@ -70,11 +70,11 @@ When using the `net.solarnetwork.node.setup.developer` bundle, the login credent
 |:---------|:---------|
 | `-11`    | `solar`  |
 
-![SolarNode developer login screen](images/solarnode/solarnode-login-developer.png)
+<img alt="SolarNode login screen" src="images/solarnode/solarnode-login@2x.png" width="1024">
 
-After logging in, you should see all available configurable bundles show up on the **Settings** tab:
+After logging in, you should see all available configurable bundles show up on the **Settings > Components** screen (note the actual components that appear will depend on which plugin projects you have enabled):
 
-![SolarNode settings screen](images/solarnode/solarnode-settings.png)
+<img alt="SolarNode settings screen" src="images/solarnode/solarnode-components@2x.png" width="1024">
 
 ## Disabling test bundles
 
