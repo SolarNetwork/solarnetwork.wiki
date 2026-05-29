@@ -21,7 +21,7 @@ development purposes.
 
 ## Database requirements
 
-SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 12, and some specific
+SolarNet requires a [PostgreSQL](http://www.postgresql.org/) database, version 17, and some specific
 extensions. Please note that newer versions of Postgres may work, but have not been tested.
 
 ### Postgres Docker image
@@ -29,10 +29,10 @@ extensions. Please note that newer versions of Postgres may work, but have not b
 You can use the [SolarNetwork Postgres](https://hub.docker.com/repository/docker/snmatt/sndev/tags?page_size=&ordering=&name=solarnetwork-postgres) Docker image as a fully configured Postgres development database for `amd64` and `arm64` platforms:
 
 ```sh
-docker pull snmatt/sndev:solarnetwork-postgres-12
+docker pull snmatt/sndev:solarnetwork-postgres-17
 ```
 
-For other platforms you can build the Docket image yourself with the [solarnetwork-postgres-docker](https://github.com/SolarNetwork/solarnetwork-postgres-docker)
+For other platforms you can build the Docker image yourself with the [solarnetwork-postgres-docker](https://github.com/SolarNetwork/solarnetwork-postgres-docker)
 project.  The steps to build the image are:
 
 ```sh
@@ -45,6 +45,12 @@ make build
 
 # run image in new container
 make run
+```
+
+If you'd like to build a multi-architecture image, use the `BUILD_OPTS` variable to pass the `--platform` argument to Docker, for example:
+
+```sh
+make build BUILD_OPTS="--platform linux/amd64,linux/arm64"
 ```
 
 Once running, Postgres will be available at `localhost:5432`. Two databases will be available,
@@ -64,7 +70,7 @@ If you use this container, you can skip the next section and jump to [applicatio
 
 ### Manual database setup
 
-On macOS, Postgres can be installed via Homebrew (`brew install postgresql@12`) or
+On macOS, Postgres can be installed via Homebrew (`brew install postgresql@17`) or
 [Postgres.app](https://postgresapp.com/) is very convenient.
 
 The following extensions are required:
@@ -93,10 +99,10 @@ git clone https://github.com/timescale/timescaledb.git
 
 # checkout version tag
 cd timescaledb
-git checkout 2.10.1
+git checkout 2.19.2
 
 # perform build with Postgres.app psql on path and Homebrew OpenSSL
-export PATH=/Applications/Postgres.app/Contents/Versions/12/bin:$PATH
+export PATH=/Applications/Postgres.app/Contents/Versions/17/bin:$PATH
 OPENSSL_ROOT_DIR=/usr/local/opt/openssl ./bootstrap -DREGRESS_CHECKS=OFF
 cd build && make
 make install
@@ -120,7 +126,7 @@ installing that (you will need a working compiler installed). On macOS if you ar
 
 ```sh
 cd aggs_for_vecs
-make clean install PG_CONFIG=/Applications/Postgres.app/Contents/Versions/12/bin/pg_config
+make clean install PG_CONFIG=/Applications/Postgres.app/Contents/Versions/17/bin/pg_config
 ```
 
 If Postgres is running on a non-standard port then you can add `PGPORT=x` to the end of that.
