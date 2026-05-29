@@ -330,7 +330,7 @@ credentials `solartest/solartest`. Once Postgres is installed with all SolarNet'
 extensions you can create a unit test database like:
 
 ```sh
-cd solarnetwork-centrl/solarnet-db-setup
+cd solarnetwork-central/solarnet-db-setup
 ./bin/setup-db.sh -rv -u solartest -d solarnetwork_unittest
 ```
 
