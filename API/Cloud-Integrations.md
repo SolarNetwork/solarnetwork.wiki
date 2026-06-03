@@ -165,13 +165,22 @@ The following standard event data properties are used:
 
 The following Cloud Datum Stream service properties are common across many cloud integrations.
 
+| Property | Description |
+|:---------|:------------|
+| `energyValidationThreshold` | An optional expected energy multiplication factor threshold to use by the [energy-spike](#validation-types) validation. Defaults to `10.0`. |
+| `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
+| [`operationalDateRanges`](#operational-date-ranges) | A map or comma-delimited mapping list of component IDs to associated date ranges representing the time span the component was operational. When equipment is replaced or added to a system, configuring this setting can improve the performance of the integration. |
+| [`sourceIdMap`](#source-id-mapping) | A map or comma-delimited mapping list of component IDs to associated source ID values. |
+| `timeGapValidationThreshold` | An optional time duration threshold to use by the [time-gap](#time-gap-validation) validation. Can be specified as an ISO 8601 duration string or an whole number of seconds. Defaults to `PT72H` (72 hours). |
+| `validationIgnore` | A list, or comma-delimited string, of [validation types](#common-cloud-datum-stream-validation-types) to disable. By default all validation types are enabled. |
+
 ## Operational date ranges
 
-The `operationalDateRanges` property is a map or comma-delimited mapping list of component IDs to
-associated date ranges representing the time span the component was operational. When equipment is
-replaced or added in a system, configuring this setting can improve the performance of the
-integration by allowing SolarNetwork to avoid making requests for equipment data that has no data
-for a given period of time (becuase it was not operational then).
+The `operationalDateRanges` service property is a map or comma-delimited mapping list of component
+IDs to associated date ranges representing the time span the component was operational. When
+equipment is replaced or added in a system, configuring this setting can improve the performance of
+the integration by allowing SolarNetwork to avoid making requests for equipment data that has no
+data for a given period of time (becuase it was not operational then).
 
 The interval syntax is a string like `START_DATE/END_DATE` where either date is an optional
 timestamp. A missing timestamp represents "all time". The `START_DATE` represents an _inclusive_
@@ -218,6 +227,211 @@ Here is an example of a Cloud Datum Stream making use of this service property:
 }
 ```
 
-In this example, the system has 2 inverters, but both were replaced over time. Inverter `4444444` was replaced in Dec 2022 by `5555555` and inverter `2222222` in June 2023 by `3333333`.
+In this example, the system has 2 inverters, but both were replaced over time. Inverter `4444444`
+was replaced in Dec 2022 by `5555555` and inverter `2222222` in June 2023 by `3333333`.
+
+## Source ID mapping
+
+ The `sourceIdMap` service property is supported by most Cloud Datum Stream services, for explicitly
+ mapping a data value reference for a _component_ to a specific _source ID_. This mapping can be
+specified as a map or comma-delimited mapping list of component references to associated source ID
+values. The exact nature of a "component" is service-specific, but commonly it consists of a
+two-level data value reference to a "site" and "device". Typically this matches with the supported
+_placeholders_ on the service.
+
+> :bulb: **Note** that when configuring a `sourceIdMap` property the `sourceId` setting configured
+> on the Cloud Datum Stream itself is typically ignored. It is a required setting, however, so
+> using a value like `unused` can be a useful reminder of this fact.
+
+For example, a service with `systemId` and `deviceId` component reference values could express a
+`sourceIdMap` service property as a JSON object like:
+
+```json
+{"/12345/67890":"S1/INV", "/23456/78901":"S2/INV"}
+```
+
+or a string like:
+
+```json
+"/12345/67890=S1/INV, /23456/78901=S2/INV"
+```
+
+A complete example of the Datum Stream could look like this:
+
+```json
+{
+  "enabled": true,
+  "name": "SMA Site 12345",
+  "datumStreamMappingId": 1,
+  "schedule": "1800",
+  "kind": "n",
+  "objectId": 123,
+  "sourceId": "unused",
+  "serviceIdentifier": "s10k.c2c.ds.sma",
+  "serviceProperties": {
+	"sourceIdMap": {
+	  "/12345/67890": "S1/INV",
+	  "/23456/78901": "S2/INV"
+	}
+  }
+}
+```
+
+The `sourceId` setting would not be used, and SolarNetwork would generate 2 datum streams:
+
+ 1. `S1/INV`
+ 1. `S2/INV`
+
+> :point_up: When `sourceIdMap` is configured, only the sources explicitly defined will be
+> generated into datum streams, and all other potential sources will be ignored.
+
+### Datum Stream explicit source ID mapping automatic placeholders
+
+When an explicit `sourceIdMap` service property is configured, a set of service-specific
+**placeholders** are automatically generated from the component reference mapping keys.
+Continuing with our example service, the following placeholders would be available:
+
+ 1. `{systemId}`
+ 2. `{deviceId}`
+
+This means you can configure value references that take advantage of those placeholders in the
+stream's associated datum property mappings. For example, given the previous `sourceIdMap` example:
+
+```json
+{
+   "sourceIdMap": {
+	  "/12345/67890": "S1/INV",
+	  "/23456/78901": "S2/INV"
+	}
+}
+```
+
+and a set of property mappings like this:
+
+| Value Reference | SolarNetwork Property | Property Type |
+|:----------------|:----------------------|:--------------|
+| `/{systemId}/{deviceId}/PowerAc/activePower`           | `watts`   | `i` |
+| `/{systemId}/{deviceId}/EnergyAndPowerPv/pvGeneration` | `wh`      | `i` |
+
+Then both the `S1/INV` and `S2/INV` datum streams would be resolved. The **effective** value
+references taking the placeholders into account are:
+
+| Effective Value Reference | SolarNetwork Property | Property Type |
+|:--------------------------|:----------------------|:--------------|
+| `/12345/67890/PowerAc/activePower`           | `watts`   | `i` |
+| `/12345/67890/EnergyAndPowerPv/pvGeneration` | `wh`      | `i` |
+| `/23456/78901/PowerAc/activePower`           | `watts`   | `i` |
+| `/23456/78901/EnergyAndPowerPv/pvGeneration` | `wh`      | `i` |
+
+# Common Cloud Datum Stream validation types
+
+The following validation types are commonly supported by Cloud Datum Stream services:
+
+| Validation | Description |
+|:-----------|:------------|
+| [energy-spike](#energy-spike-validation) | Identify unusually large energy values. |
+| [time-gap](#time-gap-validation) | Identify gaps of time in a datum stream. |
+
+## Disabling validations
+
+The `validationIgnore` Cloud Datum Stream service property can be used to disable validations. This is specified as a list of validation types.
+For example, to disable the `energy-spike` and `time-gap` validations, you would configure a Cloud Datum Stream service properties like this:
+
+```json
+{
+  "serviceProperties": {
+	"validationIgnore": ["energy-spkie", "time-gap"]
+  }
+}
+```
+
+Alternatively a comma-delimited string property could be used, so the same thing could be configured like this:
+
+```json
+{
+  "serviceProperties": {
+	"validationIgnore": "energy-spkie,time-gap"
+  }
+}
+```
+
+## Energy spike validation
+
+The `energy-spike` validation identifies unusually large energy values. If the value is more than
+[`energyValidationThreshold`](#common-cloud-datum-stream-service-properties) times what the rated
+power size of a device would be able to produce, the value is treated as invalid and a `Mark`
+auxiliary record will be created.
+
+## Time gap validation
+
+The `time-gap` validation identify gaps of time in a datum stream. If the difference in time between
+two datum within a given stream (object and source ID) is larger than
+[`timeGapValidationThreshold`](#common-cloud-datum-stream-service-properties) then two `Mark`
+auxiliary records will be created for both the starting and ending ends of the time gap.
+
+Here is an example pair of auxiliary records generated by this validation:
+
+```json
+[
+  {
+    "kind": "n",
+    "metadata": {
+      "m": {
+        "type": "data-validation",
+        "subTypes": ["time-gap"],
+        "generatedBy": "SolarNetwork"
+	  },
+	  "pm": {
+		"time-gap": {
+			"source": {
+			"ref": "/12345/67890/PowerAc/activePower",
+			"uri": "https://monitoring.smaapis.de/v1/devices/67890/measurements/sets/PowerAc/Day?Date=2024-08-08&ReturnEnergyValues=false",
+			"value": 21114600000
+			},
+			"correlationId": "f55c20f5-4a57-4606-8cfa-cb01380f256e",
+			"position": "start",
+			"timestamp": "2024-08-08 17:35:00Z",
+			"duration": 21114600000,
+			"dataValueThreshold": "PT72H"
+		}
+	  }
+    },
+    "notes": "Time gap 21114600s not within threshold PT72H.",
+    "objectId": 938,
+    "sourceId": "S1/INV",
+    "timestamp": "2023-12-08 08:25:00Z",
+    "type": "Mark"
+  },
+  {
+    "kind": "n",
+    "metadata": {
+      "m": {
+        "type": "data-validation",
+        "subTypes": ["time-gap"],
+        "generatedBy": "SolarNetwork"
+	  },
+	  "pm": {
+		"time-gap": {
+			"source": {
+			"ref": "/12345/67890/PowerAc/activePower",
+			"uri": "https://monitoring.smaapis.de/v1/devices/67890/measurements/sets/PowerAc/Day?Date=2024-08-08&ReturnEnergyValues=false",
+			"value": 21114600000
+			},
+			"correlationId": "f55c20f5-4a57-4606-8cfa-cb01380f256e",
+			"position": "end",
+			"timestamp": "2023-12-08 08:25:00Z",
+			"duration": 21114600000,
+			"dataValueThreshold": "PT72H"
+		}
+	  }
+    },
+    "notes": "Time gap 21114600s not within threshold PT72H.",
+    "objectId": 938,
+    "sourceId": "S1/INV",
+    "timestamp": "2024-08-08 17:35:00Z",
+    "type": "Mark"
+  }
+]
+```
 
 [datum]: SolarNet-API-global-objects#datum

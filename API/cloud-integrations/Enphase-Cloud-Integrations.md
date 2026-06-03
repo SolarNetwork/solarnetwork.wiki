@@ -54,6 +54,8 @@ The following service properties are supported:
 | `placeholders` | An optional Map of placeholder names with asscoiated values, to make available to Datum Stream Mapping Property value references |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#datum-stream-explicit-source-id-mapping) for more information. |
 | `upperCaseSourceId`   | When `true` then force all source ID values to upper case. Defaults to `false` if not specified. |
+| `timeGapValidationThreshold` | An optional time duration threshold to use by the [time-gap](#validation-types) validation. Can be specified as an ISO 8601 duration string or an whole number of seconds. Defaults to `PT72H` (72 hours). |
+| `validationIgnore` | A list, or comma-delimited string, of [validation types](#validation-types) to disable. By default all validation types are enabled. |
 | `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
 The following placeholders are supported on the `placeholders` service property:
@@ -255,3 +257,10 @@ Then both the `S1/INV` and `S1/GEN` datum streams would include the `watts` and 
 
 This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format).
 
+## Validation types
+
+The following validation types are supported, and can also be disabled by including on the `validationIgnore` service property:
+
+| Validation type | Description |
+|:----------------|:------------|
+| [`time-gap`](Cloud-Integrations#time-gap-validation) | Identify gaps of time in a datum stream. |

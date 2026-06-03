@@ -36,6 +36,8 @@ properties are supported:
 | `username`    | The eGauge device user login name to use for authentication |
 | `password`    | The eGauge device user login password to use for authentication |
 | `granularity` | The desired resolution of the data, as a number seconds, or example `60` to request minute-level data |
+| `timeGapValidationThreshold` | An optional time duration threshold to use by the [time-gap](#validation-types) validation. Can be specified as an ISO 8601 duration string or an whole number of seconds. Defaults to `PT72H` (72 hours). |
+| `validationIgnore` | A list, or comma-delimited string, of [validation types](#validation-types) to disable. By default all validation types are enabled. |
 | `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
 > :warning: As the credentials required are specific to each eGauge device, each
@@ -62,6 +64,14 @@ communicating with an eGauge device), a [Cloud Datum
 ## Datum Import support
 
 This service supports the [Cloud Datum Stream import service](SolarUser-Datum-Import-API#cloud-datum-stream-input-format). Note that the eGague device may not have high resolution historical data available, as it automatically aggregates older data, discarding the raw data afterwards, to conserve resources.
+
+## Validation types
+
+The following validation types are supported, and can also be disabled by including on the `validationIgnore` service property:
+
+| Validation type | Description |
+|:----------------|:------------|
+| [`time-gap`](Cloud-Integrations#time-gap-validation) | Identify gaps of time in a datum stream. |
 
 # eGauge registers
 

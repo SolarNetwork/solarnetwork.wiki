@@ -930,7 +930,13 @@ This enumeration defines the possible types for datum auxiliary records.
 
 | Name | Description |
 | :--- | :---        |
+| `Annotation` | An arbitrary annotation. |
+| `Flag` | An arbitrary flag. |
+| `Mark` | A system-generated event, such as data validation. |
+| `Note` | An arbitrary comment. |
 | `Reset` | A device has been reset or replaced. This is used to transition a datum source when equipment is replaced or reset. |
+
+> :bulb: The `Mark` type is used for SolarNetwork-generated events, while the others are available to use as needed by client applications. A given datum can have only one auxiliary record of a given type at a given timestamp, so the concepts of "annotation" vs "flag" vs "note" (which might be largely similar in nature) can be used to distinguish different events that can coexist at the same timestamp.
 
 # Datum export task state type
 
