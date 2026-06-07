@@ -94,6 +94,12 @@ For example, to build the **net.solarnetwork.common** bundle, you'd do the follo
 From the build output, you can see the **target/net.solarnetwork.common-1.10.0.jar** bundle JAR was
 built.
 
+## Formatting the sources
+
+You can run the `ant format` task to format the source code using SolarNetwork conventions. It
+uses the Eclipse formatting configuration defined in
+`solarnetwork-osgi-target/defs/solarnetwork-codeformat.xml`.
+
 ## OSGi bundle unit tests
 
 Most bundle projects have a companion unit test project that is configured as an OSGi fragment on
@@ -117,12 +123,12 @@ classpath of the host bundle.
 ### Running unit tests
 
 Unit tests can be run inside Eclipse by simply right-clicking on any test or test project and
-choosing **Run As > JUnit Test**. They can be run on the command line via the `test` Ant target
-(after running the `jar` target). For example:
+choosing **Run As > JUnit Test**. They can be run on the command line via the `test` Ant target.
+For example:
 
 ```sh
 $ cd net.solarnetwork.common.web.test
-$ ant jar test
+$ ant test
 
 Buildfile: build.xml
 
