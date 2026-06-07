@@ -65,6 +65,7 @@ The SolarEdge integration uses the following [data value](SolarUser-Cloud-Integr
 | `connectedToSerial` | For meters and batteries, the serial number of the inverter / gateway the device is connected to. |
 | `replacedBy` | A data value reference to the current component that replaced this component, when equipment is replaced. |
 | `notes` | SolarEdge notes. |
+| `ratedPower` | System rated peak power, in watts |
 
 
 ## Data value hierarchy

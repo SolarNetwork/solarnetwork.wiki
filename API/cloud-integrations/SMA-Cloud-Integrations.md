@@ -90,9 +90,8 @@ The SMA integration uses the following [data value](SolarUser-Cloud-Integrations
 | `acNominalPower` | Plant nominal AC power, in watts |
 | `co2SavingsFactor` | The CO2 savings factor, in g/kWh, that indicates how much CO2 is produced when generating one kilowatt hour of electricity, or how much CO2 was not produced by the environmentally friendly electricity generation of your PV system. |
 | `dcPowerInputMax` | Maximum power (PV array power) of the plant's generators in Wp |
-| `generatorPower` | Device nominal AC power, in watts |
 | `generatorPowerDc` | Device maximum DC generator power in Wp |
-| `peakPower` | Plant peak power, in watts |
+| `ratedPower` | Plant or device rated peak power, in watts |
 | `productId` | Device type unique identifier |
 | `type` | Device pre-defined category |
 
