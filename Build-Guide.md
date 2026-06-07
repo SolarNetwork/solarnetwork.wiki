@@ -11,11 +11,11 @@ individual bundles are built, along with some details on specific SolarNetwork a
 ## SolarNode build requirements
 
 In order to build SolarNode bundles you need [Ant](http://ant.apache.org) and
-[Java](http://www.java.com/) (Java 8 minimum). These can be installed on macOS using Homebrew:
+[Java](http://www.java.com/) (Java 17 minimum). These can be installed on macOS using Homebrew:
 
 ```sh
 # macOS install using Homebrew
-brew install ant openjdk@8
+brew install ant openjdk@17
 ```
 
 Linux distributions provide similar packages.
@@ -217,12 +217,12 @@ SolarNet uses Gradle for its build system.
 
 ## SolarNet build requirements
 
-In order to build SolarNet you need [Java](http://www.java.com/) (Java 21 minimum). This can be
+In order to build SolarNet you need [Java](http://www.java.com/) (Java 25 minimum). This can be
 installed on macOS using Homebrew:
 
 ```sh
 # macOS install using Homebrew
-brew install ant openjdk@21
+brew install ant openjdk@25
 ```
 
 Linux distributions provide a similar package.
