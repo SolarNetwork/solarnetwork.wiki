@@ -33,13 +33,13 @@ with using shell commands.
 At a minimum, the following tools are required:
 
  * Git, and Git LFS
- * Java version 8 or higher
+ * Java version 25 or higher
 
 Typically these can be installed like:
 
 ```sh
 # install general requirements
-sudo apt install git git-lfs openjdk-11-jdk-headless
+sudo apt install git git-lfs openjdk-25-jdk-headless
 ```
 
 ## Build environment

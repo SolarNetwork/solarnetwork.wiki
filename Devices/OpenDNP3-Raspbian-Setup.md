@@ -32,7 +32,7 @@ $ sudo apt-get install git gcc g++ libc-dev cmake make patch libssl1.0.2 libssl1
 or `openjdk-17-jdk` (Debian 12) package should be installed as well:
 
 ```sh
-$ sudo apt-get install openjdk-8-jdk
+$ sudo apt-get install openjdk-17-jdk
 ```
 
 ## Checkout source, switch to release tag
