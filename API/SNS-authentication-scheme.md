@@ -119,7 +119,7 @@ The `signingMessage` used in the `HMAC_SHA256(signingKey,signingMessage)` part o
 
  1. The literal string `SNS-HMAC-SHA256`
  2. The request date, formatted as an UTC ISO8601 timestamp like `YYYYMMDD'T'HHmmss'Z'`
- 3. The `Hex(SHA256(CanonicalRequestMessage))` where `CanonicalRequestMessage` is the [canonical request message](#canonical-request-message) string as described a following section.
+ 3. The output of `Hex(SHA256(CanonicalRequestMessage))` where `CanonicalRequestMessage` is the [canonical request message](#canonical-request-message) string as described a following section.
 
 For example, the signing message for a request might look like:
 
@@ -130,7 +130,7 @@ For example, the signing message for a request might look like:
 ## Canonical request message
 
 The `CanonicalRequestMessage` used in the `Hex(SHA256(CanonicalRequestMessage))` part
-of the [signing message](#signing-message) is several lines of text derived from *5* request items. The string is formed by concatenating the following items with the `\n` newline character:
+of the signing message is several lines of text derived from *5* request items. The string is formed by concatenating the following items with the `\n` newline character:
 
 	Verb
 	Path
@@ -157,6 +157,9 @@ For example, a `GET` request might result in a canonical request message like th
 	host;date
 	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
+> :point_up: The `e3b0c442...7852b855` value is the SHA256 digest value for "no" body content,
+> that is the result of passing an empty string to `Hex(SHA256(''))`.
+
 Here's an example of a `SEND` request:
 
 	SEND
@@ -170,7 +173,8 @@ Here's an example of a `SEND` request:
 
 ### Canonical headers
 
-The `CanonicalHeaderList` is a list of request header key/value pairs formed using this algorithm:
+The `CanonicalHeaderList` part of the [canonical request message](#canonical-request-message) is a
+list of of request header name/value pairs formed using this algorithm:
 
  1. Lowercase all header names that will be included in the signature data
  2. Sort the lowercase header names
@@ -185,7 +189,8 @@ For example, if a request includes a `Host` header value `example.com` and a `Da
 
 ### Signed header names
 
-The `SignedHeaderNames` part of the canonical request message is formed using this algorithm:
+The `SignedHeaderNames` part of the [canonical request message](#canonical-request-message) is a
+string formed using this algorithm:
 
  1. Lowercase all header names that will be included in the signature data
  2. Sort the lowercase header names
