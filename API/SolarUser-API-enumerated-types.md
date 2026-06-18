@@ -160,7 +160,7 @@ parameters:
 
 ## `DisableOperationalModes`
 
-This instruction asks a node to activate one or more [operational modes][op-modes]. This
+This instruction asks a node to deactivate one or more [operational modes][op-modes]. This
 instruction takes the following parameters:
 
 | Parameter | Description |
@@ -222,7 +222,7 @@ to `/solaruser/api/v1/sec/instr/add/ExecuteInstructions`:
 }
 ```
 
-The two instructions in the `instructions` property look like then, when decoded into a JSON array:
+The two instructions in the `instructions` property look like this, when decoded into a JSON array:
 
 ```json
 [
