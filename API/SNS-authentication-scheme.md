@@ -4,7 +4,7 @@ server][stomp-server] uses this scheme. Clients of the API must authenticate usi
 [HMAC+SHA256](http://en.wikipedia.org/wiki/Hash-based_message_authentication_code) digest of
 specific request data.
 
-> *bulb* Note that within this document the terms _request_ and _header_ are abstract,
+> :bulb: Note that within this document the terms _request_ and _header_ are abstract,
 > because the underlying communication protocol is not protocol-specific. A _request_
 > refers to a message sent by the client wishing to authenticate with a server, and
 > _header_ refers to named metadata included with that request.
