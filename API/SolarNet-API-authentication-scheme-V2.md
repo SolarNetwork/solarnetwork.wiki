@@ -153,8 +153,8 @@ The canonical headers string is formed via this algorithm:
  1. Lowercase all HTTP headers that will be included in the signature data
  2. Sort the lowercase header names
  3. For each sorted, lowercase header `name` and `value` pair:
-   1. If this is not the first name, append `\n` to the result
-   2. Append `Trim(name)`, `:`, and `Trim(value)` to the result
+    1. If this is not the first name, append `\n` to the result
+    2. Append `Trim(name)`, `:`, and `Trim(value)` to the result
 
 For example, if a request includes a `Host` header value `data.solarnetwork.net` and a `X-SN-Date` header value `Fri, 03 Mar 2017 04:00:23 GMT` then the canonical headers string is:
 
@@ -175,8 +175,8 @@ The signed header names string is formed via this algorithm:
  1. Lowercase all HTTP headers that will be included in the signature data
  2. Sort the lowercase header names
  3. For each sorted, lowercase header `name`:
-   1. If this is not the first name, append `;` to the result
-   2. Append `Trim(name)` to the result
+    1. If this is not the first name, append `;` to the result
+    2. Append `Trim(name)` to the result
 
 For example, if the request includes the `Host` and `X-SN-Date` headers, the signed header names string is:
 
