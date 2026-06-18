@@ -44,7 +44,7 @@ SNS Credential=principal,SignedHeaders=headerList,Signature=signature
 
 where `principal`, `headerList`, and `signature` are placeholders for the authentication
 information, described in the following sections. The order of these comma-delimited elements does
-not matter. For example these two header values are effectively equivalent:
+not matter. For example, these two header values are effectively equivalent:
 
 ```
 SNS Credential=bob@example.com,SignedHeaders=date;host,Signature=8064422140...
