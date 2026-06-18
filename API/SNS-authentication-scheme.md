@@ -119,7 +119,7 @@ The `signingMessage` used in the `HMAC_SHA256(signingKey,signingMessage)` part o
 
  1. The literal string `SNS-HMAC-SHA256`
  2. The request date, formatted as an UTC ISO8601 timestamp like `YYYYMMDD'T'HHmmss'Z'`
- 3. The output of `Hex(SHA256(CanonicalRequestMessage))` where `CanonicalRequestMessage` is the [canonical request message](#canonical-request-message) string as described a following section.
+ 3. The output of `Hex(SHA256(CanonicalRequestMessage))` where `CanonicalRequestMessage` is the [canonical request message](#canonical-request-message) string as described the following section.
 
 For example, the signing message for a request might look like:
 
