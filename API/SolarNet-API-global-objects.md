@@ -719,6 +719,7 @@ The supported comparison operators are:
 | Operator | Description |
 |:---------|:------------|
 | `=`      | Exact equality match. |
+| `<>`      | Inverted equality match. |
 | `<`      | Less than; numerically when applied to number values or lexicographically when applied to strings. |
 | `<=`     | Less than or equal to; numerically when applied to number values or lexicographically when applied to strings. |
 | `>`      | Greater than; numerically when applied to number values or lexicographically when applied to strings. |

@@ -280,6 +280,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-dd HH:mm:ss.SSS'Z'` patterns. The date will be interpreted in the time zone of the node associated with each datum. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `startDate` | An **inclusive** starting date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
 | `endDate` | An **exclusive** ending date to use in the query, in a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone. The `Z` suffix is optional, and the space between the date and time may be specified as `T`. |
+| `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
