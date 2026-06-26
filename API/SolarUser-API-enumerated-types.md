@@ -2,11 +2,29 @@ This page lists the enumerated types used throughout the SolarUser API.
 
 | Object | Description |
 |:-------|:------------|
+| [Claimable job state][#claimable-job-state-type] | Enumeration of the processing states a general task can be in |
 | [Node instruction state](#node-instruction-state-type) | Enumeration of the processing states an instruction can be in |
 | [Node instruction topics](#node-instruction-topics) | Standard instruction topic names |
 | [Datum auxiliary type](#datum-auxiliary-type) | Enumeration of auxiliary record types |
 | [Datum export task state](#datum-export-task-state-type) | Enumeration of processing states a datum export task can be in |
 | [Datum import task state](#datum-import-task-state-type) | Enumeration of processing states a datum import task can be in |
+
+# Claimable job state type
+
+These define the various processing states a general "claimable" task can be in. Tasks of this type
+show up in various places in SolarNetwork, and are often asynchronous processes that run on a
+schedule. The [node instruction state](#node-instruction-state-type), [datum export
+state](#datum-export-task-state-type), and [datum import state](#datum-import-task-state-type) types
+are specialized forms of this more general type. Tasks proceed through these states over time,
+typically going from `Queued` to `Executing` to `Completed`.
+
+  * `Unknown`
+  * `Queued` - The task has been queued, and will be processed at some point in the future.
+  * `Claimed` - The task has been chosen to be processed, but is not executing yet.
+  * `Completed` - The task finished executing and will not be executed again.
+
+Some APIs allow a task's state to be updated to `Queued` or `Completed`, which allows the tasks to
+be "enabled" or "disabled".
 
 
 # Node instruction state type

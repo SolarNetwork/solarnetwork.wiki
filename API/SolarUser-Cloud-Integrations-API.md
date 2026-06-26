@@ -1826,8 +1826,12 @@ The URL accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
+| `claimableJobState` | Enum | A task [state name](#cloud-datum-stream-rake-task-state) to match, for example `Completed` or `Queued`.  |
+| `claimableJobStates` | Enum[] | A comma-delimited list of task [state names](#cloud-datum-stream-rake-task-state) to match (logical OR), for example `Completed,Queued`. |
 | `datumStreamId`  | Number   | The ID of a datum stream to match. |
-| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match on the datum stream's `objectId` property (logical OR). |
+| `nodeId`         | The ID of a single node to match on the datum stream's `objectId` property. |
+| `nodeIds`        | A comma-delimited list of node IDs to match. |
 | `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
 | `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
 
@@ -1878,14 +1882,14 @@ An example response looks like:
 
 ### Cloud Datum Stream Poll Task state
 
-The `state` property of a Cloud Datum Stream Poll Task can be one of the following:
+The `state` property of a Cloud Datum Stream Poll Task is a [claimable job state](SolarUser-API-enumerated-types#claimable-job-state-type) that can be one of the following:
 
-| State | Description |
-|:------|:------------|
-| `q`   | Queued for processing |
-| `p`   | Scheduled for execution "soon" (internal use only) |
-| `e`   | Executing (actively requesting data from the cloud service) |
-| `c`   | Completed, and will not be processed anymore |
+| State | Name | Description |
+|:------|:-----|:------------|
+| `q`   | `Queued` | Ready for processing at the next execution date |
+| `p`   | `Claimed` | Scheduled for execution "soon" (internal use only) |
+| `e`   | `Executing` | Actively requesting data from the cloud service |
+| `c`   | `Completed` | Will not be processed anymore |
 
 To start polling for datum, set the `state` to `q`. SolarNetwork will then schedule the task to run
 at the appropriate time, changing the `state` to `p` when it is ready to process and then `e` when
@@ -2000,14 +2004,14 @@ Location: /solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/1
 
 ### Cloud Datum Stream Rake Task state
 
-The `state` property of a Cloud Datum Stream Rake Task can be one of the following:
+The `state` property of a Cloud Datum Stream Rake Task is a [claimable job state](SolarUser-API-enumerated-types#claimable-job-state-type) that can be one of the following:
 
-| State | Description |
-|:------|:------------|
-| `q`   | Queued for processing |
-| `p`   | Scheduled for execution "soon" (internal use only) |
-| `e`   | Executing (actively requesting data from the cloud service) |
-| `c`   | Completed, and will not be processed anymore |
+| State | Name | Description |
+|:------|:-----|:------------|
+| `q`   | `Queued` | Ready for processing at the next execution date |
+| `p`   | `Claimed` | Scheduled for execution "soon" (internal use only) |
+| `e`   | `Executing` | Actively requesting data from the cloud service |
+| `c`   | `Completed` | Will not be processed anymore |
 
 To start rakeing for datum, set the `state` to `q`. SolarNetwork will then schedule the task to run
 at the appropriate time, changing the `state` to `p` when it is ready to process and then `e` when
@@ -2084,7 +2088,7 @@ The response will be a Cloud Datum Stream Rake Task entity object with the follo
 | `executeAt` | String | A timestamp of the next scheduled execution time |
 | `offset` | String | An ISO 8610 period, supporting years, months, and days. For example `P1D` represents "one day" |
 | `message` | String | A message, such as an error reason. |
-| `serviceProperties` | Object | Extra job properties, such as additional error information. |
+| `serviceProperties` | Object | Extra job properties, such as additional error information |
 
 An example response looks like:
 
@@ -2131,8 +2135,12 @@ The URL accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
+| `claimableJobState` | Enum | A task [state name](#cloud-datum-stream-rake-task-state) to match, for example `Completed` or `Queued`.  |
+| `claimableJobStates` | Enum[] | A comma-delimited list of task [state names](#cloud-datum-stream-rake-task-state) to match (logical OR), for example `Completed,Queued`. |
 | `datumStreamId`  | Number   | The ID of a datum stream to match. |
-| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match on the datum stream's `objectId` property (logical OR). |
+| `nodeId`         | The ID of a single node to match on the datum stream's `objectId` property. |
+| `nodeIds`        | A comma-delimited list of node IDs to match. |
 | `taskId`         | Number   | The ID of a rake task to match. |
 | `taskIds`        | Number[] | A comma-delimited list of rake task IDs to match (logical OR). |
 | `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
