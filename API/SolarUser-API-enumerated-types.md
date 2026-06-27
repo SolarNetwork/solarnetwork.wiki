@@ -18,10 +18,12 @@ state](#datum-export-task-state-type), and [datum import state](#datum-import-ta
 are specialized forms of this more general type. Tasks proceed through these states over time,
 typically going from `Queued` to `Executing` to `Completed`.
 
-  * `Unknown`
-  * `Queued` - The task has been queued, and will be processed at some point in the future.
-  * `Claimed` - The task has been chosen to be processed, but is not executing yet.
-  * `Completed` - The task finished executing and will not be executed again.
+| Name | Key | Description |
+|:-----|:----|:------------|
+| `Unknown`   | `u` | The state is not defined. |
+| `Queued`    | `q` | The task has been queued, and will be processed at some point in the future. |
+| `Claimed`   | `p` | The task has been chosen to be processed, but is not executing yet. |
+| `Completed` | `c` | The task finished executing and will not be executed again. |
 
 Some APIs allow a task's state to be updated to `Queued` or `Completed`, which allows the tasks to
 be "enabled" or "disabled".
