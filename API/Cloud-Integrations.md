@@ -173,6 +173,7 @@ The following Cloud Datum Stream service properties are common across many cloud
 | [`sourceIdMap`](#source-id-mapping) | A map or comma-delimited mapping list of component IDs to associated source ID values. |
 | `timeGapValidationThreshold` | An optional time duration threshold to use by the [time-gap](#time-gap-validation) validation. Can be specified as an ISO 8601 duration string or an whole number of seconds. Defaults to `PT72H` (72 hours). |
 | `validationIgnore` | A list, or comma-delimited string, of [validation types](#common-cloud-datum-stream-validation-types) to disable. By default all validation types are enabled. |
+| [`virtualSourceIds`](#virtual-source-ids) | A list or comma-delimited list of source IDs that are populated purely by expressions. |
 
 ## Operational date ranges
 
@@ -322,6 +323,14 @@ references taking the placeholders into account are:
 | `/12345/67890/EnergyAndPowerPv/pvGeneration` | `wh`      | `i` |
 | `/23456/78901/PowerAc/activePower`           | `watts`   | `i` |
 | `/23456/78901/EnergyAndPowerPv/pvGeneration` | `wh`      | `i` |
+
+## Virtual source IDs
+
+ The `virtualSourceIds` service property is supported by most Cloud Datum Stream services, for explicitly
+ generating a datum stream from expressions. This should be defined as an array of source IDs or
+ a comma-delimited list of source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams)
+ for more information.
+
 
 # Common Cloud Datum Stream validation types
 
