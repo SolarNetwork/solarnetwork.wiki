@@ -1388,11 +1388,20 @@ The URL accepts the following search filter query parameters:
 |:---------|:-----|:------------|
 | `datumStreamId`  | Number   | The ID of a datum stream to match. |
 | `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `nodeId`         | Number   | The ID of a node IDs to match; assumes the `n` stream kind and matches against `objectId` values. |
+| `nodeIds`        | Number[] | A comma-delimited list of node IDs to match; assumes the `n` stream kind and matches against `objectId` values (logical OR). |
+| `sourceId`       | String   | The ID of a source IDs to match; matches against `sourceId` values as well as any mapped or virtual source IDs. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `sourceIds`      | String[] | A comma-delimited list of source IDs to match; matches against `sourceId` values as well as any mapped or virtual source IDs (logical OR). [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
 | `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
 | `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
 
 The response will be a [paged results][paged-results] list of Cloud Datum Stream entity objects. See
 the [Cloud Datum Stream view response](#cloud-datum-stream-view-response) for details.
+
+> :point_up: The `sourceId` criteria will match against the `sourceId` property of Cloud Datum Stream entities
+> as well as any `sourceIdMap` service property object value as well as any `virtualSourceId` service property
+> list value. See [Common Properties](Cloud-Integrations#common-cloud-datum-stream-service-properties) for
+> more information about those service properties.
 
 ## Cloud Datum Stream view
 
