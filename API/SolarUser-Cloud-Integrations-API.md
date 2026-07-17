@@ -891,10 +891,19 @@ The URL accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `integrationId`  | Number   | The ID of an integration to match. |
-| `integrationIds` | Number[] | A comma-delimited list of integration IDs to match (logical OR). |
-| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
-| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+| `datumStreamId`         | Number   | The ID of a datum stream to match, via a datum stream mapping and datum stream relationship. |
+| `datumStreamIds`        | Number[] | A comma-delimited list of datum stream IDs to match, via a datum stream mapping and datum stream relationship (logical OR). |
+| `enabled`               | Boolean  | Either `true` or `false` to restrict results that have a matching enabled value. |
+| `datumStreamMappingId`  | Number   | A datum stream mapping ID to match, via a datum stream mapping relationship. |
+| `datumStreamMappingIds` | Number[] | A comma-delimited list of datum stream mapping IDs to match, via a datum stream mapping relationship (logical OR). |
+| `integrationId`         | Number   | The ID of an integration to match. |
+| `integrationIds`        | Number[] | A comma-delimited list of integration IDs to match (logical OR). |
+| `name`                  | String   | A case-insensitive name substring to match. |
+| `names`                 | String[] | A comma-delimited list of case-insensitive name substrings to match (logical OR). |
+| `serviceIdentifier`     | String   | A case-sensitive service identifier to match. |
+| `serviceIdentifiers`    | String[] | A comma-delimited list of case-sensitive service identifiers to match (logical OR). |
+| `offset`                | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`                   | Number   | Optional maximum result count, or unlimited if not provided. |
 
 The response will be a [paged results][paged-results] list of Cloud Integration entity objects. See
 the [Cloud Integration view response](#cloud-integration-view-response) for details.
@@ -1386,14 +1395,23 @@ The URL accepts the following search filter query parameters:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `datumStreamId`  | Number   | The ID of a datum stream to match. |
-| `datumStreamIds` | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
-| `nodeId`         | Number   | The ID of a node IDs to match; assumes the `n` stream kind and matches against `objectId` values. |
-| `nodeIds`        | Number[] | A comma-delimited list of node IDs to match; assumes the `n` stream kind and matches against `objectId` values (logical OR). |
-| `sourceId`       | String   | The ID of a source IDs to match; matches against `sourceId` values as well as any mapped or virtual source IDs. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
-| `sourceIds`      | String[] | A comma-delimited list of source IDs to match; matches against `sourceId` values as well as any mapped or virtual source IDs (logical OR). [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
-| `offset`         | Number   | Optional starting result offset. Defaults to `0`. |
-| `max`            | Number   | Optional maximum result count, or unlimited if not provided. |
+| `datumStreamId`         | Number   | The ID of a datum stream to match. |
+| `datumStreamIds`        | Number[] | A comma-delimited list of datum stream IDs to match (logical OR). |
+| `enabled`               | Boolean  | Either `true` or `false` to restrict results that have a matching enabled value. |
+| `datumStreamMappingId`  | Number   | A datum stream mapping ID to match. |
+| `datumStreamMappingIds` | Number[] | A comma-delimited list of datum stream mapping IDs to match (logical OR). |
+| `integrationId`         | Number   | The ID of an integration to match, via the datum stream mapping relationship. |
+| `integrationIds`        | Number[] | A comma-delimited list of integration IDs to match, via the datum stream mapping relationship (logical OR). |
+| `name`                  | String   | A case-insensitive name substring to match. |
+| `names`                 | String[] | A comma-delimited list of case-insensitive name substrings to match (logical OR). |
+| `nodeId`                | Number   | The ID of a node IDs to match; assumes the `n` stream kind and matches against `objectId` values. |
+| `nodeIds`               | Number[] | A comma-delimited list of node IDs to match; assumes the `n` stream kind and matches against `objectId` values (logical OR). |
+| `serviceIdentifier`     | String   | A case-sensitive service identifier to match. |
+| `serviceIdentifiers`    | String[] | A comma-delimited list of case-sensitive service identifiers to match (logical OR). |
+| `sourceId`              | String   | The ID of a source IDs to match; matches against `sourceId` values as well as any mapped or virtual source IDs. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `sourceIds`             | String[] | A comma-delimited list of source IDs to match; matches against `sourceId` values as well as any mapped or virtual source IDs (logical OR). [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `offset`                | Number   | Optional starting result offset. Defaults to `0`. |
+| `max`                   | Number   | Optional maximum result count, or unlimited if not provided. |
 
 The response will be a [paged results][paged-results] list of Cloud Datum Stream entity objects. See
 the [Cloud Datum Stream view response](#cloud-datum-stream-view-response) for details.
