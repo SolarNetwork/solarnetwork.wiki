@@ -1484,7 +1484,7 @@ provided with the **complete entity details** to save.
 | `datumStreamId` | The ID of the Cloud Datum Stream to update. |
 
 The request body accepts a Cloud Datum Stream JSON object as specified in the [Cloud Datum Stream
-create](#cloud-integration-create) method. The response will be the updated entity as specified in
+create](#cloud-datum-stream-create) method. The response will be the updated entity as specified in
 the [Cloud Datum Stream view](#cloud-datum-stream-view) method.
 
 ## Cloud Datum Stream delete
