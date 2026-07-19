@@ -1970,7 +1970,7 @@ The response will be a simple success or failure message.
 
 ## Cloud Datum Stream Poll Task update state
 
-| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks/{datumStreamId}/state` |
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-poll-tasks/{datumStreamId}/state` |
 | :-- | :--- |
 | `datumStreamId`  | The ID of a datum stream to update the task for |
 
@@ -2222,7 +2222,7 @@ The response will be a simple success or failure message.
 
 ## Cloud Datum Stream Rake Task update state
 
-| PUT | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}/state` |
+| POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks/{taskId}/state` |
 | :-- | :--- |
 | `taskId`  | The ID of a task to update the state of |
 
