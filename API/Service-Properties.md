@@ -72,7 +72,7 @@ the resulting service properties would look like this:
 
 ### RecursiveObjects merge mode
 
-The `RecursiveObjects` merge mode combines changes from arbitrarily nested objects witin the service
+The `RecursiveObjects` merge mode combines changes from arbitrarily nested objects within the service
 properties object. Following on from the example in the [Simple](#simple-merge-mode) section, if we
 sent the same `PATCH` request but with a `mode=RecursiveObjects` query parameter, the outcome would
 change to this:
