@@ -64,6 +64,7 @@ service.
 | `PUT`    | [`/integrations/{integrationId}`](#cloud-integration-update) | Update integration |
 | `DELETE` | [`/integrations/{integrationId}`](#cloud-integration-delete) | Delete integration |
 | `POST`   | [`/integrations/{integrationId}/enabled/{enabled}`](#cloud-integration-update-enabled) | Update integration enabled status |
+| `PATCH`  | [`/integrations/{integrationId}/serviceProperties`](#cloud-integration-update-service-properties) | Update integration service properties |
 | `GET`    | [`/integrations/{integrationId}/validate`](#cloud-integration-validate) | Validate integration connectivity |
 
 
@@ -89,6 +90,7 @@ cloud data values to a complete SolarNetwork datum stream.
 | `GET`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#cloud-datum-stream-mapping-view) | View datum stream mapping |
 | `PUT`    | [`/datum-stream-mappings/{datumStreamMappingId}`](#cloud-datum-stream-mapping-update) | Update datum stream mapping |
 | `DELETE` | [`/datum-stream-mappings/{datumStreamMappingId}`](#cloud-datum-stream-mapping-delete) | Delete datum stream mapping |
+| `PATCH`  | [`/datum-stream-mappings/{datumStreamMappingId}/serviceProperties`](#cloud-datum-stream-mapping-update-service-properties) | Update datum stream mapping service properties|
 
 
 ## Cloud Datum Stream Mapping Property entity endpoints
@@ -120,6 +122,7 @@ Services list](#datum-stream-services-list) endpoint.
 | `PUT`    | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-update) | Update datum stream |
 | `DELETE` | [`/datum-streams/{datumStreamId}`](#cloud-datum-stream-delete) | Delete datum stream |
 | `POST`   | [`/datum-streams/{datumStreamId}/enabled/{enabled}`](#cloud-datum-stream-update-enabled) | Update datum stream enabled status |
+| `PATCH`  | [`/datum-streams/{datumStreamId}/serviceProperties`](#cloud-datum-stream-update-service-properties) | Update datum stream service properties |
 
 
 ## Cloud Datum Stream Settings endpoints
@@ -994,6 +997,20 @@ This method updates the enabled status of a Cloud Integration entity.
 
 The response will be a simple success or failure message.
 
+## Cloud Integration update service properties
+
+This method updates the `serviceProperties` of a Cloud Integration entity using a _merge_ operation
+that combines existing properties with new properties.
+
+| PATCH | `/solaruser/api/v1/sec/user/c2c/integrations/{integrationId}/serviceProperties` |
+| :-- | :--- |
+| `integrationId` | The ID of the Cloud Integration to update. |
+| `mode` | One of `Simple`, `RecursiveObjects`, or `RecursiveObjectsAndArrays`. Defaults to `Simple`. See [Service Properties merge operation](Service-Properties#merge-operation) for more information. |
+
+The body must be a JSON object representing the service properties you want to merge. The response
+will be a JSON object containing the entity's full service properties after the merge operation has
+been performed.
+
 ## Cloud Integration validate
 
 This method validates the connectivity between SolarNetwork and the cloud service,
@@ -1128,6 +1145,20 @@ This method deletes a Cloud Datum Stream Mapping entity. :warning: All associate
 | `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping to delete. |
 
 The response will be a simple success or failure message.
+
+## Cloud Datum Stream Mapping update service properties
+
+This method updates the `serviceProperties` of a Cloud Datum Stream Mapping entity using a _merge_ operation
+that combines existing properties with new properties.
+
+| PATCH | `/solaruser/api/v1/sec/user/c2c/datum-stream-mappings/{datumStreamMappingId}/serviceProperties` |
+| :-- | :--- |
+| `datumStreamMappingId` | The ID of the Cloud Datum Stream Mapping to update. |
+| `mode` | One of `Simple`, `RecursiveObjects`, or `RecursiveObjectsAndArrays`. Defaults to `Simple`. See [Service Properties merge operation](Service-Properties#merge-operation) for more information. |
+
+The body must be a JSON object representing the service properties you want to merge. The response
+will be a JSON object containing the entity's full service properties after the merge operation has
+been performed.
 
 
 # Cloud Datum Stream Mapping Property
@@ -1507,6 +1538,21 @@ This method updates the enabled status of a Cloud Datum Stream entity.
 | `enabled` | The desired enabled state to set. |
 
 The response will be a simple success or failure message.
+
+## Cloud Datum Stream update service properties
+
+This method updates the `serviceProperties` of a Cloud Datum Stream entity using a _merge_ operation
+that combines existing properties with new properties.
+
+| PATCH | `/solaruser/api/v1/sec/user/c2c/datum-streams/{datumStreamId}/serviceProperties` |
+| :-- | :--- |
+| `datumStreamId` | The ID of the Cloud Datum Stream to update. |
+| `mode` | One of `Simple`, `RecursiveObjects`, or `RecursiveObjectsAndArrays`. Defaults to `Simple`. See [Service Properties merge operation](Service-Properties#merge-operation) for more information. |
+
+The body must be a JSON object representing the service properties you want to merge. The response
+will be a JSON object containing the entity's full service properties after the merge operation has
+been performed.
+
 
 # Cloud Datum Stream Settings
 
