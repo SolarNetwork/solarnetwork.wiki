@@ -118,6 +118,9 @@ stream. The `serviceIdentifier` property is configured with the identifier of a 
 Datum Stream service. The supported services can be listed with the [Datum Stream Services
 list](SolarUser-Cloud-Integrations-API#datum-stream-services-list) endpoint.
 
+See the [Cloud Datum Stream API](SolarUser-Cloud-Integrations-API#cloud-datum-stream) for more
+information.
+
 ## Cloud Datum Stream Poll Task entity
 
 The **Cloud Datum Stream Poll Task** entity represents the runtime state of a datum stream poll
