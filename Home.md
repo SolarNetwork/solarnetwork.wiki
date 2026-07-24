@@ -7,11 +7,13 @@ Welcome to the SolarNetwork wiki!  If you are new to SolarNetwork, please check 
 anything else. See the [User Guide](User-Guide) to get started. You'll create a SolarNetwork account
 and then deploy a SolarNode device to collect the data.
 
-For help using SolarNode, check out the [SolarNode Handbook][handbook].
+For help using SolarNode, check out the [SolarNode Handbook][handbook]. Also check out [s10k][s10k],
+the SolarNetwork command-line tool that allows you to interact with the SolarNetwork API.
 
 # I want to make an app that uses the SolarNetwork API
 
-See the [API Developer Guide](API-Developer-Guide).
+See the [API Developer Guide](API-Developer-Guide). Also check out [s10k][s10k], our command-line
+tool.
 
 # I want to contribute to the SolarNetwork codebase
 
@@ -30,4 +32,5 @@ If you have questions, comments or feedback on the SolarNetwork platform:
 [maillist-dev]: https://lists.sourceforge.net/lists/listinfo/solarnetwork-solarnodedevelopment
 [bugs]: https://dev.solarnetwork.net/jira
 [handbook]: https://solarnetwork.github.io/solarnode-handbook/users/
+[s10k]: https://solarnetwork.github.io/sn-cli/
 [website]: https://solarnetwork.net/
