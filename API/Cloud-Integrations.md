@@ -137,6 +137,9 @@ snapshot of data from the cloud provider against what was already collected in S
 be used to pick up data changes that might occur after a stream's poll task has collected the data.
 Any number of rake tasks can be configured on a stream.
 
+> **Note** that existing datum tagged with `synthetic` will **not** be replaced by rake tasks, even
+> if the cloud provider properties are found to differ.
+
 See the [Cloud Datum Stream Rake Task
 API](SolarUser-Cloud-Integrations-API#cloud-datum-stream-rake-task) for more information.
 

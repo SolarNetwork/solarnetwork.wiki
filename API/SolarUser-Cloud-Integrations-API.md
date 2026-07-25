@@ -2051,6 +2051,10 @@ Any number of rake tasks can be configured on a stream. For example you might wa
 a rake task with an `offset` of `P1D` (1 day) as well as another with `P5D` (5 days), if the data
 associated with the datum stream is known to update in the cloud provider within a few days.
 
+> **Note** that existing datum tagged with `synthetic` will **not** be replaced by rake tasks, even
+> if the cloud provider properties are found to differ. You can use this fact to preserve
+> artificially generated datum that you want to override the cloud provider's values.
+
 ## Cloud Datum Stream Rake Task create
 
 | POST | `/solaruser/api/v1/sec/user/c2c/datum-stream-rake-tasks` |
