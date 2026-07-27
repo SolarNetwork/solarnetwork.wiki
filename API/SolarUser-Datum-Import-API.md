@@ -91,6 +91,7 @@ tag). A header row is optional in this format. It supports the following setting
 | `nodeIdColumn`             | string  | `1` | The CSV column number or name that contains the node ID values, starting from 1 or A. |
 | `sourceIdColumn`           | string  | `2` | The CSV column number or name that contains the source ID values, starting from 1 or A. |
 | `dateColumnsValue`         | string  | `3` | A [CSV columns reference](#csv-columns-reference) for the datum date and time. When multiple columns are configured, all column values are concatenated with a space to form the timestamp to be parsed using the configured date format. |
+| `dateFormat`               | string  | `yyyy-MM-dd HH:mm:ss` | The [date format][date-formatter] for parsing the datum date and time. |
 | `instantaneousDataColumn`  | string  | `4` | The CSV column number or name, starting from 1 or A, that contains the instantaneous property values, as a JSON objects |
 | `accumulatingDataColumn`   | string  | `5` | The CSV column number or name, starting from 1 or A, that contains the accumulating property values, as a JSON objects |
 | `statusDataColumn`         | string  | `6` | The CSV column number or name, starting from 1 or A, that contains the status property values, as a JSON object. |
@@ -131,7 +132,7 @@ following settings:
 | `nodeIdColumn`             | string  | `1` | The CSV column number or name that contains the node ID values, starting from 1 or A. |
 | `sourceIdColumn`           | string  | `2` | The CSV column number or name that contains the source ID values, starting from 1 or A. |
 | `dateColumnsValue`         | string  | `3` | A [CSV columns reference](#csv-columns-reference) for the datum date and time. When multiple columns are configured, all column values are concatenated with a space to form the timestamp to be parsed using the configured date format. |
-| `dateFormat`               | string  | `yyyy-MM-dd HH:mm:ss` | The [date format](https://www.joda.org/joda-time/apidocs/org/joda/time/format/DateTimeFormat.html) for parsing the datum date and time. |
+| `dateFormat`               | string  | `yyyy-MM-dd HH:mm:ss` | The [date format][date-formatter] for parsing the datum date and time. |
 | `instantaneousDataColumns` | string  |  | The [CSV columns reference](#csv-columns-reference) for the **instantaneous** property values. |
 | `accumulatingDataColumns`  | string  |  | The [CSV columns reference](#csv-columns-reference) for the **accumulating** property values. |
 | `statusDataColumns`        | string  |  | The [CSV columns reference](#csv-columns-reference) for the **status** property values. |
@@ -633,3 +634,5 @@ An example response looks like:
   ]
 }
 ```
+
+[date-formatter]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html#patterns
