@@ -78,6 +78,15 @@ sourceId == "GEN/1"
 : null
 ```
 
+You could use a substring condition as well, like:
+
+```js
+sourceId.contains("GEN")
+? sum(latestMatching('INV/*', timestamp).![watts])
+: null
+
+```
+
 
 # Virtual datum streams
 
@@ -175,13 +184,18 @@ The following properties are available:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
+| `allSourceIds` | `Set<String>` | A collection of all source IDs configured on the datum stream, including any from the `sourceIdMap` and `virtualSourceIds` settings. Placeholders will be resolved on all values. |
 | `datum` | `Datum` | A [`Datum`][datum-class] object, in case you need direct access to the functions provided there. |
+| `datumStreamMappingId` | `Number` | The configuration ID of the current Cloud Datum Stream entity. |
 | `node` | `NodeInfo` | A [NodeInfo](#nodeinfo-object) object, for node datum streams only. This can be used to obtain the node's time zone, for example. |
+| `integrationId` | `Number` | The configuration ID of the current Cloud Integration entity. |
 | `locId` | `Number` | For location datum streams, the location ID of the datum. |
+| `mappedSourceIds` | `Set<String>` | A collection of all source IDs configured on the `sourceIdMap` setting. Placeholders will be resolved on all values. |
 | `nodeId` | `Number` | For node datum streams, the node ID of the datum. |
 | `props` | `Map<String,Object>` | Simple map based access to all properties in `datum`. As datum properties are also available directly as variables, this is rarely needed but can be helpful for accessing dynamically-calculated property names or properties with names that are not legal variable names. |
 | `sourceId` | `String` | The source ID of the datum stream. |
 | `timestamp` | `Instant` | The date of the datum. |
+| `virtualSourceIds` | `Set<String>` | A collection of all source IDs configured on the `virtualSourceIds` setting. Placeholders will be resolved on all values. |
 
 ## `NodeInfo` object
 
@@ -274,15 +288,24 @@ they are each closely associated with a [datum stream query function](#datum-str
 | `deltaAt(source, date, key, toZero)` | `String`, `Instant`, `String`, [`boolean`] | `Number` | For the datum stream with source ID `source`, calculate the difference of the datum property `key` between `date` and its value on the next earlier datum within the stream. The `date` value is compared exactly, as in the `datumAt(source, date)` function, and the next earlier datum is discovered with the same logic as the `offset(source, 1, date)` function. Put differently, if a datum _d1_ is found for the given `source` and `date`, and an earlier datum _d2_ is also found, then the returned value is _d1[key] - d2[key]_. If a next earlier datum is not available, then when `toZero` is omitted or `false`, return the current datum's `key` value, otherwise return `0`. |
 | `latest(source, date)`          | `String`, [`Instant`] | `ExpressionRoot` | Provides access to the latest available datum matching a source ID, or `null` if not available. This is a shortcut for calling `offset(source,0,date)`. |
 | `latestMatching(pattern, date)` | `String`, [`Instant`] | `ExpressionRoot[]` | Return a collection of the latest available datum matching a source ID [wildcard pattern][wildcards]. This is a shortcut for calling `offsetMatching(pattern,0,date)`. |
+| `latestProp(source, date, name, fallback)` | `String`, [`Instant`], `String`, [`Object`] | Extract a property from the latest available datum matching a source ID, or `fallback` if not available. This is a shortcut for calling `offsetProp(source,0,date,name,fallback)`.  Can omit the `fallback` argument to use `null` as the fallback value. |
 | `offset(offset, date)`          | `int`, [`Instant`] | `ExpressionRoot` | Provides access to a datum from the same stream as the current datum, offset by `offset` in time, or `null` if not available. Offset `1` means the next earlier datum with the same source ID as this datum, and so on. |
 | `offset(source, offset, date)`  | `String`, `int, [`Instant`]` | `ExpressionRoot` | Provides access to an offset from the latest available datum matching the given source ID, or `null` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. |
 | `offsetMatching(pattern, offset, date)`  | `String`, `int`, [`Instant`] | `ExpressionRoot[]` | Return a collection of datum matching a given source ID [wildcard pattern][wildcards], each offset by `offset` in time. Offset `0` represents the "latest" datum, `1` the next earlier, and so on. |
+| `offsetProp(offset, date, name, fallback)`          | `int`, [`Instant`], `String`, [`Object`] | `ExpressionRoot` | Extract a property from a datum from the same stream as the current datum, offset by `offset` in time, or `fallback` if not available. Offset `1` means the next earlier datum with the same source ID as this datum, and so on. Can omit the `fallback` argument to use `null` as the fallback value. |
+| `offsetProp(source, offset, date, name, fallback)`  | `String`, `int, [`Instant`]`, `String`, [`Object`] | `ExpressionRoot` | Extract a property from a datum offset from the latest available datum matching the given source ID, or `fallback` if not available. Offset `0` represents the "latest" datum, `1` the one before that, and so on. Can omit the `fallback` argument to use `null` as the fallback value. |
 
 ### Datum stream function limitations
 
- * The `*Matching()` functions **only match source IDs of datum in the current request**. Functions like `hasOffsetMatching()` and `offsetMatching()` fall into this category. That means they will not find datum previously stored in SolarNetwork for source IDs not also present in the current request.
+ * The `*Matching()` functions **only match source IDs of datum in the current request**. Functions
+   like `hasOffsetMatching()` and `offsetMatching()` fall into this category. That means they will
+   not find datum previously stored in SolarNetwork for source IDs not also present in the current
+   request.
 
- * The `hasOffset()`, `offset()`, `hasLatest()`, and `latest()` functions have access to datum previously stored in SolarNetwork, **including sources not present in the current request**. That means you can reference datum from past requests or even datum collected by other Cloud Integrations or SolarNode devices.
+ * The `hasOffset()`, `offset()`, `offsetProp()`, `hasLatest()`, `latest()`, and `latestProp()`
+   functions have access to datum previously stored in SolarNetwork, **including sources not present
+   in the current request**. That means you can reference datum from past requests or even datum
+   collected by other Cloud Integrations or SolarNode devices.
 
  * The offset functions, when querying datum previously stored in SolarNetwork, will search
    backwards in time **at most 90 days** for a previous datum, and will include **at most 100 datum**.
@@ -314,9 +337,9 @@ hasOffset(1, timestamp) && offset(1, timestamp).props['irradianceHours'] != null
 #### Meter delta aggregation
 
 Here is an expression that computes a delta aggregation of a `wattHours` property across multiple
-`inv/*` datum streams. This can be used to track the overall energy of a set of inverters, when
-no other overall meter source is available. Note that this expression assumes all datum are
-captured at regular timestamps, which is often the case with Cloud Integrations.
+`inv/*` datum streams. This can be used to track the overall energy of a set of inverters, when no
+other overall meter source is available. Note that this expression assumes all datum are captured at
+regular timestamps, which is often the case with Cloud Integrations.
 
 ```js
 hasOffset(1, timestamp) && offset(1, timestamp)['wattHours'] != null
@@ -327,6 +350,53 @@ hasOffset(1, timestamp) && offset(1, timestamp)['wattHours'] != null
 ? wattHours
 : 0
 ```
+
+#### Aggregate virtual meter
+
+When using the `sourceIdMap` property to map an explicit set of source IDs, we can design
+an expression that sums up a subset of those sources. For example imagine a datum stream
+configured with the following service properties:
+
+```json
+{
+	"sourceIdMap": {
+		"/some/id/1" : "/inv/1",
+		"/some/id/2" : "/inv/2",
+		"/some/id/3" : "/bat/1",
+		"/some/id/4" : "/pyr/1"
+	},
+	"virtualSourceIds": [
+		"/gen/1"
+	]
+}
+```
+
+Here is an expression that derives an accumulating _sum_ of `wattHours` properties on all `/inv/`
+source ID datum streams:
+
+```js
+sourceId.contains('/gen/')
+? sum(allSourceIds
+	.?[#this.contains("/inv/")]
+	.![#root.latestProp(#this, #root.timestamp, 'wattHours')])
+: null
+```
+
+The expression uses the `allSourceIds` property, which we expect to provide a set of source IDs that
+include the `sourceIdMap` setting, and filters out all but the sources with `/inv/` in them. Then
+for each of those inverter source ID datum streams, it resolves its latest available `wattHours`
+property using the `latestProp()` function and sums them all up.
+
+A similar expression could dervie an instantaneous _average_ of `watts` properties:
+
+```js
+sourceId.contains('/gen/')
+? avg(allSourceIds
+	.?[#this.contains("/inv/")]
+	.![#root.latestProp(#this, #root.timestamp, 'watts')])
+: null
+```
+
 
 ## Metadata functions
 
