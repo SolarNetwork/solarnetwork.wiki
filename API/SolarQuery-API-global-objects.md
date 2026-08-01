@@ -308,7 +308,7 @@ An example URL query string to return page 2 of a result set using 100 results p
 # Sort query parameters
 
 For API methods that support sorting the result, an array of sort descriptors can be provided on the
-`sorts` query parameter. Array parameters must be specified as `sort[x].y` where _x_ is a 0-based
+`sorts` query parameter. Array parameters must be specified as `sorts[x].y` where _x_ is a 0-based
 index that specifies the order of the sort descriptor and _y_ is the sort descriptor property as
 detailed here:
 
