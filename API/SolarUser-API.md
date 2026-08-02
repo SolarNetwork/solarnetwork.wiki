@@ -57,8 +57,8 @@ used in the request. The supported formats, and their associated **Accept** head
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `POST`   | [`/nodes/cert/{nodeId}`](#node-certificate-view) | View a node certificate. |
-| `GET`    | [`/nodes/find`](#node-metadata-list) | Get metadata for one or more nodes. |
-| `GET`    | [`/nodes/meta`](#node-find) | List node information matching a search criteria. |
+| `GET`    | [`/nodes/find`](#node-find) | Get metadata for one or more nodes. |
+| `GET`    | [`/nodes/meta`](#node-metadata-list) | List node information matching a search criteria. |
 | `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a specific node. |
 | `POST`   | [`/nodes/meta/{nodeId}`](#node-metadata-add) | Add metadata to a node. |
 | `PUT`    | [`/nodes/meta/{nodeId}`](#node-metadata-store) | Store metadata on a node. |
