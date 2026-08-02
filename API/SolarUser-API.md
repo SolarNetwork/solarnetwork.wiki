@@ -57,7 +57,8 @@ used in the request. The supported formats, and their associated **Accept** head
 | `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `POST`   | [`/nodes/cert/{nodeId}`](#node-certificate-view) | View a node certificate. |
-| `GET`    | [`/nodes/meta`](#node-metadata-list) | Get metadata for one or more nodes. |
+| `GET`    | [`/nodes/find`](#node-metadata-list) | Get metadata for one or more nodes. |
+| `GET`    | [`/nodes/meta`](#node-find) | List node information matching a search criteria. |
 | `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a specific node. |
 | `POST`   | [`/nodes/meta/{nodeId}`](#node-metadata-add) | Add metadata to a node. |
 | `PUT`    | [`/nodes/meta/{nodeId}`](#node-metadata-store) | Store metadata on a node. |
@@ -808,6 +809,9 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 **Note** this endpoint is similar to the [SolarQuery /nodes](SolarQuery-API#reportable-nodes)
 endpoint, but requires a user security token.
 
+> :bulb: See the [/nodes/find](#node-find) endpoint for an alternative API that also accepts
+> filter criteria.
+
 | GET | `/solaruser/api/v1/sec/nodes` |
 | :-- | :-- |
 
@@ -869,6 +873,93 @@ An example response looks like:
     "returnedResultCount": 1,
     "startingOffset": 0,
     "totalResults": 1
+  }
+}
+```
+
+
+# Node find
+
+This method will return a list of the SolarNode information records matching filter criteria.
+
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
+| GET | `/solaruser/api/v1/sec/nodes/find` |
+| :-- | :-- |
+| `locationId` | The ID of a single node location to match. |
+| `locationIds` | A comma-delimited list of node location IDs to match. Matches using a logical **OR**. |
+| `location.country` | A node location's country code to match, for example `NZ` or `US`. |
+| `location.timeZoneId` | A node location's time zone ID to match, for example `Pacific/Auckland` or `UTC`. |
+| `name` | A case-insensitive name substring to match. Also matches against the description. |
+| `names` |  | A comma-delimited list of case-insensitive name substring to match. Also matches against the description. Matches using a logical **OR**. |
+| `nodeId` | The ID of a single node to match. |
+| `nodeIds` | A comma-delimited list of node IDs to match. Matches using a logical **OR**. |
+| `orderBy` | A comma-delimited list of sort order keys. See below for the supported values. |
+
+## Node find sorting
+
+Node find queries support the following [`orderBy` query
+parameter](SolarNet-API-global-objects#order-by-parameter) keys that affect the sort order of the
+results:
+
+ * `created` - node creation date
+ * `name` - node name
+ * `node` - node ID
+ * `zone` - time zone ID (the text, not the offset from UTC)
+
+The default sort order, if none provided, is `node`.
+
+## Node find response
+
+The response contains a [paged results
+object](SolarQuery-API-global-objects#paged-results-object) of SolarNode objects with the following
+properties returned for each node:
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `country` | string | The node location's country code. |
+| `created` | string | The node creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
+| `description` | string | The description assigned to the node, if available. |
+| `idAndName` | string | A formatted string comprised of the node ID and name. Always provided, even if a name has not been assigned. |
+| `name` | string | The name assigned to the node, if available. |
+| `nodeId` | number | The unique ID assigned to the node. |
+| `locationId` | number | The ID of the location assigned to the node. |
+| `requiresAuthorization` | boolean | `true` if the node is configured as private, requiring a token to access its data. |
+| `timeZone` | string | The node location's time zone ID, e.g. `Pacific/Auckland`. |
+| `userId` | number | The ID of the SolarNetwork account that owns the node. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "startingOffset": 0,
+    "returnedResultCount": 2,
+    "results": [
+      {
+        "userId": 1,
+        "nodeId": 10,
+        "name": "New York site",
+        "idAndName": "10 - New York site",
+		"description": "1MW solar farm.",
+        "locationId": 1000,
+		"country": "US",
+        "timeZone": "America/New_York",
+        "requiresAuthorization": true,
+        "created": "2025-08-05 22:10:13Z"
+      },
+      {
+        "userId": 1,
+        "nodeId": 14,
+        "idAndName": "14",
+        "locationId": 11532079,
+		"country": "NZ",
+        "timeZone": "Pacific/Auckland",
+        "requiresAuthorization": false,
+        "created": "2025-11-13 17:39:18Z"
+      }
+    ]
   }
 }
 ```
