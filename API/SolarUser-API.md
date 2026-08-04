@@ -891,7 +891,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `location.country` | A node location's country code to match, for example `NZ` or `US`. |
 | `location.timeZoneId` | A node location's time zone ID to match, for example `Pacific/Auckland` or `UTC`. |
 | `name` | A case-insensitive name substring to match. Also matches against the description. |
-| `names` |  | A comma-delimited list of case-insensitive name substring to match. Also matches against the description. Matches using a logical **OR**. |
+| `names` |  A comma-delimited list of case-insensitive name substring to match. Also matches against the description. Matches using a logical **OR**. |
 | `nodeId` | The ID of a single node to match. |
 | `nodeIds` | A comma-delimited list of node IDs to match. Matches using a logical **OR**. |
 | `orderBy` | A comma-delimited list of sort order keys. See below for the supported values. |
