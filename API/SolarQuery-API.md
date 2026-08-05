@@ -1082,6 +1082,7 @@ This endpoint returns a list of metadata for all node datum sources.
 | GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
+| `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ### List node datum metadata example response
 
@@ -1124,6 +1125,7 @@ This endpoint returns the node datum metadata for a specific node and source.
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
 | `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+| `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ### Get node datum metadata example response
 
@@ -1173,6 +1175,7 @@ set of node IDs and/or source IDs.
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ## Datum stream metadata list response
 
@@ -1244,6 +1247,7 @@ properties.
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ## Datum stream metadata list response
 
