@@ -91,8 +91,17 @@ obj.prop; obj?.prop
 // list, map selection
 list.?[prop > 1]; map.?[key < 5]
 
+// first/last selection
+list.^[prop > 1]; list.$[key < 5]
+
 // list, map projection
 list.![address.city]; map.![value.name]
+
+// #this variable (list is String[])
+list.?[#this.contains('foo')]
+
+// #root variable
+list.![#root.mode == 'debug' ? address.id : address.name]
 ```
 
 # Literal Expressions
@@ -257,12 +266,41 @@ The following sets of characters are allowed in variable names:
 
 The name may **not** start with a number.
 
+## The #this and #root variables
+
+The `#this` variable is always defined and refers to the current evaluation object (against which
+unqualified references are resolved). The `#root` variable is always defined and refers to the root
+context object. Although `#this` may vary as components of an expression are evaluated, `#root`
+always refers to the root.
+
+For example, imagine a root object with properties like this, expressed in JSON:
+
+```json
+{
+  "birthdate" : {
+    "day"        : 1,
+    "month"      : 2,
+    "year"       : 1132
+  },
+  "luckyNumbers" : [0, 7, 13]
+}
+```
+
+Using that, here are some example expressions using the `.?` [collection
+selection](#collection-selection) operator that make use of `#this` and `#root`:
+
+```js
+luckyNumbers.?[#this > 10]                        // [13]
+luckyNumbers.?[#this > #root.birthdate.month]     // [7, 13]
+```
+
+
 # Properties
 
 Navigating the properties (and functions) of an object is done with the `.` character.
 
-For example, imagine the variable `person` holds an object with properties like this, expressed
-in JSON:
+For example, imagine the root object has a `person` property, itself with properties like this,
+expressed in JSON:
 
 ```json
 {
@@ -335,7 +373,8 @@ example:
 Lists and maps can be filtered using the `.?[criteria]` selection operator, where `criteria` is a
 selection expression. The selection expression is applied to each _element_ of the collection. Those
 that match the criteria are included in the result, which is a new collection of the matching
-elements.
+elements. The [`#this`](#the-this-and-root-variables) variable changes to each object evaluated for
+`criteria`.
 
 To illustrate _list_ selection, imagine a list of People objects in a variable `people` as shown in
 the [Properties](#properties) section, each of which have different names and birthday values. You
@@ -347,6 +386,9 @@ people.?[birthdate.year >= 2000 && birthdate.year < 3000]
 
 // get all people with last names starting with 'M'
 people.?[lastName.startsWith('M')]
+
+// get all people that have a lucky number greater than 10
+people.?[!luckyNumbers.?[#this > 10].empty]
 ```
 
 Map selection elements are _entries_ of the map, which are objects with `key` and `value`
