@@ -197,6 +197,37 @@ It supports the following settings:
 | `endDate`       | string  | The ending date to import to, in ISO 8601 timestamp format |
 | `retries`       | integer | The maximum number of retry attempts to make when a request for data fails. Defaults to `2`. Maximum allowed is `5`. |
 
+# Datum Import User Application Events
+
+SolarNetwork generates some [user application
+events](SolarNet-API-global-objects#user-application-event) from datum import processing. The
+possible event data properties are shown below (not all events contain all properties):
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `amountComplete` | number | A fractional percentage of job progress, in the range `0.0 - 1.0`.
+| `config`    | object | The import job configuration. |
+| `configId` | string or number | The import job configuration ID (string), or Cloud Datum Stream ID (number) for auxiliary record deletion events.  |
+| `datumCount` | number | The number of datum imported. |
+| `datumCountBySource` | object | A mapping of source IDs to associated datum import counts. |
+| `endAt` | string | A timestamp representing an associated end date. |
+| `nodeId` | number | An associated node ID. |
+| `resource` | string | The name of the import resource being imported. |
+| `sourceId` | string[] | A list of associated source IDs. |
+| `startAt` | string | A timestamp representing an associated start date. |
+| `tokenId` | string | The SolarNetwork security token that submitted the import job, if available. |
+| `txMode` | string | The import transaction mode. One of: `SingleTransaction`, `TransactionCheckpoints`, `BatchTransactions`, or `NoTransaction`. |
+
+
+The following table lists the possible datum import events:
+
+| Name | Tags | Properties | Description |
+|:-----|:-----|:-----------|:------------|
+| Datum import start | `datum`, `import` | `config`, `configId`, `resource`, `tokenId`, `txMode`  | A datum import job has started execution. |
+| Datum auxiliary records deleted | `datum`, `import` | `configId`, `endAt`, `nodeId`, `sourceId`, `startAt` | Datum auxiliary records have been deleted for an import time range. |
+| Datum import progress | `datum`, `import`, `progress` | `configId`, `datumCount`, `amountComplete` | A datum import job has made progress. |
+| Datum import end | `datum`, `import` | | A datum import job has finished execution. |
+
 # Import task submit
 
 Submit an import task configuration for asynchronous execution. Once submitted, the import task
