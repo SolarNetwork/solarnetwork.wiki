@@ -151,10 +151,13 @@ events](SolarNet-API-global-objects#user-application-event). The following event
 | Tag | Description |
 |:----|:------------|
 | `c2c`   | All events include this tag, representing the Cloud Integrations system |
+| `ctrl`  | For Cloud Control related events |
+| `ds`    | For Cloud Datum Stream related events |
 | `error` | If the event relates to an error, this tag is included |
 | `auth`  | For authentication and authorization events |
 | `expr`  | For Expression related events |
 | `http`  | For HTTP related events |
+| `i9n`   | For Cloud Integration related events |
 | `poll`  | For poll task related events |
 | `rake`  | For rake task related events |
 
@@ -162,10 +165,24 @@ The following standard event data properties are used:
 
 | Property | Description |
 |:---------|:------------|
+| `body`     | An HTTP request body |
 | `configId` | A primary key for an entity related to the event |
+| `datumCount` | A datum count, such as found via poll or rake tasks |
+| `datumCountBySource` | An object mapping of source IDs to associated import counts |
+| `datumLastDate` | The timestamp of the last datum found via poll or rake tasks |
+| `datumLastDateBySource` | An object mapping of source IDs to associated "last datum found" dates |
+| `duration` | A millisecond duration, for example HTTP exchange duration |
+| `executeAt` | A timestamp for a task execution date |
+| `integrationId` | A Cloud Integration entity ID |
 | `subId`    | A secondary primary key for an entity related to the event |
 | `message`  | An additional detail message |
+| `method`   | An HTTP method name |
+| `responseBody` | An HTTP response body (not included if the body is very large) |
+| `responseLength` | The length of an HTTP response body |
 | `source`   | A reference to the cause of the event, such as the location of an error |
+| `startAt`  | A timestamp for an associated starting date, such as a poll or rake task |
+| `status`   | An HTTP status code |
+| `uri`      | A URI related to the event (for example in events tagged with `http`) |
 
 # Common Cloud Datum Stream service properties
 
