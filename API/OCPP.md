@@ -190,11 +190,9 @@ An example connector status datum looks like this:
 
 # OCPP User Applicaiton Events
 
-SolarNetwork generates many [user application events](SolarNet-API-global-objects#user-application-event) from OCPP exchanges.
-
-## OCPP user application events
-
-The possible OCPP event data properties are shown below (not all events contain all properties):
+SolarNetwork generates many [user application
+events](SolarNet-API-global-objects#user-application-event) from OCPP exchanges. The possible event
+data properties are shown below (not all events contain all properties):
 
 | Property | Type | Example | Description |
 |:---------|:-----|:--------|:------------|
