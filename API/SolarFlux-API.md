@@ -200,8 +200,8 @@ For example, imagine an event with a `data` property like the following:
 
 ```json
 {
-  "cp": "hilsdChgr02A",
-  "messageId": "9e850331-0681-42dc-bd6d-b6ee304b2b29",
+  "cp": "chgr-001",
+  "messageId": "9e850331-0000-0000-0000-b6ee304b2b29",
   "action": "StopTransaction",
   "message": {
     "transactionId": 621397,
@@ -241,8 +241,8 @@ dropped because the value is not an object. Thus in the end, the error event `da
 
 ```json
 {
-  "cp": "hilsdChgr02A",
-  "messageId": "9e850331-0681-42dc-bd6d-b6ee304b2b29",
+  "cp": "chgr-001",
+  "messageId": "9e850331-0000-0000-0000-b6ee304b2b29",
   "action": "StopTransaction",
   "message": {
     "transactionId": 621397,
