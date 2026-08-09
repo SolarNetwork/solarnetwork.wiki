@@ -179,22 +179,28 @@ For example, the MQTT topic would be `user/123/event/ocpp/charger/forbidden` for
 
 ## Message size limitation
 
-SolarFlux message payloads are limited to at most 8KB size. If a user event is too large to fit within this limititation,
-SolarNetwork will attempt to re-publish the event to an error topic with a reduced payload. The error topic will
-be created by inserting an `error` tag as the **second** overall tag of the original event. If the previous
-example event had been too large, for example, the error topic would be:
+SolarFlux message payloads are limited to at most 8KB size. If a user event is too large to fit
+within this limititation, SolarNetwork will attempt to re-publish the event to an error topic with a
+reduced payload. The error topic will be created by inserting an `error` tag as the **second**
+overall tag of the original event. If the previous example event had been too large, for example,
+the error topic would be:
 
 ```
 user/123/event/ocpp/error/charger/forbidden
 ```
 
-The event SolarNetwork publishes to the error topic will have the `data` property of the event
-reduced, in order to fit within the size limitiation. The way SolarNetwork reduces the size of the
-`data` property is by recursively iterating over all object properties of the data hierarchy, in
-their declared order, including that property only if it does not increase the size of the message
-over the maximum amount. If a given property is found to exceed the message size, the property (and
-its associated value) is deleted from the data hierarchy, and SolarNetwork moves on to the next
-property.
+The event SolarNetwork publishes to the error topic will have a `message` set like this:
+
+```
+Unable to publish event because the payload length X exceeds the maximum allowed Y.
+```
+
+ The `data` property of the event will be reduced in order to fit within the size limitiation. The
+way SolarNetwork reduces the size of the `data` property is by recursively iterating over all object
+properties of the data hierarchy, in their declared order, including that property only if it does
+not increase the size of the message over the maximum amount. If a given property is found to exceed
+the message size, the property (and its associated value) is deleted from the data hierarchy, and
+SolarNetwork moves on to the next property.
 
 For example, imagine an event with a `data` property like the following:
 
