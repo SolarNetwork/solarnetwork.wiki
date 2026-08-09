@@ -187,3 +187,35 @@ An example connector status datum looks like this:
   "sessionId":     "17a8cc98-43fa-4233-ac1e-037f6667c163"
 }
 ```
+
+# OCPP User Applicaiton Events
+
+SolarNetwork generates many [user application events](SolarNet-API-global-objects#user-application-event) from OCPP exchanges.
+
+## OCPP user application events
+
+The possible OCPP event data properties are shown below (not all events contain all properties):
+
+| Property | Type | Example | Description |
+|:---------|:-----|:--------|:------------|
+| `action`    | string | `Heartbeat` | The OCPP action (message type). |
+| `cp`        | string | `1234ZY` | A charge point identifier. |
+| `error`     | string | `Invalid syntax.` | An error description. |
+| `errorCode` | string | `FormationViolation` | An OCPP error code. |
+| `errorDescription` | string | `Invalid message payload.` | A description of the OCPP error. |
+| `errorDetails` | string | `The DataTransfer message was not valid.` | Details of the OCPP error. |
+| `message`   | object | `{"status":"ACCEPTED"}` | A JSON OCPP message payload. |
+| `messageId` | string | `rukjys5f` | The ID of the OCPP message. |
+
+The following table lists the possible OCPP events:
+
+| Name | Tags | Properties | Description |
+|:-----|:-----|:-----------|:------------|
+| Charge point connected | `ocpp`, `charger`, `connected` | `cp` | A charge point has successfully connected to SolarNetwork. |
+| Charge point disconnected | `ocpp`, `charger`, `disconnected` | `cp` | A charge point has disconnected from SolarNetwork. |
+| Charge point instruction sent | `ocpp`, `instruction`, `sent` | `action`, `cp`, `message` | SolarNetwork has sent an OCPP instruction to a connected charge point. |
+| Charge point instruction error | `ocpp`, `instruction`, `error` | `error` | An error occurred sending an OCPP instruction to a charge point. |
+| OCPP message received | `ocpp`, `message`, `received` | `action`, `cp`, `message`, `messageId`| SolarNetwork received an OCPP message from a charge point. |
+| OCPP message sent | `ocpp`, `message`, `sent` | `action`, `cp`, `message`, `messageId` | SolarNetwork sent an OCPP message to a charge point. |
+| OCPP message sent error | `ocpp`, `message`, `sent`, `error` | `cp`, `error`, `errorCode`, `errorDescription`, `errorDetails`, `messageId` | SolarNetwork sent an error response to a charge point. |
+
