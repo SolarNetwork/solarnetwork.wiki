@@ -177,6 +177,88 @@ For example, the MQTT topic would be `user/123/event/ocpp/charger/forbidden` for
 }
 ```
 
+## Message size limitation
+
+SolarFlux message payloads are limited to at most 8KB size. If a user event is too large to fit within this limititation,
+SolarNetwork will attempt to re-publish the event to an error topic with a reduced payload. The error topic will
+be created by inserting an `error` tag as the **second** overall tag of the original event. If the previous
+example event had been too large, for example, the error topic would be:
+
+```
+user/123/event/ocpp/error/charger/forbidden
+```
+
+The event SolarNetwork publishes to the error topic will have the `data` property of the event
+reduced, in order to fit within the size limitiation. The way SolarNetwork reduces the size of the
+`data` property is by recursively iterating over all object properties of the data hierarchy, in
+their declared order, including that property only if it does not increase the size of the message
+over the maximum amount. If a given property is found to exceed the message size, the property (and
+its associated value) is deleted from the data hierarchy, and SolarNetwork moves on to the next
+property.
+
+For example, imagine an event with a `data` property like the following:
+
+```json
+{
+  "cp": "hilsdChgr02A",
+  "messageId": "9e850331-0681-42dc-bd6d-b6ee304b2b29",
+  "action": "StopTransaction",
+  "message": {
+    "transactionId": 621397,
+    "timestamp": "2026-08-06T21:43:12.000Z",
+    "meterStop": 83866817,
+    "reason": "EVDisconnected",
+    "transactionData": [
+      {
+        "timestamp": "2026-08-06T21:22:30.000Z",
+        "sampledValue": [
+          {
+            "value": "83844.961000",
+            "context": "Transaction.Begin",
+            "measurand": "Energy.Active.Import.Register",
+            "location": "Outlet",
+            "unit": "kWh"
+          }
+        ]
+      },
+      ...
+    ]
+  }
+}
+```
+
+Imagine the `transactionData` array has so many objects within it that the overall message is larger
+than the maximum size allowed. SolarNetwork will iterate over all properties in the data hierarchy
+in their declared order, keeping track of the size they consume. It will start at `cp`, the move on
+to `messageId`, then `action`, summing up the size each of those keys and values that contribute to
+the overall event. When SolarNetwork gets to the `message` property it will descend into that object
+and continue iterating, getting to the `transactionId`, then `timestamp`, then `meterStop`, and then
+`reason` properties.
+
+When it gets to the `transactionData` property, it will try to include that in the event data but
+find it pushes the size over the limit. Therefore the entire `transactionData` property will be
+dropped because the value is not an object. Thus in the end, the error event `data` will look like this:
+
+```json
+{
+  "cp": "hilsdChgr02A",
+  "messageId": "9e850331-0681-42dc-bd6d-b6ee304b2b29",
+  "action": "StopTransaction",
+  "message": {
+    "transactionId": 621397,
+    "timestamp": "2026-08-06T21:43:12.000Z",
+    "meterStop": 83866817,
+    "reason": "EVDisconnected"
+  }
+}
+```
+
+If SolarNetwork can not get the `data` size reduced enough, the entire `data` property will be
+replaced by this:
+
+```json
+{ "message": "Content too large to preserve." }
+```
 
 # Subscribing
 
