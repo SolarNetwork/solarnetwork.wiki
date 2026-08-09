@@ -86,6 +86,28 @@ An example expiration data object looks like the following:
 }
 ```
 
+# Datum Delete User Application Events
+
+SolarNetwork generates some [user application
+events](SolarNet-API-global-objects#user-application-event) from datum delete processing. The
+possible event data properties are shown below (not all events contain all properties):
+
+| Property | Type | Description |
+|:---------|:-----|:------------|
+| `config`    | object | The delete job configuration. |
+| `configId` | string | The delete job configuration ID.  |
+| `datumCount` | number | The number of datum deleted. |
+| `percentComplete` | number | A fractional percentage of job progress, in the range `0.0 - 1.0`.
+
+
+The following table lists the possible datum delete events:
+
+| Name | Tags | Properties | Description |
+|:-----|:-----|:-----------|:------------|
+| Datum delete start | `datum`, `delete` | `config`, `configId` | A datum delete job has started execution. |
+| Datum delete progress | `datum`, `delete`, `progress` | `configId`, `datumCount`, `percentComplete` | A datum delete job has made progress. |
+| Datum delete end | `datum`, `delete` | `configId`, `datumCount` | A datum delete job has finished execution. |
+
 # List aggregation types
 
 List the available aggregation types for configuring in an
