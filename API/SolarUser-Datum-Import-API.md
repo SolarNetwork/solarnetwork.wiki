@@ -226,7 +226,7 @@ The following table lists the possible datum import events:
 | Datum import start | `datum`, `import` | `config`, `configId`, `resource`, `tokenId`, `txMode`  | A datum import job has started execution. |
 | Datum auxiliary records deleted | `datum`, `import` | `configId`, `endAt`, `nodeId`, `sourceId`, `startAt` | Datum auxiliary records have been deleted for an import time range. |
 | Datum import progress | `datum`, `import`, `progress` | `configId`, `datumCount`, `amountComplete` | A datum import job has made progress. |
-| Datum import end | `datum`, `import` | | A datum import job has finished execution. |
+| Datum import end | `datum`, `import` | `configId`, `datumCount`, `datumCountBySource` | A datum import job has finished execution. |
 
 # Import task submit
 
