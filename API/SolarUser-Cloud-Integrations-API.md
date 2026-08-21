@@ -1705,6 +1705,7 @@ properties are returned:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
+| `nextQueryFilter` | Map<String,String> | Query filter parameters for the "next" set of results, if the full results are not returned in the response. Some providers limit the time range of queries, and this object can be used to iterate to the next set of results. |
 | `usedQueryFilter` | Map<String,String> | The query filter parameters actually used, which may differ from what was provided. For example some cloud services impose time range restrictions. |
 
 See the [Cloud Datum Stream datum view latest response](#cloud-datum-stream-datum-view-latest-response) for
@@ -1716,38 +1717,28 @@ An example response for a **node** datum stream looks like this:
 {
   "success": true,
   "data": {
-    "returnedResultCount": 1,
+    "returnedResultCount": 86,
     "usedQueryFilter": {
-      "startDate": "2024-11-06 17:05:00Z",
-      "endDate": "2024-11-06 18:05:00Z"
+      "endDate": "2026-08-01 12:00:00Z",
+      "startDate": "2026-08-01 00:00:00Z"
+    },
+    "nextQueryFilter": {
+      "endDate": "2026-08-02 00:00:00Z",
+      "startDate": "2026-08-01 12:00:00Z"
     },
     "results": [
       {
-        "created": "2024-11-06 17:05:00Z",
-        "nodeId": 123,
-        "sourceId": "test/egauge",
+        "created": "2026-08-01 00:00:00Z",
+        "nodeId": 10,
+        "sourceId": "/INV/1",
         "i": {
-          "voltage_a": 122.759,
-          "voltage_b": 123.851,
-          "voltage_c": 123.872,
-          "voltage_ab": 213.839,
-          "voltage_bc": 214.865,
-          "voltage_ca": 212.996,
-          "current_a": 356.421,
-          "current_b": 357.119,
-          "current_c": 396.193,
-          "powerFactor": 0.879,
-          "frequency": 60.090,
-          "watts": 120632,
-          "wattsReverse": 0,
-          "current": 1109.734,
-          "voltage": 123.494
+          "watts": 0.0
         },
         "a": {
-          "wattHours": 2824290738,
-          "wattHourReverse": 630033
+          "wattHours": 4.0
         }
-      }
+      },
+	  ...
 	]
   }
 }
