@@ -78,7 +78,7 @@ supported:
 
 | Filter Key | Description |
 |:-----------|:------------|
-| `systemId`      | An SMA plan ID value |
+| `systemId`      | An SMA plant ID value |
 | `deviceId`      | An SMA device ID value |
 
 ## Datum Stream data value metadata
