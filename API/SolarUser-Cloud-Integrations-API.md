@@ -1044,6 +1044,7 @@ The request body accepts a Cloud Datum Stream Mapping JSON object with the follo
 |:---------|:-----|:------------|
 | `name`    | String | A display name. |
 | `integrationId` | Number | The ID of the [Cloud Integration](#cloud-integration) entity to use. |
+| `serviceProperties` | Object | Optional metadata to save with the mapping. |
 
 For example:
 
