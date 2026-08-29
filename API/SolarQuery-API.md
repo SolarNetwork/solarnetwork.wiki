@@ -669,7 +669,7 @@ with an array of location objects. All location objects contain the following pr
 | `region` | string | The region of the location. |
 | `locality` | string | The locality/city of the location. |
 | `postalCode` | string | The postal code of the location. |
-| `timeZoneId` | string | The time zone of the location, e.g. `Pacific/Auckland`. |
+| `zone` | string | The time zone of the location, e.g. `Pacific/Auckland`. |
 
 An example response looks like this:
 
@@ -684,7 +684,7 @@ An example response looks like this:
         "country": "NZ",
         "region": "Auckland",
         "locality": "Auckland",
-        "timeZoneId": "Pacific/Auckland"
+        "zone": "Pacific/Auckland"
       }
     ],
     "totalResults": 1,
