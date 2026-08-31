@@ -2,14 +2,17 @@
 
 This page descirbes the [Cloud Integrations](SolarUser-Cloud-Integrations-API) support for SolarEdge.
 
+> :bulb: **Note** this documentation is for the SolarEdge v2 API. The [SolarEdge
+> v1](SolarEdge-v1-Cloud-Integrations) page documents the legacy integration.
+
 # SolarEdge Integration service
 
-The SolarEdge integration service identifier is `s10k.c2c.i9n.solaredge.v1`. The following service
+The SolarEdge integration service identifier is `s10k.c2c.i9n.solaredge.v2`. The following service
 properties are supported:
 
 | Property | Description |
 |:---------|:------------|
-| `apiKey`   | The SolarEdge V1 API key |
+| `apiKey`   | The SolarEdge API key |
 | `baseUrl` | An optional alternate URL to use to access the cloud service |
 
 ## SolarEdge Datum Stream services
@@ -18,11 +21,11 @@ The SolarEdge integration supports the following [Cloud Datum Stream Service](So
 
 | Service | Identifier | Description |
 |:--------|:-----------|:------------|
-| [SolarEdge](#solaredge-datum-stream-service) | `s10k.c2c.ds.solaredge.v1` | Polling datum stream using the SolarEdge API. |
+| [SolarEdge](#solaredge-datum-stream-service) | `s10k.c2c.ds.solaredge.v2` | Polling datum stream using the SolarEdge API. |
 
 # SolarEdge Datum Stream Service
 
-The SolarEdge datum stream service identifier is `s10k.c2c.ds.solaredge.v1`. The following service
+The SolarEdge datum stream service identifier is `s10k.c2c.ds.solaredge.v2`. The following service
 properties are supported:
 
 | Property | Description |
@@ -33,6 +36,7 @@ properties are supported:
 | `indexBasedSourceId` | If `true` and `sourceIdMap` **not** configured, then use site inventory-based component numbers, starting from `1`, in the generated source IDs. For example instead of something like `/XYZ-123456` for the first inverter, `/1` would be used. |
 | `sourceIdMap` | A map or comma-delimited mapping list of component IDs to associated source ID values. See [source ID mapping](#solaredge-datum-stream-explicit-source-id-mapping) for more information. |
 | `multiStreamMaximumLag` | A maximum amount of time to accommodate partially reported data across multiple datum streams before giving up. When resolving multiple datum streams within a request and any stream lags behind other streams, the polling reference time will not advance beyond the lagging stream's latest timestamp for at most this duration. Can be specified as an ISO duration like `PT2H` for "2 hours" or an integer number of seconds. Defaults to `PT3H` (3 hours). Configure as `PT0S` or `0` to disable. |
+| `operationalDateRanges` | A map or comma-delimited mapping list of component IDs to associated date ranges representing the time span the component was operational. When equipment is replaced or added to a system, configuring this setting can improve the performance of the integration. See [Operational date ranges](Cloud-Integrations#operational-date-ranges) for more information. |
 | `timeGapValidationThreshold` | An optional time duration threshold to use by the [time-gap](#validation-types) validation. Can be specified as an ISO 8601 duration string or an whole number of seconds. Defaults to `PT72H` (72 hours). |
 | `validationIgnore` | A list, or comma-delimited string, of [validation types](#validation-types) to disable. By default all validation types are enabled. |
 | `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
@@ -61,11 +65,13 @@ The SolarEdge integration uses the following [data value](SolarUser-Cloud-Integr
 | Key | Description |
 |:----|:------------|
 | `activationStatus` | SolarEdge activation status. |
+| `communicationType` | The communication type of the device. |
+| `connectedOptimizers` | For `inv` devices, the number of power optimizers connected to the inverter. |
 | `connectedTo` | For meters and batteries, the name of the SolarEdge device the meter is connected to. |
 | `connectedToSerial` | For meters and batteries, the serial number of the inverter / gateway the device is connected to. |
-| `replacedBy` | A data value reference to the current component that replaced this component, when equipment is replaced. |
+| `form` | For `met` devices, whether the meter is a physical device or a virtual (calculated) meter. |
+| `meterType` | For `met` devices, the type of measurement the meter performs. |
 | `notes` | SolarEdge notes. |
-| `ratedPower` | System rated peak power, in watts |
 
 
 ## Data value hierarchy
@@ -73,7 +79,7 @@ The SolarEdge integration uses the following [data value](SolarUser-Cloud-Integr
 The SolarEdge cloud data value model is represented in 4 levels:
 
  1. Site ID
- 2. Device Type -- one of `inv`, `met`, `bat`, or `sen` for inverter, meter, battery, or sensor
+ 2. Device Type -- one of `inv`, `met`, `bat` for inverter, meter, battery
  3. Component ID
  3. Measurement (property)
 
@@ -86,7 +92,7 @@ Value references are formed as:
 For example:
 
 ```
-/610000/inv/7E130000-01/GndRes
+/610000/inv/7E130000-01/Pdel
 ```
 
 ## SolarEdge Datum Stream source ID mapping
@@ -177,10 +183,10 @@ with a `sourceId` of `S01`, you could configure mapping properties like this:
 
 | Value Reference | SolarNetwork Property | Property Type |
 |:----------------|:----------------------|:--------------|
-| `/{siteId}/inv/*/W`        | `watts`             | `i`           |
-| `/{siteId}/inv/*/TotWhExp` | `wattHours`         | `a`           |
-| `/{siteId}/met/*/W`        | `watts`             | `i`           |
-| `/{siteId}/met/*/TotWh`    | `wattHours`         | `a`           |
+| `/{siteId}/inv/*/Pdel` | `watts`      | `i`           |
+| `/{siteId}/inv/*/Edel` | `wh`         | `i`           |
+| `/{siteId}/met/*/Pdel` | `watts`      | `i`           |
+| `/{siteId}/met/*/Edel` | `wh`         | `i`           |
 
 Then SolarNetwork would generate 2 datum streams, both with `watts` and `wattHours` properties,
 according to this table:
