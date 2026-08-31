@@ -659,8 +659,10 @@ Although the exact metadata provided depends on the cloud service, SolarNetwork 
 | Key | Description |
 |:----|:------------|
 | `active` | A boolean flag indicating if the device is active or not. |
+| `activatedAt` | A timestamp for the date the device was activated. |
 | `azimuth` | An azimuth angle value, in degrees. |
 | `c` | A postal location country name or code, for example `US`. |
+| `deactivatedAt` | A timestamp for the date the device was deactivated. |
 | `description` | A brief description of the object. |
 | `firmwareVersion` | A device firmware version string. |
 | `l` | A postal location locality (city) name or code, for example `Anytown`. |
@@ -669,6 +671,9 @@ Although the exact metadata provided depends on the cloud service, SolarNetwork 
 | `manufacturer` | A device manufacturer name. |
 | `model` | A device model name. |
 | `postalCode` | A postal code, for example `90731`. |
+| `ratedPower` | A rated (peak) power value, in watts. |
+| `relatedIdentifier` | A related device identifier. |
+| `replacedBy` | A reference to another device, representing an equipment replacement relationship. |
 | `serial` | A device serial number. |
 | `st` | A postal location state or province name, for example `California`. |
 | `startDate` | A starting date, such as when a system or device was brought online. |
