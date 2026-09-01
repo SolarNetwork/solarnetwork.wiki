@@ -164,6 +164,28 @@ The `TOTAL` virtual datum stream would then generate the following additional da
 | `14:30`   | `TOTAL`   | `2645` |
 
 
+# Map results
+
+Expressions can return [`Map`](Spring-Expression-Language-Syntax#maps) instances, in which case all
+entries in the map are treated as datum properties (of the configured property type) and populated
+on the resulting datum. The configured property name is ignored, but must still be configured so a value like `unused` makes the intention clear.
+
+For example, imagine an expression like this:
+
+```js
+sourceId == 'TOTAL'
+? {
+	'watts': sum(latestMatching('*/INV', timestamp).![watts]),
+	'voltage': avg(latestMatching('*/INV', timestamp).![voltage])
+}
+: null
+```
+
+Assuming the property type for this expression was `Instantaneous` then the resulting
+datum would have both `watts` and `voltage` properties populated with the results of
+the expression.
+
+
 # Spel Syntax
 
 "Spel" stands for Spring Expression Language. See the [Spring Expression Language
