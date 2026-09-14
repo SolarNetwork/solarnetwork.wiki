@@ -24,7 +24,7 @@ service properties are supported:
 
 | Property | Description |
 |:---------|:------------|
-| `granularity`   | The resolution of the data to generate. One of `Minute`, `FiveMinute`, `TenMinute`, `FifteenMinute`, `TwentyMinute`, `ThirtyMinute`, `Hour`, `Day`, `Month`, `Year`. All sub-hour and the hour granularities are clock-aligned to whole hours, for example `FifteenMinute` generates datum on each hour, 15 minutes past, 30 minutes past, and 45 minutes past the start of each hour. All others will take place on midnight, with `Month` on the first of each month and `Year` on 1 Jan of each year. Defaults to `FifteenMinute` if not specified. |
+| `granularity`   | The resolution of the data to generate. One of `Minute`, `FiveMinute`, `TenMinute`, `FifteenMinute`, `TwentyMinute`, `ThirtyMinute`, `Hour`, `Day`, `Month`, `Year`. All sub-hour and the hour granularities are clock-aligned to whole hours, for example `FifteenMinute` generates datum on each hour, 15 minutes past, 30 minutes past, and 45 minutes past the start of each hour. All others will take place on midnight, with `Month` on the first of each month and `Year` on 1 Jan of each year. ISO duration syntax is also supported, for example `PT1M` for `Minute` and `P1D` for `Day`. Only duration values equivalent to the enumerated constants are supported (for example `PT2M` for _two minutes_ is **not** supported). Defaults to `FifteenMinute` if not specified. |
 | `tz` | A time zone identifier to treat `Day` or larger granularities as, for example `America/Los_Angeles`. Defaults to `UTC`. |
 | `virtualSourceIds` | A list or comma-delimited list of virtual source IDs. See [Virtual datum streams](Cloud-Integrations-Expressions#virtual-datum-streams) for more information. |
 
