@@ -5,7 +5,7 @@ authentication scheme. Both use the same security token credentials: a token ID 
 Security tokens work for both RFC 9421 **and** SNWS2 authentication simultaneously: you can freely
 switch between the two using the same token credentials.
 
-This document specifies profile of RFC 9421 required by SolarNetwork.
+This document specifies the profile of RFC 9421 required by SolarNetwork.
 
 ## API Explorer
 
