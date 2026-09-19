@@ -1,8 +1,8 @@
 # SolarNetwork HTTP Message Signatures (RFC 9421)
 
 SolarNetwork accepts HTTP Message Signatures ([RFC 9421][rfc9421]) alongside the [SNWS2][snws2]
-scheme. Both use the same security token credentials: a token ID and a token secret. Security
-tokens work for both RFC 9421 **and** SNWS2 authentication simultaneously: you can freely
+authentication scheme. Both use the same security token credentials: a token ID and a token secret.
+Security tokens work for both RFC 9421 **and** SNWS2 authentication simultaneously: you can freely
 switch between the two using the same token credentials.
 
 This document specifies profile of RFC 9421 required by SolarNetwork.
