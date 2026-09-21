@@ -82,9 +82,11 @@ These are **not supported** and will be rejected:
 
 ## Signing keys
 
-The `keyid` parameter provides both the token ID and how its secret becomes the signing key. Both
-forms are accepted; the derived key is the one SolarNetwork's own tooling uses by default, and the
-one to prefer.
+The key used to sign the message can either be the **token secret** (adheres strictly to RFC 9421)
+or a date-limited **derived key** (SolarNetwork specific, explained below). The method used is
+conveyed by the format of the provided `keyid` [input parameter](#signature-input-parameters). The
+derived key is the one SolarNetwork's own tooling uses by default, and also allows giving clients a
+signing key without exposing the actual token secret.
 
 ### `keyid="<token ID>:<YYYYMMDD>"` — derived key, recommended
 
@@ -110,7 +112,7 @@ keyid="MY-TOKEN-ID"   →   K = UTF8(tokenSecret)
 
 Any RFC 9421 implementation can sign this way, with nothing but the token ID and secret and no
 knowledge of SolarNetwork's key derivation. That makes it the simplest way to get started, at the
-cost of handing the secret to the signer.
+cost of handing the secret to the client.
 
 ## Request content
 
