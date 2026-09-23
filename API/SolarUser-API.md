@@ -1817,7 +1817,7 @@ saved in a safe place. The token object will contain the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `id`          | string  | The security token ID. The ID will consist **only** of the following possible characters: letters `A` - `Z` and `a` - `z`, numbers `0` - `9`, dash `-`, period `.`, and underscore `_`. |
+| `id`          | string  | The security token ID. The ID will be 20 characters long and consist **only** of the following: letters `A` - `Z` and `a` - `z`, numbers `0` - `9`, dash `-`, period `.`, and underscore `_`. |
 | `authSecret`  | string  | The security token secret. :warning: You must store this in a safe place, it cannot be retrieved after this point. |
 | `created`     | string  | The token creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
 | `userId`      | number  | The user ID that owns the token. |
