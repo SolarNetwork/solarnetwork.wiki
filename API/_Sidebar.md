@@ -13,6 +13,7 @@
    * [SolarQuery caching proxy](SolarQuery-Caching-Proxy)
  * [SolarUser API](SolarUser-API)
    * [SolarUser enumerated types](SolarUser-API-enumerated-types)
+   * [SolarUser account API](SolarUser-Account-API)
    * [SolarUser datum expire API](SolarUser-Datum-Expire-API)
    * [SolarUser datum export API](SolarUser-Datum-Export-API)
    * [SolarUser datum import API](SolarUser-Datum-Import-API)
