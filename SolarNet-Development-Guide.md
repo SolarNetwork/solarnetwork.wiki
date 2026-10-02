@@ -306,6 +306,12 @@ in Eclipse. For example here is the SolarIn launch configuration:
 
 ![Screen shot of Eclipse SolarNet application launch configurations](images/eclipse/eclipse-launch-solarinapp.png)
 
+:warning: **Note** that you must enable method parameter name support in the Eclipse compiler, which
+is not enabled by default. Go to **Settings > Java > Compiler** and enable the "Store information about
+method parameters" checkbox, as shown here:
+
+<img alt="Enable method parameter names" src="images/eclipse/eclipse-enable-method-param-names@2x.png" width="918">
+
 #### Import launch configurations
 
 The [solarnetwork-dev][solarnetwork-dev] repository has [launch configurations][app-launch-configs]
