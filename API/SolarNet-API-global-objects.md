@@ -570,10 +570,14 @@ for example `/datum/list?nodeIds=123,321&sourceIds=meter/a,meter/b&includeStream
  * An alias node/source combination must be globally unique, amoung both alias and original
    node/source combinations.
  * An alias can only point to an existing datum stream.
- * An alias can only point to another node ID owned by the same account.
- * Datum query metered usage for alias IDs will be tracked on the original IDs the alias points to.
+ * An alias can only point to another node ID owned by the same account, unless the owner of the
+   original node has made a [grant](SolarUser-Datum-Stream-Alias-API#datum-stream-alias-grants) for
+   it. An alias of a stream from another account must be on a private node, unless that grant has
+   `allowPublic` set.
+ * Datum query metered usage for alias IDs is tracked on the alias, so it is charged to the account
+   that owns the alias node.
    In the example in the previous section, querying for node `321` source `meter/b` will add query
-   usage to node `123` source `meter/a`.
+   usage to node `321` source `meter/b`.
 
 
 # Standard device operating states
