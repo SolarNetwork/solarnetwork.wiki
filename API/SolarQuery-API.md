@@ -405,6 +405,8 @@ Here are some example search criteria for various scenarios:
 This method returns the most recently posted datum, by source, for a given node or set of
 nodes.
 
+This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+
 | GET | `/solarquery/api/v1/{pub,sec}/datum/mostRecent` |
 | :-- | :-- |
 | `nodeId` | The ID of a single node. |
@@ -625,6 +627,8 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys are support
    if the date range is specified as `2000-01-01` to `2001-01-01` and `Month` aggregation is used,
    12 results will be returned _per node and source combination_, one for each month. Each month's
    results shows the reading values for just that month.
+ * The `max` and `offset` [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters)
+   are supported only when `aggregation` is provided. Without an aggregation they are ignored.
  * If no datum exists before a given start date, either because there simply isn't any
    data or there isn't any data within the `tolerance` range of the start date, the queries will
    include the first available datum _within_ the given start/end dates. This can happen if datum are
@@ -687,6 +691,7 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `location.country` | A 2-character country code for the country the location represents. |
 | `location.region` | A region name the location represents. |
 | `location.stateOrProvince` | A state or province name the location represents. |
+| `location.locality` | A locality or city name the location represents. |
 | `location.postalCode` | A postal code for the place the location represents. |
 | `location.timeZoneId` | A time zone name for the weather location, e.g. `Pacific/Auckland`. |
 
@@ -836,6 +841,9 @@ the datum being queried.
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. |
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note some aggregation levels enforce the same [time range limits](#datum-list-aggregate-time-range-limits) as the datum list: for example a `*Minute` date range of more than 7 days uses `Hour` aggregation instead. |
+| `partialAggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) for partial aggregation results to be included. See the [partial aggregation](SolarNet-aggregation#list-partial-aggregation) guide for more info. |
+| `propertyName` | A single property name to limit the output to. See `propertyNames` for more info. |
+| `propertyNames` | A comma-delimited list of property names to limit the output to. This can be used to reduce the amount of data returned if you only need a subset of the available properties in the matching datum. If not provided all available properties will be returned. This parameter may also be provided multiple times. |
 | `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
 
 Location datum queries support the following [sort query
