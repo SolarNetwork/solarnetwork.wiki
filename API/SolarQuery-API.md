@@ -35,8 +35,8 @@ intervals. Other methods can return CSV, but its columns are not useful.
 | `GET` | [`/auth-tokens/refresh/v2`](#refresh-token) | Refresh an authentication token. |
 | `GET` | [`/config`](#application-configuration) | Get the application configuration, such as service URLs. |
 | `GET` | [`/datum/list`](#datum-list) | Query raw or aggregate data by time, source, and node. |
-| `GET` | [`/datum/meta/{nodeId}`](#list-node-datum-metadata) | List metadata for all node datum sources. |
-| `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#get-node-datum-metadata) | Get metadata for a node datum source. |
+| `GET` | [`/datum/meta/{nodeId}`](#list-node-datum-metadata) | List metadata for all node datum sources, or for one source with a `sourceId` parameter. |
+| `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#get-node-datum-metadata) | **Deprecated:** get metadata for a node datum source. |
 | `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
 | `GET` | [`/datum/reading`](#datum-reading) | Get data at specific dates or the difference between two dates. |
 | `GET` | [`/datum/stream/meta/loc`](#location-datum-stream-metadata-list) | Find metadata for a location datum stream. |
@@ -45,9 +45,9 @@ intervals. Other methods can return CSV, but its columns are not useful.
 | `GET` | [`/datum/stream/meta/node/ids`](#datum-stream-metadata-id-list) | Find metadata IDs for a node datum stream. |
 | `GET` | [`/location`](#location-lookup) | Find locations by name. |
 | `GET` | [`/location/datum/list`](#location-datum-list) | Query raw or aggregate location data by time, source, and location. |
-| `GET` | [`/location/datum/meta`](#find-location-datum-metadata) | Find location datum metadata, or locations via metadata. |
-| `GET` | [`/location/datum/meta/{locationId}`](#list-location-datum-metadata) | Get all location datum metadata for a location. |
-| `GET` | [`/location/datum/meta/{locationId}/{sourceId}`](#get-location-datum-metadata) | Get location datum metadata for a location and source. |
+| `GET` | [`/location/meta`](#find-location-datum-metadata) | Find location datum metadata, or locations via metadata. |
+| `GET` | [`/location/meta/{locationId}`](#list-location-datum-metadata) | Get all location datum metadata for a location, or for one source with a `sourceId` parameter. |
+| `GET` | [`/location/meta/{locationId}/{sourceId}`](#get-location-datum-metadata) | **Deprecated:** get location datum metadata for a location and source. |
 | `GET` | [`/location/datum/mostRecent`](#location-datum-most-recent) | Get the most recently posted location data by source. |
 | `GET` | [`/location/datum/interval`](#location-reportable-interval) | Get the available date range for location data sets. |
 | `GET` | [`/location/datum/sources`](#location-reportable-sources) | Get the available source IDs for a set of location IDs. |
@@ -909,10 +909,13 @@ matching metadata and associated location details. At least one query parameter 
 used, and multiple parameters are logically `AND`-ed together.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+The same method is also available at `/solarquery/api/v1/{pub,sec}/location/meta/query`.
 
 | GET | `/solarquery/api/v1/{pub,sec}/location/meta` |
 | :-- | :--- |
 | `query` | An optional general text-based query to search for. |
+| `locationId` | The ID of a single location to restrict the results to. |
+| `locationIds` | A comma-delimited list of location IDs to restrict the results to. |
 | `sourceId` | The ID of a single source to restrict the results to. |
 | `sourceIds` | A comma-delimited list of sources to restrict the results to. |
 | `tags` | A comma-delimited list of tag values to restrict the results to, e.g. `day`, `price`, `weather`. |
@@ -939,11 +942,9 @@ along with the following properties:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
-| `created` | timestamp | The creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
-| `updated` | timestamp | The last update date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
 | `locationId` | number | The unique ID of the location associated with the metadata. |
 | `sourceId` | string | The unique source ID of the metadata. |
-| `location` | object | The [location object](#location-lookup-response-object) associated with the metadata. |
+| `location` | object | The location associated with the metadata, included only when a `query` or `location.*` parameter is given. It has only the location properties that are set, from `country`, `region`, `stateOrProvince`, `locality`, `postalCode`, `street`, `lat`, `lon`, `el` (elevation), and `zone` (the time zone, for example `Pacific/Auckland`). |
 
 An example response looks like this:
 
@@ -956,17 +957,13 @@ An example response looks like this:
     "returnedResultCount": 1,
     "results": [
       {
-        "created": "2018-09-17 22:26:13.777Z",
-        "updated": "2018-09-17 22:26:13.777Z",
         "locationId": 11537068,
         "sourceId": "OpenWeatherMap",
         "location": {
-          "id": 7068,
-          "created": "2018-05-08 18:29:16.630Z",
           "country": "US",
           "stateOrProvince": "DE",
           "locality": "Wilmington",
-          "timeZoneId": "America/New_York"
+          "zone": "America/New_York"
         },
         "m": {
           "name": "Wilmington"
@@ -983,21 +980,27 @@ An example response looks like this:
 ## List location datum metadata
 
 This endpoint returns a list of metadata for all location datum sources of a specific
-location.
+location, or for one source when `sourceId` is given.
 
-| GET | `/solarquery/api/v1/{pub,sec}/location/datum/meta/{locationId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/location/meta/{locationId}` |
 | :-- | :--- |
 | `locationId` | The location ID to get metadata for. |
+| `sourceId` | An _optional_ source ID to get the metadata for, for example `/location/meta/123?sourceId=/weather/1`. |
 
 
 ## Get location datum metadata
 
+> :fire: **Note** this endpoint is **deprecated**, because a source ID that contains `/`
+> characters cannot be used in a URL path. Use the [list location datum
+> metadata](#list-location-datum-metadata) method with a `sourceId` query parameter instead,
+> for example `/location/meta/123?sourceId=/weather/1`.
+
 This endpoint returns the location datum metadata for a specific location and source.
 
-| GET | `/solarquery/api/v1/{pub,sec}/location/datum/meta/{locationId}/{sourceId}` |
+| GET | `/solarquery/api/v1/{pub,sec}/location/meta/{locationId}/{sourceId}` |
 | :-- | :--- |
 | `locationId` | The location ID to get metadata for. |
-| `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `location/datum/meta/123?sourceId=Foo`. |
+| `sourceId` | The source ID to get metadata for. |
 
 
 # Location reportable interval
@@ -1120,11 +1123,13 @@ of the node and source the metadata is associated with.
 
 ## List node datum metadata
 
-This endpoint returns a list of metadata for all node datum sources.
+This endpoint returns a list of metadata for all node datum sources, or for one source when
+`sourceId` is given.
 
 | GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
+| `sourceId` | An _optional_ source ID to get the metadata for, for example `/datum/meta/123?sourceId=/power/1`. |
 | `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ### List node datum metadata example response
@@ -1135,8 +1140,6 @@ This endpoint returns a list of metadata for all node datum sources.
   "data": {
     "results": [
       {
-        "created": "2017-02-27 04:41:17.510Z",
-        "updated": "2017-02-27 05:01:32.198Z",
         "nodeId": 250,
         "sourceId": "MockMeterA",
         "m": {
@@ -1150,24 +1153,29 @@ This endpoint returns a list of metadata for all node datum sources.
         "t": [
           "green",
           "yellow"
-        ],
+        ]
       }
     ],
     "returnedResultCount": 1,
     "startingOffset": 0,
     "totalResults": 1
-  },
+  }
 }
 ```
 
 ## Get node datum metadata
+
+> :fire: **Note** this endpoint is **deprecated**, because a source ID that contains `/`
+> characters cannot be used in a URL path. Use the [list node datum
+> metadata](#list-node-datum-metadata) method with a `sourceId` query parameter instead,
+> for example `/datum/meta/123?sourceId=/power/1`.
 
 This endpoint returns the node datum metadata for a specific node and source.
 
 | GET | `/solarquery/api/v1/{pub,sec}/datum/meta/{nodeId}/{sourceId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to get metadata for. |
-| `sourceId` | The source ID to get metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+| `sourceId` | The source ID to get metadata for. |
 | `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ### Get node datum metadata example response
@@ -1178,8 +1186,6 @@ This endpoint returns the node datum metadata for a specific node and source.
   "data": {
     "results": [
       {
-        "created": "2017-02-27 04:41:17.510Z",
-        "updated": "2017-02-27 05:01:32.198Z",
         "nodeId": 250,
         "sourceId": "MockMeterA",
         "m": {
@@ -1193,13 +1199,13 @@ This endpoint returns the node datum metadata for a specific node and source.
         "t": [
           "green",
           "yellow"
-        ],
+        ]
       }
     ],
     "returnedResultCount": 1,
     "startingOffset": 0,
     "totalResults": 1
-  },
+  }
 }
 ```
 
