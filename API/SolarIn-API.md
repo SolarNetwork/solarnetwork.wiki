@@ -771,6 +771,11 @@ weather data it collects.
 | `sourceId` | A specific source ID to filter by. |
 | `tags` | A tag, or comma-delimited list of tags, to filter by. Multiple `tags` parameters are also allowed. |
 
+At least one `query`, `locationId`, or `sourceId` value is required, otherwise a `422` error is
+returned: `tags` are applied only along with one of those. The results are paged with the
+[paged query parameters](SolarQuery-API-global-objects#paged-query-parameters), returning at most
+1,000 results (also when `max` is not given), sorted by location ID then source ID.
+
 The response contains a list of matching location metadata. See [Location view](#location-view) for
 more details.
 

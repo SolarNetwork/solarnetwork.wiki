@@ -691,29 +691,24 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `location.timeZoneId` | A time zone name for the weather location, e.g. `Pacific/Auckland`. |
 
 
-## Location lookup  request sort parameters
+## Location lookup sort order
 
-This method supports the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
-
- * `source`
- * `location.name`
- * `location.country`
- * `location.region`
- * `location.stateOrProvince`
- * `location.postalCode`
- * `location.timeZoneId`
+The results are sorted by country, time zone, state or province, region, locality, then postal
+code. [Sort query parameters](SolarQuery-API-global-objects#sort-query-parameters) are not
+supported.
 
 ## Location lookup response
 
 The response contains a [paged results object](SolarQuery-API-global-objects#paged-results-object)
-with an array of location objects. All location objects contain the following properties:
+with an array of location objects. Location objects contain the following properties, each
+included only when it is set:
 
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `id` | number | The unique ID of the location. |
-| `created` | timestamp | The date the location was created. |
 | `country` | string | The 2-character country code of the location. |
 | `region` | string | The region of the location. |
+| `stateOrProvince` | string | The state or province of the location. |
 | `locality` | string | The locality/city of the location. |
 | `postalCode` | string | The postal code of the location. |
 | `zone` | string | The time zone of the location, e.g. `Pacific/Auckland`. |
@@ -727,7 +722,6 @@ An example response looks like this:
     "results": [
       {
         "id": 301025,
-        "created": "2009-09-14 00:48:03.014Z",
         "country": "NZ",
         "region": "Auckland",
         "locality": "Auckland",
@@ -905,11 +899,14 @@ of the location and source the metadata is associated with.
 
 Location datum metadata is used for things like identifying locations with weather data.
 This method allows you to look up locations based on that metadata, returning both the
-matching metadata and associated location details. At least one query parameter must be
-used, and multiple parameters are logically `AND`-ed together.
+matching metadata and associated location details. At least one `query`, `locationId`,
+`locationIds`, `sourceId`, `sourceIds`, or `location.*` parameter must be used, otherwise a
+`422` error is returned. The `tags` parameter is not enough on its own: it is applied only
+along with one of those parameters. Multiple parameters are logically `AND`-ed together.
 
 This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
-The same method is also available at `/solarquery/api/v1/{pub,sec}/location/meta/query`.
+At most 1,000 results are returned, also when `max` is not given. The same method is also
+available at `/solarquery/api/v1/{pub,sec}/location/meta/query`.
 
 | GET | `/solarquery/api/v1/{pub,sec}/location/meta` |
 | :-- | :--- |
@@ -918,10 +915,11 @@ The same method is also available at `/solarquery/api/v1/{pub,sec}/location/meta
 | `locationIds` | A comma-delimited list of location IDs to restrict the results to. |
 | `sourceId` | The ID of a single source to restrict the results to. |
 | `sourceIds` | A comma-delimited list of sources to restrict the results to. |
-| `tags` | A comma-delimited list of tag values to restrict the results to, e.g. `day`, `price`, `weather`. |
+| `tags` | A comma-delimited list of tag values to restrict the results to, e.g. `day`, `price`, `weather`. Only applied along with another parameter. |
 | `location.country` | The 2-character country code for the country of the location. |
 | `location.region` | The region name of the location. |
 | `location.stateOrProvince` | The state or province name of the location. |
+| `location.locality` | The locality or city name of the location. |
 | `location.postalCode` | The postal code of the location. |
 | `location.timeZoneId` | The time zone name of the location, e.g. `Pacific/Auckland`. |
 
@@ -930,7 +928,9 @@ This method supports the following [sort query parameter](SolarQuery-API-global-
  * `created` - the metadata creation time
  * `location` - the location ID
  * `source` - the source ID
- * `updated` the metadata update time
+ * `updated` - the metadata update time
+
+The results are sorted by location ID and then source ID when no sort key is given.
 
 ### Find location metadata response
 
