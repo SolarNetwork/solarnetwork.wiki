@@ -20,17 +20,27 @@ used in the request. The supported formats, and their associated **Accept** head
  * [XML](http://en.wikipedia.org/wiki/XML) - `text/xml`
  * [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) - `text/csv`
 
+CSV suits the methods that return a list of flat records: the [datum list](#datum-list), [most
+recent datum](#most-recent-datum), [datum reading](#datum-reading), [location datum
+list](#location-datum-list), [location datum most recent](#location-datum-most-recent), the
+[datum stream](SolarQuery-Stream-API) datum and reading methods, the datum stream metadata ID
+lists, [node sources](#reportable-node-sources), [location lookup](#location-lookup), and the reportable
+intervals. Other methods can return CSV, but its columns are not useful.
+
 
 # Endpoints
 
 | Verb | Endpoint | Description |
 |------|----------|-------------|
 | `GET` | [`/auth-tokens/refresh/v2`](#refresh-token) | Refresh an authentication token. |
+| `GET` | [`/config`](#application-configuration) | Get the application configuration, such as service URLs. |
 | `GET` | [`/datum/list`](#datum-list) | Query raw or aggregate data by time, source, and node. |
 | `GET` | [`/datum/meta/{nodeId}`](#list-node-datum-metadata) | List metadata for all node datum sources. |
 | `GET` | [`/datum/meta/{nodeId}/{sourceId}`](#get-node-datum-metadata) | Get metadata for a node datum source. |
 | `GET` | [`/datum/mostRecent`](#most-recent-datum) | Get the most recently posted data by source. |
 | `GET` | [`/datum/reading`](#datum-reading) | Get data at specific dates or the difference between two dates. |
+| `GET` | [`/datum/stream/meta/loc`](#location-datum-stream-metadata-list) | Find metadata for a location datum stream. |
+| `GET` | [`/datum/stream/meta/loc/ids`](#location-datum-stream-metadata-id-list) | Find metadata IDs for a location datum stream. |
 | `GET` | [`/datum/stream/meta/node`](#datum-stream-metadata-list) | Find metadata for a node datum stream. |
 | `GET` | [`/datum/stream/meta/node/ids`](#datum-stream-metadata-id-list) | Find metadata IDs for a node datum stream. |
 | `GET` | [`/location`](#location-lookup) | Find locations by name. |
@@ -49,6 +59,37 @@ used in the request. The supported formats, and their associated **Accept** head
 | `GET` | [`/range/sources`](#reportable-sources) | Get the available source IDs for a set of node IDs. |
 | `GET` | [`/users/meta/{userId}`](#user-metadata-view) | Get metadata for a single user. |
 | `GET` | [`/whoami`](#authentication-check) | Verify authentication. |
+
+
+# Application configuration
+
+This method returns the application configuration, including the URLs of related SolarNetwork
+services. It does not need authentication, so the `/pub` path is the usual one.
+
+| GET | `/solarquery/api/v1/{pub,sec}/config` |
+| :-- | :--- |
+
+## Application configuration response
+
+| Property | Type | Description |
+| :---     | :--- | :---        |
+| `serviceUrls` | object | The URLs of related services, keyed by service name. A URL may contain a `{nodeId}` placeholder, to be replaced by a node ID. |
+
+An example response looks like:
+
+```json
+{
+  "success": true,
+  "data": {
+    "serviceUrls": {
+      "solaruser": "https://data.solarnetwork.net/solaruser",
+      "solarquery": "https://data.solarnetwork.net/solarquery",
+      "solarin-mqtt": "mqtts://queue.solarnetwork.net:8883",
+      "node-dataview": "https://go.solarnetwork.net/sview/index.html?nodeId={nodeId}"
+    }
+  }
+}
+```
 
 
 # Authentication check
@@ -135,9 +176,9 @@ This method returns information about the span of time data is available for a p
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `timeZone` | string | The time zone the node is in. |
-| `endDate` | string | The ending date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `endDate` | string | The ending date of the time span, in `yyyy-MM-dd HH:mm:ss` format, in the node's time zone. |
 | `endDateMillis` | number | The ending date of the time span, as the number of milliseconds since the epoch, in GMT. |
-| `startDate` | string | The starting date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `startDate` | string | The starting date of the time span, in `yyyy-MM-dd HH:mm:ss` format, in the node's time zone. |
 | `startDateMillis` | number | The starting date of the time span, as the number of milliseconds since the epoch, in GMT. |
 | `yearCount` | number | The number of years represented by the time span. |
 | `monthCount` | number | The number of months represented by the time span. |
@@ -150,8 +191,8 @@ An example response looks like:
     "success": true,
     "data": {
         "timeZone": "Pacific/Auckland",
-        "endDate": "2013-09-22 16:39",
-        "startDate": "2009-07-27 16:25",
+        "endDate": "2013-09-22 16:39:06",
+        "startDate": "2009-07-27 16:25:09",
         "yearCount": 5,
         "monthCount": 51,
         "dayCount": 1519,
@@ -177,7 +218,7 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 | `nodeId` | The node ID to get the sources for. |
 | `nodeIds` | A comma-delimited list of node IDs, or multiple parameters, to get the sources for. |
 | `sourceId` | An _optional_ [source ID wildcard](SolarNet-API-global-objects#wildcard-patterns) pattern to limit the results to. This pattern restricts the resulting source IDs to only those that match the pattern. |
-| `withNodeIds` | If `true` then always return node ID and source ID objects in the response. With `false` (or not specified) then only source ID values are returned. See the [response section](#reportable-sources-response) for more info. |
+| `withNodeIds` | If `true` then always return node ID and source ID objects in the response. With `false` (or not specified) then only source ID values are returned when a single node ID is given. See the [response section](#reportable-sources-response) for more info. |
 | `startDate` | An _optional_ start date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone. |
 | `endDate` | An _optional_ end date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the most recently available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone. |
 | `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. If provided, the `startDate` and `endDate` dates are ignored. Additionally, multiple node IDs may be specified using a `nodeIds` parameter with a comma-delimited list of node IDs to search for. |
@@ -188,13 +229,14 @@ a [datum metadata](#node-datum-metadata) [filter](SolarNet-API-global-objects#me
 
 The response takes one of two forms:
 
- * an array of strings, each value representing a single source ID
- * an array of objects with `nodeId` and `sourceId` properties, only if a `metadataFilter`
-   is provided and multiple node IDs are found, **or** if `withNodeIds=true` is specified
+ * an array of strings, each value representing a single source ID, when a single node ID is
+   given and `withNodeIds` is not `true`
+ * an array of objects with `nodeId` and `sourceId` properties, when `withNodeIds=true` is
+   specified, **or** when no node ID or more than one node ID is given
 
 The results are not returned in any particular order.
 
-By default the result will be an array of strings, like this:
+For a single node ID the result will be an array of strings by default, like this:
 
 ```json
 {
@@ -369,6 +411,8 @@ nodes.
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may also be provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source ID values to limit the returned results to. This parameter may also be provided multiple times. If not provided, the most recently available data for _all_ sources will be returned.
+| `propertyName` | A single property name to limit the output to. See `propertyNames` for more info. |
+| `propertyNames` | A comma-delimited list of property names to limit the output to. This can be used to reduce the amount of data returned if you only need a subset of the available properties in the matching datum. If not provided all available properties will be returned. This parameter may also be provided multiple times. |
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) which will return the most recent aggregate datum for the given level, instead of the raw datum. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
@@ -447,7 +491,7 @@ the datum being queried.
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
-| `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. |
+| `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. If no `startDate` or `localStartDate` is given, an implicit `startDate` **90 days** before the query execution date is assumed, as for [most recent datum](#most-recent-datum). |
 | `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note some aggregation levels enforce [time range limits](#datum-list-aggregate-time-range-limits). |
 | `partialAggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) for partial aggregation results to be included. See the [partial aggregation](SolarNet-aggregation#list-partial-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
@@ -460,7 +504,7 @@ the datum being queried.
 | `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 | `combiningType` | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine raw results into virtual ones. Specifying a  type here requires some combintation of `nodeIdMaps` and `sourceIdMaps` parameters also be provided. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 | `nodeIdMaps` | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned by providing multiple `nodeIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
-| `sourceIdMaps` | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned by providing multiple `sourceIdMaps` query parameters. This parameter **requires** the `withoutTotalResultsCount` also be set to `true`. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `sourceIdMaps` | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs.  Multiple virtual IDs can be assigned by providing multiple `sourceIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 
 Datum list queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
@@ -468,11 +512,14 @@ parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
  * `created`
  * `node`
  * `source`
+ * `stream`
+ * `time`
 
 **Notes:**
 
  * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
    providing `localStartDate` and `endDate` parameters is not supported.
+ * At most 1000 results are returned per page: a larger `max` value returns 1000 results.
 
 ## Datum list aggregate time range limits
 
@@ -560,7 +607,7 @@ how the `Reset` records are used to calculate the reading differences in the sam
 | `propertyNames` | A comma-delimited list of property names to limit the output to. This can be uesd to reduce the amount of data returned if you only need a subset of the available properties in the matching datum. If not provided all available properties will be returned. This parameter may also be provided multiple times. |
 | `rollupType` | If `readingType` is `Difference` and `aggregation` is also specified, this can be set to `All` to roll up the aggregate results into a single value (per stream). The effect is similar to a query where no `aggregation` was specified, but the query rolls up existing aggregate records and may be able to execute faster. |
 | `rollupTypes` | A comma-delimited list of `rollupType` values. |
-| `tolerance` | An optional time duration to restrict how far in time the query is allowed to look for matching raw datum. This duration is applied to both the start and end dates. The syntax is [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) and defaults to `P1M` (one month). Generally the shorter the duration, the faster the query can execute. |
+| `tolerance` | An optional time period to restrict how far in time the query is allowed to look for matching raw datum. This period is applied to both the start and end dates. The syntax is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) period of days, weeks, months or years, such as `P1D` or `P1M`, and defaults to `P1M` (one month). A period with a time part, such as `PT12H`, is not supported. Generally the shorter the period, the faster the query can execute. |
 | `includeStreamAliases` | If `true` then node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 The following [sort query
@@ -794,19 +841,17 @@ the datum being queried.
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. |
-| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note the `*Minute` types enforce a maximum date range of **5 weeks**. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note some aggregation levels enforce the same [time range limits](#datum-list-aggregate-time-range-limits) as the datum list: for example a `*Minute` date range of more than 7 days uses `Hour` aggregation instead. |
 | `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
 
 Location datum queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
  * `created`
+ * `loc`
  * `source`
- * `location.name`
- * `location.country`
- * `location.region`
- * `location.stateOrProvince`
- * `location.postalCode`
+ * `stream`
+ * `time`
 
 **Notes:**
 
@@ -961,7 +1006,7 @@ This method returns information about the span of time data is available for a p
 
 | GET | `/solarquery/api/v1/{pub,sec}/location/datum/interval` |
 | :-- | :--- |
-| `locationId` | The node ID to get the interval for. |
+| `locationId` | The location ID to get the interval for. |
 | `sourceId` | An optional source ID value to limit the result to. If not provided the returned interval represents all available location data. |
 
 ## Location reportable interval response
@@ -969,9 +1014,9 @@ This method returns information about the span of time data is available for a p
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `timeZone` | string | The time zone the node is in. |
-| `endDate` | string | The ending date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `endDate` | string | The ending date of the time span, in `yyyy-MM-dd HH:mm:ss` format, in the node's time zone. |
 | `endDateMillis` | number | The ending date of the time span, as the number of milliseconds since the epoch, in GMT. |
-| `startDate` | string | The starting date of the time span, in `YYYY-MM-dd HH:mm` format, in the node's time zone. |
+| `startDate` | string | The starting date of the time span, in `yyyy-MM-dd HH:mm:ss` format, in the node's time zone. |
 | `startDateMillis` | number | The starting date of the time span, as the number of milliseconds since the epoch, in GMT. |
 | `yearCount` | number | The number of years represented by the time span. |
 | `monthCount` | number | The number of months represented by the time span. |
@@ -984,8 +1029,8 @@ An example response looks like:
     "success": true,
     "data": {
         "timeZone": "Pacific/Auckland",
-        "endDate": "2013-09-22 16:39",
-        "startDate": "2009-07-27 16:25",
+        "endDate": "2013-09-22 16:39:06",
+        "startDate": "2009-07-27 16:25:09",
         "yearCount": 5,
         "monthCount": 51,
         "dayCount": 1519,
@@ -998,16 +1043,14 @@ An example response looks like:
 
 # Location reportable sources
 
-This method returns the available *source ID* values for a given location, or all *source ID* values matching
-a [location datum metadata](#location-datum-metadata) [filter](SolarNet-API-global-objects#metadata-filter).
+This method returns the available *source ID* values for a given location.
 
 | GET | `/solarquery/api/v1/{pub,sec}/location/datum/sources` |
 | :-- | :--- |
 | `locationId` | The location ID to get the sources for. |
-| `locationIds` | A comma-delimited list of location IDs, or multiple parameters, to get the sources for. |
 | `sourceId` | An _optional_ [source ID wildcard](SolarNet-API-global-objects#wildcard-patterns) pattern to limit the results to. This pattern restricts the resulting source IDs to only those that match the pattern. |
-| `startDate` | An _optional_ start date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the first available data for the SolarNode will be used as the start date. The date must be provided in the UTC time zone. |
-| `endDate` | An _optional_ end date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the most recently available data for the SolarNode will be used as the end date. The date must be provided in the UTC time zone. |
+| `startDate` | An _optional_ start date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the first available data for the location will be used as the start date. The date must be provided in the UTC time zone. |
+| `endDate` | An _optional_ end date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, to restrict the query range to. If omitted, the most recently available data for the location will be used as the end date. The date must be provided in the UTC time zone. |
 
 
 ## Location reportable sources response
@@ -1175,6 +1218,14 @@ set of node IDs and/or source IDs.
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `startDate` | An optional **inclusive** starting date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum on or after this date are returned. |
+| `endDate` | An optional **exclusive** ending date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum before this date are returned. |
+| `localStartDate` | Like `startDate`, but interpreted in the time zone of each stream. Use either the `local*Date` or `*Date` parameters, not both. |
+| `localEndDate` | Like `endDate`, but interpreted in the time zone of each stream. |
+| `propertyNames` | A comma-delimited list of datum property names. Only streams with at least one of the properties are returned. |
+| `instantaneousPropertyNames` | Like `propertyNames`, but only the instantaneous properties of each stream are considered. |
+| `accumulatingPropertyNames` | Like `propertyNames`, but only the accumulating properties of each stream are considered. |
+| `statusPropertyNames` | Like `propertyNames`, but only the status properties of each stream are considered. |
 | `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ## Datum stream metadata list response
@@ -1247,6 +1298,14 @@ properties.
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `startDate` | An optional **inclusive** starting date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum on or after this date are returned. |
+| `endDate` | An optional **exclusive** ending date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum before this date are returned. |
+| `localStartDate` | Like `startDate`, but interpreted in the time zone of each stream. Use either the `local*Date` or `*Date` parameters, not both. |
+| `localEndDate` | Like `endDate`, but interpreted in the time zone of each stream. |
+| `propertyNames` | A comma-delimited list of datum property names. Only streams with at least one of the properties are returned. |
+| `instantaneousPropertyNames` | Like `propertyNames`, but only the instantaneous properties of each stream are considered. |
+| `accumulatingPropertyNames` | Like `propertyNames`, but only the accumulating properties of each stream are considered. |
+| `statusPropertyNames` | Like `propertyNames`, but only the status properties of each stream are considered. |
 | `includeStreamAliases` | If `true` then include [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 ## Datum stream metadata list response
@@ -1275,6 +1334,58 @@ Here's an example response with 2 results:
   ]
 }
 ```
+
+# Location datum stream metadata list
+
+Query for location [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata). This
+works like [datum stream metadata list](#datum-stream-metadata-list), for location streams instead
+of node streams, and returns metadata with a `kind` of `l` and the location ID as the `objectId`.
+
+| GET | `/solarquery/api/v1/sec/datum/stream/meta/loc` |
+| :-- | :--- |
+| `locationId` | The ID of a single location to restrict the results to. |
+| `locationIds` | A comma-delimited list of location IDs to restrict the results to. |
+| `streamId` | The ID of a single stream to restrict the results to. |
+| `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `startDate` | An optional **inclusive** starting date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum on or after this date are returned. |
+| `endDate` | An optional **exclusive** ending date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum before this date are returned. |
+| `localStartDate` | Like `startDate`, but interpreted in the time zone of each stream. Use either the `local*Date` or `*Date` parameters, not both. |
+| `localEndDate` | Like `endDate`, but interpreted in the time zone of each stream. |
+| `propertyNames` | A comma-delimited list of datum property names. Only streams with at least one of the properties are returned. |
+| `instantaneousPropertyNames` | Like `propertyNames`, but only the instantaneous properties of each stream are considered. |
+| `accumulatingPropertyNames` | Like `propertyNames`, but only the accumulating properties of each stream are considered. |
+| `statusPropertyNames` | Like `propertyNames`, but only the status properties of each stream are considered. |
+
+The response is like the [datum stream metadata list response](#datum-stream-metadata-list-response).
+
+
+# Location datum stream metadata ID list
+
+Query for location [datum stream metadata](SolarNet-API-global-objects#datum-stream-metadata) IDs.
+This works like [datum stream metadata ID list](#datum-stream-metadata-id-list), for location
+streams instead of node streams.
+
+| GET | `/solarquery/api/v1/sec/datum/stream/meta/loc/ids` |
+| :-- | :--- |
+| `locationId` | The ID of a single location to restrict the results to. |
+| `locationIds` | A comma-delimited list of location IDs to restrict the results to. |
+| `streamId` | The ID of a single stream to restrict the results to. |
+| `streamIds` | A comma-delimited list of stream IDs to restrict the results to. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `sourceIds` | A comma-delimited list of source IDs to restrict the results to. [Wildcard patterns](SolarNet-API-global-objects#wildcard-patterns) can be used. |
+| `startDate` | An optional **inclusive** starting date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum on or after this date are returned. |
+| `endDate` | An optional **exclusive** ending date, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns, in the UTC time zone. Only streams with datum before this date are returned. |
+| `localStartDate` | Like `startDate`, but interpreted in the time zone of each stream. Use either the `local*Date` or `*Date` parameters, not both. |
+| `localEndDate` | Like `endDate`, but interpreted in the time zone of each stream. |
+| `propertyNames` | A comma-delimited list of datum property names. Only streams with at least one of the properties are returned. |
+| `instantaneousPropertyNames` | Like `propertyNames`, but only the instantaneous properties of each stream are considered. |
+| `accumulatingPropertyNames` | Like `propertyNames`, but only the accumulating properties of each stream are considered. |
+| `statusPropertyNames` | Like `propertyNames`, but only the status properties of each stream are considered. |
+
+The response is like the [datum stream metadata ID list response](#datum-stream-metadata-list-response-1),
+with a `kind` of `l` and the location ID as the `objectId`.
 
 
 # Node metadata list

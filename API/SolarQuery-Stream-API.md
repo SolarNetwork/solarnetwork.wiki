@@ -1,6 +1,7 @@
 The SolarQuery Stream API provides methods to query the data collected by SolarNodes, in an
 efficient datum stream format. The methods in this API do not limit the number of returned results
-by default, so your client must be prepared to handle potentially large results.
+by default, so your client must be prepared to handle potentially large results. As with the
+[SolarQuery API](SolarQuery-API), the methods are offered under both `/pub` and `/sec` paths.
 
 # Response formats
 
@@ -58,14 +59,14 @@ parameter is provided.
 This method supports [paged query
 parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/solarquery/api/v1/sec/datum/stream/datum` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/stream/datum` |
 | :-- | :-- |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `startDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `endDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
-| `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. |
-| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note some aggregation levels enforce [time range limits](#datum-stream-datum-list-aggregate-time-range-limits). |
+| `mostRecent` | If `true` then no date range is required, and the most recently posted datum for all matching nodes/sources will be returned. This can also be combined with the `aggregation` parameter to return the most recent calculated aggregate values instead of raw datum (only the `Hour`, `Day`, and `Month` types are supported). Date parameters _may_ be included to restrict the results to the most recently available datum _within the given date range_. If no `startDate` or `localStartDate` is given, an implicit `startDate` **90 days** before the query execution date is assumed, so only sources that have posted within the past 90 days are returned. |
+| `aggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types). If not provided, then non-aggregated data will be returned. The `Minute` type is not supported. See the [SolarNet aggregation](SolarNet-aggregation) guide for more info. :warning: Note some aggregation levels enforce [time range limits](#datum-stream-datum-list-aggregate-time-range-limits). |
 | `partialAggregation` | An optional [aggregation type](SolarQuery-API-enumerated-types#aggregation-types) for partial aggregation results to be included. See the [partial aggregation](SolarNet-aggregation#list-partial-aggregation) guide for more info. |
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
@@ -76,11 +77,15 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters).
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `includeStreamAliases` | If `true` then stream/node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
+| `combiningType` | An optional [combining type](SolarQuery-API-enumerated-types#combining-types) to combine aggregate results into virtual ones. Specifying a type here requires some combination of `nodeIdMaps` and `sourceIdMaps` parameters also be provided, and an `aggregation`. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `nodeIdMaps` | Return combined node IDs as virtual node IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual node ID (integer) and `IDLIST` is a comma-delimited list of real node IDs. Multiple virtual IDs can be assigned by providing multiple `nodeIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
+| `sourceIdMaps` | Return combined source IDs as virtual source IDs using the specified `combiningType`. The format of this parameter is `VID:IDLIST` where `VID` is a virtual source ID and `IDLIST` is a comma-delimited list of real source IDs. Multiple virtual IDs can be assigned by providing multiple `sourceIdMaps` query parameters. See [Virtual IDs](SolarQuery-API-global-objects#virtual-id-queries) for more information. |
 
 **Notes:**
 
  * Use **either** the `local*Date` or `*Date` parameters; do not mix the two styles. For example,
    providing `localStartDate` and `endDate` parameters is not supported.
+ * Virtual IDs require an `aggregation`: a `combiningType` without one returns a `422` error.
 
 ## Datum stream datum list aggregate time range limits
 
@@ -99,6 +104,7 @@ keys:
  * `node`
  * `source`
  * `stream`
+ * `time`
 
 The default sort order, if none provided, is (`stream`, `created`), both in ascending order.
 
@@ -238,7 +244,7 @@ parameter is provided.
 This method supports [paged query
 parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/solarquery/api/v1/sec/datum/stream/reading` |
+| GET | `/solarquery/api/v1/{pub,sec}/datum/stream/reading` |
 | :-- | :-- |
 | `readingType` | The type of reading to perform. See [Datum reading types](SolarQuery-API-enumerated-types#datum-reading-types) for possible values. |
 | `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
@@ -257,7 +263,7 @@ parameters](SolarQuery-API-global-objects#paged-query-parameters).
 | `rollupTypes` | A comma-delimited list of `rollupType` values. |
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
-| `tolerance` | An optional time duration to restrict how far in time the query is allowed to look for matching raw datum. This duration is applied to both the start and end dates. The syntax is [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) and defaults to `P1M` (one month). Generally the shorter the duration, the faster the query can execute. |
+| `tolerance` | An optional time period to restrict how far in time the query is allowed to look for matching raw datum. This period is applied to both the start and end dates. The syntax is an [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601#Durations) period of days, weeks, months or years, such as `P1D` or `P1M`, and defaults to `P1M` (one month). A period with a time part, such as `PT12H`, is not supported. Generally the shorter the period, the faster the query can execute. |
 | `includeStreamAliases` | If `true` then stream/node/source ID criteria can match [datum stream alias](SolarNet-API-global-objects#datum-stream-alias) values. Otherwise only non-alias values will be considered. |
 
 **Notes:**
@@ -283,6 +289,7 @@ keys:
  * `node`
  * `source`
  * `stream`
+ * `time`
 
 The default sort order, if none provided, is (`stream`, `created`), both in ascending order.
 
