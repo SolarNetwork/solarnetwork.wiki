@@ -1659,7 +1659,7 @@ or to discover the ID of the token's account owner.
 | Property           | Type   | Description |
 |:-------------------|:-------|:------------|
 | `token`            | string | The security token authorized on the request. |
-| `tokenType`        | string | Either `ReadNodeData` or `User`. |
+| `tokenType`        | string | Always `User`, as SolarUser only accepts `User` tokens. |
 | `userId`           | number | The SolarNetwork account ID that owns the token. |
 
 An example response looks like this:
@@ -1757,8 +1757,10 @@ This method returns a list of security tokens in the current account that match 
 | `identifiers` | A comma-delimited list of token IDs to match |
 | `tokenType` | A single token type to match: one of `ReadNodeData` or `User` |
 | `tokenTypes` | A comma-delimited list of token types to match |
+| `orderBy` | A comma-delimited list of sort order keys. See below for the supported values. |
 
-Queries support the following [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
+Queries support the following [`orderBy` query parameter](SolarNet-API-global-objects#order-by-parameter)
+keys:
 
  * `created`
  * `status`
