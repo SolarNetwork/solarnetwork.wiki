@@ -54,11 +54,12 @@ used in the request. The supported formats, and their associated **Accept** head
 | `GET`    | [`/nodes`](#node-list) | Get all nodes associated with an account. |
 | `GET`    | [`/nodes/archived`](#node-archived-list) | List all archived nodes associated with an account. |
 | `POST`   | [`/nodes/archived`](#node-archived-update) | Change the archived status for a set of nodes. |
-| `GET`    | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
+| `POST`   | [`/nodes/create-cert`](#create-node-certificate) | Manually create a new SolarNode certificate. |
 | `GET`    | [`/nodes/cert/{nodeId}`](#node-certificate-download) | Download a node certificate. |
 | `POST`   | [`/nodes/cert/{nodeId}`](#node-certificate-view) | View a node certificate. |
-| `GET`    | [`/nodes/find`](#node-find) | Get metadata for one or more nodes. |
-| `GET`    | [`/nodes/meta`](#node-metadata-list) | List node information matching a search criteria. |
+| `POST`   | [`/nodes/cert/renew/{nodeId}`](#node-certificate-renew) | Renew a node certificate. |
+| `GET`    | [`/nodes/find`](#node-find) | Find nodes matching a search criteria. |
+| `GET`    | [`/nodes/meta`](#node-metadata-list) | List node metadata matching a search criteria. |
 | `GET`    | [`/nodes/meta/{nodeId}`](#node-metadata-view) | Get metadata for a specific node. |
 | `POST`   | [`/nodes/meta/{nodeId}`](#node-metadata-add) | Add metadata to a node. |
 | `PUT`    | [`/nodes/meta/{nodeId}`](#node-metadata-store) | Store metadata on a node. |
@@ -103,7 +104,7 @@ client certificate.
 | `networkCertificateSubjectDN` | string | The X.509 client certificate subject distinguished name assigned to the node. |
 | `networkCertificate` | string | The X.509 client certificate, Base-64 encoded. |
 | `networkId` | number | The unique ID assigned to the node. |
-| `username` | string | The SolarNetwork account email from the SolarNode invitation. |
+| `forceTLS` | boolean | `true` if the node must use TLS to connect to SolarNetwork. |
 | `confirmationKey` | string | The confirmation key from the SolarNode invitation. |
 
 
@@ -115,7 +116,7 @@ An example XML response looks like:
   networkCertificateStatus="Active"
   networkCertificateSubjectDN="UID=123,O=SolarNetwork"
   networkCertificate="DLKJDLS..."
-  username="foo@example.com"
+  forceTLS="false"
   confirmationKey="abc123..."
   >
 </NetworkAssociationDetails>
@@ -802,15 +803,15 @@ This endpoint allows deleting entire node datum metadata documents.
 
 # Node list
 
-This method will return a list of all the SolarNode IDs associated with the account.
-
-This method supports [paged query parameters](SolarQuery-API-global-objects#paged-query-parameters).
+This method will return a list of all the SolarNode IDs associated with the account. All the
+nodes are returned in one page: this method does not support [paged query
+parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
 **Note** this endpoint is similar to the [SolarQuery /nodes](SolarQuery-API#reportable-nodes)
 endpoint, but requires a user security token.
 
 > :bulb: See the [/nodes/find](#node-find) endpoint for an alternative API that also accepts
-> filter criteria.
+> filter criteria and supports paging.
 
 | GET | `/solaruser/api/v1/sec/nodes` |
 | :-- | :-- |
@@ -858,7 +859,7 @@ An example response looks like:
           "country": "NZ",
           "created": "2013-05-29 22:00:00.000Z",
           "id": 11532079,
-          "timeZoneId": "Pacific/Auckland"
+          "zone": "Pacific/Auckland"
         },
         "requiresAuthorization": false,
         "user": {
@@ -974,7 +975,8 @@ This method lists all archived nodes for the active account.
 
 ## Node archived list response
 
-The response is the same as in [Node list](#node-list-response).
+The response contains a list of node objects, with the same properties as in [Node
+list](#node-list-response), but as a plain list rather than a paged results object.
 
 
 # Node archived update
@@ -986,7 +988,7 @@ This method can update the archived status of a set of nodes.
 | `nodeIds` | Comma-delimited list of node IDs to change the archived status of. |
 | `archived` | `true` to archive or `false` to un-archive. |
 
-## Node archived list response
+## Node archived update response
 
 The response data will be empty.
 
@@ -1499,7 +1501,7 @@ will include `nodeId` property for the ID of the node the metadata is associated
 This method returns node metadata for one or more nodes. This method supports [paged query
 parameters](SolarQuery-API-global-objects#paged-query-parameters).
 
-| GET | `/solaruser/api/v1/{pub,sec}/nodes/meta` |
+| GET | `/solaruser/api/v1/sec/nodes/meta` |
 | :-- | :--- |
 | `nodeIds` | A comma-delimited list of node IDs to get metadata for. If not specified, then metadata for all nodes the current request is authorized to access will be returned. |
 | `metadataFilter` | An _optional_ [metadata filter](SolarNet-API-global-objects#metadata-filter) to limit the results to. |
@@ -1525,29 +1527,22 @@ An example response looks like this:
 {
   "success": true,
   "data": {
-    "results": [
-      {
-        "created": "2017-02-27 04:41:17.510Z",
-        "updated": "2017-02-27 05:01:32.198Z",
-        "nodeId": 123,
-        "m": {
-          "num": 12
-        },
-        "pm": {
-          "room": {
-            "foo": "bar"
-          }
-        },
-        "t": [
-          "green",
-          "yellow"
-        ],
+    "created": "2017-02-27 04:41:17.510Z",
+    "updated": "2017-02-27 05:01:32.198Z",
+    "nodeId": 123,
+    "m": {
+      "num": 12
+    },
+    "pm": {
+      "room": {
+        "foo": "bar"
       }
-    ],
-    "returnedResultCount": 1,
-    "startingOffset": 0,
-    "totalResults": 1
-  },
+    },
+    "t": [
+      "green",
+      "yellow"
+    ]
+  }
 }
 ```
 
