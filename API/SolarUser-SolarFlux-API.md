@@ -76,8 +76,9 @@ The response will be an aggregate datum publish default settings entity object w
 |:---------|:-----|:------------|
 | `userId`       | Number  | The SolarNetwork account ID that owns the entity. |
 | `created`      | String  | The creation [date](#date-formatting). |
+| `modified`     | String  | The modification [date](#date-formatting). |
 | `publish`      | Boolean | `true` to publish, `false` to not publish. |
-| `retain`       | String  | `true` to set the MQTT _retain_ flag on published messages. |
+| `retain`       | Boolean | `true` to set the MQTT _retain_ flag on published messages. |
 
 An example response looks like:
 
@@ -87,6 +88,7 @@ An example response looks like:
   "data": {
     "userId": 123,
     "created": "1970-01-01 00:00:00Z",
+    "modified": "1970-01-01 00:00:00Z",
     "publish": true,
     "retain": false
   }
@@ -165,7 +167,7 @@ The request body accepts the following search filter query parameters:
 |:---------|:-----|:------------|
 | `nodeId`  | Number   | The ID of a node ID to match. |
 | `nodeIds` | String | A comma-delimited list of node IDs to match (logical OR). |
-| `sourceId`  | Number   | The ID of a node ID to match. |
+| `sourceId`  | String   | A source ID to match. |
 | `sourceIds` | String | A comma-delimited list of source IDs to match (logical OR). |
 | `offset`        | Number | Optional starting result offset. Defaults to `0`. |
 | `max`           | Number | Optional maximum result count, or unlimited if not provided. |
@@ -191,8 +193,11 @@ The response will be a Aggregate datum publish settings entity object with the f
 | `id`          | Number  | A unique ID assigned to the entity. |
 | `created`     | String  | The creation [date](#date-formatting). |
 | `modified`    | String  | The modification [date](#date-formatting). |
+| `nodeIds`     | Number[] | The node IDs the settings apply to, or omitted for all nodes. |
+| `sourceIds`   | String[] | The source IDs the settings apply to, or omitted for all sources. |
 | `publish`     | Boolean | `true` to publish datum matching these settings. |
-| `retain`       | String  | `true` to set the MQTT _retain_ flag on published messages. |
+| `retain`      | Boolean | `true` to set the MQTT _retain_ flag on published messages. |
+| `enabled`     | Boolean | Always `true`. |
 
 An example response looks like:
 

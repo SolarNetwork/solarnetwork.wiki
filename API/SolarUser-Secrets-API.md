@@ -126,7 +126,7 @@ The response will be a [KeyPair entity](#keypair-entity) object.
 
 ### Generating PEM key values
 
-One method of generating a suitable `pemKey` value is to ues OpenSSL, like this:
+One method of generating a suitable `keyPem` value is to use OpenSSL, like this:
 
 ```sh
 openssl genrsa 1024
@@ -150,7 +150,7 @@ This method returns a list of KeyPair entities matching an optional search crite
 
 | GET | `/solaruser/api/v1/sec/user/secrets/key-pair` |
 | :-- | :--- |
-| `key`    | The name of the secret to match. |
+| `key`    | The name of the key pair to match. |
 | `keys`   | A comma-delimited list of names to match (logical OR). |
 | `offset` | Optional starting result offset. Defaults to `0`. |
 | `max`    | Optional maximum result count, or unlimited if not provided. |
@@ -235,7 +235,7 @@ The request body must be a JSON object with the following properties:
 | Property | Type | Description |
 |:---------|:-----|:------------|
 | `topic` | String | A reference to a [KeyPair entity](#keypair-entity) `key` value. |
-| `key` | String | The account-wide unique name for the secret. |
+| `key` | String | The name for the secret, unique within its topic. |
 | `secretBase64` | String | The secret value as a Base64-encoded string. |
 | `secretHex` | String | The secret value as a hex-encoded string. |
 | `secretValue` | String | The secret value as a string. |
@@ -305,7 +305,7 @@ A Secret entity is an object with the following properties:
 |:---------|:-----|:------------|
 | `userId`      | Number  | The SolarNetwork account ID that owns the entity. |
 | `topic`       | String  | A reference to a [KeyPair entity](#keypair-entity) `key` value. |
-| `key`         | String  | A unique name assigned to the entity. |
+| `key`         | String  | A name assigned to the entity, unique within its topic. |
 | `created`     | String  | The creation [date](#date-formatting). |
 | `modified`    | String  | The modification [date](#date-formatting). |
 
