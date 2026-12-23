@@ -32,9 +32,9 @@ used in the request. The supported formats, and their associated **Accept** head
 | `DELETE` | [`/datum/auxiliary/{type}/{nodeId}/{date}/{sourceId}`](#datum-auxiliary-delete) | Delete datum auxiliary records. |
 | `GET`    | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-list) | List stale aggregate datum records. |
 | `POST`   | [`/datum/maint/agg/stale`](#datum-maintenance-aggregates-stale-mark) | Mark ranges of aggregate datum data as _stale_ so it will be re-computed. |
-| `POST`   | [`/datum/meta/{nodeId}/{sourceId}`](#datum-metadata-add) | Add metadata to a node datum source. |
-| `PUT`    | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Store metadata for a node datum source. |
-| `DELETE` | [`/datum/meta/{nodeId}/{sourceId}`](#node-datum-metadata-add) | Delete metadata for a node datum source. |
+| `POST`   | [`/datum/meta/{nodeId}`](#datum-metadata-add) | Add metadata to a node datum source. |
+| `PUT`    | [`/datum/meta/{nodeId}`](#datum-metadata-store) | Store metadata for a node datum source. |
+| `DELETE` | [`/datum/meta/{nodeId}`](#datum-metadata-delete) | Delete metadata for a node datum source. |
 | `GET`    | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-view) | View datum stream metadata. |
 | `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update-ids) | Update the node or source ID associated with a datum stream. |
 | `POST `  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node, source, or property names associated with a datum stream. |
@@ -616,6 +616,10 @@ the larger the date range or more node/source IDs provided, the longer it will t
 
 Datum metadata is metadata associated with a datum stream.
 
+> :fire: **Note** the source ID can also be given in the URL path of these endpoints, for example
+> `/datum/meta/123/meter`. That form is **deprecated**, because a source ID that contains `/`
+> characters cannot be used in a URL path. Use the `sourceId` query parameter instead.
+
 ## Datum metadata add
 
 This endpoint allows updating existing node datum metadata by adding new values
@@ -623,10 +627,10 @@ This endpoint allows updating existing node datum metadata by adding new values
 with values you want to merge into any existing values. If no metadata exists,
 it will be created.
 
-| POST | `/solaruser/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| POST | `/solaruser/api/v1/sec/datum/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to update metadata for. |
-| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+| `sourceId` | The source ID to update metadata for, for example `/datum/meta/123?sourceId=/power/1`. |
 
 
 ## Datum metadata store
@@ -635,20 +639,20 @@ This endpoint allows storing complete node datum metadata documents, replacing
 any existing metadata for the given node and source ID. The request body should
 be the complete metadata document to store.
 
-| PUT | `/solaruser/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| PUT | `/solaruser/api/v1/sec/datum/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to store metadata for. |
-| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+| `sourceId` | The source ID to store metadata for, for example `/datum/meta/123?sourceId=/power/1`. |
 
 
 ## Datum metadata delete
 
 This endpoint allows deleting entire node datum metadata documents.
 
-| DELETE | `/solaruser/api/v1/sec/datum/meta/{nodeId}/{sourceId}` |
+| DELETE | `/solaruser/api/v1/sec/datum/meta/{nodeId}` |
 | :-- | :--- |
 | `nodeId` | The node ID to delete metadata for. |
-| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
+| `sourceId` | The source ID to delete metadata for, for example `/datum/meta/123?sourceId=/power/1`. |
 
 
 # Datum stream metadata view
@@ -1589,29 +1593,22 @@ An example response looks like this:
 {
   "success": true,
   "data": {
-    "results": [
-      {
-        "created": "2017-02-27 04:41:17.510Z",
-        "updated": "2017-02-27 05:01:32.198Z",
-        "userId": 123,
-        "m": {
-          "num": 12
-        },
-        "pm": {
-          "room": {
-            "foo": "bar"
-          }
-        },
-        "t": [
-          "green",
-          "yellow"
-        ],
+    "userId": 123,
+    "created": "2017-02-27 04:41:17.510Z",
+    "updated": "2017-02-27 05:01:32.198Z",
+    "m": {
+      "num": 12
+    },
+    "pm": {
+      "room": {
+        "foo": "bar"
       }
-    ],
-    "returnedResultCount": 1,
-    "startingOffset": 0,
-    "totalResults": 1
-  },
+    },
+    "t": [
+      "green",
+      "yellow"
+    ]
+  }
 }
 ```
 
@@ -1627,8 +1624,7 @@ existing values. If no metadata exists, it will be created.
 ## User metadata store
 
 This endpoint allows storing a complete user metadata document for the active user, replacing any
-existing metadata for the given node and source ID. The request body should be the complete metadata
-document to store.
+existing metadata. The request body should be the complete metadata document to store.
 
 | PUT | `/solaruser/api/v1/sec/users/meta` |
 | :-- | :--- |
