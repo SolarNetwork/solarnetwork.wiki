@@ -20,8 +20,8 @@ location datum sources.
 # Date formatting
 
 For endpoints that return timestamp values (full date and time) the timestamps will be rendered as
-string values using the ISO 8601 timestamp format `YYYY-MM-dd'T'HH:mm:ss.SSSSSS'Z'` in the UTC time
-zone, for example `2020-03-01T10:30:49.346827Z`. The fractional second can contain up to 6 digits
+string values using the ISO 8601 timestamp format `YYYY-MM-dd HH:mm:ss.SSSSSS'Z'` in the UTC time
+zone, for example `2020-03-01 10:30:49.346827Z`. The fractional second can contain up to 6 digits
 for nanosecond level precision, and will only display up to the precision set in the timestamp. That
 means the fractional seconds might not appear if the timestamp has no fractional seconds.
 
@@ -33,9 +33,9 @@ an object with the following properties:
 
 | Property | Type | Description |
 |:---------|:-----|:------------|
-| `sourceId` | string | The source ID of the location source, or base source ID if multiple location sources will be created. |
-| `features` | array&lt;string&gt; | An array of desired [location features](#location-features). |
-| `location` | object | A [location details](#location-details) object. |
+| `sourceId` | string | **(Required)** The source ID of the location source, or base source ID if multiple location sources will be created. |
+| `features` | array&lt;string&gt; | **(Required)** An array of desired [location features](#location-features), with at least one feature. |
+| `location` | object | **(Required)** A [location details](#location-details) object. |
 
 Here is an example object in JSON:
 
@@ -77,10 +77,10 @@ object supports the following properties:
 | `name`            | string | **(Required)** A general display name for the location. A good option is using the locality, possibly along with the state/province abbreviation. | 
 | `country`         | string | **(Required)** An [ISO 3166](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) 2-character country code, for example `NZ`, `US`. |
 | `zone`            | string | **(Required)** A full [tz database](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) time zone, for example `Pacific/Auckland`, `America/New_York`. |
-| `region`          | string | A region name. |
-| `stateOrProvince` | string | A state or province name. |
+| `region`          | string | A region name. **Required** if `stateOrProvince` is not provided. |
+| `stateOrProvince` | string | A state or province name. **Required** if `region` is not provided. |
 | `postalCode`      | string | A postal code. |
-| `locality`        | string | A locality (city) name. |
+| `locality`        | string | **(Required)** A locality (city) name. |
 | `street`[†](#user-content-private) | string  | A street address. |
 | `lat`[†](#user-content-private)    | decimal | GPS latitude. |
 | `lon`[†](#user-content-private)    | decimal | GPS longitude. |
@@ -103,6 +103,8 @@ It contains the following properties:
 | `modified` | string | The [date](#date-formatting) the request was last modified. |
 | `userId`   | number | The ID of the user that submitted the request. |
 | `status`   | [Location Request Status](#location-request-status) | The status of the request. |
+| `locationId` | number | The ID of the location assigned to the request by SolarNetwork administrators when they processed it, if any. |
+| `message`  | string | A message from SolarNetwork administrators about the status, if any. |
 | `data`     | [Location Request Data](#location-request-data) | The request information. |
 
 ## Location request status
@@ -191,7 +193,7 @@ An example response looks like:
             "name": "Wellington",
             "country": "NZ",
             "locality": "Wellington City",
-            "timeZoneId": "Pacific/Auckland",
+            "zone": "Pacific/Auckland",
             "stateOrProvince": "Wellington"
           },
           "sourceId": "OpenWeatherMap"
@@ -225,11 +227,16 @@ The response is a [location request entities](#location-request-entity) object. 
     "userId": 1,
     "status": "Submitted",
     "data": {
+      "features": [
+        "weather",
+        "forecast",
+        "day"
+      ],
       "location": {
         "name": "Wellington",
         "country": "NZ",
         "locality": "Wellington City",
-        "timeZoneId": "Pacific/Auckland",
+        "zone": "Pacific/Auckland",
         "stateOrProvince": "Wellington"
       },
       "sourceId": "OpenWeatherMap"

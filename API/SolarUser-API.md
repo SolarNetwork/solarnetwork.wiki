@@ -48,9 +48,6 @@ used in the request. The supported formats, and their associated **Accept** head
 | `GET`    | [`/instr/viewPending`](#view-pending-instructions) | View instructions that are still being processed for one or more nodes. |
 | `POST`   | [`/instr/updateState`](#update-instruction-state) | Change the state of an instruction. |
 | `POST`   | [`/instr/updateState`](#update-instruction-state-matching-criteria) | Change the state of instructions matching search criteria. |
-| `POST`   | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-add) | Add metadata to a location datum source. |
-| `PUT`    | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-store) | Store metadata for a location datum source. |
-| `DELETE` | [`/location/datum/meta/{locationId}/{sourceId}`](#location-datum-metadata-delete) | Delete metadata for a location datum source. |
 | `GET`    | [`/nodes`](#node-list) | Get all nodes associated with an account. |
 | `GET`    | [`/nodes/archived`](#node-archived-list) | List all archived nodes associated with an account. |
 | `POST`   | [`/nodes/archived`](#node-archived-update) | Change the archived status for a set of nodes. |
@@ -765,44 +762,6 @@ be updated, for example if a given `i`, `a`, or `s` list has too few elements.
 
 The response is a datum stream metadata object. See the [view response](#datum-stream-metadata-view-response)
 section for more details.
-
-
-# Location datum metadata
-
-Location datum metadata is metadata associated with a location datum stream.
-
-## Location datum metadata add
-
-This endpoint allows updating existing location datum metadata by adding new values (or replacing
-existing values). The request body should be a metadata document with values you want to merge into
-any existing values. If no metadata exists, it will be created.
-
-| POST | `/solaruser/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `locationId` | The location ID to update metadata for. |
-| `sourceId` | The source ID to update metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
-## Location datum metadata store
-
-This endpoint allows storing complete node datum metadata documents, replacing any existing metadata
-for the given node and source ID. The request body should be the complete metadata document to
-store.
-
-| PUT | `/solaruser/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `locationId` | The location ID to store metadata for. |
-| `sourceId` | The source ID to store metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
-
-
-## Location datum metadata delete
-
-This endpoint allows deleting entire node datum metadata documents.
-
-| DELETE | `/solaruser/api/v1/sec/location/datum/meta/{nodeId}/{sourceId}` |
-| :-- | :--- |
-| `locationId` | The location ID to delete metadata for. |
-| `sourceId` | The source ID to delete metadata for. The source ID may alternatively be specified as a query parameter, e.g. `datum/meta/123?sourceId=Foo`. |
 
 
 # Node list
