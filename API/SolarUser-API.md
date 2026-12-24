@@ -284,15 +284,20 @@ This method supports [paged query parameters](SolarQuery-API-global-objects#page
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
+| `type` | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type) to use in the query. Defaults to `Reset`. |
 | `withoutTotalResultsCount` | If `true` then the results will **not** contain a `totalResults` value. This allows the query to execute faster. When iterating over the result data pages, you then iterate until less than the requested page size is returned. |
+
+The node and date range parameters must all be provided. The date range can be given as either
+`startDate` and `endDate` or `localStartDate` and `localEndDate`.
 
 Datum auxiliary list queries support the following [sort query
 parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
- * `created`
+ * `created` - the event date
  * `node`
  * `source`
- * `updated`
+ * `stream` - the datum stream ID
+ * `time` - the event date, the same as `created`
 
 ## Datum auxiliary list response
 
@@ -306,16 +311,12 @@ with the following properties returned for each result datum auxiliary object:
 | `sourceId` | string | The source ID. |
 | `type` | string | The [datum auxiliary type](SolarUser-API-enumerated-types#datum-auxiliary-type). |
 | `localDate` | string | The creation date of the record, in a `YYYY-MM-dd` pattern in the node's local time zone. |
-| `localTime` | string | The creation time of the record, in a `HH:mm` pattern in the node's local time zone. |
+| `localTime` | string | The creation time of the record, in a `HH:mm:ss.SSS` pattern in the node's local time zone. |
 | `updated` | string | The record last modified date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
 | `notes` | string | A comment to include that describes the event record. |
 | `final` | object | A [general datum sample](SolarNet-API-global-objects#datum-samples) representing the final data associated with the datum immediately before the `created` date. |
 | `start` | object | A [general datum sample](SolarNet-API-global-objects#datum-samples) representing the starting data associated with the datum at the `created` date. |
 | `meta`  | object | A [metadata](SolarNet-API-global-objects#metadata) object for client application use. |
-
-**Note** that the `final` general datum sample will be augmented with two tags: `final` and the
-record's `type` value. Similarly the `start` general datum sample will be augmented with two tags:
-`start` and the record's `type` value.
 
 An example response object looks like this:
 
@@ -333,26 +334,18 @@ An example response object looks like this:
         "sourceId": "Foo",
         "type": "Reset",
         "localDate": "2019-02-07",
-        "localTime": "07:37",
+        "localTime": "07:37:28.244",
         "updated": "2019-02-06 18:37:28.437Z",
         "notes": "Meter replaced.",
         "final": {
           "a": {
             "wattHours": 12345
-          },
-          "t": [
-            "final",
-            "Reset"
-          ]
+          }
         },
         "start": {
           "a": {
             "wattHours": 123
-          },
-          "t": [
-            "start",
-            "Reset"
-          ]
+          }
         },
         "meta": {
           "m": {
@@ -379,9 +372,9 @@ This method accepts a `JSON` encoded [datum auxiliary
 record](SolarNet-API-global-objects#datum-auxiliary) object as the request content. It returns a
 simple `success` flag.
 
-All datum auxiliary properties are mandatory except for `notes`. The `type`, `nodeId`, `created`,
-and `sourceId` properties uniquely identify the record, and any existing record based on those
-primary key values will be updated with the values provided on the request.
+The `created`, `nodeId`, and `sourceId` properties are mandatory, and `type` defaults to `Reset`. The
+`type`, `nodeId`, `created`, and `sourceId` properties uniquely identify the record, and any existing
+record based on those primary key values will be updated with the values provided on the request.
 
 **Note** that the `created` property may be specified as a **millisecond epoch** value or using
 a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone, where the final `Z` may be omitted.
@@ -405,8 +398,9 @@ same time.
 This method accepts a `JSON` encoded object with `from` and `to` objects representing the existing primary key
 to move and the new primary key and data to store.
 
-**Note** that the `created` properties in the `from` and `to` objects must be specified as
-**millisecond epoch** values.
+**Note** that the `created` properties in the `from` and `to` objects may be specified as
+**millisecond epoch** values or using a `yyyy-MM-dd HH:mm:ss.SSS'Z'` pattern in the UTC time zone,
+where the final `Z` may be omitted.
 
 An example request body looks like this:
 
@@ -463,10 +457,6 @@ This method can also be called using query parameters instead of path variables,
 `/datum/auxiliary?type={type}&nodeId={nodeId}&date={date}&sourceId={sourceId}`. Calling this
 method using request parameters is required if `{sourceId}` has any `/` characters in it.
 
-**Note** that the `final` general datum sample will be augmented with two tags: `final` and the
-record's `type` value. Similarly the `start` general datum sample will be augmented with two tags:
-`start` and the record's `type` value.
-
 An example response object looks like this:
 
 ```json
@@ -481,20 +471,12 @@ An example response object looks like this:
     "final": {
       "a": {
         "wattHours": 12345
-      },
-      "t": [
-        "final",
-        "Reset"
-      ]
+      }
     },
     "start": {
       "a": {
         "wattHours": 123
-      },
-      "t": [
-        "start",
-        "Reset"
-      ]
+      }
     }
   }
 }
@@ -522,6 +504,8 @@ automatically re-computes the aggregates represented by these records.
 
 | GET | `/solaruser/api/v1/sec/datum/maint/agg/stale` |
 | :-- | :-- |
+| `localStartDate` | An **inclusive** starting date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
+| `localEndDate` | An **exclusive** ending date to use in the query, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date will be interpreted in the time zone of the node associated with each datum. |
 | `endDate` | An **exclusive** ending date to use in the criteria, in `YYYY-MM-dd` or `YYYY-MM-ddTHH:mm` patterns. The date must be provided in the UTC time zone. |
 | `nodeId` | The ID of a single node to use in the criteria. |
 | `nodeIds` | A comma-delimited list of node IDs to use in the criteria. This parameter may be also provided multiple times. |
@@ -534,13 +518,11 @@ A node ID parameter must all be provided at a minimum. This method supports [pag
 parameters](SolarQuery-API-global-objects#paged-query-parameters). This method support the following
 [sort query parameter](SolarQuery-API-global-objects#sort-query-parameters) keys:
 
- * `created` - the stale datum creation date
- * `kind` - the stale aggregation kind: one of `h`, `d`, or `m`, representing hour, day, and month aggregation levels
- * `node`
- * `source`
- * `start` - the stale datum aggregation date
+ * `kind` - the stale aggregation kind: one of `h`, `d`, or `M`, representing hour, day, and month aggregation levels
+ * `stream` - the datum stream ID
+ * `time` - the stale datum aggregation date
 
- The default sort order is *kind, node, source, start* all in ascending order.
+ The default sort order is *kind, time, stream* all in ascending order.
 
 ## Datum maintenance aggregates stale list response
 
@@ -550,7 +532,7 @@ with the following properties returned for each result stale datum:
 | Property | Type | Description |
 | :---     | :--- | :---        |
 | `created` | string | The stale datum creation date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. |
-| `kind` | string | The aggregation kind: one of `h`, `d`, or `m`, representing hour, day, and month aggregation levels. |
+| `kind` | string | The aggregation kind: one of `h`, `d`, or `M`, representing hour, day, and month aggregation levels. |
 | `nodeId` | number | The node ID. |
 | `sourceId` | string | The source ID. |
 | `startDate` | string | The stale datum date, in `yyyy-MM-dd HH:mm:ss.SSS'Z'` format in the UTC time zone. This is the starting date of the period represented by `kind`. The period has an implicit end date of `startDate + kind`. |
@@ -576,7 +558,7 @@ An example response looks like this:
         "nodeId": 11,
         "sourceId": "Main",
         "startDate": "2019-03-31 11:00:00.000Z",
-        "kind": "m",
+        "kind": "M",
         "created": "2019-04-11 02:45:30.580Z"
       }
     ]
@@ -602,6 +584,7 @@ be used to cause the aggregate data to be re-computed.
 | `nodeIds` | A comma-delimited list of node IDs to use in the criteria. This parameter may be also provided multiple times. |
 | `sourceId` | The ID of a single source to use in the criteria. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. |
 | `sourceIds` | A comma-delimited list of source IDs to use in the criteria. This parameter may also be provided multiple times. |
+| `type` | The type of aggregate to mark. One of `h`, `d`, or `m`, representing hour, day, and month aggregation levels. Defaults to `h`. |
 
 The node, source, and date range parameters must all be provided. Once invoked, SolarNetwork will re-compute
 the aggregate data matching the criteria at some point in the future. The amount of time it takes to completely
