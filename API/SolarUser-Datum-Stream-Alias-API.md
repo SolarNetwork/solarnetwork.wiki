@@ -54,7 +54,7 @@ A Datum Stream Alias entity has the following properties:
 | `streamId` | String | The unique ID of the alias entity, serving as the alias' datum stream ID. |
 | `created`  | String  | The creation date (see [date formatting](#date-formatting)). |
 | `modified` | String  | The most recent modification date (see [date formatting](#date-formatting)). |
-| `kind`     | String | Either `n` (node) or `l` (location). Only `n` is allowed in this API.
+| `kind`     | String | Either `n` (node) or `l` (location). Only `n` is allowed in this API. |
 | `objectId` | Number | The alias node ID. |
 | `sourceId` | String | The alias source ID. |
 | `originalObjectId` | Number | The original node ID the alias points to. |
@@ -159,7 +159,7 @@ using a logical _"and"_ operation to determine which entities to return:
 |:---------|:------------|
 | `nodeId` | The ID of a single node. |
 | `nodeIds` | A comma-delimited list of node IDs. This parameter may be also provided multiple times. |
-| `sourceId` | String | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
+| `sourceId` | The ID of a single source to restrict the results to. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to restrict the results to. This parameter may also be provided multiple times. |
 | `streamId` | The ID of a single stream to restrict the results to. |
 | `streamIds` | A comma-delimited list of stream IDs to restrict the results to. This parameter may also be provided multiple times. |
@@ -184,7 +184,7 @@ using a logical _"and"_ operation to determine which entities to delete:
 |:---------|:------------|
 | `nodeId` | The ID of a single node to delete. |
 | `nodeIds` | A comma-delimited list of node IDs to delete. This parameter may be also provided multiple times. |
-| `sourceId` | String | The ID of a single source to delete. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
+| `sourceId` | The ID of a single source to delete. A [wildcard pattern](SolarNet-API-global-objects#wildcard-patterns) can be used to restrict the results to only source IDs that match the pattern. Also, read more about how [source IDs resolve](SolarQuery-API-global-objects#source-id-resolving) with [security policy](SolarNet-API-global-objects#security-policy) restrictions. |
 | `sourceIds` | A comma-delimited list of source IDs to delete. This parameter may also be provided multiple times. |
 | `streamId` | The ID of a single stream to delete. |
 | `streamIds` | A comma-delimited list of stream IDs to delete. This parameter may also be provided multiple times. |
@@ -289,8 +289,9 @@ IDs, through their own security tokens and policies.
  * The grantee account pays for the query usage of its aliases, including anonymous queries of a
    public node, and usage already recorded stays with that account after a grant is removed.
  * The grantee can see the stream's property names and metadata, in addition to its datum.
- * Only tokens without a security policy can create aliases of streams in another account, list the
-   available streams, or manage grants.
+ * Only tokens without a [security policy](SolarNet-API-global-objects#security-policy), or with one
+   that sets nothing other than `notAfter` and `refreshAllowed`, can create aliases of streams in
+   another account, list the available streams, or manage grants.
 
 # Datum Stream Alias Grant entity
 

@@ -37,7 +37,7 @@ used in the request. The supported formats, and their associated **Accept** head
 | `DELETE` | [`/datum/meta/{nodeId}`](#datum-metadata-delete) | Delete metadata for a node datum source. |
 | `GET`    | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-view) | View datum stream metadata. |
 | `PATCH`  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update-ids) | Update the node or source ID associated with a datum stream. |
-| `POST `  | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node, source, or property names associated with a datum stream. |
+| `POST`   | [`/datum/stream/meta/node/{streamId}`](#datum-stream-metadata-update) | Update the node, source, or property names associated with a datum stream. |
 | `GET`    | [`/instr`](#list-instructions) | List instructions matching a search filter. |
 | `POST`   | [`/instr/add`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
 | `POST`   | [`/instr/add/{topic}`](#queue-instruction) | Enqueue an instruction for one or more nodes. |
@@ -658,7 +658,7 @@ Use this method to view a specific [datum stream metadata](SolarNet-API-global-o
 
 | GET | `/solaruser/api/v1/sec/datum/stream/meta/node/{streamId}` |
 | :-- | :-- |
-| `streamId` | The ID of the stream to view. Can be provided as a path parameter or a request parameter. |
+| `streamId` | The ID of the stream to view. |
 
 ## Datum stream metadata view response
 
@@ -727,7 +727,7 @@ An example response looks like this:
     "streamId": "5add151c-9bc5-4b18-951f-24d49a2e90bd",
     "kind": "n",
     "objectId": 123,
-    "sourceId": "/foo/bar",
+    "sourceId": "/foo/bar"
   }
 }
 ```
@@ -795,7 +795,7 @@ properties returned for each node:
 | `node` | object | An object with more details about the node. |
 | `node.locationId` | number | The ID of the location assigned to the node. |
 | `node.timeZone` | string | The time zone assigned to the node, e.g. `Pacific/Auckland`. |
-| `nodeLocation` | object | An object with more details about the node's assigned [location](SolarQuery-API#location-lookup-response-object). |
+| `nodeLocation` | object | An object with more details about the node's assigned [location](SolarQuery-API#location-lookup-response). |
 | `requiresAuthorization` | boolean | `true` if the node is configured as private, requiring a token to access its data. |
 | `user` | object | An object with details on the user account that owns the node. |
 
@@ -1399,7 +1399,7 @@ explanation of the state types.
 ## View pending instructions response
 
 The response contains an array of instruction objects, similar to the [View
-active instructions example response](#view-active-instructions-example-response),
+active instructions response](#view-active-instructions-response),
 with instruction objects detailed in [View instruction response object](#view-instruction-response).
 
 
@@ -1929,7 +1929,7 @@ some examples of how the policy values are merged:
     2
   ],
   "sourceIds": [
-    "/foo/**",
+    "/foo/**"
   ],
   "minAggregation": "Hour"
 }
@@ -1945,7 +1945,7 @@ some examples of how the policy values are merged:
     2
   ],
   "sourceIds": [
-    "/foo/**",
+    "/foo/**"
   ],
   "minAggregation": "Hour"
 }
